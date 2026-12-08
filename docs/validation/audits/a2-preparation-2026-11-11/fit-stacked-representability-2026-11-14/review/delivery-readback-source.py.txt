@@ -1,0 +1,110 @@
+"""Bind and read back the two independent review deliveries without rerunning checks."""
+import hashlib
+import json
+from pathlib import Path
+
+REPO = Path('/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc')
+PACKET = REPO / 'docs/validation/audits/a2-preparation-2026-11-11'
+AUTHOR = PACKET / 'fit-stacked-representability-2026-11-14'
+A = AUTHOR / 'review'
+PROPOSAL = PACKET / 'fit-stacked-semantics-proposal-2026-11-14'
+B = PROPOSAL / 'review'
+
+
+def load(path):
+    return json.loads(path.read_bytes())
+
+
+def ident(path):
+    raw = path.read_bytes()
+    return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def save(path, value):
+    with path.open('x') as stream:
+        json.dump(value, stream, sort_keys=True, indent=2, allow_nan=False)
+        stream.write('\n')
+
+
+def main():
+    source = Path(__file__).read_bytes()
+    for directory in (A, B):
+        with (directory / 'delivery-readback-source.py.txt').open('xb') as stream:
+            stream.write(source)
+    saved = load(A / 'blocked-batch-resumption-inputs.json')
+    before = load(A / 'resumption-preflight.json')['prior_review_files']
+    for name, desc in before.items():
+        assert ident(A / name) == desc, name
+    for name, sha in saved['current_helper_sha256'].items():
+        assert ident(A / name)['sha256'] == sha
+    author = load(AUTHOR / 'author-manifest.json')
+    assert ident(AUTHOR / 'author-manifest.json')['sha256'] == (
+        '485185d749c951c0359593086f1cef518791a56e29979b8d716668296b902152'
+    )
+    for name, desc in author['files'].items():
+        assert ident(AUTHOR / name) == desc
+    for name, sha in author['protected_contract_inputs'].items():
+        assert ident(REPO / name)['sha256'] == sha
+    exits = {}
+    for command in saved['exact_blocked_commands']:
+        name = command['name']
+        plan = load(A / (name + '-run-plan.json'))
+        result = load(A / (name + '-run-result.json'))
+        assert plan['command'] == command['command'] == result['command']
+        assert result['command_plan_sha256'] == ident(A / (name + '-run-plan.json'))['sha256']
+        for stream in ('stdout', 'stderr'):
+            assert result[stream] == ident(A / (name + '-run.' + stream))
+        exits[name] = result['returncode']
+    assert exits == {'final-integrity': 0, 'final-math': 0, 'structure': 0, 'final-lint': 1}
+    assert (A / 'independent-math-results.json').read_bytes() == (
+        A / 'final-math/independent-math-results.json'
+    ).read_bytes()
+    run_manifest = load(A / 'resumption-run-manifest.json')
+    for name, desc in run_manifest['files'].items():
+        assert ident(A / name) == desc
+    assert len(run_manifest['files']) == 31
+    assert load(A / 'resumption-verdict.json')['actual_command_exits'] == exits
+
+    assert ident(PROPOSAL / 'proposal-manifest.json')['sha256'] == (
+        'b3924455b32ba7e31d9d79c3ee0ae494ee8caf2914d224a808c39f687fc754e3'
+    )
+    proposal = load(PROPOSAL / 'proposal-manifest.json')
+    for name, desc in proposal['files'].items():
+        assert ident(PROPOSAL / name) == desc
+    pins = load(PROPOSAL / 'proposal-inputs.json')
+    for name, sha in pins['source_pins'].items():
+        assert ident(REPO / name)['sha256'] == sha
+    assert load(B / 'review-run-result.json')['exit_code'] == 0
+    assert ident(B / 'check_semantics.py')['sha256'] == (
+        '5e419852444abb507d6acd048349f90bb293d6551eef2782bd76cdef8adb5874'
+    )
+    logic = load(B / 'logical-review-results.json')
+    verdict = load(B / 'verdict.json')
+    assert logic['pair_rows_verified'] == verdict['candidate_pair_rows_verified'] == 16
+    assert logic['counts']['logical_vector_pairs'] == verdict['logical_status_vector_pairs_checked'] == 4096
+    records = []
+    for directory, filename, old, scope in (
+        (A, 'resumption-delivery-manifest.json', before,
+         'Resumption evidence only; lint failed; old evidence remains unchanged'),
+        (B, 'review-manifest.json', {},
+         'Proposal review complete with two required clarifications; no adoption'),
+    ):
+        entries = {str(p.relative_to(directory)): ident(p)
+                   for p in directory.rglob('*')
+                   if p.is_file() and str(p.relative_to(directory)) not in old
+                   and p.name != filename}
+        manifest = {'files': entries, 'excluded_self': filename, 'scope': scope}
+        save(directory / filename, manifest)
+        for name, desc in load(directory / filename)['files'].items():
+            assert ident(directory / name) == desc
+        records.append({'path': str((directory / filename).relative_to(REPO)),
+                        'entry_count': len(entries), **ident(directory / filename)})
+    print(json.dumps({'manifests_read_back': records, 'resumption_exits': exits,
+                      'prior_evidence_unchanged': True,
+                      'frozen_author_and_proposal_unchanged': True,
+                      'math_output_identical_to_original_review': True,
+                      'aggregate_policy_adopted': False}, indent=2))
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,7 @@
+{
+  "command": "uv run --frozen --no-sync --extra dev python -B /home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/formatting-repair-01/review/independent_review.py",
+  "cwd": "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc",
+  "source_sha256": "4f319fa73d0c14614747f58411383122b203168bca12adefcdc4e0275290dd1e",
+  "source_bytes": 11795,
+  "scope": "independent formatting-repair review only"
+}

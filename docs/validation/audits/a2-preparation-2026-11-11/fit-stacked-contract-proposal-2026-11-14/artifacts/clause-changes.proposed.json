@@ -1,0 +1,31 @@
+{
+  "changes": [
+    {
+      "affected_clauses": "Sections 5\u20138 and 9",
+      "baseline_sha256": "f1a62214e8636f4e8f4862c0824f40e0fe546e5430eee9f8ce6740ae3e5cca03",
+      "exact_append_text": "\n\n## Proposed profile amendment \u2014 NOT APPLIED\n\nFor the registered FIT-stacked-tau1-f32-GL profile under the new profile policy only, predicates P01\u2013P20 in the versioned amendment supplement this protocol. P02 governs canonical/raw-only capture ownership; P03\u2013P07 define explicit per-mode base assessments, aggregate D and per-mode decisions; P08\u2013P12 govern reasons, request precedence and stage applicability; P06 adds the bounded retained-fit carrier; P13\u2013P16 close the new record links and unchanged routes. The exact finite mathematics, candidate ranking, precision/comparison/FD criteria and all resource limits remain unchanged. The amendment is PROPOSED / NOT APPLIED, has explicit compatibility holds, and does not authorize execution or a complete-export claim.\n",
+      "operation": "append_to_versioned_copy_only",
+      "repo_path": "docs/developer/a2-compression-budget-protocol.md"
+    },
+    {
+      "affected_clauses": "Expansion/ownership; dispositions; bindings; phase records; routing",
+      "baseline_sha256": "516d46e749ff1a8fe37fb171f50e0eebe9b14c93cbba185f879e1f5e5e5278a1",
+      "exact_append_text": "\n\n## Proposed profile amendment \u2014 NOT APPLIED\n\nFor this registered profile only, the exact proposed schema definitions and predicates P01\u2013P20 extend the input bundle, assessments, observations, process, failure index and result. Raw-only invalid-canonical capture must not manufacture valid IDs or empty-list selection. The retained-fit carrier is an observation subobject, never a payload in an inapplicable slot. Returned descriptors may bind that same-mode carrier only under P06. Source-bound stage-history observations are not inferred from missing arrays; terminal result process linkage follows P11\u2013P14. Every new nested field/copy remains charged under unchanged limits; routes and immutable publication remain unchanged. Historical v1 witnesses are not migrated by this addendum.\n",
+      "operation": "append_to_versioned_copy_only",
+      "repo_path": "docs/validation/audits/a2-preparation-2026-11-11/schema-control-contract.md"
+    },
+    {
+      "affected_clauses": "Expansion, expected roles, evidence bindings and resources",
+      "baseline_sha256": "725622f3a90ce0f3569987149e0f742238c2e655196efe76146d616649d98469",
+      "exact_append_text": "\n\n## Proposed profile amendment \u2014 NOT APPLIED\n\nFor the new profile authority only, apply fixtures.profile-overlay.json as metadata over the unchanged named case. The supplied candidate order, inputs, actual-fit call specs, comparison/fit-check identities and all numeric slots remain unchanged. Required summary mode order and deterministic base-observation IDs are declared before work. Preserve per-mode known gate failures independently of D/U disposition precedence. Follow P12 for never-entered, entered and unavailable stage history. A versioned manifest must bind the baseline packet and profile overlay/schema/predicates; do not rewrite old manifests or fill future arrays. No field bound or syntax check proves complete export or resource sufficiency.\n",
+      "operation": "append_to_versioned_copy_only",
+      "repo_path": "docs/validation/audits/a2-preparation-2026-11-11/packet-notes.md"
+    }
+  ],
+  "fixture_and_expectation_metadata": "fixtures.profile-overlay.json",
+  "machine_protocol": "protocol.registry-proposed.patch.json",
+  "manifest_migration": "Create a new profile amendment manifest after review/application approval, binding baseline packet SHA, schema, registry, overlay, predicates, clause copies and acceptance records. Do not rewrite or self-hash the old manifest.",
+  "schema_and_canonical_predicates": "record-schemas.profile-proposed.patch.json plus predicates.md P01-P20",
+  "schema_control_fixtures": "Keep original schema-control-fixtures.json immutable. Add new fragment checks now and later separately authorized complete-export cases; no original witness is relabeled compatible with v2.",
+  "status": "PROPOSED / NOT APPLIED"
+}

@@ -1,0 +1,135 @@
+{
+  "meaning": "Declarative proposed status-pair table, not a selector implementation, observed fit matrix, or complete export. Other request/base/working gates still apply.",
+  "rows": [
+    {
+      "aggregate_qualifies": true,
+      "aggregate_status": "known_qualifying",
+      "eager": "known_qualifying",
+      "has_unknown_base_mode": false,
+      "jit": "known_qualifying",
+      "known_pair_disagreement": false
+    },
+    {
+      "aggregate_qualifies": null,
+      "aggregate_status": "known_mode_disagreement",
+      "eager": "known_qualifying",
+      "has_unknown_base_mode": false,
+      "jit": "known_rejected_by_bound",
+      "known_pair_disagreement": true
+    },
+    {
+      "aggregate_qualifies": null,
+      "aggregate_status": "known_mode_disagreement",
+      "eager": "known_qualifying",
+      "has_unknown_base_mode": false,
+      "jit": "known_ineligible",
+      "known_pair_disagreement": true
+    },
+    {
+      "aggregate_qualifies": null,
+      "aggregate_status": "unknown",
+      "eager": "known_qualifying",
+      "has_unknown_base_mode": true,
+      "jit": "unknown",
+      "known_pair_disagreement": false
+    },
+    {
+      "aggregate_qualifies": null,
+      "aggregate_status": "known_mode_disagreement",
+      "eager": "known_rejected_by_bound",
+      "has_unknown_base_mode": false,
+      "jit": "known_qualifying",
+      "known_pair_disagreement": true
+    },
+    {
+      "aggregate_qualifies": false,
+      "aggregate_status": "known_rejected_by_bound",
+      "eager": "known_rejected_by_bound",
+      "has_unknown_base_mode": false,
+      "jit": "known_rejected_by_bound",
+      "known_pair_disagreement": false
+    },
+    {
+      "aggregate_qualifies": null,
+      "aggregate_status": "known_mode_disagreement",
+      "eager": "known_rejected_by_bound",
+      "has_unknown_base_mode": false,
+      "jit": "known_ineligible",
+      "known_pair_disagreement": true
+    },
+    {
+      "aggregate_qualifies": null,
+      "aggregate_status": "unknown",
+      "eager": "known_rejected_by_bound",
+      "has_unknown_base_mode": true,
+      "jit": "unknown",
+      "known_pair_disagreement": false
+    },
+    {
+      "aggregate_qualifies": null,
+      "aggregate_status": "known_mode_disagreement",
+      "eager": "known_ineligible",
+      "has_unknown_base_mode": false,
+      "jit": "known_qualifying",
+      "known_pair_disagreement": true
+    },
+    {
+      "aggregate_qualifies": null,
+      "aggregate_status": "known_mode_disagreement",
+      "eager": "known_ineligible",
+      "has_unknown_base_mode": false,
+      "jit": "known_rejected_by_bound",
+      "known_pair_disagreement": true
+    },
+    {
+      "aggregate_qualifies": false,
+      "aggregate_status": "known_ineligible",
+      "eager": "known_ineligible",
+      "has_unknown_base_mode": false,
+      "jit": "known_ineligible",
+      "known_pair_disagreement": false
+    },
+    {
+      "aggregate_qualifies": null,
+      "aggregate_status": "unknown",
+      "eager": "known_ineligible",
+      "has_unknown_base_mode": true,
+      "jit": "unknown",
+      "known_pair_disagreement": false
+    },
+    {
+      "aggregate_qualifies": null,
+      "aggregate_status": "unknown",
+      "eager": "unknown",
+      "has_unknown_base_mode": true,
+      "jit": "known_qualifying",
+      "known_pair_disagreement": false
+    },
+    {
+      "aggregate_qualifies": null,
+      "aggregate_status": "unknown",
+      "eager": "unknown",
+      "has_unknown_base_mode": true,
+      "jit": "known_rejected_by_bound",
+      "known_pair_disagreement": false
+    },
+    {
+      "aggregate_qualifies": null,
+      "aggregate_status": "unknown",
+      "eager": "unknown",
+      "has_unknown_base_mode": true,
+      "jit": "known_ineligible",
+      "known_pair_disagreement": false
+    },
+    {
+      "aggregate_qualifies": null,
+      "aggregate_status": "unknown",
+      "eager": "unknown",
+      "has_unknown_base_mode": true,
+      "jit": "unknown",
+      "known_pair_disagreement": false
+    }
+  ],
+  "scope": "FIT-stacked-tau1-f32-GL only",
+  "status": "DRAFT / NOT ADOPTED"
+}

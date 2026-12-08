@@ -1,0 +1,18 @@
+{
+  "actual_exit_code": 1,
+  "cause": "Reviewer wrongly required original line 8 to use revised link label initial drafting plan. Raw original label is follow-up plan; both labels have the correct parsed href.",
+  "classification": "reviewer-harness assertion error, not a substantive revision failure",
+  "failed_helper_sha256": "21f5be1ed9d12926edd18687c14cfbb3168f80a35d59771a2c66b0cb641becb8",
+  "href": "../../../../developer/a2-fit-stacked-followup-plan.md",
+  "original_has_triple_asterisks": false,
+  "original_label": "follow-up plan",
+  "original_line8": {
+    "bytes": 88,
+    "sha256": "6900b1ab176552e5e88076320b19ee0a9288097c26038ded0abdc2dd3103f3ea"
+  },
+  "original_readme": {
+    "bytes": 21141,
+    "sha256": "3b70bd946ab302dd913ba34267e6b50f21286d6fb90c565a9bd675f145deb1f3"
+  },
+  "repair_scope": "New reviewer helper version changes only the asserted original Markdown label. No author artifact or historical review modified."
+}

@@ -1,0 +1,245 @@
+{
+  "contract_pins": {
+    "docs/developer/a2-compression-budget-protocol.md": "f1a62214e8636f4e8f4862c0824f40e0fe546e5430eee9f8ce6740ae3e5cca03",
+    "docs/validation/audits/a2-preparation-2026-11-11/comparison-policies.json": "b40bf84e1d80307fed190c0beb8f4d2fce7883b8d50a7da37d6adf07010bbcbf",
+    "docs/validation/audits/a2-preparation-2026-11-11/fixtures.json": "7c50cf5a7ff86a1875f3324d413cc3f11fe6c63f4e1acd7633bf89f564b951e5",
+    "docs/validation/audits/a2-preparation-2026-11-11/packet-manifest.json": "2d572491100e76897bc4c298f1a75387110e6942a027da9eeae14b06aadec481",
+    "docs/validation/audits/a2-preparation-2026-11-11/protocol.json": "4622bd8740f592656a0cdba9ede5d8a6d44476413ae47a4fa576ab4c62b1ac9c",
+    "docs/validation/audits/a2-preparation-2026-11-11/record-schemas.json": "352939c1ff381276a22173f39d8ab02b370be4456740df96fa90c467dca4c706",
+    "docs/validation/audits/a2-preparation-2026-11-11/schema-control-contract.md": "516d46e749ff1a8fe37fb171f50e0eebe9b14c93cbba185f879e1f5e5e5278a1"
+  },
+  "exclusions": [
+    "revision-manifest.json (self)",
+    "review/ (future independent reviewer ownership)"
+  ],
+  "files": {
+    "CHECKPOINT.md": {
+      "bytes": 4828,
+      "sha256": "9f23f33fb87f02c6d612d3a7e19923425952911303f6f89c9ae14e4aa1c60332"
+    },
+    "README.md": {
+      "bytes": 29506,
+      "sha256": "a8afce6efd2806b1d8dd2e82490c3959599578f8f4835f947e4d8e8a8299d656"
+    },
+    "candidate-pair-table.json": {
+      "bytes": 4054,
+      "sha256": "536817f039dfa8ba3ef7c44e159f580de8a837cf5aa953926e3e429026c50066"
+    },
+    "check_revision.py": {
+      "bytes": 9716,
+      "sha256": "4d172ebfd02552f82cc4ca734417af08c29168d5ac75bd54b88c86b1ba91422a"
+    },
+    "checks/author-logic-02/before/check_revision.py": {
+      "bytes": 9716,
+      "sha256": "4d172ebfd02552f82cc4ca734417af08c29168d5ac75bd54b88c86b1ba91422a"
+    },
+    "checks/author-logic-02/before/inputs/candidate-pair-table.json": {
+      "bytes": 4054,
+      "sha256": "536817f039dfa8ba3ef7c44e159f580de8a837cf5aa953926e3e429026c50066"
+    },
+    "checks/author-logic-02/before/inputs/combined-cases.json": {
+      "bytes": 14107,
+      "sha256": "b69b5b7a238b91f03ae573d885ca0a6a2218e19f6025cef7aa7a271b912a94f5"
+    },
+    "checks/author-logic-02/before/inputs/original-pair-table.json": {
+      "bytes": 4054,
+      "sha256": "536817f039dfa8ba3ef7c44e159f580de8a837cf5aa953926e3e429026c50066"
+    },
+    "checks/author-logic-02/before/inputs/original-review-verdict.json": {
+      "bytes": 2488,
+      "sha256": "9df9698b52879f23d8ebc555ac7c73beed1a13ebf29a266e3797c33ee1f2edde"
+    },
+    "checks/author-logic-02/before/inputs/original.md.txt": {
+      "bytes": 21141,
+      "sha256": "3b70bd946ab302dd913ba34267e6b50f21286d6fb90c565a9bd675f145deb1f3"
+    },
+    "checks/author-logic-02/before/inputs/revision-changes.json": {
+      "bytes": 14706,
+      "sha256": "74a85c05431e0b05297e982bb67c2ff31f404a11494c12ad143e9374555793bb"
+    },
+    "checks/author-logic-02/before/inputs/revision.md.txt": {
+      "bytes": 29506,
+      "sha256": "a8afce6efd2806b1d8dd2e82490c3959599578f8f4835f947e4d8e8a8299d656"
+    },
+    "checks/author-logic-02/exit.json": {
+      "bytes": 230,
+      "sha256": "be54bba59465984aa1a5e3aa4095811969e016984b99eeb6ec9ccafd2fe10b53"
+    },
+    "checks/author-logic-02/logical-check-result.json": {
+      "bytes": 8335,
+      "sha256": "029a97e4e6188b9e769db6bcf29e8f43d085d6928720d2affae4a9e77bc2ef5a"
+    },
+    "checks/author-logic-02/start.json": {
+      "bytes": 1350,
+      "sha256": "2853892110572aa62127ef54ba5cde9668239b63182a321e8c71a5ae8e506456"
+    },
+    "checks/author-logic-02/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checks/author-logic-02/stdout.txt": {
+      "bytes": 8335,
+      "sha256": "029a97e4e6188b9e769db6bcf29e8f43d085d6928720d2affae4a9e77bc2ef5a"
+    },
+    "checks/author-logic/before/check_revision.py": {
+      "bytes": 9716,
+      "sha256": "4d172ebfd02552f82cc4ca734417af08c29168d5ac75bd54b88c86b1ba91422a"
+    },
+    "checks/author-logic/before/inputs/candidate-pair-table.json": {
+      "bytes": 4054,
+      "sha256": "536817f039dfa8ba3ef7c44e159f580de8a837cf5aa953926e3e429026c50066"
+    },
+    "checks/author-logic/before/inputs/combined-cases.json": {
+      "bytes": 14107,
+      "sha256": "b69b5b7a238b91f03ae573d885ca0a6a2218e19f6025cef7aa7a271b912a94f5"
+    },
+    "checks/author-logic/before/inputs/original-pair-table.json": {
+      "bytes": 4054,
+      "sha256": "536817f039dfa8ba3ef7c44e159f580de8a837cf5aa953926e3e429026c50066"
+    },
+    "checks/author-logic/before/inputs/original-review-verdict.json": {
+      "bytes": 2488,
+      "sha256": "9df9698b52879f23d8ebc555ac7c73beed1a13ebf29a266e3797c33ee1f2edde"
+    },
+    "checks/author-logic/before/inputs/original.md.txt": {
+      "bytes": 21141,
+      "sha256": "3b70bd946ab302dd913ba34267e6b50f21286d6fb90c565a9bd675f145deb1f3"
+    },
+    "checks/author-logic/before/inputs/revision-changes.json": {
+      "bytes": 14698,
+      "sha256": "bf84ceece6938dc08b7a9ab4395c7f3f1767fd6119bf047a95d4b5e84cd9cfbd"
+    },
+    "checks/author-logic/before/inputs/revision.md.txt": {
+      "bytes": 29505,
+      "sha256": "2f8a9e47add55179796490dbc1cac683ca33edf1d255b4e2fcfde53043192623"
+    },
+    "checks/author-logic/exit.json": {
+      "bytes": 230,
+      "sha256": "b87041318f34b8dd9af73d71646f1eed52c92ca200423215fcb89d08e01f4872"
+    },
+    "checks/author-logic/initial-tool-view.diff": {
+      "bytes": 17331,
+      "sha256": "83a93af0c5c628f51f16b5e596e3fafe417599abbba071ec7440a320b445eba0"
+    },
+    "checks/author-logic/start.json": {
+      "bytes": 1322,
+      "sha256": "22adad971bf57f8a9467313c5a6dcfdb2645fd0eecf2818f982176f5c36aa2d2"
+    },
+    "checks/author-logic/stderr.txt": {
+      "bytes": 682,
+      "sha256": "24516b132b0ecca8122afc7f2fb1767922d82918c08cbebb8b1ab95e9f47bf6a"
+    },
+    "checks/author-logic/stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checks/helper-preflight/check_revision.py.txt": {
+      "bytes": 9718,
+      "sha256": "8c0207d5897e3a62769eb6fa47ee96102e5211a4f90dac7f6e560ad4786334c2"
+    },
+    "checks/helper-preflight/exit.json": {
+      "bytes": 56,
+      "sha256": "250078c07066369aef5c962cd0e99a29f05fccf8a04020ab4d153380145e180f"
+    },
+    "checks/helper-preflight/start.json": {
+      "bytes": 472,
+      "sha256": "ddc78bcda22a5a603caeac782b48fe7f6cdffa8bdbad27ed21ca9b8b798968cc"
+    },
+    "checks/helper-preflight/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checks/helper-preflight/stdout.txt": {
+      "bytes": 612,
+      "sha256": "b9b306739d6e9487d5560df02ac39da7460c09f9ec77833388e759cdcce6949f"
+    },
+    "checks/qa/docs-tests.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checks/qa/docs-tests.stdout": {
+      "bytes": 99,
+      "sha256": "d198d15e1ae9a28510001be34de4df8d95918a896d7a3ea91cf638fe4805d8c4"
+    },
+    "checks/qa/docs-tests.xml": {
+      "bytes": 3662,
+      "sha256": "ac90dc334790ab86eb2b640a5cf82e49870edc55e8c409c3b18e5e93f63d3cb9"
+    },
+    "checks/qa/portable-logical-replay.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checks/qa/portable-logical-replay.stdout": {
+      "bytes": 8335,
+      "sha256": "029a97e4e6188b9e769db6bcf29e8f43d085d6928720d2affae4a9e77bc2ef5a"
+    },
+    "checks/qa/repository-lint.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checks/qa/repository-lint.stdout": {
+      "bytes": 485,
+      "sha256": "cf740945228026dd4b7aee33ef79d7856d52d793bb9a04726e54a7ef4d0f4659"
+    },
+    "checks/qa/results.json": {
+      "bytes": 676,
+      "sha256": "24aeca35eaf0507b0833e4ed0150aaf07cb575aee65914ed91bfae8524f705d7"
+    },
+    "checks/qa/scoped-lint.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checks/qa/scoped-lint.stdout": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "checks/qa/start.json": {
+      "bytes": 2514,
+      "sha256": "294fc762a97191be1bc807759454ebb13ac6eedaa420d56f6bf215ffe3013bc0"
+    },
+    "checks/qa/strict-docs.stderr": {
+      "bytes": 3836,
+      "sha256": "e4dda62edeaf8310c13f72ced857b6d15aa4a461491850c6c834419fe7416f81"
+    },
+    "checks/qa/strict-docs.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checks/qa/whitespace.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checks/qa/whitespace.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "combined-cases.json": {
+      "bytes": 14107,
+      "sha256": "b69b5b7a238b91f03ae573d885ca0a6a2218e19f6025cef7aa7a271b912a94f5"
+    },
+    "doc-link-readback.json": {
+      "bytes": 592,
+      "sha256": "16ebe337b3d612d66d0840ceae2f888ade807d9dc0d101943716715170e7bb22"
+    },
+    "revision-changes.json": {
+      "bytes": 14706,
+      "sha256": "74a85c05431e0b05297e982bb67c2ff31f404a11494c12ad143e9374555793bb"
+    },
+    "revision-readback.json": {
+      "bytes": 3348,
+      "sha256": "1ff7305e56e38ade12612fcedcf6d3a5752e7aae3ba225e528e592406da46173"
+    },
+    "revision.diff": {
+      "bytes": 17339,
+      "sha256": "ca7a8e8189a3baa27f52ed5beaebb434bbff1b90f57db4ef0bcf1081f0085f75"
+    }
+  },
+  "protected_inputs": {
+    "docs/developer/a2-fit-stacked-correction-01.md": "ad54c47ffc2969ccda73dc546c8512098b4eb548fc5d02d3f8f4635c5d54949d",
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/author-manifest.json": "485185d749c951c0359593086f1cef518791a56e29979b8d716668296b902152",
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/proposal-manifest.json": "b3924455b32ba7e31d9d79c3ee0ae494ee8caf2914d224a808c39f687fc754e3",
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/review-manifest.json": "d8c969574c4c6b736c2836cd62546ec68c893c3f95610d50dd57b37f5240f5e9"
+  },
+  "status": "DRAFT / NOT ADOPTED; author revision ready for fresh review",
+  "substantive_review_status": "pending"
+}

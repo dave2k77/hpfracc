@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "corrected-structural-replay": 0,
+    "repository-lint": 0,
+    "scoped-lint": 0,
+    "whitespace": 0
+  },
+  "file_count_verified": 34,
+  "independent_review": "pending",
+  "manifest": {
+    "bytes": 5394,
+    "sha256": "808dbe54b5fd104c9e50018b93aef7f11efb0414935377c11f239b6d9127ab19"
+  },
+  "prior_snapshot_members": 99
+}

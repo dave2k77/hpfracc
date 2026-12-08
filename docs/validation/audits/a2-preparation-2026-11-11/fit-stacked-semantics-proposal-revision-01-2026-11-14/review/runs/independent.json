@@ -1,0 +1,31 @@
+{
+  "actual_exit_code": 1,
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "--no-sync",
+    "python",
+    "-B",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/independent_review.py",
+    "--archive",
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/review/inputs.tar.gz",
+    "--input-manifest",
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/review/input-manifest.json",
+    "--author-helper",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/author-logic-02/before/check_revision.py",
+    "--live-root",
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc",
+    "--output",
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/review/runs/independent-results.json"
+  ],
+  "cwd": "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc",
+  "stderr": {
+    "bytes": 1120,
+    "sha256": "21669b1592b77db24f86644468a12f589596c1939fdbb4e66c3af77da1158eca"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "actual_exit_code": 0,
+  "elapsed_ns": 664947701,
+  "inputs_unchanged": true,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 899,
+    "sha256": "5c7d3568118a756d9e7b54d8abafc46681bd878eef8a4c8471122264573238df"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "actual_exit_code": 1,
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "--no-sync",
+    "ruff",
+    "check",
+    "--config",
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/pyproject.toml",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/independent_review.py"
+  ],
+  "cwd": "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc",
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 2981,
+    "sha256": "9307d2c546347cdf3214fd84ca26adda45354d1adc28f5383bb5e00ad3fd0b70"
+  }
+}

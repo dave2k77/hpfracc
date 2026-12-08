@@ -1,0 +1,76 @@
+{
+  "contract_or_schema_changed": false,
+  "documentation_tests": 23,
+  "frozen_author_files_verified": 29,
+  "lint_finding": {
+    "finding": "E501 at line 51, 90 characters versus limit 88",
+    "fix_attempted": false,
+    "ownership": "Separate reviewer workstream; untouched by this proposal",
+    "path": "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/review_structure.py",
+    "sha256": "3438bc6bd5e111251e684478dc9cd96e26b3b07784aeb7f35bd8f40d9267758b"
+  },
+  "numeric_implementation_or_resource_work": false,
+  "qa": {
+    "independent_review": "pending",
+    "proposal_inputs_unchanged": true,
+    "results": [
+      {
+        "actual_exit_code": 1,
+        "command": [
+          "uv",
+          "run",
+          "--frozen",
+          "ruff",
+          "check",
+          "."
+        ],
+        "name": "ruff"
+      },
+      {
+        "actual_exit_code": 0,
+        "command": [
+          "uv",
+          "run",
+          "--frozen",
+          "python",
+          "-B",
+          "-m",
+          "pytest",
+          "tests/unit/test_docs_consistency.py",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--basetemp=/home/davianc/.hermes/profiles/codie/cache/scratch/hpfracc-semantics-proposal-qa-p1qgp3_i/pytest",
+          "--junitxml=/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/docs-tests.xml"
+        ],
+        "name": "docs-tests"
+      },
+      {
+        "actual_exit_code": 0,
+        "command": [
+          "uv",
+          "run",
+          "--frozen",
+          "mkdocs",
+          "build",
+          "--strict",
+          "--site-dir",
+          "/home/davianc/.hermes/profiles/codie/cache/scratch/hpfracc-semantics-proposal-qa-p1qgp3_i/site"
+        ],
+        "name": "mkdocs"
+      },
+      {
+        "actual_exit_code": 0,
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "name": "whitespace"
+      }
+    ],
+    "scientific_acceptance": false
+  },
+  "source_pins_verified": 12,
+  "status": "DRAFT / NOT ADOPTED; independent review pending"
+}

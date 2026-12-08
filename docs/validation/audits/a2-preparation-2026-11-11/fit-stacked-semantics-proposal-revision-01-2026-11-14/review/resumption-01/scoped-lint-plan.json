@@ -1,0 +1,53 @@
+{
+  "approval_sha256": "00709ba17c5b355bf2361cca11b0823c95670c0209bc6ffc9716c1c7f13e2445",
+  "argv": [
+    "uv",
+    "run",
+    "--frozen",
+    "--no-sync",
+    "ruff",
+    "check",
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/review/resumption-01/independent_review_v2.py"
+  ],
+  "cwd": "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc",
+  "inputs": {
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-sem-review-v2-vhx4t68q/check_revision.py": {
+      "bytes": 9716,
+      "sha256": "4d172ebfd02552f82cc4ca734417af08c29168d5ac75bd54b88c86b1ba91422a"
+    },
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-sem-review-v2-vhx4t68q/independent_review_v2.py": {
+      "bytes": 21514,
+      "sha256": "23b350f47758027c4a9a02e449778755ea23c2dbe5f7e74a311116675a0e03ed"
+    },
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/developer/a2-fit-stacked-review-resumption.md": {
+      "bytes": 3143,
+      "sha256": "00709ba17c5b355bf2361cca11b0823c95670c0209bc6ffc9716c1c7f13e2445"
+    },
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/review/blocked-execution.json": {
+      "bytes": 2549,
+      "sha256": "fa89245048e88c6f8c65798ad9d4a75d8f9c57a77912cb6d531e89d06f3eb498"
+    },
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/review/independent_review.py": {
+      "bytes": 21488,
+      "sha256": "21f5be1ed9d12926edd18687c14cfbb3168f80a35d59771a2c66b0cb641becb8"
+    },
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/review/input-manifest.json": {
+      "bytes": 81122,
+      "sha256": "3ffa126593dabbf277c8c88ae03317eac044c72c337e0acb77075eff82f2c184"
+    },
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/review/inputs.tar.gz": {
+      "bytes": 3010694,
+      "sha256": "d687374dc988d1e88bc58f7324d438f56609b069f7290e3678aa2c8a44ceecdb"
+    },
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/review/resumption-01/independent_review_v2.py": {
+      "bytes": 21514,
+      "sha256": "23b350f47758027c4a9a02e449778755ea23c2dbe5f7e74a311116675a0e03ed"
+    },
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/revision-manifest.json": {
+      "bytes": 10600,
+      "sha256": "3bc30f81a1d0e0c9a38c1953886f3ff464f0754af1e4ecc25ac01013b666be44"
+    }
+  },
+  "pending_commands_sha256": "68901bfd241202aeefe77fa6fea2062ae2411970ebcf2f6b7c0ca4a30ab0684c",
+  "timeout_seconds": 180
+}

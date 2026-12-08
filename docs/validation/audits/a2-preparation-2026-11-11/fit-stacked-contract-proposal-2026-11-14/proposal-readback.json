@@ -1,0 +1,67 @@
+{
+  "application_ready": false,
+  "bounded_sensitive_key_scan_findings": [],
+  "complete_export_demonstrated": false,
+  "documentation_tests": 23,
+  "final_qa": {
+    "complete_export_or_resource_claim": false,
+    "independent_reviews": "pending",
+    "proposal_inputs_unchanged": true,
+    "results": [
+      {
+        "actual_exit_code": 0,
+        "name": "repository-lint"
+      },
+      {
+        "actual_exit_code": 0,
+        "name": "docs-tests"
+      },
+      {
+        "actual_exit_code": 0,
+        "name": "strict-docs"
+      },
+      {
+        "actual_exit_code": 0,
+        "name": "whitespace"
+      }
+    ]
+  },
+  "fragment_checks": {
+    "complete_export_or_semantic_validator_executed": false,
+    "executable": "/home/davianc/.hermes/installs/ef9ed970fecc6f04/environments/fd5a79d0567f446aab017ba0a84d0f2b/venv/bin/python",
+    "expected_schema_rejections": 21,
+    "fragment_cases": 33,
+    "future_fit_arrays_still_null": true,
+    "jsonschema_version": "4.26.0",
+    "local_ref_occurrences_resolved": 201,
+    "open_compatibility_decisions_resolved": false,
+    "patches_reconstruct_copies": true,
+    "python": "3.14.9 (main, Oct 21 2026, 17:48:02) [Clang 23.1.3 ]",
+    "routes_caps_numeric_envelopes_unchanged": true,
+    "scientific_inventories_unchanged": true,
+    "scope": "SYNTAX/LOCAL-REFERENCE/PATCH/FRAGMENT CHECKS ONLY; PROPOSED / NOT APPLIED",
+    "semantic_boundary_examples": 8
+  },
+  "frozen_packet_or_numerical_source_modified": false,
+  "independent_schema_routing_review": "pending",
+  "independent_semantic_review": "pending",
+  "open_application_holds": [
+    "OC-01",
+    "OC-02",
+    "OC-03"
+  ],
+  "privacy_scope": "Allowlisted proposal/archive JSON keys; not universal privacy clearance",
+  "protected_input_files_verified": 16,
+  "replay_archives_verified": {
+    "build-01": 4,
+    "fragments-01": 10,
+    "supplements-01": 17
+  },
+  "resource_accounting_or_cap_sizing_executed": false,
+  "reviewed_packages_verified": {
+    "fit-stacked-semantics-proposal-revision-01-2026-11-14/review/review-manifest.json": 66,
+    "fit-stacked-semantics-proposal-revision-01-2026-11-14/revision-manifest.json": 55
+  },
+  "staged_or_committed": false,
+  "status": "PROPOSED / NOT APPLIED; author package ready for two independent reviews with application holds"
+}

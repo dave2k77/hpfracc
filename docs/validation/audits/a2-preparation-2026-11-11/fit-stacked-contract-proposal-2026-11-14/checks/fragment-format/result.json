@@ -1,0 +1,9 @@
+{
+  "before_lint_exit": 1,
+  "format_exit": 0,
+  "after_lint_exit": 0,
+  "literal_splits": 10,
+  "ast_unchanged": true,
+  "before_sha256": "6e09b7f898ee8a100ac577481aaa4bff63fb58a41b6c08ce205c11846429f48a",
+  "after_sha256": "98c4ff9247f4b9b06c36db060eb0c105c0be380ec0028ba6021105768170b0d2"
+}

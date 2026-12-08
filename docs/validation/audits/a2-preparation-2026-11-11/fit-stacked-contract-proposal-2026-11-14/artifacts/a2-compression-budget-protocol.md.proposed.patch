@@ -1,0 +1,11 @@
+--- baseline/docs/developer/a2-compression-budget-protocol.md
++++ proposed-copy/docs/developer/a2-compression-budget-protocol.md
+@@ -440,3 +440,8 @@
+ `total_numerical_certified` remain false in the preparation packet. No current
+ core/public/default/dependency change, full/GPU benchmark, commit/push or closure
+ of A2/Phase A or unanswered scientific/per-state/Phase B scope is authorized.
++
++
++## Proposed profile amendment — NOT APPLIED
++
++For the registered FIT-stacked-tau1-f32-GL profile under the new profile policy only, predicates P01–P20 in the versioned amendment supplement this protocol. P02 governs canonical/raw-only capture ownership; P03–P07 define explicit per-mode base assessments, aggregate D and per-mode decisions; P08–P12 govern reasons, request precedence and stage applicability; P06 adds the bounded retained-fit carrier; P13–P16 close the new record links and unchanged routes. The exact finite mathematics, candidate ranking, precision/comparison/FD criteria and all resource limits remain unchanged. The amendment is PROPOSED / NOT APPLIED, has explicit compatibility holds, and does not authorize execution or a complete-export claim.

@@ -1,0 +1,608 @@
+{
+  "boundaries": {
+    "frozen_schema_has_no_new_D_enum": true,
+    "independent_logical_boundary_controls": {
+      "different_winners_entail_D": true,
+      "late_failure_and_missing_evidence_preserve_base_and_history": true,
+      "same_winner_nonwinner_stop_is_policy_not_uncertainty": true,
+      "selection_requires_completion_and_still_valid_base": true,
+      "unchanged_authority_base_and_alternatives_sections": true,
+      "unknown_above_or_below_qualifier_blocks_exhaustive_selection": true
+    },
+    "prose_boundary_checks_not_implementation_tests": {
+      "entered_violation_not_erased": "preserve that lifecycle violation",
+      "global_invalidity_no_fabricated_states": "must not generate artificial completed Q/R/I states",
+      "ineligible_reasons_can_differ": "I/I remains I even if its two ineligibility reasons differ",
+      "known_D_not_missing": "Null here means **no agreed mode-independent Boolean**, not missing evidence",
+      "missing_provenance_over_incompatibility": "still gives U even if locally visible fields also establish incompatibility",
+      "new_conservative_policy_disclosed": "proposed conservative workflow policy and representational change",
+      "reason_order_retained": "causal unavailable reason first as required by the frozen rule",
+      "tau1_new_mapping_disclosed": "explicit proposed change/clarification"
+    }
+  },
+  "integrity": {
+    "live_files_checked": 250,
+    "manifest_members": {
+      "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/author-manifest.json": 29,
+      "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/proposal-manifest.json": 16,
+      "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/review-manifest.json": 8,
+      "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/revision-manifest.json": 55
+    },
+    "nested_author_archive_members": 135,
+    "snapshot_files": 250
+  },
+  "limitations": [
+    "Static abstract combinations, not numerical producer reachability.",
+    "Reason membership/attribution only; no complete reason-order implementation.",
+    "Entry history is stipulated, not observed lifecycle evidence.",
+    "Global invalidity, provenance priority and existing authority checked in prose.",
+    "No worker/JAX/fitter/AD, resource ledger, full export, adoption or project closure."
+  ],
+  "logic": {
+    "counts": {
+      "D_and_U": 2394,
+      "entered_working_failure_comparisons": 4096,
+      "gate_under_D_or_U": 952,
+      "history_and_base_failure_comparisons": 24576,
+      "logical_vector_pairs": 4096
+    },
+    "declared_controls": 15,
+    "declared_results": {
+      "REG-both-ineligible-noqualifier": {
+        "bounded_result": {
+          "aggregate": [
+            "I",
+            "I",
+            "I"
+          ],
+          "base_unknown_locations": [],
+          "derivative_pending_disposition": "not_applicable/stage_not_used",
+          "gate_contradiction_modes": [
+            "eager",
+            "jit"
+          ],
+          "overall_selected_id": null,
+          "overall_status": "indeterminate",
+          "request_reason_membership": [
+            "gate_contradiction"
+          ]
+        },
+        "mode_decisions": {
+          "eager": {
+            "gate": true,
+            "selected_id": null,
+            "status": "no_supplied_candidate_meets_bound"
+          },
+          "jit": {
+            "gate": true,
+            "selected_id": null,
+            "status": "no_supplied_candidate_meets_bound"
+          }
+        }
+      },
+      "REG-both-known-noqualifier": {
+        "bounded_result": {
+          "aggregate": [
+            "R",
+            "R",
+            "R"
+          ],
+          "base_unknown_locations": [],
+          "derivative_pending_disposition": "not_applicable/stage_not_used",
+          "gate_contradiction_modes": [
+            "eager",
+            "jit"
+          ],
+          "overall_selected_id": null,
+          "overall_status": "indeterminate",
+          "request_reason_membership": [
+            "gate_contradiction"
+          ]
+        },
+        "mode_decisions": {
+          "eager": {
+            "gate": true,
+            "selected_id": null,
+            "status": "no_supplied_candidate_meets_bound"
+          },
+          "jit": {
+            "gate": true,
+            "selected_id": null,
+            "status": "no_supplied_candidate_meets_bound"
+          }
+        }
+      },
+      "REG-entered-history-not-erased": {
+        "bounded_result": {
+          "aggregate": [
+            "D",
+            "Q",
+            "U"
+          ],
+          "base_unknown_locations": [
+            "eager:2"
+          ],
+          "derivative_pending_disposition": "retain_observed_and_mark_missing_unavailable",
+          "gate_contradiction_modes": [],
+          "overall_selected_id": null,
+          "overall_status": "indeterminate",
+          "request_reason_membership": [
+            "incomplete_evidence",
+            "mode_disagreement"
+          ]
+        },
+        "mode_decisions": {
+          "eager": {
+            "gate": false,
+            "selected_id": null,
+            "status": "indeterminate"
+          },
+          "jit": {
+            "gate": false,
+            "selected_id": "fit2-f32-GL",
+            "status": "selected"
+          }
+        }
+      },
+      "REG-entry-history-unavailable": {
+        "bounded_result": {
+          "aggregate": [
+            "D",
+            "Q",
+            "U"
+          ],
+          "base_unknown_locations": [
+            "eager:2"
+          ],
+          "derivative_pending_disposition": "unknown/timing_unavailable",
+          "gate_contradiction_modes": [],
+          "overall_selected_id": null,
+          "overall_status": "indeterminate",
+          "request_reason_membership": [
+            "incomplete_evidence",
+            "mode_disagreement",
+            "timing_unavailable"
+          ]
+        },
+        "mode_decisions": {
+          "eager": {
+            "gate": false,
+            "selected_id": null,
+            "status": "indeterminate"
+          },
+          "jit": {
+            "gate": false,
+            "selected_id": "fit2-f32-GL",
+            "status": "selected"
+          }
+        }
+      },
+      "REG-independent-failure-retained": {
+        "bounded_result": {
+          "aggregate": [
+            "R",
+            "D",
+            "R"
+          ],
+          "base_unknown_locations": [],
+          "derivative_pending_disposition": "not_applicable/stage_not_used",
+          "gate_contradiction_modes": [
+            "eager"
+          ],
+          "overall_selected_id": null,
+          "overall_status": "indeterminate",
+          "request_reason_membership": [
+            "comparison_failed",
+            "gate_contradiction",
+            "mode_disagreement"
+          ]
+        },
+        "mode_decisions": {
+          "eager": {
+            "gate": true,
+            "selected_id": null,
+            "status": "no_supplied_candidate_meets_bound"
+          },
+          "jit": {
+            "gate": false,
+            "selected_id": "fit2-f32-GL",
+            "status": "selected"
+          }
+        }
+      },
+      "REG-late-working-failure": {
+        "bounded_result": {
+          "aggregate": [
+            "R",
+            "Q",
+            "R"
+          ],
+          "base_unknown_locations": [],
+          "derivative_pending_disposition": "retain_observed_and_mark_missing_unavailable",
+          "gate_contradiction_modes": [],
+          "overall_selected_id": null,
+          "overall_status": "indeterminate",
+          "request_reason_membership": [
+            "comparison_failed"
+          ]
+        },
+        "mode_decisions": {
+          "eager": {
+            "gate": false,
+            "selected_id": "fit2-f32-GL",
+            "status": "selected"
+          },
+          "jit": {
+            "gate": false,
+            "selected_id": "fit2-f32-GL",
+            "status": "selected"
+          }
+        }
+      },
+      "REG-preserved-agreeing": {
+        "bounded_result": {
+          "aggregate": [
+            "R",
+            "Q",
+            "R"
+          ],
+          "base_unknown_locations": [],
+          "derivative_pending_disposition": "not_evaluated/not_evaluated",
+          "gate_contradiction_modes": [],
+          "overall_selected_id": null,
+          "overall_status": "indeterminate",
+          "request_reason_membership": []
+        },
+        "mode_decisions": {
+          "eager": {
+            "gate": false,
+            "selected_id": "fit2-f32-GL",
+            "status": "selected"
+          },
+          "jit": {
+            "gate": false,
+            "selected_id": "fit2-f32-GL",
+            "status": "selected"
+          }
+        }
+      },
+      "REG-preserved-nonwinner-disagreement": {
+        "bounded_result": {
+          "aggregate": [
+            "R",
+            "Q",
+            "D"
+          ],
+          "base_unknown_locations": [],
+          "derivative_pending_disposition": "not_applicable/stage_not_used",
+          "gate_contradiction_modes": [],
+          "overall_selected_id": null,
+          "overall_status": "indeterminate",
+          "request_reason_membership": [
+            "mode_disagreement"
+          ]
+        },
+        "mode_decisions": {
+          "eager": {
+            "gate": false,
+            "selected_id": "fit2-f32-GL",
+            "status": "selected"
+          },
+          "jit": {
+            "gate": false,
+            "selected_id": "fit2-f32-GL",
+            "status": "selected"
+          }
+        }
+      },
+      "REG-unknown-only-not-unused": {
+        "bounded_result": {
+          "aggregate": [
+            "U",
+            "Q",
+            "R"
+          ],
+          "base_unknown_locations": [
+            "eager:0"
+          ],
+          "derivative_pending_disposition": "not_evaluated/not_evaluated",
+          "gate_contradiction_modes": [],
+          "overall_selected_id": null,
+          "overall_status": "indeterminate",
+          "request_reason_membership": [
+            "incomplete_evidence"
+          ]
+        },
+        "mode_decisions": {
+          "eager": {
+            "gate": false,
+            "selected_id": null,
+            "status": "indeterminate"
+          },
+          "jit": {
+            "gate": false,
+            "selected_id": "fit2-f32-GL",
+            "status": "selected"
+          }
+        }
+      },
+      "SEM-01-DU": {
+        "bounded_result": {
+          "aggregate": [
+            "D",
+            "Q",
+            "U"
+          ],
+          "base_unknown_locations": [
+            "eager:2"
+          ],
+          "derivative_pending_disposition": "not_applicable/stage_not_used",
+          "gate_contradiction_modes": [],
+          "overall_selected_id": null,
+          "overall_status": "indeterminate",
+          "request_reason_membership": [
+            "incomplete_evidence",
+            "mode_disagreement"
+          ]
+        },
+        "mode_decisions": {
+          "eager": {
+            "gate": false,
+            "selected_id": null,
+            "status": "indeterminate"
+          },
+          "jit": {
+            "gate": false,
+            "selected_id": "fit2-f32-GL",
+            "status": "selected"
+          }
+        }
+      },
+      "SEM-01-DU-swapped": {
+        "bounded_result": {
+          "aggregate": [
+            "D",
+            "Q",
+            "U"
+          ],
+          "base_unknown_locations": [
+            "jit:2"
+          ],
+          "derivative_pending_disposition": "not_applicable/stage_not_used",
+          "gate_contradiction_modes": [],
+          "overall_selected_id": null,
+          "overall_status": "indeterminate",
+          "request_reason_membership": [
+            "incomplete_evidence",
+            "mode_disagreement"
+          ]
+        },
+        "mode_decisions": {
+          "eager": {
+            "gate": false,
+            "selected_id": "fit2-f32-GL",
+            "status": "selected"
+          },
+          "jit": {
+            "gate": false,
+            "selected_id": null,
+            "status": "indeterminate"
+          }
+        }
+      },
+      "SEM-02-noqual-selected": {
+        "bounded_result": {
+          "aggregate": [
+            "R",
+            "D",
+            "R"
+          ],
+          "base_unknown_locations": [],
+          "derivative_pending_disposition": "not_applicable/stage_not_used",
+          "gate_contradiction_modes": [
+            "eager"
+          ],
+          "overall_selected_id": null,
+          "overall_status": "indeterminate",
+          "request_reason_membership": [
+            "gate_contradiction",
+            "mode_disagreement"
+          ]
+        },
+        "mode_decisions": {
+          "eager": {
+            "gate": true,
+            "selected_id": null,
+            "status": "no_supplied_candidate_meets_bound"
+          },
+          "jit": {
+            "gate": false,
+            "selected_id": "fit2-f32-GL",
+            "status": "selected"
+          }
+        }
+      },
+      "SEM-02-noqual-selected-swapped": {
+        "bounded_result": {
+          "aggregate": [
+            "R",
+            "D",
+            "R"
+          ],
+          "base_unknown_locations": [],
+          "derivative_pending_disposition": "not_applicable/stage_not_used",
+          "gate_contradiction_modes": [
+            "jit"
+          ],
+          "overall_selected_id": null,
+          "overall_status": "indeterminate",
+          "request_reason_membership": [
+            "gate_contradiction",
+            "mode_disagreement"
+          ]
+        },
+        "mode_decisions": {
+          "eager": {
+            "gate": false,
+            "selected_id": "fit2-f32-GL",
+            "status": "selected"
+          },
+          "jit": {
+            "gate": true,
+            "selected_id": null,
+            "status": "no_supplied_candidate_meets_bound"
+          }
+        }
+      },
+      "SEM-02-noqual-unknown": {
+        "bounded_result": {
+          "aggregate": [
+            "U",
+            "R",
+            "R"
+          ],
+          "base_unknown_locations": [
+            "jit:0"
+          ],
+          "derivative_pending_disposition": "not_applicable/stage_not_used",
+          "gate_contradiction_modes": [
+            "eager"
+          ],
+          "overall_selected_id": null,
+          "overall_status": "indeterminate",
+          "request_reason_membership": [
+            "gate_contradiction",
+            "incomplete_evidence"
+          ]
+        },
+        "mode_decisions": {
+          "eager": {
+            "gate": true,
+            "selected_id": null,
+            "status": "no_supplied_candidate_meets_bound"
+          },
+          "jit": {
+            "gate": false,
+            "selected_id": null,
+            "status": "indeterminate"
+          }
+        }
+      },
+      "SEM-02-noqual-unknown-swapped": {
+        "bounded_result": {
+          "aggregate": [
+            "U",
+            "R",
+            "R"
+          ],
+          "base_unknown_locations": [
+            "eager:0"
+          ],
+          "derivative_pending_disposition": "not_applicable/stage_not_used",
+          "gate_contradiction_modes": [
+            "jit"
+          ],
+          "overall_selected_id": null,
+          "overall_status": "indeterminate",
+          "request_reason_membership": [
+            "gate_contradiction",
+            "incomplete_evidence"
+          ]
+        },
+        "mode_decisions": {
+          "eager": {
+            "gate": false,
+            "selected_id": null,
+            "status": "indeterminate"
+          },
+          "jit": {
+            "gate": true,
+            "selected_id": null,
+            "status": "no_supplied_candidate_meets_bound"
+          }
+        }
+      }
+    },
+    "mutant_controls": {
+      "entered_history_erased": [
+        "REG-entered-history-not-erased",
+        "REG-entry-history-unavailable"
+      ],
+      "first_outcome_reason_only": [
+        "SEM-01-DU",
+        "SEM-01-DU-swapped",
+        "SEM-02-noqual-selected",
+        "SEM-02-noqual-selected-swapped",
+        "SEM-02-noqual-unknown",
+        "SEM-02-noqual-unknown-swapped",
+        "REG-entered-history-not-erased",
+        "REG-entry-history-unavailable",
+        "REG-independent-failure-retained"
+      ],
+      "unknown_history_means_nonentry": [
+        "REG-entry-history-unavailable"
+      ],
+      "unknown_masks_prohibition": [
+        "SEM-01-DU",
+        "SEM-01-DU-swapped",
+        "SEM-02-noqual-unknown",
+        "SEM-02-noqual-unknown-swapped"
+      ],
+      "unknown_means_noqualifier": [
+        "SEM-02-noqual-unknown",
+        "SEM-02-noqual-unknown-swapped"
+      ]
+    },
+    "mutants_killed": 5,
+    "pair_rows": 16
+  },
+  "reviewed_revision_manifest_sha256": "3bc30f81a1d0e0c9a38c1953886f3ff464f0754af1e4ecc25ac01013b666be44",
+  "status": "PASS_SCOPED_DRAFT_LOGIC_AND_INTEGRITY_NOT_ADOPTED",
+  "text_and_doc": {
+    "diff_matches_raw_sources": true,
+    "doc01": {
+      "classification": "historical reviewer false positive, not raw-file defect",
+      "historical_review_left_unchanged": true,
+      "literal_redaction_asterisks_on_original_line_8": false,
+      "original_line_8": {
+        "bytes": 88,
+        "sha256": "6900b1ab176552e5e88076320b19ee0a9288097c26038ded0abdc2dd3103f3ea"
+      },
+      "original_line_8_contains_complete_markdown_link": true,
+      "original_readme": {
+        "bytes": 21141,
+        "sha256": "3b70bd946ab302dd913ba34267e6b50f21286d6fb90c565a9bd675f145deb1f3"
+      },
+      "parsed_anchor_present": {
+        "original": true,
+        "revision": true
+      },
+      "parsed_href": "../../../../developer/a2-fit-stacked-followup-plan.md",
+      "parser": "Python-Markdown",
+      "target_in_snapshot": true
+    },
+    "journal_categories": {
+      "DOC-01": 1,
+      "SEM-01": 2,
+      "SEM-01/SEM-02": 4,
+      "SEM-02": 6,
+      "versioning": 2
+    },
+    "journal_replacements": 15,
+    "pair_table_byte_identical": true,
+    "preserved_author_exits": {
+      "author-logic": {
+        "actual_exit_code": 1,
+        "inputs_unchanged": true,
+        "stderr_sha256": "24516b132b0ecca8122afc7f2fb1767922d82918c08cbebb8b1ab95e9f47bf6a",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "author-logic-02": {
+        "actual_exit_code": 0,
+        "inputs_unchanged": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "029a97e4e6188b9e769db6bcf29e8f43d085d6928720d2affae4a9e77bc2ef5a"
+      }
+    }
+  }
+}

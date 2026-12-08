@@ -1,0 +1,5 @@
+{
+  "command": "uv run --frozen --no-sync --extra dev python -B /home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/formatting-repair-01/capture_formatting.py verify",
+  "cwd": "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc",
+  "scope": "AST, fresh-layout replay, scoped/repository lint, separate whitespace"
+}

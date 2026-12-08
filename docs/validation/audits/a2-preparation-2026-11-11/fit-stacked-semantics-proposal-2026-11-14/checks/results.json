@@ -1,0 +1,61 @@
+{
+  "independent_review": "pending",
+  "proposal_inputs_unchanged": true,
+  "results": [
+    {
+      "actual_exit_code": 1,
+      "command": [
+        "uv",
+        "run",
+        "--frozen",
+        "ruff",
+        "check",
+        "."
+      ],
+      "name": "ruff"
+    },
+    {
+      "actual_exit_code": 0,
+      "command": [
+        "uv",
+        "run",
+        "--frozen",
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/unit/test_docs_consistency.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=/home/davianc/.hermes/profiles/codie/cache/scratch/hpfracc-semantics-proposal-qa-p1qgp3_i/pytest",
+        "--junitxml=/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/docs-tests.xml"
+      ],
+      "name": "docs-tests"
+    },
+    {
+      "actual_exit_code": 0,
+      "command": [
+        "uv",
+        "run",
+        "--frozen",
+        "mkdocs",
+        "build",
+        "--strict",
+        "--site-dir",
+        "/home/davianc/.hermes/profiles/codie/cache/scratch/hpfracc-semantics-proposal-qa-p1qgp3_i/site"
+      ],
+      "name": "mkdocs"
+    },
+    {
+      "actual_exit_code": 0,
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "name": "whitespace"
+    }
+  ],
+  "scientific_acceptance": false
+}

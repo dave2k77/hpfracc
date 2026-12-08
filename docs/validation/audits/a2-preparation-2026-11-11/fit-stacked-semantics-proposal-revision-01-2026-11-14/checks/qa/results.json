@@ -1,0 +1,32 @@
+{
+  "author_inputs_unchanged": true,
+  "independent_review": "pending",
+  "isolated_logical_report_byte_identical": true,
+  "results": [
+    {
+      "actual_exit_code": 0,
+      "name": "portable-logical-replay"
+    },
+    {
+      "actual_exit_code": 0,
+      "name": "scoped-lint"
+    },
+    {
+      "actual_exit_code": 1,
+      "name": "repository-lint"
+    },
+    {
+      "actual_exit_code": 0,
+      "name": "docs-tests"
+    },
+    {
+      "actual_exit_code": 0,
+      "name": "strict-docs"
+    },
+    {
+      "actual_exit_code": 0,
+      "name": "whitespace"
+    }
+  ],
+  "scratch": "/home/davianc/.hermes/profiles/codie/cache/scratch/hpfracc-semantics-rev01-x544ivo4"
+}

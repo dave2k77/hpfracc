@@ -1,0 +1,18 @@
+{
+  "ast_equal_without_locations": true,
+  "author_files_verified": 29,
+  "author_receipts_match_raw_streams": true,
+  "contract_pins_verified": 7,
+  "exact_line_wrap_only": true,
+  "full_representability_gate_passed": false,
+  "historical_resumption_files_verified": 35,
+  "nested_author_members_verified": 135,
+  "new_sha256": "c215d77b0ce8b9c7df5420bedac6b92337d978a3527a3e99f4953058e354b859",
+  "old_sha256": "3438bc6bd5e111251e684478dc9cd96e26b3b07784aeb7f35bd8f40d9267758b",
+  "only_pre_repair_live_delta": [
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/review_structure.py"
+  ],
+  "pre_repair_members_verified": 99,
+  "repair_files_verified": 34,
+  "repair_manifest_sha256": "808dbe54b5fd104c9e50018b93aef7f11efb0414935377c11f239b6d9127ab19"
+}

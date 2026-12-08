@@ -1,0 +1,67 @@
+E501 Line too long (90 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/check_fragments.py:262:89
+    |
+260 |         raw_only,
+261 |         True,
+262 |         "No full input bundle is constructed; P02 raw capture/ownership remains untested",
+    |                                                                                         ^^
+263 |     )
+264 |     check(
+    |
+
+E501 Line too long (98 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/check_fragments.py:291:89
+    |
+289 |         {"rhos": None, "coefficients": malformed_shape},
+290 |         True,
+291 |         "Actual shape [2,1] cannot satisfy expected [2] ordinary-slot predicate; no fit observed",
+    |                                                                                         ^^^^^^^^^^
+292 |     )
+293 |     check(
+    |
+
+E501 Line too long (102 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/check_fragments.py:310:89
+    |
+308 |         {"rhos": None, "coefficients": malformed_shape | {"nbytes": 4}},
+309 |         True,
+310 |         "P06/canonical raw-size check must reject; schema syntax is not byte-relationship validation",
+    |                                                                                         ^^^^^^^^^^^^^^
+311 |     )
+312 |     history = {
+    |
+
+E501 Line too long (91 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/check_fragments.py:349:89
+    |
+347 |         never,
+348 |         True,
+349 |         "Must agree with actual process/launch evidence; this is not an event observation",
+    |                                                                                         ^^^
+350 |     )
+351 |     check(
+    |
+
+E501 Line too long (112 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/check_fragments.py:376:89
+    |
+374 |         summary,
+375 |         True,
+376 |         "P05 forbids this; schema-fragment validity deliberately does not claim aggregate semantic correctness",
+    |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^
+377 |     )
+378 |     check(
+    |
+
+E501 Line too long (93 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/check_fragments.py:392:89
+    |
+390 |     )
+391 |     report = {
+392 |         "scope": "SYNTAX/LOCAL-REFERENCE/PATCH/FRAGMENT CHECKS ONLY; PROPOSED / NOT APPLIED",
+    |                                                                                         ^^^^^
+393 |         "python": sys.version,
+394 |         "executable": sys.executable,
+    |
+
+Found 6 errors.

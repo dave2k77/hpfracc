@@ -1,0 +1,22 @@
+{
+  "archive_sha256": "5b9a6ab28a82e22fc01a1954483b45261eb3a2eff551c1d886afc8a43661a7ad",
+  "loose_sources_removed_only_after_archive_readback": true,
+  "members": {
+    "copy/artifacts/record-schemas.profile-proposed.json": {
+      "bytes": 131403,
+      "sha256": "1e00e5f4784bd4299fadc0b7411c995780882c196fe97c28d2faa032666e9441"
+    },
+    "copy/artifacts/record-schemas.profile-proposed.patch.json": {
+      "bytes": 69104,
+      "sha256": "a982e4a98d44d3f3e0c71347a553b91772bd75f13ec3ba0c8dbce6f95510b3be"
+    },
+    "copy/prepare_schema.py": {
+      "bytes": 21683,
+      "sha256": "f4bba5c9f5b8540999c8a1bfa1c4357e4cb457329abb257b9906297db1695fed"
+    },
+    "record-schemas.json": {
+      "bytes": 95133,
+      "sha256": "352939c1ff381276a22173f39d8ab02b370be4456740df96fa90c467dca4c706"
+    }
+  }
+}

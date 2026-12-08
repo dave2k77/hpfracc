@@ -1,0 +1,9 @@
+{
+  "command": "uv run --frozen --no-sync --extra dev ruff format /home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/formatting-repair-01/review/independent_review.py && uv run --frozen --no-sync --extra dev ruff check /home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/formatting-repair-01/review/independent_review.py",
+  "cwd": "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc",
+  "actual_result": {
+    "output": "1 file reformatted\nE501 Line too long (98 > 88)\n   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/formatting-repair-01/review/independent_review.py:281:89\n    |\n279 |             \"report_identity\": identity(previous_report),\n280 |             \"protected_inputs_unchanged\": True,\n281 |             \"scope\": \"Formatting repair only; not full representability or scientific acceptance\",\n    |                                                                                         ^^^^^^^^^^\n282 |             \"no_dependency_installation\": True,\n283 |         },\n    |\n\nFound 1 error.",
+    "exit_code": 1,
+    "error": null
+  }
+}

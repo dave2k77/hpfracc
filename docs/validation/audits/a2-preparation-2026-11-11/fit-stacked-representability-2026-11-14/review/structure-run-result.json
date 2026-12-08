@@ -1,0 +1,15 @@
+{
+  "command": "sha256sum /home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/review_structure.py && /home/davianc/.hermes/installs/ef9ed970fecc6f04/environments/fd5a79d0567f446aab017ba0a84d0f2b/venv/bin/python -B /home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/review_structure.py",
+  "command_plan_sha256": "d68d5887d3dad59af10852f33474221d8bcb31a69cc438b3dd9d8019e56a7a18",
+  "elapsed_ns": 3219498479,
+  "returncode": 0,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1153,
+    "sha256": "fc98225adb0e54b3016a6548ddabe9b30f4abbeb1767c21cbe907af55f3655da"
+  },
+  "timed_out": false
+}

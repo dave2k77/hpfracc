@@ -1,0 +1,12 @@
+{
+  "label": "Fresh reproduction of author-helper preflight E501; not an original execution receipt",
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "ruff",
+    "check",
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/check_revision.py"
+  ],
+  "source_sha256": "8c0207d5897e3a62769eb6fa47ee96102e5211a4f90dac7f6e560ad4786334c2"
+}

@@ -1,0 +1,52 @@
+{
+  "status": "REVIEW_COMPLETE_WITH_REQUIRED_CLARIFICATIONS; NOT_ADOPTED",
+  "proposal_manifest_sha256": "b3924455b32ba7e31d9d79c3ee0ae494ee8caf2914d224a808c39f687fc754e3",
+  "proposal_members_verified": 16,
+  "source_pins_verified": 12,
+  "protected_author_files_verified": 29,
+  "candidate_pair_rows_verified": 16,
+  "logical_status_vector_pairs_checked": 4096,
+  "logical_counts_are_fitter_attainability_claims": false,
+  "independent_check_exit": 0,
+  "scoped_reviewer_helper_lint_passed": true,
+  "executed_checker_sha256": "5e419852444abb507d6acd048349f90bb293d6551eef2782bd76cdef8adb5874",
+  "central_policy_direction_coherent": true,
+  "nonwinner_stop_is_new_conservative_policy": true,
+  "tau1_overall_gate_mapping_is_new_profile_specific_policy": true,
+  "ready_for_unqualified_adoption": false,
+  "required_clarifications": [
+    {
+      "id": "SEM-01",
+      "location": "README.md:172-188; 144-149; 106-108",
+      "summary": "Define never-entered derivative descendant dispositions when a known D stop and separate U evidence coexist.",
+      "example_supplied_order_8_2_4": {
+        "eager": ["R", "Q", "U"],
+        "jit": ["Q", "Q", "R"],
+        "aggregate": ["D", "Q", "U"]
+      },
+      "classification": "Overlapping prose guards need explicit stage-level precedence; no implementation defect claimed."
+    },
+    {
+      "id": "SEM-02",
+      "location": "README.md:138-155; 117-122",
+      "summary": "Explicitly accumulate a known per-mode tau=1 gate contradiction even under earlier D/U request precedence.",
+      "examples_supplied_order_8_2_4": [
+        {"eager": ["R", "R", "R"], "jit": ["R", "Q", "R"]},
+        {"eager": ["R", "R", "R"], "jit": ["U", "R", "R"]}
+      ],
+      "classification": "Explicit table coverage/attribution clarification consistent with retaining every observable reason; no assertion that the draft commands reason loss."
+    }
+  ],
+  "minor_notes": [
+    {"id": "DOC-01", "location": "README.md:8", "summary": "Malformed authorization Markdown link."}
+  ],
+  "policy_adopted": false,
+  "proposal_modified": false,
+  "contract_schema_fixture_caps_modified": false,
+  "selector_or_exporter_implemented": false,
+  "numerical_fitter_jax_ad_execution": false,
+  "resource_ledger_execution": false,
+  "full_representability_gate_passed": false,
+  "commit_or_push": false,
+  "evidence": ["README.md", "logical-review-results.json", "review-run-plan.json", "review-run-result.json", "check_semantics.py", "helper-preflight-qa.json"]
+}

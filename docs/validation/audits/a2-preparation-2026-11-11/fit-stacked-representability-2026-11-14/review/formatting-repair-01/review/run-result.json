@@ -1,0 +1,5 @@
+{
+  "output": "{\n  \"actual_exits\": {\n    \"after-structural-replay\": 0,\n    \"before-lint\": 1,\n    \"before-structural-replay\": 0,\n    \"repository-lint\": 0,\n    \"scoped-lint\": 0,\n    \"whitespace\": 0\n  },\n  \"before_lint_expected_failure_reproduced\": true,\n  \"both_reports_byte_identical_to_preserved_report\": true,\n  \"no_dependency_installation\": true,\n  \"protected_inputs_unchanged\": true,\n  \"report_identity\": {\n    \"bytes\": 898,\n    \"sha256\": \"b5bf8741e09882dd3e1fef4e7ac9778cca8cb03f650476c97251966231984754\"\n  },\n  \"scope\": \"Formatting repair only; not full representability or scientific acceptance\"\n}",
+  "exit_code": 0,
+  "error": null
+}

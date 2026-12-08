@@ -1,0 +1,11 @@
+--- failed-reviewer-v1.py
++++ corrected-reviewer-v2.py
+@@ -239,7 +239,7 @@
+         parsed[label] = parser.hrefs.count(href) == 1
+         require(parsed[label], label + " Markdown link")
+     require(
+-        fragment.encode() in line and b"***" not in line,
++        ("[follow-up plan](" + href + ")").encode() in line and b"***" not in line,
+         "original line 8 raw valid Markdown, not redacted display",
+     )
+     require(fragment.encode() in new, "revised raw link")

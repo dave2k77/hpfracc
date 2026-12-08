@@ -1093,6 +1093,104 @@ Discovery: 2026-11-10, additional metadata inspection during precision tests.
 
 ## VAL-013 — A2 protocol completeness before freeze
 
+- Approved investigation, 2026-11-14: the owner approved the
+  [single-profile representability gate](a2-fit-stacked-representability-plan.md)
+  for `FIT-stacked-tau1-f32-GL`. The question is whether existing frozen records
+  preserve eager/JIT qualification differences when the winning candidate is
+  unchanged. This is an unresolved semantic question, not a confirmed schema or
+  fitter defect. At authorization, execution and independent review were pending;
+  no numerical, schema, fixture, cap or resource-ledger implementation change was
+  authorized. Preserve the earlier evidence below.
+- Investigation readback, 2026-11-14: the
+  [author base projections](../validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/README.md)
+  preserve both mode-specific qualification vectors without establishing a full
+  request export or aggregate interpretation. The
+  [review findings](../validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/README.md)
+  support the mathematical projection and semantic stop. Parent readback checked
+  the pinned 29 author files, 135 archive members, seven contract inputs,
+  executed reviewer math-source identity and saved replay stream/exit bindings;
+  it did not rerun tests. The author manifest remains
+  `485185d749c951c0359593086f1cef518791a56e29979b8d716668296b902152`.
+  Final cleaned-helper verification did not execute because execution approval
+  timed out; review closeout is incomplete and requires explicit resumption
+  approval. The full representability gate is NOT PASSED. No schema impossibility,
+  new aggregation rule, production-fit observation or resource sufficiency is
+  established. Both occurrence-assessment and overall-result semantics need
+  authoritative resolution before downstream accounting. Preserve this as an
+  unresolved contract question, not a numerical failure or missing known data.
+- Follow-up authorization, 2026-11-14: the owner approved
+  [reviewer resumption and a draft-only semantics proposal](a2-fit-stacked-followup-plan.md).
+  The four preserved reviewer commands and three helper pins are identified in
+  that plan; their resumption and the separately reviewed contract proposal were
+  pending at authorization. The old timeout remains an unexecuted attempt.
+  This authorizes neither applying the proposal nor schema/cap changes, numerical
+  implementation, resource accounting or a representability acceptance claim.
+- Follow-up readback: the
+  [resumed verification](../validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/RESUMPTION.md)
+  ran all four commands; integrity, math and structure exited zero, while lint
+  exited one on `review_structure.py:51` E501. The joined whitespace suffix did
+  not execute; no new execution-approval timeout or rate-limit error was reported.
+  The [proposal review](../validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/README.md)
+  is complete with required SEM-01/SEM-02 clarifications and minor DOC-01.
+  Parent readback verified the 16-member proposal, 35-member resumption-delivery
+  and eight-member proposal-review manifests, plus unchanged frozen author and
+  contract pins; it did not rerun mathematical checks. No reviewed policy has
+  been adopted. At that readback, formatting repair and draft correction still
+  required authorization; preserve both reviewed packages.
+- Correction authorization, 2026-11-14: the owner approved
+  [one bounded correction cycle](a2-fit-stacked-correction-01.md): a formatting-only
+  reviewer repair with unchanged AST/results and preserved original evidence,
+  plus a separately versioned SEM-01/SEM-02/DOC-01 draft revision and independent
+  re-review. Checks and reviews are pending. This does not adopt the policy or
+  permit contract/cap changes, numerical work or resource accounting. Further
+  substantive failure requires a new owner decision, not an automatic repeat.
+- Correction readback, 2026-11-14: the
+  [formatting repair review](../validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/formatting-repair-01/review/README.md)
+  passes. Parent readback verified the 34 repair files, 48 review files,
+  99 pre-repair members, 135 nested author members, 29 frozen author files and
+  seven contract pins. The exact authorized line wrap, equal ASTs, unchanged
+  structural reports and raw-stream/exit bindings match. The expected original
+  E501 remains preserved; corrected scoped/repository lint and the standalone
+  whitespace command passed in the reviewed runs. The formatting-only blocker
+  is resolved; no full representability or policy-acceptance claim follows.
+  [Semantics revision 01](../validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/CHECKPOINT.md)
+  has 55 parent-verified author-manifest files; independent semantic review is
+  still pending at this readback. DOC-01 is a readback correction, not a source
+  link defect: the original pinned Markdown contains a valid link and its target
+  exists, independently confirmed by parsing the raw file. Tool-returned text
+  had displayed apparent corruption. Preserve the original finding and failed
+  change-journal attempt as history; do not treat that display as source bytes.
+- Reviewer execution resumption, 2026-11-14: the owner explicitly
+  [approved renewed execution](a2-fit-stacked-review-resumption.md) of the
+  corrected reviewer's scoped QA, independent check and evidence finalization.
+  Reviewer v1 failed its original-link-label assertion before the independent
+  logical sweep; the corrected command was then blocked by a withdrawn/unanswered
+  prompt. Preserve both facts and the pending command/source identities before
+  resumption. The target revision is unchanged; no additional author correction
+  cycle or policy adoption was authorized. Independent completion was pending
+  at that authorization.
+- Completed proposal-review readback: the
+  [resumed independent review](../validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/review/RESUMPTION-REPORT.md)
+  passes scoped draft logic and evidence integrity. The
+  [parent readback](../validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/review/parent-readback.json)
+  verifies the 66 review files, 250 snapshot/live inputs and 13 raw-stream receipt
+  pairs, successful resumed exits and exact one-assertion reviewer delta. Parent
+  verification did not rerun the semantic sweep; the checked independent result
+  records 15 controls, 4,096 logical vector pairs and five rejected wrong variants.
+  These are abstract logical checks, not observed numerical cases. SEM-01 and
+  SEM-02 are resolved within the proposal-review scope; DOC-01 is a preserved
+  historical false positive. No further author revision is requested. At that
+  review's closeout the policy direction was still awaiting the owner; complete
+  export, contract/schema application, resource accounting and numerical
+  acceptance were outside the result. Old failed/incomplete evidence remains
+  unchanged.
+- Policy-direction decision, 2026-11-14: the owner approved the reviewed direction
+  as the basis for a [bounded contract/schema change proposal](a2-fit-stacked-contract-proposal-plan.md).
+  Draft precise versioned definitions/predicates, conditional obligations and
+  synchronized clause changes separately, with independent review. The historical
+  proposal/review status fields remain unchanged. This does not amend the frozen
+  normative packet or authorize complete-export demonstration, implementation,
+  numerical work, resource accounting or cap changes.
 - Status/impact: initial and first corrected preparation reviews failed. This
   blocks protocol freeze and implementation, not a measured fitter or selector
   result; no A2 numerical

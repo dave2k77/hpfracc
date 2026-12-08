@@ -1,0 +1,19 @@
+{
+  "actual_exits": {
+    "after-structural-replay": 0,
+    "before-lint": 1,
+    "before-structural-replay": 0,
+    "repository-lint": 0,
+    "scoped-lint": 0,
+    "whitespace": 0
+  },
+  "before_lint_expected_failure_reproduced": true,
+  "both_reports_byte_identical_to_preserved_report": true,
+  "no_dependency_installation": true,
+  "protected_inputs_unchanged": true,
+  "report_identity": {
+    "bytes": 898,
+    "sha256": "b5bf8741e09882dd3e1fef4e7ac9778cca8cb03f650476c97251966231984754"
+  },
+  "scope": "Formatting repair only; not full representability or scientific acceptance"
+}

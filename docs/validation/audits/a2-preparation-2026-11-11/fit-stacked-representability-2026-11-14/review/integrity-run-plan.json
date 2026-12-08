@@ -1,0 +1,5 @@
+{
+  "command": "uv run --frozen --no-sync --extra dev python -B /home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/review_integrity.py",
+  "cwd": "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc",
+  "purpose": "independent pinned integrity verification and copied author replay"
+}

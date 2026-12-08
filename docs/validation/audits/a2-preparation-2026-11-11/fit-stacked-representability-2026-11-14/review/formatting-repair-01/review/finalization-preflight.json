@@ -1,0 +1,9 @@
+{
+  "command": "uv run --frozen --no-sync --extra dev ruff format /home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/formatting-repair-01/review/finalize_review.py && uv run --frozen --no-sync --extra dev ruff check /home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/formatting-repair-01/review",
+  "cwd": "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc",
+  "actual_result": {
+    "output": "1 file reformatted\nAll checks passed!",
+    "exit_code": 0,
+    "error": null
+  }
+}

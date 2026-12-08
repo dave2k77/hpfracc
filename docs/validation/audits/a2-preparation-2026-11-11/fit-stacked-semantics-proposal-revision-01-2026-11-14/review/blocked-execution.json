@@ -1,0 +1,32 @@
+{
+  "record_kind": "LATER_PRESERVATION_OF_UNEXECUTED_REVIEWER_ATTEMPTS",
+  "scope": "Historical block receipt only; not an execution result or retroactive approval.",
+  "renewed_permission": "docs/developer/a2-fit-stacked-review-resumption.md",
+  "renewed_permission_sha256": "00709ba17c5b355bf2361cca11b0823c95670c0209bc6ffc9716c1c7f13e2445",
+  "earlier_execution_block": {
+    "tool": "execute_code",
+    "source": "/home/davianc/.hermes/profiles/mathner/cache/delegation/live/deleg_2a0c258b/task-0.log:71-72",
+    "recorded_time_in_source": "05:29:26",
+    "status": "error",
+    "error": "BLOCKED: execute_code script approval was withdrawn before the user answered (the turn ended before the prompt was answered). The user has NOT consented to running this code. Do NOT retry, do NOT rephrase the script, and do NOT attempt the same outcome via a different tool.",
+    "tool_calls_made": 0,
+    "execution_occurred": false,
+    "interpretation": "Unanswered execution approval was withdrawn. This is not an observed human rejection of the proposal's semantics.",
+    "raw_response_scope": "The complete error string above is retained from the recorded trace. The trace truncates the user_summary; no missing text or literal historical script has been reconstructed."
+  },
+  "earlier_preservation_attempt": {
+    "source": "/home/davianc/.hermes/profiles/mathner/cache/delegation/live/deleg_2a0c258b/task-0.log:75-76",
+    "recorded_time_in_source": "05:31:19",
+    "observed_status": "approval requested; operation not executed",
+    "consequence": "This receipt and final review-manifest.json were not created during the earlier attempt.",
+    "no_exit_code_invented": true
+  },
+  "current_measurements_not_historical_block_measurements": {
+    "failed_v1_sha256": "21f5be1ed9d12926edd18687c14cfbb3168f80a35d59771a2c66b0cb641becb8",
+    "pending_corrected_v2_sha256": "23b350f47758027c4a9a02e449778755ea23c2dbe5f7e74a311116675a0e03ed",
+    "pending_corrected_v2_source": "/home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/independent_review_v2.py",
+    "measurement": "Fresh sha256sum readback at renewed resumption; not values purportedly captured inside the withdrawn invocation."
+  },
+  "resumed_commands": "The new literal command argv, cwd, environment/interpreter and fresh output destinations will be pinned before launch in resumption-01/pending-commands.json. They are new approved execution plans, not recovered historical script text.",
+  "failed_and_incomplete_prior_records_retained": true
+}

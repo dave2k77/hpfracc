@@ -1,0 +1,19 @@
+{
+  "actual_resumed_exits": {
+    "format-check": 0,
+    "independent-check": 0,
+    "scoped-lint": 0
+  },
+  "final_review_status": "PASS_SCOPED_DRAFT_LOGIC_AND_INTEGRITY_NOT_ADOPTED",
+  "historical_failed_exits_retained": true,
+  "manifest": {
+    "bytes": 10484,
+    "sha256": "3d99a94f3f21622aaad39da65820c87c400ab672ff1eef4c984336f1b51ab9ab"
+  },
+  "parent_readback_claimed": false,
+  "policy_adopted": false,
+  "prior_review_and_author_inputs_unchanged": true,
+  "raw_stream_receipt_pairs_verified": 13,
+  "review_file_count_verified": 66,
+  "snapshot_and_live_files_verified": 250
+}

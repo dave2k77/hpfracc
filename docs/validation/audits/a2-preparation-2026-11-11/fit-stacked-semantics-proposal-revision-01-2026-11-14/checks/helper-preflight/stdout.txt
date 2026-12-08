@@ -1,0 +1,12 @@
+E501 Line too long (89 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/check_revision.py:225:89
+    |
+223 |             counts["gate_contradiction_retained_under_D_or_U"] += 1
+224 |     report = {
+225 |         "scope": "AUTHOR LOGICAL DRAFT CHECKS ONLY; NOT ADOPTED; NOT INDEPENDENT REVIEW",
+    |                                                                                         ^
+226 |         "candidate_pair_rows_unchanged_and_checked": len(pair_rows),
+227 |         "declared_controls_checked": len(controls),
+    |
+
+Found 1 error.

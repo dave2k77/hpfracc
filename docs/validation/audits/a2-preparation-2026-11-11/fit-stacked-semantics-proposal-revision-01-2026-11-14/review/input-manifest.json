@@ -1,0 +1,1795 @@
+{
+  "archive": {
+    "bytes": 3010694,
+    "path": "inputs.tar.gz",
+    "sha256": "d687374dc988d1e88bc58f7324d438f56609b069f7290e3678aa2c8a44ceecdb"
+  },
+  "files": {
+    ".github/workflows/ci.yml": {
+      "bytes": 2955,
+      "sha256": "72237fb1c59abb394b3c2d160c9c03d978c874076313e36bddfa1b5347cf905b"
+    },
+    "AGENTS.md": {
+      "bytes": 7795,
+      "sha256": "9022b88f6e12be49bc278b086e54a03c8b319747371d09945d9b0394f5b2fc3b"
+    },
+    "benchmarks/numerical/_volterra_defect.py": {
+      "bytes": 21038,
+      "sha256": "08d7f7fb8b9e6563d8a2d13c1567c0f90049a021f1a94e94c5cfd61f04d87eba"
+    },
+    "benchmarks/numerical/adaptive_calibration.py": {
+      "bytes": 13491,
+      "sha256": "f63bc29fa1db7918e30556a99f57aaabb9eb531ddcdeb8c09af24abb3b767210"
+    },
+    "benchmarks/numerical/adaptive_coupled.py": {
+      "bytes": 9039,
+      "sha256": "3b5332c05441bbc2a1156a557badcf5674c8e3bc1dd68a8adb8ddbc3b9e255f3"
+    },
+    "benchmarks/numerical/adaptive_startup.py": {
+      "bytes": 13086,
+      "sha256": "decc9086d5c1e0d7c53108f99ca07ad3e55e0ce55e4a23550ffd8dadeb7f4b33"
+    },
+    "benchmarks/numerical/baseline.py": {
+      "bytes": 6058,
+      "sha256": "388fb8da2f707cde63a7def8031afd0ca035dfd1b4cbb20ce3b4e50df2cc74f2"
+    },
+    "benchmarks/numerical/bounded_forcing_validation.py": {
+      "bytes": 10653,
+      "sha256": "5a16d5ff8ad4ee5abd3f8b9b377f40cdff457bf6122b4ecd3093539d31c874a2"
+    },
+    "benchmarks/numerical/convergence.py": {
+      "bytes": 11764,
+      "sha256": "ac13c5c8b03821b5d0ea6215dd69a6a4d12f50f222d45d78e09b53e50702b205"
+    },
+    "benchmarks/numerical/core_hardening.py": {
+      "bytes": 17226,
+      "sha256": "2b1318c64be06ee8d1a24df37258d2f023dfe0a1c8dc98b3e587d1ab1d25b88e"
+    },
+    "benchmarks/numerical/gradient_checks.py": {
+      "bytes": 7749,
+      "sha256": "9523e19484efa5b254d916aa34f316f0ee4867186077c08c5cdcd0c03dfecb93"
+    },
+    "benchmarks/numerical/history_comparison.py": {
+      "bytes": 4410,
+      "sha256": "df7399ad3e5b74fd7873ec2efd7b4455ed7dcf0c57a96cabc247a1e0b5f0b7df"
+    },
+    "benchmarks/numerical/history_validation.py": {
+      "bytes": 11309,
+      "sha256": "68478f42275999fc127483e91f49c13a486b78a2c3fc7c4737a87167bd80ac3f"
+    },
+    "benchmarks/numerical/implicit_validation.py": {
+      "bytes": 13576,
+      "sha256": "85091d31e88116d8d651564c7bbac46f548b9b88170354978bfbb1250b37b02b"
+    },
+    "benchmarks/numerical/jax_convolution_probe.py": {
+      "bytes": 5460,
+      "sha256": "7454352231f0f0861b9de8ada31f6ec6dcfcc5c3167cead6a13430b6fbb51608"
+    },
+    "benchmarks/numerical/operator_scaling.py": {
+      "bytes": 4058,
+      "sha256": "19844ff1f14d02e168c01f6b19723921bbc8241998cc095f9a23509c3c71389a"
+    },
+    "benchmarks/numerical/operator_validation/__init__.py": {
+      "bytes": 43,
+      "sha256": "3479f09943546dc8af7bc2a611458fb60d32dddda3fcc80b094162f4c091f205"
+    },
+    "benchmarks/numerical/operator_validation/report.py": {
+      "bytes": 7195,
+      "sha256": "e21d3e6681effc9b0b82594832fca75e9e25f4ebabc3aeb9c06d337c7fbe98bc"
+    },
+    "benchmarks/numerical/scientific_acceptance.py": {
+      "bytes": 18126,
+      "sha256": "8ff29070a75f9dc51b4f29bf7cfb70f6ec59e4a670e9483e370a6eb73105f1e5"
+    },
+    "benchmarks/numerical/soe_audit.py": {
+      "bytes": 14131,
+      "sha256": "2d1bf527fefea542902b6e730ae10f4064c242b80926bea5aa5137d978004322"
+    },
+    "benchmarks/numerical/solver_validation/__init__.py": {
+      "bytes": 40,
+      "sha256": "35397546b05894a3dc6a68597287971e47ea0ba424133ca2faa461195c35e2ae"
+    },
+    "benchmarks/numerical/solver_validation/report.py": {
+      "bytes": 4150,
+      "sha256": "58bdb976213c37e19179f49429ff4ce0fc90a91eb28eeca13496c00160c1ac8f"
+    },
+    "benchmarks/numerical/stability.py": {
+      "bytes": 3723,
+      "sha256": "684ef4a2e9bf3ec7a7321424f45c1568a24f5706ecbabe7136865e70062455db"
+    },
+    "benchmarks/numerical/subdivision_comparison.py": {
+      "bytes": 6312,
+      "sha256": "57fd010c038e983bff400f61ff23d55b6d9f81bb0410fe3b3089b4fbdc64b815"
+    },
+    "benchmarks/numerical/subdivision_runtime.py": {
+      "bytes": 12448,
+      "sha256": "888ef8655e3c61ffae863976e3e102cf1f0a087093c15abb05280d589a791af9"
+    },
+    "benchmarks/numerical/subdivision_stress.py": {
+      "bytes": 10727,
+      "sha256": "bb37829d9afb79143f5d5c6f3f98c8d6980407cb43e909a57206eb7f274d056f"
+    },
+    "benchmarks/numerical/uniform_weight_validation.py": {
+      "bytes": 9514,
+      "sha256": "6d5f00cfea5bc061b2a9dd0f3f9a3315a3b9998c30dfdd23763967da6d79965e"
+    },
+    "benchmarks/numerical/validation_summary.py": {
+      "bytes": 7337,
+      "sha256": "79609a5cbe4dcd703d19a662c3f76c7240fb8a41b5f7f80d554e6890a99b2d1b"
+    },
+    "benchmarks/numerical/windowed_history.py": {
+      "bytes": 8411,
+      "sha256": "b47ca036f1629d70d7e77c1327716c9903220f4701b39fa78f01f960271e71c9"
+    },
+    "docs/developer/a2-compression-budget-protocol.md": {
+      "bytes": 28257,
+      "sha256": "f1a62214e8636f4e8f4862c0824f40e0fe546e5430eee9f8ce6740ae3e5cca03"
+    },
+    "docs/developer/a2-fit-stacked-correction-01.md": {
+      "bytes": 5690,
+      "sha256": "ad54c47ffc2969ccda73dc546c8512098b4eb548fc5d02d3f8f4635c5d54949d"
+    },
+    "docs/developer/a2-fit-stacked-followup-plan.md": {
+      "bytes": 5590,
+      "sha256": "e7dd28e5091088b25d9c61b991607d0b43f67b4409fd08858a7ce02aee69d3e4"
+    },
+    "docs/developer/a2-fit-stacked-representability-plan.md": {
+      "bytes": 6041,
+      "sha256": "6e34e46741d45be17bcc644ba6f52098fdb86159e3b8e407daeb85894a1d4932"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/comparison-policies.json": {
+      "bytes": 15346,
+      "sha256": "b40bf84e1d80307fed190c0beb8f4d2fce7883b8d50a7da37d6adf07010bbcbf"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/README.md": {
+      "bytes": 10173,
+      "sha256": "6cd3c79ad23dd1c127d636df134f2ff776ca3fa8f4aafd97153aea88d8eca213"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/archive-manifest.json": {
+      "bytes": 24060,
+      "sha256": "55496472a8659aec89d93eebf2ab854996055a5a4d892fd46beb2da482081e4f"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/author-manifest.json": {
+      "bytes": 5273,
+      "sha256": "485185d749c951c0359593086f1cef518791a56e29979b8d716668296b902152"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/author-runs.tar.gz": {
+      "bytes": 2625105,
+      "sha256": "d7e818c8ec4ff212e6125c8c779f1192a0add59608f0ee5e29f19d5a2e96efd1"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/builder.py": {
+      "bytes": 14083,
+      "sha256": "9fcd701466a390b493fbc1aab477634fb4d8b77f5b58187c96b253c564c3bfd0"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/capture.py": {
+      "bytes": 4438,
+      "sha256": "faf445846857dfcc72131425b85a20a7e5b4b0aee8831ed24df1657f66d4f57c"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/portable-exercise.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/portable-exercise.stdout": {
+      "bytes": 2394,
+      "sha256": "76f09155f41226f530b286c7fb68e66f3b16ddf8c376e92577a7cd5527ab3721"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/portable-replay.json": {
+      "bytes": 2840,
+      "sha256": "e2984686474eabb2d804ee9d9afe583008b1ecd4009818111541c7ccd9b18a21"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/portable-tests.stderr": {
+      "bytes": 440,
+      "sha256": "9ec04b849e29f3daaf93e2f9694efba4ac5bbe2b90b177eebbcb57c1d585e73c"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/portable-tests.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-docs-tests.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-docs-tests.stdout": {
+      "bytes": 99,
+      "sha256": "fa6ce27648ded722e217b6cb12d505cc9622bb6ec235ac127b77f4cb02ad113a"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-docs-tests.xml": {
+      "bytes": 3662,
+      "sha256": "770fcff13b282025ba5bcd4d4f4c97d98c1e9d11ff788564dd51d7cf9d0ef9f3"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-mkdocs.stderr": {
+      "bytes": 3099,
+      "sha256": "8dbcb9268071b4fbb0734784dc6c2dd18cfb9f3c61d564f38b4fb7034aef10b1"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-mkdocs.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-results.json": {
+      "bytes": 325,
+      "sha256": "585d51367e1f2004abd627482a19f4756f892ca3b1ae10aeef66d6eef308abca"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-ruff.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-ruff.stdout": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-start.json": {
+      "bytes": 14578,
+      "sha256": "71e1418c35c3f138061e5fb385fde94818825d37e41003de66bc92ceb0352364"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-whitespace.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-whitespace.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/exercise.py": {
+      "bytes": 6023,
+      "sha256": "c467caa040eee1b431d66011a7591427faffc6eecbe2f89228b955db05536af1"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/outcome.json": {
+      "bytes": 1655,
+      "sha256": "556592fecc8feeba91e4140b1201fab7618fd3ae72c956f22664520d1e2500dc"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/preserve.py": {
+      "bytes": 5287,
+      "sha256": "860c86f6804d77940fa0c3a3f38cbbaf571469127e84b8c667b5a91416ebc0b6"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/readback.json": {
+      "bytes": 1725,
+      "sha256": "fa4baa2ad398887e6dd347ee12ab35dbd95acab44beb3820cd42bc5941e97532"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/reader.py": {
+      "bytes": 14639,
+      "sha256": "1062ecb8620ed957c3b10432659eea7f09f6c0139edefcc14a24273a1abfbda4"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/resumption-delivery-manifest.json": {
+      "bytes": 5438,
+      "sha256": "9b58fd2b05d19c47674e3bcb571544ec76b61a641b63216ba33790b859c7cf02"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/verdict.json": {
+      "bytes": 2402,
+      "sha256": "e4b6d60612f20380db3ded694eb738bdcf0e547eae144ea6f75fd3c5671bd4f7"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/run-summary.json": {
+      "bytes": 698,
+      "sha256": "0fa43c0fb25859b104a0751a82806c7db7a15c94aa0cd03cf27d6501ac6fef9c"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/schema_check.py": {
+      "bytes": 2566,
+      "sha256": "eccd776074babb4d109baa682b2b5a6ee73731d7b86db1e120a5552e250ec828"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/test_gate.py": {
+      "bytes": 3760,
+      "sha256": "453a5aed38ed67091bbe03e52b75b0257a86386d5002a5bf0672d26ae213abdc"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/README.md": {
+      "bytes": 21141,
+      "sha256": "3b70bd946ab302dd913ba34267e6b50f21286d6fb90c565a9bd675f145deb1f3"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/candidate-pair-table.json": {
+      "bytes": 4054,
+      "sha256": "536817f039dfa8ba3ef7c44e159f580de8a837cf5aa953926e3e429026c50066"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/docs-tests.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/docs-tests.stdout": {
+      "bytes": 99,
+      "sha256": "1cc2d4c9f8f05ffd7d2d078562705701dc5f0379e4d15b54b417f3ef0eefa396"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/docs-tests.xml": {
+      "bytes": 3662,
+      "sha256": "c35881cd9c67256da3a826c8ce47e13878b232dc470f7240cc2e41d5851729b1"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/mkdocs.stderr": {
+      "bytes": 3352,
+      "sha256": "c2480efd6f97c983a6cee794ab8abbf4639fc492e364a7e3ec1777079e5261f8"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/mkdocs.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/results.json": {
+      "bytes": 1422,
+      "sha256": "ae6daf366060ea5986f9a04e261095ebb2c994a9ccd28a558f799195a8a0d59b"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/ruff.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/ruff.stdout": {
+      "bytes": 485,
+      "sha256": "cf740945228026dd4b7aee33ef79d7856d52d793bb9a04726e54a7ef4d0f4659"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/start.json": {
+      "bytes": 1538,
+      "sha256": "154a2fd32a3a9be409aebcf79fe04bd06147340051421668254fce80e20221fa"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/whitespace.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/whitespace.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/draft-consistency-check.json": {
+      "bytes": 3931,
+      "sha256": "2d4afec83cfa57fc4240f93a1b5e981e4c0e4c1270e945ce644c0a7c42f8f76d"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/proposal-inputs.json": {
+      "bytes": 6054,
+      "sha256": "1b2b0ef7fa774c0790357f789aa8a98992d25269585371f25bd881c5fde25591"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/proposal-manifest.json": {
+      "bytes": 2539,
+      "sha256": "b3924455b32ba7e31d9d79c3ee0ae494ee8caf2914d224a808c39f687fc754e3"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/proposal-readback.json": {
+      "bytes": 2212,
+      "sha256": "2ad2a88e4013dbfa087cdb47d4300d5dc32439b1fb445805c95935da1bd0694b"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/README.md": {
+      "bytes": 8202,
+      "sha256": "353fef207f8e964384c9966fc9f8d3ab56d2a0283a95a81c5f51fcec32a441f9"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/check_semantics.py": {
+      "bytes": 6770,
+      "sha256": "5e419852444abb507d6acd048349f90bb293d6551eef2782bd76cdef8adb5874"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/delivery-readback-source.py.txt": {
+      "bytes": 5092,
+      "sha256": "eb9f9262fe17a8b6b991a95aefd1ed04cd44f80f09f405e58d526cc0ab5952ee"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/helper-preflight-qa.json": {
+      "bytes": 1747,
+      "sha256": "75d6b56cc213518fceffa4060e18a8fe0c8ed222b6acaca5d022df1f5d0aa82d"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/logical-review-results.json": {
+      "bytes": 5675,
+      "sha256": "b3e403079d58975aa872107facfc7a99881b86ab62cd7bcc82764e33cb3c95de"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/review-manifest.json": {
+      "bytes": 1278,
+      "sha256": "d8c969574c4c6b736c2836cd62546ec68c893c3f95610d50dd57b37f5240f5e9"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/review-run-plan.json": {
+      "bytes": 853,
+      "sha256": "bb9fb2efde7fb37757a1d8dcfd4a4e5330555c4b7149f8965602e51eb9f446a1"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/review-run-result.json": {
+      "bytes": 6743,
+      "sha256": "e2e10cf7f59e84cef70db2445da1c386d3e70f10b6c038f49535f338aaf8844d"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/verdict.json": {
+      "bytes": 2488,
+      "sha256": "9df9698b52879f23d8ebc555ac7c73beed1a13ebf29a266e3797c33ee1f2edde"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/CHECKPOINT.md": {
+      "bytes": 4828,
+      "sha256": "9f23f33fb87f02c6d612d3a7e19923425952911303f6f89c9ae14e4aa1c60332"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/README.md": {
+      "bytes": 29506,
+      "sha256": "a8afce6efd2806b1d8dd2e82490c3959599578f8f4835f947e4d8e8a8299d656"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/candidate-pair-table.json": {
+      "bytes": 4054,
+      "sha256": "536817f039dfa8ba3ef7c44e159f580de8a837cf5aa953926e3e429026c50066"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/check_revision.py": {
+      "bytes": 9716,
+      "sha256": "4d172ebfd02552f82cc4ca734417af08c29168d5ac75bd54b88c86b1ba91422a"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/before/check_revision.py": {
+      "bytes": 9716,
+      "sha256": "4d172ebfd02552f82cc4ca734417af08c29168d5ac75bd54b88c86b1ba91422a"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/before/inputs/candidate-pair-table.json": {
+      "bytes": 4054,
+      "sha256": "536817f039dfa8ba3ef7c44e159f580de8a837cf5aa953926e3e429026c50066"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/before/inputs/combined-cases.json": {
+      "bytes": 14107,
+      "sha256": "b69b5b7a238b91f03ae573d885ca0a6a2218e19f6025cef7aa7a271b912a94f5"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/before/inputs/original-pair-table.json": {
+      "bytes": 4054,
+      "sha256": "536817f039dfa8ba3ef7c44e159f580de8a837cf5aa953926e3e429026c50066"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/before/inputs/original-review-verdict.json": {
+      "bytes": 2488,
+      "sha256": "9df9698b52879f23d8ebc555ac7c73beed1a13ebf29a266e3797c33ee1f2edde"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/before/inputs/original.md.txt": {
+      "bytes": 21141,
+      "sha256": "3b70bd946ab302dd913ba34267e6b50f21286d6fb90c565a9bd675f145deb1f3"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/before/inputs/revision-changes.json": {
+      "bytes": 14706,
+      "sha256": "74a85c05431e0b05297e982bb67c2ff31f404a11494c12ad143e9374555793bb"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/before/inputs/revision.md.txt": {
+      "bytes": 29506,
+      "sha256": "a8afce6efd2806b1d8dd2e82490c3959599578f8f4835f947e4d8e8a8299d656"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/exit.json": {
+      "bytes": 230,
+      "sha256": "be54bba59465984aa1a5e3aa4095811969e016984b99eeb6ec9ccafd2fe10b53"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/logical-check-result.json": {
+      "bytes": 8335,
+      "sha256": "029a97e4e6188b9e769db6bcf29e8f43d085d6928720d2affae4a9e77bc2ef5a"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/start.json": {
+      "bytes": 1350,
+      "sha256": "2853892110572aa62127ef54ba5cde9668239b63182a321e8c71a5ae8e506456"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/stdout.txt": {
+      "bytes": 8335,
+      "sha256": "029a97e4e6188b9e769db6bcf29e8f43d085d6928720d2affae4a9e77bc2ef5a"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/before/check_revision.py": {
+      "bytes": 9716,
+      "sha256": "4d172ebfd02552f82cc4ca734417af08c29168d5ac75bd54b88c86b1ba91422a"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/before/inputs/candidate-pair-table.json": {
+      "bytes": 4054,
+      "sha256": "536817f039dfa8ba3ef7c44e159f580de8a837cf5aa953926e3e429026c50066"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/before/inputs/combined-cases.json": {
+      "bytes": 14107,
+      "sha256": "b69b5b7a238b91f03ae573d885ca0a6a2218e19f6025cef7aa7a271b912a94f5"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/before/inputs/original-pair-table.json": {
+      "bytes": 4054,
+      "sha256": "536817f039dfa8ba3ef7c44e159f580de8a837cf5aa953926e3e429026c50066"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/before/inputs/original-review-verdict.json": {
+      "bytes": 2488,
+      "sha256": "9df9698b52879f23d8ebc555ac7c73beed1a13ebf29a266e3797c33ee1f2edde"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/before/inputs/original.md.txt": {
+      "bytes": 21141,
+      "sha256": "3b70bd946ab302dd913ba34267e6b50f21286d6fb90c565a9bd675f145deb1f3"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/before/inputs/revision-changes.json": {
+      "bytes": 14698,
+      "sha256": "bf84ceece6938dc08b7a9ab4395c7f3f1767fd6119bf047a95d4b5e84cd9cfbd"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/before/inputs/revision.md.txt": {
+      "bytes": 29505,
+      "sha256": "2f8a9e47add55179796490dbc1cac683ca33edf1d255b4e2fcfde53043192623"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/exit.json": {
+      "bytes": 230,
+      "sha256": "b87041318f34b8dd9af73d71646f1eed52c92ca200423215fcb89d08e01f4872"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/initial-tool-view.diff": {
+      "bytes": 17331,
+      "sha256": "83a93af0c5c628f51f16b5e596e3fafe417599abbba071ec7440a320b445eba0"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/start.json": {
+      "bytes": 1322,
+      "sha256": "22adad971bf57f8a9467313c5a6dcfdb2645fd0eecf2818f982176f5c36aa2d2"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/stderr.txt": {
+      "bytes": 682,
+      "sha256": "24516b132b0ecca8122afc7f2fb1767922d82918c08cbebb8b1ab95e9f47bf6a"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/helper-preflight/check_revision.py.txt": {
+      "bytes": 9718,
+      "sha256": "8c0207d5897e3a62769eb6fa47ee96102e5211a4f90dac7f6e560ad4786334c2"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/helper-preflight/exit.json": {
+      "bytes": 56,
+      "sha256": "250078c07066369aef5c962cd0e99a29f05fccf8a04020ab4d153380145e180f"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/helper-preflight/start.json": {
+      "bytes": 472,
+      "sha256": "ddc78bcda22a5a603caeac782b48fe7f6cdffa8bdbad27ed21ca9b8b798968cc"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/helper-preflight/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/helper-preflight/stdout.txt": {
+      "bytes": 612,
+      "sha256": "b9b306739d6e9487d5560df02ac39da7460c09f9ec77833388e759cdcce6949f"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/docs-tests.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/docs-tests.stdout": {
+      "bytes": 99,
+      "sha256": "d198d15e1ae9a28510001be34de4df8d95918a896d7a3ea91cf638fe4805d8c4"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/docs-tests.xml": {
+      "bytes": 3662,
+      "sha256": "ac90dc334790ab86eb2b640a5cf82e49870edc55e8c409c3b18e5e93f63d3cb9"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/portable-logical-replay.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/portable-logical-replay.stdout": {
+      "bytes": 8335,
+      "sha256": "029a97e4e6188b9e769db6bcf29e8f43d085d6928720d2affae4a9e77bc2ef5a"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/repository-lint.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/repository-lint.stdout": {
+      "bytes": 485,
+      "sha256": "cf740945228026dd4b7aee33ef79d7856d52d793bb9a04726e54a7ef4d0f4659"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/results.json": {
+      "bytes": 676,
+      "sha256": "24aeca35eaf0507b0833e4ed0150aaf07cb575aee65914ed91bfae8524f705d7"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/scoped-lint.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/scoped-lint.stdout": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/start.json": {
+      "bytes": 2514,
+      "sha256": "294fc762a97191be1bc807759454ebb13ac6eedaa420d56f6bf215ffe3013bc0"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/strict-docs.stderr": {
+      "bytes": 3836,
+      "sha256": "e4dda62edeaf8310c13f72ced857b6d15aa4a461491850c6c834419fe7416f81"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/strict-docs.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/whitespace.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/whitespace.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/combined-cases.json": {
+      "bytes": 14107,
+      "sha256": "b69b5b7a238b91f03ae573d885ca0a6a2218e19f6025cef7aa7a271b912a94f5"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/doc-link-readback.json": {
+      "bytes": 592,
+      "sha256": "16ebe337b3d612d66d0840ceae2f888ade807d9dc0d101943716715170e7bb22"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/revision-changes.json": {
+      "bytes": 14706,
+      "sha256": "74a85c05431e0b05297e982bb67c2ff31f404a11494c12ad143e9374555793bb"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/revision-manifest.json": {
+      "bytes": 10600,
+      "sha256": "3bc30f81a1d0e0c9a38c1953886f3ff464f0754af1e4ecc25ac01013b666be44"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/revision-readback.json": {
+      "bytes": 3348,
+      "sha256": "1ff7305e56e38ade12612fcedcf6d3a5752e7aae3ba225e528e592406da46173"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/revision.diff": {
+      "bytes": 17339,
+      "sha256": "ca7a8e8189a3baa27f52ed5beaebb434bbff1b90f57db4ef0bcf1081f0085f75"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fixtures.json": {
+      "bytes": 8083480,
+      "sha256": "7c50cf5a7ff86a1875f3324d413cc3f11fe6c63f4e1acd7633bf89f564b951e5"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/packet-manifest.json": {
+      "bytes": 3984,
+      "sha256": "2d572491100e76897bc4c298f1a75387110e6942a027da9eeae14b06aadec481"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/packet-notes.md": {
+      "bytes": 12569,
+      "sha256": "725622f3a90ce0f3569987149e0f742238c2e655196efe76146d616649d98469"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/protocol.json": {
+      "bytes": 33936,
+      "sha256": "4622bd8740f592656a0cdba9ede5d8a6d44476413ae47a4fa576ab4c62b1ac9c"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/record-schemas.json": {
+      "bytes": 95133,
+      "sha256": "352939c1ff381276a22173f39d8ab02b370be4456740df96fa90c467dca4c706"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/schema-control-contract.md": {
+      "bytes": 21012,
+      "sha256": "516d46e749ff1a8fe37fb171f50e0eebe9b14c93cbba185f879e1f5e5e5278a1"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/schema-control-fixtures.json": {
+      "bytes": 1907286,
+      "sha256": "696b6b22d4d5e9b18c29ce9c6eb0eac4534404860c4221aae0344faea5a25e60"
+    },
+    "pyproject.toml": {
+      "bytes": 1966,
+      "sha256": "4b9e8b18a37f92f2ecdc2b2a5006363f9093bed41e1551341c3b3a6546fa617c"
+    },
+    "src/hpfracc/__init__.py": {
+      "bytes": 311,
+      "sha256": "0fd9a3ed5f507962bda6ccc6b8a3fdb3d9b546b416b5ac0d4cc05b76f88ef5bb"
+    },
+    "src/hpfracc/_version.py": {
+      "bytes": 58,
+      "sha256": "76b42576c83aa737d878881d64212f688990fd6303de6817dfc9765470ff1bb0"
+    },
+    "src/hpfracc/brain/__init__.py": {
+      "bytes": 99,
+      "sha256": "0ff6f1b3a2daf94845462a088c00bfed9794cabf27f258d4f9a78da660aa049e"
+    },
+    "src/hpfracc/config/__init__.py": {
+      "bytes": 272,
+      "sha256": "2eb3222bfc719b703cc539d080b00eff30c95beba8d201df9cf738918850f28e"
+    },
+    "src/hpfracc/config/base.py": {
+      "bytes": 3761,
+      "sha256": "b5ec828ae0477c7e8ab6e752258983900bae17ae77ed69e6cc1b43dbcbb9a16f"
+    },
+    "src/hpfracc/data/__init__.py": {
+      "bytes": 61,
+      "sha256": "9836d194b2280eb2a5e4c30d31b3cf7f07ea2215094c760c88c5eec049a1c743"
+    },
+    "src/hpfracc/experimental/__init__.py": {
+      "bytes": 72,
+      "sha256": "150dad1eea61921b3721a3370c920cd7419c0f77bdf8c80de22ae10c39d5988e"
+    },
+    "src/hpfracc/metrics/__init__.py": {
+      "bytes": 123,
+      "sha256": "1853e9a496cf3245ed8d88cf05829cd3fafc51656a50af966412f65e7e365174"
+    },
+    "src/hpfracc/nn/__init__.py": {
+      "bytes": 191,
+      "sha256": "4ce717c4e1606c4266760756f0e47f48bb6abdfa1e7bb98d65b9c677b0c5b5e9"
+    },
+    "src/hpfracc/nn/fode.py": {
+      "bytes": 3371,
+      "sha256": "781cb096afc905576035da3047ae6a09da6d664001bde5e248d59ee3b8dc9296"
+    },
+    "src/hpfracc/observe/__init__.py": {
+      "bytes": 74,
+      "sha256": "4111eeb8ee87d40b8dd36ce728708a7b227a08bc14c8f615627b9f066cf9f854"
+    },
+    "src/hpfracc/ops/__init__.py": {
+      "bytes": 828,
+      "sha256": "2ca9fe00864df841509f1bf52691b3e50bde3fa7edd8262ca578b29156d14be0"
+    },
+    "src/hpfracc/ops/_quadrature.py": {
+      "bytes": 4420,
+      "sha256": "5083889d88a725b12ebd630f535a92ce0b028c97f19f028df12a185c9f3a3d4a"
+    },
+    "src/hpfracc/ops/_soe.py": {
+      "bytes": 8230,
+      "sha256": "c67ada4edf93fefb38a6554bacb7d513a53432f52a9e8b4a2eeff1133fd87c43"
+    },
+    "src/hpfracc/ops/_special.py": {
+      "bytes": 2931,
+      "sha256": "f7abac6ed9a38ad43c6e98b856ba49432dbd107e7ab3e34ec4157804367beb76"
+    },
+    "src/hpfracc/ops/analytic.py": {
+      "bytes": 2515,
+      "sha256": "569f40bb2bad9cbce3a9d839673b42bc1eb6b7707de07948a9bde2454c5ee3ec"
+    },
+    "src/hpfracc/ops/base.py": {
+      "bytes": 1881,
+      "sha256": "6dfd31ac6f4f2cfad01dca8d4ede125bcd7681ef3d920973ec7d2c1af4959330"
+    },
+    "src/hpfracc/ops/fractional.py": {
+      "bytes": 25394,
+      "sha256": "a18674d3562c8043ced7e8f8ecca5369e2e239de9e1ccf14097010b7ed6d495b"
+    },
+    "src/hpfracc/ops/kernels.py": {
+      "bytes": 13555,
+      "sha256": "819dcc5bd0fab4ff3fe22882a2d0550c4bac10bbf6c9de0f79c782fd6532c30e"
+    },
+    "src/hpfracc/ops/orders.py": {
+      "bytes": 2305,
+      "sha256": "70b78f355cc013d63634a3a1c1eb551fd0e224d969abd1a728486d394e115301"
+    },
+    "src/hpfracc/prob/__init__.py": {
+      "bytes": 574,
+      "sha256": "1dc578dce52e04d777df907a018e163cf54df4da077351ff371b973bd5a46c7a"
+    },
+    "src/hpfracc/prob/calibration.py": {
+      "bytes": 7209,
+      "sha256": "7499b1ef5cb3acf600b897d3b1085385ece05c2aecc455110c5843c6425b32de"
+    },
+    "src/hpfracc/prob/fsde.py": {
+      "bytes": 7671,
+      "sha256": "6beeb3abe9ecf81e7962cd2b900764c656e597035a1049b5cd576711c4b70879"
+    },
+    "src/hpfracc/solvers/__init__.py": {
+      "bytes": 652,
+      "sha256": "fcfb0c63c0e0eb2436fc7f2289ccfe0b60082af8ad04316bc4c849ed8b29e3e3"
+    },
+    "src/hpfracc/solvers/_weights.py": {
+      "bytes": 1994,
+      "sha256": "453f82bdd2c646b1fd5f58dcf399f17bc3e30c4527c7309a2848b1f1f13ac733"
+    },
+    "src/hpfracc/solvers/base.py": {
+      "bytes": 1384,
+      "sha256": "d067057b90cdbcbdd1ae297c0e06eb05dd5827d4874fdb343265fe18b9e8ba99"
+    },
+    "src/hpfracc/solvers/bounded_forcing.py": {
+      "bytes": 13920,
+      "sha256": "fed4934d34283aa95db239be05ee495041eaf2bc4d237e56684a11a756ee40c7"
+    },
+    "src/hpfracc/solvers/predictor_corrector.py": {
+      "bytes": 49556,
+      "sha256": "94c60ded4f4f9a3753f6ccde8e7674429c681b8d7f89f9b5fb2140b032f3a01d"
+    },
+    "src/hpfracc/stability.py": {
+      "bytes": 301,
+      "sha256": "575d0fcdc651746315993b3b023721a91665c0a514f1ed1e1a20c37642ec5717"
+    },
+    "src/hpfracc/train/__init__.py": {
+      "bytes": 65,
+      "sha256": "dbf01609798b0b22003d87e3822ea6d56d5cfc911aad145fb94d7037262ad9cb"
+    },
+    "src/hpfracc/typing.py": {
+      "bytes": 609,
+      "sha256": "96f5b1008d49619f51d657568b917bc254defb1757aabef28f5766f9409e726c"
+    },
+    "src/hpfracc/viz/__init__.py": {
+      "bytes": 70,
+      "sha256": "e69bef0eee0321cdc98ea975ff92a1373eceb8813a7e137cc38c427f532063f5"
+    },
+    "tests/conftest.py": {
+      "bytes": 1134,
+      "sha256": "2e9786ac0d9c8a4a08fd0c7fe6d6c18ce797c4fd380c94a0cdfadb8ed4bce31b"
+    },
+    "tests/performance/test_operator_scaling_perf.py": {
+      "bytes": 1982,
+      "sha256": "e42684cbd102d558c5a2d8e09221e2c8f1b9baa5baaa75436ccb3cf31af5b479"
+    },
+    "tests/property/test_operator_identities.py": {
+      "bytes": 2618,
+      "sha256": "9853a7183ba9a4b8669024c5004f65ba0be04652cb74bd5ac15d9ac204a33c6a"
+    },
+    "tests/regression/golden/_generate.py": {
+      "bytes": 1287,
+      "sha256": "a6a4b306ad14b6b2ee75a27d86b1da0070b62c323554d368813cb22ae9f284e2"
+    },
+    "tests/regression/test_golden_operators.py": {
+      "bytes": 1568,
+      "sha256": "37aba380326d5eebb591db1c1720857a3a25c959513c12b5f441540e7be20d46"
+    },
+    "tests/unit/test_adaptive_calibration_report.py": {
+      "bytes": 5366,
+      "sha256": "ad1131953078a33da5bcbf26c7f44aeba387897caac11051ce40ddb53a7baeab"
+    },
+    "tests/unit/test_adaptive_coupled.py": {
+      "bytes": 6599,
+      "sha256": "b75717836ee4f349eed5301cc8dafa0a5061a4b64dbe584b23cb882031249102"
+    },
+    "tests/unit/test_adaptive_diagnostics.py": {
+      "bytes": 9904,
+      "sha256": "a356d8c7b236f4f2481a38cf10fa640ff23906fb077ce01dde356b139c2ac06b"
+    },
+    "tests/unit/test_adaptive_solver.py": {
+      "bytes": 8863,
+      "sha256": "ceefb238765f2d8c1f2b92d96e85b97934ddd12972f493add9f34da63c163de5"
+    },
+    "tests/unit/test_adaptive_startup_report.py": {
+      "bytes": 4167,
+      "sha256": "70396677d5fc77b1f68d7e7063f09096641c501322dfb73c237eef2ba2268cfb"
+    },
+    "tests/unit/test_adaptive_subdivision.py": {
+      "bytes": 6557,
+      "sha256": "d6bbe82fadd4e274fb748483a05afdfbdac8a6438074532c72df71de0d2dc227"
+    },
+    "tests/unit/test_alpha_gradients.py": {
+      "bytes": 1984,
+      "sha256": "4d10432c71d4aceb991c9d7d918adce5cd0fae915ba92ffb87c1ebfb50e529f0"
+    },
+    "tests/unit/test_bounded_forcing.py": {
+      "bytes": 12619,
+      "sha256": "8956fa6377c57ed300944c4c538c8d5b983d19fa289142a307df0b1c38b902c2"
+    },
+    "tests/unit/test_bounded_forcing_report.py": {
+      "bytes": 3165,
+      "sha256": "3ec07bc033c7954b6f232a5c0b8bf768a0078ffe2902230dc2b4ad45afce5d47"
+    },
+    "tests/unit/test_caputo_solver.py": {
+      "bytes": 8130,
+      "sha256": "5545a3edf987fa899ea51fb94cc712075b737956a3fb2e9e71c8197ec7290880"
+    },
+    "tests/unit/test_contracts.py": {
+      "bytes": 1808,
+      "sha256": "57b6206df847ad2e4c22d1a100150697ee375e84d378fd3d91f6dcdcadc7bf7a"
+    },
+    "tests/unit/test_convergence_order.py": {
+      "bytes": 3825,
+      "sha256": "c23ab3861e8362299356ef3f49cc64ff937ee57b80fca53749ffaff0a9d3dd01"
+    },
+    "tests/unit/test_core_hardening_report.py": {
+      "bytes": 7102,
+      "sha256": "d877fd27ab00c70a869e26752ee08394c790ff54705f28d175037bc5bc06b850"
+    },
+    "tests/unit/test_development_status_docs.py": {
+      "bytes": 3563,
+      "sha256": "79827ff50efa60e718fb1e5bcc8c875b2cdd9339b1eed7175c9acc011978c319"
+    },
+    "tests/unit/test_direct_weight_precision.py": {
+      "bytes": 12171,
+      "sha256": "03e1482d0947d2d94b9c171d445afe91e66c274c7012b637d5a50e253e162abd"
+    },
+    "tests/unit/test_docs_consistency.py": {
+      "bytes": 8404,
+      "sha256": "f00d82486e19452bc53cd579dbd8d5b423b9026789e68467ab6bbbf4861dd20c"
+    },
+    "tests/unit/test_fft_history.py": {
+      "bytes": 7130,
+      "sha256": "6d47a10a8dbfecd34856a28d372dc93feb3f5a8a538d286ed3f1476bb4c07750"
+    },
+    "tests/unit/test_fft_order_gradients.py": {
+      "bytes": 2965,
+      "sha256": "529c694eed83420367e021cb05879c47ad492f15c172b4411ac9707b107602e4"
+    },
+    "tests/unit/test_fractional_operators.py": {
+      "bytes": 7451,
+      "sha256": "0d6af98b10c37795546196c62d3e9bdd5fdd6425a7d69e1bb8b574a4038fc3f6"
+    },
+    "tests/unit/test_gpu_history_precision.py": {
+      "bytes": 1718,
+      "sha256": "963115d1bf7892ccd16189620ec9c1f0e247e312069aa3a325c673b29a14836a"
+    },
+    "tests/unit/test_graded_mesh_precision.py": {
+      "bytes": 6772,
+      "sha256": "49b68c3ca9938b4bef26a0ece60c9c7ffb36a854ad5b747af1f0855478094332"
+    },
+    "tests/unit/test_history_compression.py": {
+      "bytes": 4583,
+      "sha256": "850786e58f2b5959c6b2e74b57d8ae144d0d5fc7264510854f625c7adde850f7"
+    },
+    "tests/unit/test_history_reduction_compatibility.py": {
+      "bytes": 14867,
+      "sha256": "362f0b62da3635b75f2caa1e6521146101fefe51d557d24743a5b81a25daaf1e"
+    },
+    "tests/unit/test_history_validation_report.py": {
+      "bytes": 4005,
+      "sha256": "9c44cc6defbddfb4613b3f7f7a358c57c00ccd045631d68126fa7bb1ba27901e"
+    },
+    "tests/unit/test_implicit_diagnostics.py": {
+      "bytes": 8398,
+      "sha256": "ada64cdb51e958d9d5b8df0f8770b8141f8d58228b2d37d80b2766a98f874c80"
+    },
+    "tests/unit/test_implicit_solver.py": {
+      "bytes": 6735,
+      "sha256": "f920942d076983c5bbcd5aecf3d2159a8f29103519d5262463f5b63d80977c60"
+    },
+    "tests/unit/test_implicit_validation.py": {
+      "bytes": 10007,
+      "sha256": "bff344a0ba48a109a01a0ad7e99a568f896344c9ebe2bf19c729753060461dc9"
+    },
+    "tests/unit/test_integer_time_grids.py": {
+      "bytes": 1967,
+      "sha256": "7a356e9b1eeed8f537f21d7ee829e9f979b0f7f3afd9e616336e43d2561cb9dc"
+    },
+    "tests/unit/test_jax_convolution_probe.py": {
+      "bytes": 1121,
+      "sha256": "65120c64ac9bad0e3f6a804705df70d6b3f4dc36b4f84f41b38a4829e1789a16"
+    },
+    "tests/unit/test_nn_fode.py": {
+      "bytes": 3480,
+      "sha256": "249e8750a39183ec538937612e20fb940dd7c509ad17c5f50a540decd2a11d0d"
+    },
+    "tests/unit/test_nonuniform_grids.py": {
+      "bytes": 6124,
+      "sha256": "8f2161f3689b5d1662ec26f82a12d5e3bd3002fa607f86df0874d08eea8a377e"
+    },
+    "tests/unit/test_nonuniform_solver.py": {
+      "bytes": 6495,
+      "sha256": "3cc78a266eaabe6edd66d1c35b05f76ef8eb5ed1aa06e1872956d69ff6c17b69"
+    },
+    "tests/unit/test_operator_scaling.py": {
+      "bytes": 855,
+      "sha256": "10ae9fdde1522a07e0a7d13d106c8d9ddea0b18004c76016066387564d6e1032"
+    },
+    "tests/unit/test_operator_validation_report.py": {
+      "bytes": 1731,
+      "sha256": "40b7fdbef80b1a69a94bdcc53a365f48563b27f7d8565dd279bc55d6d14e7ae0"
+    },
+    "tests/unit/test_phase3_validation.py": {
+      "bytes": 3305,
+      "sha256": "d6dc9985c72f79f0d99041db524b0146f57402d4168329f584fe00480f4b32a5"
+    },
+    "tests/unit/test_probabilistic_phase5.py": {
+      "bytes": 12075,
+      "sha256": "22db969760c36edc0933ffbbf0dcf4a595798763e5fea30ce6587c0ec01ec6c3"
+    },
+    "tests/unit/test_provenance.py": {
+      "bytes": 2646,
+      "sha256": "ab7f19a49b02fe6d45f65424e4072f9ec7b4ee4736e48d7806049b81f10ba868"
+    },
+    "tests/unit/test_public_api.py": {
+      "bytes": 1332,
+      "sha256": "40864c79a7fea4dbcabe0513691ac67df506456852a3cfbf80b5915c40932eac"
+    },
+    "tests/unit/test_scientific_acceptance.py": {
+      "bytes": 13756,
+      "sha256": "75851e96d4cb5beea7e0c7b3a40ff7cf78bf7bf5513b1cd35f57ab12cda75c37"
+    },
+    "tests/unit/test_soe_audit.py": {
+      "bytes": 2479,
+      "sha256": "ca383d766d00cfc0f0d7ff01405d00e5c7aa57cbfa21cfc9c8b7384b18db97df"
+    },
+    "tests/unit/test_soe_recursive.py": {
+      "bytes": 11898,
+      "sha256": "d4adf1a153f7166eb3c1e3ec8504a7b4272a8f032000a62e7c79ed659893282c"
+    },
+    "tests/unit/test_solver_info_export.py": {
+      "bytes": 7120,
+      "sha256": "2918b8d75f0e31010a74d1e3ede738581d97b282688848ea92b195379c21e356"
+    },
+    "tests/unit/test_solver_input_validation.py": {
+      "bytes": 6501,
+      "sha256": "56b9b94fd30230cdc75be576072972307b3960cec50f089fcced1eec2c0b745e"
+    },
+    "tests/unit/test_solver_normalization.py": {
+      "bytes": 4147,
+      "sha256": "8160fedd6970e8530075979bbf552675a7b240d828b6b8f9c8427c9bdaaafeb7"
+    },
+    "tests/unit/test_solver_validation_report.py": {
+      "bytes": 955,
+      "sha256": "65d935fe9e717f40ccbd0beac118ccd22e9c948e3f587db17c950fda0d2d9706"
+    },
+    "tests/unit/test_stable_implicit_precision.py": {
+      "bytes": 2546,
+      "sha256": "24dd9fb4bb7282ffee1197a4174ce6ff5a22bbda2e790df43c12ecaa0f13b7cf"
+    },
+    "tests/unit/test_subdivision_comparison.py": {
+      "bytes": 884,
+      "sha256": "41b445be4bd166478559e3382da5c5a8c9943dc529b0ba9dc4001d7561d61e50"
+    },
+    "tests/unit/test_subdivision_runtime.py": {
+      "bytes": 8428,
+      "sha256": "06bf6835c036abae0ef99fb0063e7443fc5dc55b70283c4799f920f4a3ef6929"
+    },
+    "tests/unit/test_subdivision_stress.py": {
+      "bytes": 6156,
+      "sha256": "a0395b02e21028a5272ea19809dfb109cf3ab8a1960b2080447fff44c0a94cfd"
+    },
+    "tests/unit/test_uniform_weight_report.py": {
+      "bytes": 2278,
+      "sha256": "a4dfbc3ad55dd3d27ab180e93cff5787776eb824e865cef179ebb537dd9b9371"
+    },
+    "tests/unit/test_uniform_weights.py": {
+      "bytes": 12521,
+      "sha256": "dd997a91069a0fa8cae9d89713d5b08de26eeaf80ff580df5fd143f33bddfb75"
+    },
+    "tests/unit/test_vector_orders.py": {
+      "bytes": 5105,
+      "sha256": "9059f7c36d4f5cbaaeb7eedaeb98fbe908bdb1d46b70131a390eac53752902ab"
+    },
+    "tests/unit/test_volterra_arithmetic.py": {
+      "bytes": 18146,
+      "sha256": "6789c254fa0e4eab5152e926212f44b96c2d23726689123fb07fb379e098155b"
+    },
+    "tests/unit/test_volterra_defect.py": {
+      "bytes": 18782,
+      "sha256": "c136ba5917662c39a64e9821916bbf6af21d2cc3867e5ad2994a96fc505c69a0"
+    },
+    "tests/unit/test_windowed_history.py": {
+      "bytes": 6820,
+      "sha256": "ed9f62bdd17ad04f9f37bd980a4e9ba397ccd0439f77cc503436ee3997045901"
+    },
+    "tests/unit/test_windowed_history_report.py": {
+      "bytes": 786,
+      "sha256": "c0d328bdee4947a587e4490cb74350de0d000b07af4f45953c1900c0c30a74bd"
+    },
+    "uv.lock": {
+      "bytes": 175679,
+      "sha256": "5f138c397f98f325c2bffcda43ffdb4e51d2a85a931ca21d93b28860e74ebb7b"
+    }
+  },
+  "initial_live_input_count": 250,
+  "manifest_member_counts": {
+    "original-proposal": 16,
+    "original-review": 8,
+    "representability-author": 29,
+    "revision": 55
+  },
+  "memberships": {
+    ".github/workflows/ci.yml": [
+      "environment"
+    ],
+    "AGENTS.md": [
+      "environment"
+    ],
+    "benchmarks/numerical/_volterra_defect.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/adaptive_calibration.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/adaptive_coupled.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/adaptive_startup.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/baseline.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/bounded_forcing_validation.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/convergence.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/core_hardening.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/gradient_checks.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/history_comparison.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/history_validation.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/implicit_validation.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/jax_convolution_probe.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/operator_scaling.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/operator_validation/__init__.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/operator_validation/report.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/scientific_acceptance.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/soe_audit.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/solver_validation/__init__.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/solver_validation/report.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/stability.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/subdivision_comparison.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/subdivision_runtime.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/subdivision_stress.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/uniform_weight_validation.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/validation_summary.py": [
+      "numerical-source-pins"
+    ],
+    "benchmarks/numerical/windowed_history.py": [
+      "numerical-source-pins"
+    ],
+    "docs/developer/a2-compression-budget-protocol.md": [
+      "contract_pins",
+      "protected_contract_inputs",
+      "original-source-pins",
+      "packet-members"
+    ],
+    "docs/developer/a2-fit-stacked-correction-01.md": [
+      "protected_inputs"
+    ],
+    "docs/developer/a2-fit-stacked-followup-plan.md": [
+      "original-source-pins"
+    ],
+    "docs/developer/a2-fit-stacked-representability-plan.md": [
+      "original-source-pins"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/comparison-policies.json": [
+      "contract_pins",
+      "protected_contract_inputs",
+      "original-source-pins",
+      "packet-members"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/README.md": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/archive-manifest.json": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/author-manifest.json": [
+      "protected_inputs",
+      "representability-author",
+      "original-source-pins"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/author-runs.tar.gz": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/builder.py": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/capture.py": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/portable-exercise.stderr": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/portable-exercise.stdout": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/portable-replay.json": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/portable-tests.stderr": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/portable-tests.stdout": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-docs-tests.stderr": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-docs-tests.stdout": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-docs-tests.xml": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-mkdocs.stderr": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-mkdocs.stdout": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-results.json": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-ruff.stderr": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-ruff.stdout": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-start.json": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-whitespace.stderr": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-whitespace.stdout": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/exercise.py": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/outcome.json": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/preserve.py": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/readback.json": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/reader.py": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/resumption-delivery-manifest.json": [
+      "historical-formatting-manifest-only"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/verdict.json": [
+      "original-source-pins"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/run-summary.json": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/schema_check.py": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/test_gate.py": [
+      "representability-author"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/README.md": [
+      "original-proposal"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/candidate-pair-table.json": [
+      "original-proposal"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/docs-tests.stderr": [
+      "original-proposal"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/docs-tests.stdout": [
+      "original-proposal"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/docs-tests.xml": [
+      "original-proposal"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/mkdocs.stderr": [
+      "original-proposal"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/mkdocs.stdout": [
+      "original-proposal"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/results.json": [
+      "original-proposal"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/ruff.stderr": [
+      "original-proposal"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/ruff.stdout": [
+      "original-proposal"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/start.json": [
+      "original-proposal"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/whitespace.stderr": [
+      "original-proposal"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/checks/whitespace.stdout": [
+      "original-proposal"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/draft-consistency-check.json": [
+      "original-proposal"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/proposal-inputs.json": [
+      "original-proposal"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/proposal-manifest.json": [
+      "protected_inputs",
+      "original-proposal"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/proposal-readback.json": [
+      "original-proposal"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/README.md": [
+      "original-review"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/check_semantics.py": [
+      "original-review"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/delivery-readback-source.py.txt": [
+      "original-review"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/helper-preflight-qa.json": [
+      "original-review"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/logical-review-results.json": [
+      "original-review"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/review-manifest.json": [
+      "protected_inputs",
+      "original-review"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/review-run-plan.json": [
+      "original-review"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/review-run-result.json": [
+      "original-review"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/verdict.json": [
+      "original-review"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/CHECKPOINT.md": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/README.md": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/candidate-pair-table.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/check_revision.py": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/before/check_revision.py": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/before/inputs/candidate-pair-table.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/before/inputs/combined-cases.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/before/inputs/original-pair-table.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/before/inputs/original-review-verdict.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/before/inputs/original.md.txt": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/before/inputs/revision-changes.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/before/inputs/revision.md.txt": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/exit.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/logical-check-result.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/start.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/stderr.txt": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic-02/stdout.txt": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/before/check_revision.py": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/before/inputs/candidate-pair-table.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/before/inputs/combined-cases.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/before/inputs/original-pair-table.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/before/inputs/original-review-verdict.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/before/inputs/original.md.txt": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/before/inputs/revision-changes.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/before/inputs/revision.md.txt": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/exit.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/initial-tool-view.diff": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/start.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/stderr.txt": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/stdout.txt": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/helper-preflight/check_revision.py.txt": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/helper-preflight/exit.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/helper-preflight/start.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/helper-preflight/stderr.txt": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/helper-preflight/stdout.txt": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/docs-tests.stderr": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/docs-tests.stdout": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/docs-tests.xml": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/portable-logical-replay.stderr": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/portable-logical-replay.stdout": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/repository-lint.stderr": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/repository-lint.stdout": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/results.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/scoped-lint.stderr": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/scoped-lint.stdout": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/start.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/strict-docs.stderr": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/strict-docs.stdout": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/whitespace.stderr": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/whitespace.stdout": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/combined-cases.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/doc-link-readback.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/revision-changes.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/revision-manifest.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/revision-readback.json": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/revision.diff": [
+      "revision"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/fixtures.json": [
+      "contract_pins",
+      "protected_contract_inputs",
+      "original-source-pins",
+      "packet-members"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/packet-manifest.json": [
+      "contract_pins",
+      "protected_contract_inputs",
+      "original-source-pins"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/packet-notes.md": [
+      "original-source-pins",
+      "packet-members"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/protocol.json": [
+      "contract_pins",
+      "protected_contract_inputs",
+      "original-source-pins",
+      "packet-members"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/record-schemas.json": [
+      "contract_pins",
+      "protected_contract_inputs",
+      "original-source-pins",
+      "packet-members"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/schema-control-contract.md": [
+      "contract_pins",
+      "protected_contract_inputs",
+      "original-source-pins",
+      "packet-members"
+    ],
+    "docs/validation/audits/a2-preparation-2026-11-11/schema-control-fixtures.json": [
+      "packet-members"
+    ],
+    "pyproject.toml": [
+      "environment"
+    ],
+    "src/hpfracc/__init__.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/_version.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/brain/__init__.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/config/__init__.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/config/base.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/data/__init__.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/experimental/__init__.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/metrics/__init__.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/nn/__init__.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/nn/fode.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/observe/__init__.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/ops/__init__.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/ops/_quadrature.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/ops/_soe.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/ops/_special.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/ops/analytic.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/ops/base.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/ops/fractional.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/ops/kernels.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/ops/orders.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/prob/__init__.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/prob/calibration.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/prob/fsde.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/solvers/__init__.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/solvers/_weights.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/solvers/base.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/solvers/bounded_forcing.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/solvers/predictor_corrector.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/stability.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/train/__init__.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/typing.py": [
+      "numerical-source-pins"
+    ],
+    "src/hpfracc/viz/__init__.py": [
+      "numerical-source-pins"
+    ],
+    "tests/conftest.py": [
+      "numerical-source-pins"
+    ],
+    "tests/performance/test_operator_scaling_perf.py": [
+      "numerical-source-pins"
+    ],
+    "tests/property/test_operator_identities.py": [
+      "numerical-source-pins"
+    ],
+    "tests/regression/golden/_generate.py": [
+      "numerical-source-pins"
+    ],
+    "tests/regression/test_golden_operators.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_adaptive_calibration_report.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_adaptive_coupled.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_adaptive_diagnostics.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_adaptive_solver.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_adaptive_startup_report.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_adaptive_subdivision.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_alpha_gradients.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_bounded_forcing.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_bounded_forcing_report.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_caputo_solver.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_contracts.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_convergence_order.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_core_hardening_report.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_development_status_docs.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_direct_weight_precision.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_docs_consistency.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_fft_history.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_fft_order_gradients.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_fractional_operators.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_gpu_history_precision.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_graded_mesh_precision.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_history_compression.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_history_reduction_compatibility.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_history_validation_report.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_implicit_diagnostics.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_implicit_solver.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_implicit_validation.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_integer_time_grids.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_jax_convolution_probe.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_nn_fode.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_nonuniform_grids.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_nonuniform_solver.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_operator_scaling.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_operator_validation_report.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_phase3_validation.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_probabilistic_phase5.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_provenance.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_public_api.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_scientific_acceptance.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_soe_audit.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_soe_recursive.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_solver_info_export.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_solver_input_validation.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_solver_normalization.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_solver_validation_report.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_stable_implicit_precision.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_subdivision_comparison.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_subdivision_runtime.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_subdivision_stress.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_uniform_weight_report.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_uniform_weights.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_vector_orders.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_volterra_arithmetic.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_volterra_defect.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_windowed_history.py": [
+      "numerical-source-pins"
+    ],
+    "tests/unit/test_windowed_history_report.py": [
+      "numerical-source-pins"
+    ],
+    "uv.lock": [
+      "environment"
+    ]
+  },
+  "scope": "Exact declared task-input closure only; no profile trees captured. Separately authorized live formatting helper excluded.",
+  "scratch": "/home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_"
+}

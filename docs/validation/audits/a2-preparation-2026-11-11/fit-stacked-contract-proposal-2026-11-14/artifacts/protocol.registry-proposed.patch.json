@@ -1,0 +1,102 @@
+[
+  {
+    "op": "test",
+    "path": "/protocol_id",
+    "value": "a2-glrl-exact-reference-v1-draft"
+  },
+  {
+    "op": "test",
+    "path": "/caps",
+    "value": {
+      "candidates": 8,
+      "evidence_bytes": 16777216,
+      "failure_index_bytes": 524288,
+      "id_ascii_bytes": 64,
+      "input_bundle_bytes": 262144,
+      "inventory_candidates": 32,
+      "json_depth": 16,
+      "json_nodes": 32768,
+      "normalized_bits": 32768,
+      "poles": 8,
+      "rational_primitives": 100000,
+      "raw_array_bytes": 4096,
+      "slots_per_request": 2048,
+      "source_entries": 125,
+      "stderr_bytes": 16384,
+      "stdout_bytes": 16384,
+      "string_ascii_bytes": 256,
+      "tau_bits": 256,
+      "wall_seconds": 60
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/protocol_id",
+    "value": "a2-glrl-exact-reference-v2-profile-registry-proposed"
+  },
+  {
+    "op": "replace",
+    "path": "/status",
+    "value": "PROPOSED / NOT APPLIED: parallel profile registry"
+  },
+  {
+    "op": "add",
+    "path": "/baseline_protocol",
+    "value": {
+      "packet_manifest_sha256": "2d572491100e76897bc4c298f1a75387110e6942a027da9eeae14b06aadec481",
+      "protocol_id": "a2-glrl-exact-reference-v1-draft",
+      "sha256": "4622bd8740f592656a0cdba9ede5d8a6d44476413ae47a4fa576ab4c62b1ac9c"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/default_profile_authority",
+    "value": "Unregistered cases use the immutable baseline v1 policy/schema, not the registry ID as their producer policy"
+  },
+  {
+    "op": "add",
+    "path": "/profile_contracts",
+    "value": {
+      "FIT-stacked-tau1-f32-GL": {
+        "aggregate_extension": "known_mode_disagreement",
+        "aggregate_rule": "U if either mode U; same known classification if equal; otherwise D; preserve mode facts",
+        "application_blockers": [
+          "OC-01",
+          "OC-02",
+          "OC-03"
+        ],
+        "case_id": "FIT-stacked-tau1-f32-GL",
+        "complete_export_demonstrated": false,
+        "initial_state": "Typed summaries U/null/not_evaluated, mode decisions indeterminate; raw-only invalid-canonical summaries null, no fake empty-list no-qualifier result",
+        "known_mode_disagreement": {
+          "enter_selected_stage": false,
+          "overall_status": "indeterminate",
+          "selected_id": null
+        },
+        "mode_statuses": [
+          "known_qualifying",
+          "known_rejected_by_bound",
+          "known_ineligible",
+          "unknown"
+        ],
+        "policy_id": "a2-fit-stacked-mixed-mode-v2-proposed",
+        "predicates_path": "../predicates.md",
+        "predicates_sha256": "77afe7a9f7c6412da2b5a2d6ed20837d6bef3e287b1ce9c21d321658bc5a6663",
+        "reason_extension": "mode_disagreement",
+        "reason_order": "Existing enum order, actually causal unavailable reasons first; mode_disagreement appended; none exclusive; no truncation",
+        "required_modes": [
+          "eager",
+          "jit"
+        ],
+        "resource_sufficiency_claimed": false,
+        "schema_id": "urn:hpfracc:a2:fit-stacked:mixed-mode:records:v2-proposed",
+        "schema_path": "record-schemas.profile-proposed.json",
+        "schema_sha256": "1e00e5f4784bd4299fadc0b7411c995780882c196fe97c28d2faa032666e9441",
+        "scope": "Trusted target-profile dispatch only; no v1 fallback for this case after separately approved application",
+        "stage_applicability": "Entered/unverified history is not unused. Proven never-entered descendants plus an established semantic base prohibition are stage_not_used even with separate base U; unfinished base stays unknown",
+        "status": "PROPOSED / NOT APPLIED",
+        "tau1_gate": "Every exhaustively known no-qualifier mode retains its decision and attributed gate_contradiction under D/U outcome precedence; U is not no qualifier"
+      }
+    }
+  }
+]

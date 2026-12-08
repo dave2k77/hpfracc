@@ -1,0 +1,12 @@
+E501 Line too long (90 > 88)
+  --> /home/davianc/.hermes/profiles/simo/cache/scratch/hpfracc-formatting-independent-bvxqjzbm/before/AUTHOR/review/review_structure.py:51:89
+   |
+49 |                 ).validate(body)
+50 |             results.append(
+51 |                 {"filename": filename, "root_and_route_bodies": len(witness["artifacts"])}
+   |                                                                                         ^^
+52 |             )
+53 |     report = {
+   |
+
+Found 1 error.

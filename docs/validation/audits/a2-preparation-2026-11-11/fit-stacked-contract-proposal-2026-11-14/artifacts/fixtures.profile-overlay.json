@@ -1,0 +1,181 @@
+{
+  "baseline_case_canonical_sha256": "34a8376394839b746cc1fe199a904fb835c29d4bab05f9a703b3c3d8c2ada08a",
+  "baseline_case_pointer": "/cases/78",
+  "baseline_fixtures_sha256": "7c50cf5a7ff86a1875f3324d413cc3f11fe6c63f4e1acd7633bf89f564b951e5",
+  "case_id": "FIT-stacked-tau1-f32-GL",
+  "new_control_status": "Separate schema fragments and future acceptance cases; no historical fixture rewritten or treated as a v2 complete export",
+  "profile_context_fragment": {
+    "case_id": "FIT-stacked-tau1-f32-GL",
+    "contract_id": "a2-fit-stacked-mixed-mode-v2-proposed",
+    "inventory_state": "typed_occurrences",
+    "occurrences": [
+      {
+        "candidate_id": "fit8-f32-GL",
+        "candidate_index": 0,
+        "modes": [
+          {
+            "base_evidence_slot_ids": [
+              "eager-0-exact-g_hat",
+              "eager-0-exact-residual",
+              "eager-0-exact-signed_fitted_weights",
+              "eager-0-exact-L_hat",
+              "eager-0-exact-D_hat",
+              "eager-0-exact-error",
+              "eager-0-exact-B",
+              "eager-0-exact-epsilon",
+              "eager-0-exact-analytic_input_gradient",
+              "eager-0-base-input",
+              "eager-0-base-alpha",
+              "eager-0-base-dt",
+              "eager-0-base-rhos",
+              "eager-0-base-coefficients"
+            ],
+            "base_observation_id": "eager-0-base",
+            "mode": "eager"
+          },
+          {
+            "base_evidence_slot_ids": [
+              "jit-0-exact-g_hat",
+              "jit-0-exact-residual",
+              "jit-0-exact-signed_fitted_weights",
+              "jit-0-exact-L_hat",
+              "jit-0-exact-D_hat",
+              "jit-0-exact-error",
+              "jit-0-exact-B",
+              "jit-0-exact-epsilon",
+              "jit-0-exact-analytic_input_gradient",
+              "jit-0-base-input",
+              "jit-0-base-alpha",
+              "jit-0-base-dt",
+              "jit-0-base-rhos",
+              "jit-0-base-coefficients"
+            ],
+            "base_observation_id": "jit-0-base",
+            "mode": "jit"
+          }
+        ]
+      },
+      {
+        "candidate_id": "fit2-f32-GL",
+        "candidate_index": 1,
+        "modes": [
+          {
+            "base_evidence_slot_ids": [
+              "eager-1-exact-g_hat",
+              "eager-1-exact-residual",
+              "eager-1-exact-signed_fitted_weights",
+              "eager-1-exact-L_hat",
+              "eager-1-exact-D_hat",
+              "eager-1-exact-error",
+              "eager-1-exact-B",
+              "eager-1-exact-epsilon",
+              "eager-1-exact-analytic_input_gradient",
+              "eager-1-base-input",
+              "eager-1-base-alpha",
+              "eager-1-base-dt",
+              "eager-1-base-rhos",
+              "eager-1-base-coefficients"
+            ],
+            "base_observation_id": "eager-1-base",
+            "mode": "eager"
+          },
+          {
+            "base_evidence_slot_ids": [
+              "jit-1-exact-g_hat",
+              "jit-1-exact-residual",
+              "jit-1-exact-signed_fitted_weights",
+              "jit-1-exact-L_hat",
+              "jit-1-exact-D_hat",
+              "jit-1-exact-error",
+              "jit-1-exact-B",
+              "jit-1-exact-epsilon",
+              "jit-1-exact-analytic_input_gradient",
+              "jit-1-base-input",
+              "jit-1-base-alpha",
+              "jit-1-base-dt",
+              "jit-1-base-rhos",
+              "jit-1-base-coefficients"
+            ],
+            "base_observation_id": "jit-1-base",
+            "mode": "jit"
+          }
+        ]
+      },
+      {
+        "candidate_id": "fit4-f32-GL",
+        "candidate_index": 2,
+        "modes": [
+          {
+            "base_evidence_slot_ids": [
+              "eager-2-exact-g_hat",
+              "eager-2-exact-residual",
+              "eager-2-exact-signed_fitted_weights",
+              "eager-2-exact-L_hat",
+              "eager-2-exact-D_hat",
+              "eager-2-exact-error",
+              "eager-2-exact-B",
+              "eager-2-exact-epsilon",
+              "eager-2-exact-analytic_input_gradient",
+              "eager-2-base-input",
+              "eager-2-base-alpha",
+              "eager-2-base-dt",
+              "eager-2-base-rhos",
+              "eager-2-base-coefficients"
+            ],
+            "base_observation_id": "eager-2-base",
+            "mode": "eager"
+          },
+          {
+            "base_evidence_slot_ids": [
+              "jit-2-exact-g_hat",
+              "jit-2-exact-residual",
+              "jit-2-exact-signed_fitted_weights",
+              "jit-2-exact-L_hat",
+              "jit-2-exact-D_hat",
+              "jit-2-exact-error",
+              "jit-2-exact-B",
+              "jit-2-exact-epsilon",
+              "jit-2-exact-analytic_input_gradient",
+              "jit-2-base-input",
+              "jit-2-base-alpha",
+              "jit-2-base-dt",
+              "jit-2-base-rhos",
+              "jit-2-base-coefficients"
+            ],
+            "base_observation_id": "jit-2-base",
+            "mode": "jit"
+          }
+        ]
+      }
+    ],
+    "raw_only_reasons": [
+      "none"
+    ]
+  },
+  "proposed_expectation_addendum": {
+    "future_fit_arrays_populated": false,
+    "late_failures": "preserve established base facts and actual entered-stage evidence",
+    "mixed_mode": "indeterminate/mode_disagreement; no selected-stage entry; retain unrelated unknowns and all established per-mode gate failures",
+    "overall_noqualifier": "indeterminate/gate_contradiction with each known mathematical mode decision retained",
+    "qualifier_gate": "unchanged tau=1 positive gate independently in both modes; actual winner unobserved"
+  },
+  "status": "PROPOSED / NOT APPLIED; DECLARED INVENTORY ONLY, NOT A RUN RECORD",
+  "unchanged_inventories": {
+    "required_evidence_slots": {
+      "canonical_sha256": "1c7602095821eb0ac1a8477da24da7e36fe5febfdc2295422865e03ebb7d40f8",
+      "count": 954
+    },
+    "required_fit_identity_checks": {
+      "canonical_sha256": "4b01e6cab63f40ace86a940419654326d9287a750071a0905feabc527bce5742",
+      "count": 84
+    },
+    "required_full_observations": {
+      "canonical_sha256": "6e72a6bd99618576f13c89c450e1db3f60dea67a5fd0e65f84264f0aac49a4cf",
+      "count": 2
+    },
+    "required_working_comparisons": {
+      "canonical_sha256": "3341a241207731333cafae68b74a192c314fd40cd757a881074a77ead19e79d3",
+      "count": 89
+    }
+  }
+}

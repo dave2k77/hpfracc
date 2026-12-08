@@ -1,0 +1,22 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "-B",
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/before/check_revision.py"
+  ],
+  "cwd": "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc",
+  "input_hashes": {
+    "check_revision.py": "4d172ebfd02552f82cc4ca734417af08c29168d5ac75bd54b88c86b1ba91422a",
+    "inputs/candidate-pair-table.json": "536817f039dfa8ba3ef7c44e159f580de8a837cf5aa953926e3e429026c50066",
+    "inputs/combined-cases.json": "b69b5b7a238b91f03ae573d885ca0a6a2218e19f6025cef7aa7a271b912a94f5",
+    "inputs/original-pair-table.json": "536817f039dfa8ba3ef7c44e159f580de8a837cf5aa953926e3e429026c50066",
+    "inputs/original-review-verdict.json": "9df9698b52879f23d8ebc555ac7c73beed1a13ebf29a266e3797c33ee1f2edde",
+    "inputs/original.md.txt": "3b70bd946ab302dd913ba34267e6b50f21286d6fb90c565a9bd675f145deb1f3",
+    "inputs/revision-changes.json": "bf84ceece6938dc08b7a9ab4395c7f3f1767fd6119bf047a95d4b5e84cd9cfbd",
+    "inputs/revision.md.txt": "2f8a9e47add55179796490dbc1cac683ca33edf1d255b4e2fcfde53043192623"
+  },
+  "label": "Actual host finite draft check; not production numerical execution"
+}

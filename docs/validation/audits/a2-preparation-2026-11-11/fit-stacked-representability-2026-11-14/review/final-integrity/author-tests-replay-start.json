@@ -1,0 +1,33 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "--no-sync",
+    "--extra",
+    "dev",
+    "python",
+    "-B",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/a2-representability-independent-39cxbi4w/before/test_gate.py",
+    "-v"
+  ],
+  "cwd": "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc",
+  "input_sha256": {
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/a2-representability-independent-39cxbi4w/before/builder.py": "9fcd701466a390b493fbc1aab477634fb4d8b77f5b58187c96b253c564c3bfd0",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/a2-representability-independent-39cxbi4w/before/capture.py": "faf445846857dfcc72131425b85a20a7e5b4b0aee8831ed24df1657f66d4f57c",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/a2-representability-independent-39cxbi4w/before/exercise.py": "c467caa040eee1b431d66011a7591427faffc6eecbe2f89228b955db05536af1",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/a2-representability-independent-39cxbi4w/before/inputs/a2-compression-budget-protocol.md": "f1a62214e8636f4e8f4862c0824f40e0fe546e5430eee9f8ce6740ae3e5cca03",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/a2-representability-independent-39cxbi4w/before/inputs/a2-fit-stacked-representability-plan.md": "6e34e46741d45be17bcc644ba6f52098fdb86159e3b8e407daeb85894a1d4932",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/a2-representability-independent-39cxbi4w/before/inputs/comparison-policies.json": "b40bf84e1d80307fed190c0beb8f4d2fce7883b8d50a7da37d6adf07010bbcbf",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/a2-representability-independent-39cxbi4w/before/inputs/fixtures.json": "7c50cf5a7ff86a1875f3324d413cc3f11fe6c63f4e1acd7633bf89f564b951e5",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/a2-representability-independent-39cxbi4w/before/inputs/packet-manifest.json": "2d572491100e76897bc4c298f1a75387110e6942a027da9eeae14b06aadec481",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/a2-representability-independent-39cxbi4w/before/inputs/packet-notes.md": "725622f3a90ce0f3569987149e0f742238c2e655196efe76146d616649d98469",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/a2-representability-independent-39cxbi4w/before/inputs/protocol.json": "4622bd8740f592656a0cdba9ede5d8a6d44476413ae47a4fa576ab4c62b1ac9c",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/a2-representability-independent-39cxbi4w/before/inputs/record-schemas.json": "352939c1ff381276a22173f39d8ab02b370be4456740df96fa90c467dca4c706",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/a2-representability-independent-39cxbi4w/before/inputs/schema-control-contract.md": "516d46e749ff1a8fe37fb171f50e0eebe9b14c93cbba185f879e1f5e5e5278a1",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/a2-representability-independent-39cxbi4w/before/reader.py": "1062ecb8620ed957c3b10432659eea7f09f6c0139edefcc14a24273a1abfbda4",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/a2-representability-independent-39cxbi4w/before/schema_check.py": "eccd776074babb4d109baa682b2b5a6ee73731d7b86db1e120a5552e250ec828",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/a2-representability-independent-39cxbi4w/before/test_gate.py": "453a5aed38ed67091bbe03e52b75b0257a86386d5002a5bf0672d26ae213abdc"
+  },
+  "scope": "actual host static verification, not a fitter/JAX/AD process"
+}

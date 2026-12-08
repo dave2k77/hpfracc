@@ -1,0 +1,23 @@
+{
+  "approval_sha256": "ad54c47ffc2969ccda73dc546c8512098b4eb548fc5d02d3f8f4635c5d54949d",
+  "command": [
+    "/home/davianc/.hermes/installs/ef9ed970fecc6f04/environments/fd5a79d0567f446aab017ba0a84d0f2b/venv/bin/python",
+    "-B",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-formatting-01-r96l7p_2/AUTHOR/review/review_structure.py"
+  ],
+  "cwd": "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc",
+  "inputs": {
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-formatting-01-r96l7p_2/AUTHOR/author-runs.tar.gz": {
+      "bytes": 2625105,
+      "sha256": "d7e818c8ec4ff212e6125c8c779f1192a0add59608f0ee5e29f19d5a2e96efd1"
+    },
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-formatting-01-r96l7p_2/AUTHOR/review/review_structure.py": {
+      "bytes": 2645,
+      "sha256": "c215d77b0ce8b9c7df5420bedac6b92337d978a3527a3e99f4953058e354b859"
+    },
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/independent-structure-results.json": {
+      "bytes": 898,
+      "sha256": "b5bf8741e09882dd3e1fef4e7ac9778cca8cb03f650476c97251966231984754"
+    }
+  }
+}

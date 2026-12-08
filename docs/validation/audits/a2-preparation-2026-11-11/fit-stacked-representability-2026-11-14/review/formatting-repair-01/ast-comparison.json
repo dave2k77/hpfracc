@@ -1,0 +1,7 @@
+{
+  "ast_dump_sha256": "d731cbd62ad7f8d4c47359fef075aa3ee5810e44925cbc6b0dfc5aac16cbdc63",
+  "ast_equal_without_locations": true,
+  "exact_authorized_replacement_only": true,
+  "new_sha256": "c215d77b0ce8b9c7df5420bedac6b92337d978a3527a3e99f4953058e354b859",
+  "old_sha256": "3438bc6bd5e111251e684478dc9cd96e26b3b07784aeb7f35bd8f40d9267758b"
+}

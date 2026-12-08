@@ -1,0 +1,44 @@
+{
+  "allowed_writes": [
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/review",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_"
+  ],
+  "archive": {
+    "bytes": 3010694,
+    "sha256": "d687374dc988d1e88bc58f7324d438f56609b069f7290e3678aa2c8a44ceecdb"
+  },
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "--no-sync",
+    "python",
+    "-B",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/independent_review.py",
+    "--archive",
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/review/inputs.tar.gz",
+    "--input-manifest",
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/review/input-manifest.json",
+    "--author-helper",
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/author-logic-02/before/check_revision.py",
+    "--live-root",
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc",
+    "--output",
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/review/runs/independent-results.json"
+  ],
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RUFF_CACHE_DIR": "/home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/ruff-cache",
+    "UV_CACHE_DIR": "/home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/uv-cache",
+    "UV_PROJECT_ENVIRONMENT": "unset"
+  },
+  "helper": {
+    "bytes": 21488,
+    "sha256": "21f5be1ed9d12926edd18687c14cfbb3168f80a35d59771a2c66b0cb641becb8"
+  },
+  "input_manifest": {
+    "bytes": 81122,
+    "sha256": "3ffa126593dabbf277c8c88ae03317eac044c72c337e0acb77075eff82f2c184"
+  },
+  "no_installs": true
+}

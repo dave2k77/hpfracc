@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/before/check_revision.py", line 245, in <module>
+    main()
+    ~~~~^^
+  File "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/author-logic/before/check_revision.py", line 118, in main
+    assert reconstructed.count(change["before"]) == 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

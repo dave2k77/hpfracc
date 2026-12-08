@@ -1,0 +1,20 @@
+{
+  "actual_exits": {
+    "corrected-structural-replay": 0,
+    "repository-lint": 0,
+    "scoped-lint": 0,
+    "whitespace": 0
+  },
+  "all_scoped_checks_passed": true,
+  "approval_sha256": "ad54c47ffc2969ccda73dc546c8512098b4eb548fc5d02d3f8f4635c5d54949d",
+  "ast_equal": true,
+  "exact_report_bytes_unchanged": true,
+  "full_representability_gate_passed": false,
+  "independent_review": "pending",
+  "new_sha256": "c215d77b0ce8b9c7df5420bedac6b92337d978a3527a3e99f4953058e354b859",
+  "old_sha256": "3438bc6bd5e111251e684478dc9cd96e26b3b07784aeb7f35bd8f40d9267758b",
+  "only_allowed_live_delta": [
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/review_structure.py"
+  ],
+  "policy_adopted": false
+}

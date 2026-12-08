@@ -1,0 +1,65 @@
+{
+  "commands": [
+    [
+      "repository-lint",
+      [
+        "uv",
+        "run",
+        "--frozen",
+        "ruff",
+        "check",
+        "."
+      ]
+    ],
+    [
+      "docs-tests",
+      [
+        "uv",
+        "run",
+        "--frozen",
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/unit/test_docs_consistency.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=/home/davianc/.hermes/profiles/codie/cache/scratch/hpfracc-contract-final-qa-t6p0b10k/pytest",
+        "--junitxml=/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/checks/qa-final/docs-tests.xml"
+      ]
+    ],
+    [
+      "strict-docs",
+      [
+        "uv",
+        "run",
+        "--frozen",
+        "mkdocs",
+        "build",
+        "--strict",
+        "--site-dir",
+        "/home/davianc/.hermes/profiles/codie/cache/scratch/hpfracc-contract-final-qa-t6p0b10k/site"
+      ]
+    ],
+    [
+      "whitespace",
+      [
+        "git",
+        "diff",
+        "--check"
+      ]
+    ]
+  ],
+  "proposal_inputs": {
+    "ACCEPTANCE-PLAN.md": "0d063f7cd8a231a26e07b571580a9ed2e7e657b0488c41985209b95a3f1fa7f6",
+    "OPEN-DECISIONS.md": "87640cce3bf593a54f2dae08a08efd593059c640f7f896da8dba693168619dd7",
+    "README.md": "f662f8520b82cf66c01da56b6a8894b46705f1f1c4169a8727f8ba5b182cc6c8",
+    "check_fragments.py": "98c4ff9247f4b9b06c36db060eb0c105c0be380ec0028ba6021105768170b0d2",
+    "input-preflight.json": "52676b2f26ba02215125f3363b1e666808a914a8500e525a10e98a70e6a6c972",
+    "predicates.md": "77afe7a9f7c6412da2b5a2d6ed20837d6bef3e287b1ce9c21d321658bc5a6663",
+    "prepare_schema.py": "66f89c0d4b5252d8623ec87a0f12f4def350c555c9cca9314383d861846c612b",
+    "prepare_supplements.py": "28b63bd23dd8aeca11d81a0df5ce4490664f20c65d0905232f78d73041102784"
+  },
+  "reason": "Fresh checks after explicit reference-path resolution prose"
+}

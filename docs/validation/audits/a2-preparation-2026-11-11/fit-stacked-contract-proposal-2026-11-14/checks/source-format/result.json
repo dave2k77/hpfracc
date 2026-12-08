@@ -1,0 +1,48 @@
+{
+  "before_lint_exit": 1,
+  "checks": [
+    {
+      "actual_exit_code": 0,
+      "command": [
+        "uv",
+        "run",
+        "--frozen",
+        "ruff",
+        "format",
+        "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_schema.py",
+        "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_supplements.py"
+      ]
+    },
+    {
+      "actual_exit_code": 0,
+      "command": [
+        "uv",
+        "run",
+        "--frozen",
+        "ruff",
+        "check",
+        "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_schema.py",
+        "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_supplements.py"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "ast_equal_before_formatter": true,
+      "before_sha256": "f4bba5c9f5b8540999c8a1bfa1c4357e4cb457329abb257b9906297db1695fed",
+      "final_ast_equal": true,
+      "final_sha256": "66f89c0d4b5252d8623ec87a0f12f4def350c555c9cca9314383d861846c612b",
+      "literal_splits": 8,
+      "source": "prepare_schema.py"
+    },
+    {
+      "ast_equal_before_formatter": true,
+      "before_sha256": "10c75d65d992908aa20f5d3ddbc4ae6d7c9fd0c0b58a73db3ccfb454a9221038",
+      "final_ast_equal": true,
+      "final_sha256": "28b63bd23dd8aeca11d81a0df5ce4490664f20c65d0905232f78d73041102784",
+      "literal_splits": 23,
+      "source": "prepare_supplements.py"
+    }
+  ],
+  "fresh_failure_reproduction": true
+}

@@ -1,0 +1,5 @@
+{
+  "output": "{\n  \"manifest\": {\n    \"bytes\": 7095,\n    \"sha256\": \"aa3ec698cf15eb6e42c8ec69ed2d1ab50e1cc8eb1134735fb29c534a22d6d7b1\"\n  },\n  \"files_verified\": 48,\n  \"protected_inputs_unchanged\": true,\n  \"formatting_repair_independently_approved\": true,\n  \"full_representability_gate_passed\": false,\n  \"parent_readback_required\": true\n}",
+  "exit_code": 0,
+  "error": null
+}

@@ -1,0 +1,311 @@
+{
+  "authorization_link_syntax_checked": true,
+  "candidate_pair_rows_unchanged_and_checked": 16,
+  "control_results": {
+    "REG-both-ineligible-noqualifier": {
+      "aggregate": [
+        "I",
+        "I",
+        "I"
+      ],
+      "base_unknown_locations": [],
+      "derivative_pending_disposition": "not_applicable/stage_not_used",
+      "gate_contradiction_modes": [
+        "eager",
+        "jit"
+      ],
+      "overall_selected_id": null,
+      "overall_status": "indeterminate",
+      "request_reason_membership": [
+        "gate_contradiction"
+      ]
+    },
+    "REG-both-known-noqualifier": {
+      "aggregate": [
+        "R",
+        "R",
+        "R"
+      ],
+      "base_unknown_locations": [],
+      "derivative_pending_disposition": "not_applicable/stage_not_used",
+      "gate_contradiction_modes": [
+        "eager",
+        "jit"
+      ],
+      "overall_selected_id": null,
+      "overall_status": "indeterminate",
+      "request_reason_membership": [
+        "gate_contradiction"
+      ]
+    },
+    "REG-entered-history-not-erased": {
+      "aggregate": [
+        "D",
+        "Q",
+        "U"
+      ],
+      "base_unknown_locations": [
+        "eager:2"
+      ],
+      "derivative_pending_disposition": "retain_observed_and_mark_missing_unavailable",
+      "gate_contradiction_modes": [],
+      "overall_selected_id": null,
+      "overall_status": "indeterminate",
+      "request_reason_membership": [
+        "incomplete_evidence",
+        "mode_disagreement"
+      ]
+    },
+    "REG-entry-history-unavailable": {
+      "aggregate": [
+        "D",
+        "Q",
+        "U"
+      ],
+      "base_unknown_locations": [
+        "eager:2"
+      ],
+      "derivative_pending_disposition": "unknown/timing_unavailable",
+      "gate_contradiction_modes": [],
+      "overall_selected_id": null,
+      "overall_status": "indeterminate",
+      "request_reason_membership": [
+        "incomplete_evidence",
+        "mode_disagreement",
+        "timing_unavailable"
+      ]
+    },
+    "REG-independent-failure-retained": {
+      "aggregate": [
+        "R",
+        "D",
+        "R"
+      ],
+      "base_unknown_locations": [],
+      "derivative_pending_disposition": "not_applicable/stage_not_used",
+      "gate_contradiction_modes": [
+        "eager"
+      ],
+      "overall_selected_id": null,
+      "overall_status": "indeterminate",
+      "request_reason_membership": [
+        "comparison_failed",
+        "gate_contradiction",
+        "mode_disagreement"
+      ]
+    },
+    "REG-late-working-failure": {
+      "aggregate": [
+        "R",
+        "Q",
+        "R"
+      ],
+      "base_unknown_locations": [],
+      "derivative_pending_disposition": "retain_observed_and_mark_missing_unavailable",
+      "gate_contradiction_modes": [],
+      "overall_selected_id": null,
+      "overall_status": "indeterminate",
+      "request_reason_membership": [
+        "comparison_failed"
+      ]
+    },
+    "REG-preserved-agreeing": {
+      "aggregate": [
+        "R",
+        "Q",
+        "R"
+      ],
+      "base_unknown_locations": [],
+      "derivative_pending_disposition": "not_evaluated/not_evaluated",
+      "gate_contradiction_modes": [],
+      "overall_selected_id": null,
+      "overall_status": "indeterminate",
+      "request_reason_membership": []
+    },
+    "REG-preserved-nonwinner-disagreement": {
+      "aggregate": [
+        "R",
+        "Q",
+        "D"
+      ],
+      "base_unknown_locations": [],
+      "derivative_pending_disposition": "not_applicable/stage_not_used",
+      "gate_contradiction_modes": [],
+      "overall_selected_id": null,
+      "overall_status": "indeterminate",
+      "request_reason_membership": [
+        "mode_disagreement"
+      ]
+    },
+    "REG-unknown-only-not-unused": {
+      "aggregate": [
+        "U",
+        "Q",
+        "R"
+      ],
+      "base_unknown_locations": [
+        "eager:0"
+      ],
+      "derivative_pending_disposition": "not_evaluated/not_evaluated",
+      "gate_contradiction_modes": [],
+      "overall_selected_id": null,
+      "overall_status": "indeterminate",
+      "request_reason_membership": [
+        "incomplete_evidence"
+      ]
+    },
+    "SEM-01-DU": {
+      "aggregate": [
+        "D",
+        "Q",
+        "U"
+      ],
+      "base_unknown_locations": [
+        "eager:2"
+      ],
+      "derivative_pending_disposition": "not_applicable/stage_not_used",
+      "gate_contradiction_modes": [],
+      "overall_selected_id": null,
+      "overall_status": "indeterminate",
+      "request_reason_membership": [
+        "incomplete_evidence",
+        "mode_disagreement"
+      ]
+    },
+    "SEM-01-DU-swapped": {
+      "aggregate": [
+        "D",
+        "Q",
+        "U"
+      ],
+      "base_unknown_locations": [
+        "jit:2"
+      ],
+      "derivative_pending_disposition": "not_applicable/stage_not_used",
+      "gate_contradiction_modes": [],
+      "overall_selected_id": null,
+      "overall_status": "indeterminate",
+      "request_reason_membership": [
+        "incomplete_evidence",
+        "mode_disagreement"
+      ]
+    },
+    "SEM-02-noqual-selected": {
+      "aggregate": [
+        "R",
+        "D",
+        "R"
+      ],
+      "base_unknown_locations": [],
+      "derivative_pending_disposition": "not_applicable/stage_not_used",
+      "gate_contradiction_modes": [
+        "eager"
+      ],
+      "overall_selected_id": null,
+      "overall_status": "indeterminate",
+      "request_reason_membership": [
+        "gate_contradiction",
+        "mode_disagreement"
+      ]
+    },
+    "SEM-02-noqual-selected-swapped": {
+      "aggregate": [
+        "R",
+        "D",
+        "R"
+      ],
+      "base_unknown_locations": [],
+      "derivative_pending_disposition": "not_applicable/stage_not_used",
+      "gate_contradiction_modes": [
+        "jit"
+      ],
+      "overall_selected_id": null,
+      "overall_status": "indeterminate",
+      "request_reason_membership": [
+        "gate_contradiction",
+        "mode_disagreement"
+      ]
+    },
+    "SEM-02-noqual-unknown": {
+      "aggregate": [
+        "U",
+        "R",
+        "R"
+      ],
+      "base_unknown_locations": [
+        "jit:0"
+      ],
+      "derivative_pending_disposition": "not_applicable/stage_not_used",
+      "gate_contradiction_modes": [
+        "eager"
+      ],
+      "overall_selected_id": null,
+      "overall_status": "indeterminate",
+      "request_reason_membership": [
+        "gate_contradiction",
+        "incomplete_evidence"
+      ]
+    },
+    "SEM-02-noqual-unknown-swapped": {
+      "aggregate": [
+        "U",
+        "R",
+        "R"
+      ],
+      "base_unknown_locations": [
+        "eager:0"
+      ],
+      "derivative_pending_disposition": "not_applicable/stage_not_used",
+      "gate_contradiction_modes": [
+        "jit"
+      ],
+      "overall_selected_id": null,
+      "overall_status": "indeterminate",
+      "request_reason_membership": [
+        "gate_contradiction",
+        "incomplete_evidence"
+      ]
+    }
+  },
+  "declared_controls_checked": 15,
+  "deliberately_wrong_semantic_variants_rejected_by_controls": {
+    "entered_history_erased": [
+      "REG-entered-history-not-erased",
+      "REG-entry-history-unavailable"
+    ],
+    "first_outcome_reason_only": [
+      "SEM-01-DU",
+      "SEM-01-DU-swapped",
+      "SEM-02-noqual-selected",
+      "SEM-02-noqual-selected-swapped",
+      "SEM-02-noqual-unknown",
+      "SEM-02-noqual-unknown-swapped",
+      "REG-entered-history-not-erased",
+      "REG-entry-history-unavailable",
+      "REG-independent-failure-retained"
+    ],
+    "unknown_history_means_nonentry": [
+      "REG-entry-history-unavailable"
+    ],
+    "unknown_masks_prohibition": [
+      "SEM-01-DU",
+      "SEM-01-DU-swapped",
+      "SEM-02-noqual-unknown",
+      "SEM-02-noqual-unknown-swapped"
+    ],
+    "unknown_means_noqualifier": [
+      "SEM-02-noqual-unknown",
+      "SEM-02-noqual-unknown-swapped"
+    ]
+  },
+  "logical_enumeration": {
+    "D_and_U_preserve_base_unknown_and_mark_never_entered_descendants_unused": 2394,
+    "gate_contradiction_retained_under_D_or_U": 952,
+    "logical_vector_pairs": 4096
+  },
+  "negative_controls_are_historical_source_failures": false,
+  "numerical_execution_or_resource_ledger": false,
+  "schema_complete_export_or_policy_adoption": false,
+  "scope": "AUTHOR STATIC DRAFT CHECKS; NOT ADOPTED; INDEPENDENT REVIEW PENDING",
+  "targeted_text_replacements_reproduced": 15
+}

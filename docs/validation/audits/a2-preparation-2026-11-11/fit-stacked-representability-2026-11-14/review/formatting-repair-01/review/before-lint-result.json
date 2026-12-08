@@ -1,0 +1,14 @@
+{
+  "elapsed_ns": 32166355,
+  "expected_returncode": 1,
+  "inputs_unchanged": true,
+  "returncode": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 500,
+    "sha256": "c5726dfcd33b741349be011b4468a06488d97525ebb1f34dfab333ee0fa7a5b5"
+  }
+}

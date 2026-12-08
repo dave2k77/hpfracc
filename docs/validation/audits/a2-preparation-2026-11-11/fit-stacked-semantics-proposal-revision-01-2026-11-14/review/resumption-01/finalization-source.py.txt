@@ -1,0 +1,118 @@
+"""Verify completed review bindings, freeze inventory, and read it back."""
+
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path('/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc')
+TARGET = ROOT / ('docs/validation/audits/a2-preparation-2026-11-11/'
+                 'fit-stacked-semantics-proposal-revision-01-2026-11-14')
+REVIEW = TARGET / 'review'
+OUT = REVIEW / 'resumption-01'
+
+
+def load(path):
+    return json.loads(path.read_bytes())
+
+
+def desc(path):
+    data = path.read_bytes()
+    return {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+
+
+def write_new(path, value):
+    with path.open('x') as stream:
+        json.dump(value, stream, indent=2, sort_keys=True, allow_nan=False)
+        print(file=stream)
+
+
+def main():
+    assert not (REVIEW / 'review-manifest.json').exists()
+    assert not (REVIEW / 'review-manifest-readback.json').exists()
+    with (OUT / 'finalization-source.py.txt').open('xb') as stream:
+        stream.write(Path(__file__).read_bytes())
+    snapshot = load(REVIEW / 'input-manifest.json')
+    preflight = load(OUT / 'preflight.json')
+    pending = load(OUT / 'pending-commands.json')
+    summary = load(OUT / 'execution-summary.json')
+    output = load(OUT / 'independent-results.json')
+    verdict = load(REVIEW / 'resumption-verdict.json')
+    for name, identity in snapshot['files'].items():
+        assert desc(ROOT / name) == identity, name
+    for name, identity in preflight['prior_review_files'].items():
+        assert desc(REVIEW / name) == identity, name
+    for path, identity in preflight['source_inputs'].items():
+        assert desc(Path(path)) == identity, path
+    assert desc(OUT / 'independent-results.json') == summary['independent_output']
+    assert verdict['independent_result_sha256'] == summary['independent_output']['sha256']
+    assert verdict['executed_v2_sha256'] == desc(OUT / 'independent_review_v2.py')['sha256']
+    assert verdict['reviewed_revision_manifest_sha256'] == desc(
+        TARGET / 'revision-manifest.json')['sha256']
+    actual_exits = {}
+    for name, command in pending['argv'].items():
+        plan = load(OUT / (name + '-plan.json'))
+        result = load(OUT / (name + '-result.json'))
+        assert plan['argv'] == command
+        assert result['inputs_unchanged'] is True
+        for stream in ('stdout', 'stderr'):
+            assert desc(OUT / (name + '.' + stream)) == result[stream]
+        actual_exits[name] = result['actual_exit_code']
+    assert all(code == 0 for code in actual_exits.values())
+    assert actual_exits == verdict['actual_resumed_exits'] == summary['actual_exits']
+    printed = load(OUT / 'independent-check.stdout')
+    assert printed['status'] == output['status'] == verdict['status']
+    assert printed['counts'] == output['logic']['counts'] == summary['counts']
+    assert output['logic']['declared_controls'] == verdict['declared_controls_verified']
+    assert output['logic']['pair_rows'] == verdict['candidate_pair_rows_verified']
+    assert output['logic']['mutants_killed'] == verdict['deliberately_wrong_variants_rejected']
+    assert output['text_and_doc']['doc01']['parsed_anchor_present'] == {
+        'original': True, 'revision': True}
+    receipt_count = 0
+    for path in REVIEW.rglob('*.json'):
+        record = load(path)
+        if (isinstance(record, dict) and 'actual_exit_code' in record
+                and 'stdout' in record and 'stderr' in record):
+            stem = path.stem
+            if stem.endswith('-result'):
+                stem = stem[:-7]
+            for stream in ('stdout', 'stderr'):
+                assert desc(path.parent / (stem + '.' + stream)) == record[stream], path
+            receipt_count += 1
+    assert load(REVIEW / 'runs/independent.json')['actual_exit_code'] == 1
+    assert load(REVIEW / 'runs/author-logic.json')['actual_exit_code'] == 1
+    assert load(REVIEW / 'runs/author-logic-02.json')['actual_exit_code'] == 0
+    entries = {}
+    for path in sorted(REVIEW.rglob('*')):
+        assert not path.is_symlink(), path
+        if path.is_file():
+            entries[str(path.relative_to(REVIEW))] = desc(path)
+    manifest = {
+        'files': entries,
+        'exclusions': ['review-manifest.json (self)',
+                       'review-manifest-readback.json (later readback)',
+                       'subsequent parent-owned readback/status records'],
+        'status': verdict['status'],
+        'reviewed_revision_manifest_sha256': verdict['reviewed_revision_manifest_sha256'],
+        'reviewer_v2_sha256': verdict['executed_v2_sha256'],
+        'policy_adopted': False, 'full_representability_gate_passed': False,
+    }
+    write_new(REVIEW / 'review-manifest.json', manifest)
+    for name, identity in load(REVIEW / 'review-manifest.json')['files'].items():
+        assert desc(REVIEW / name) == identity, name
+    readback = {
+        'manifest': desc(REVIEW / 'review-manifest.json'),
+        'review_file_count_verified': len(entries),
+        'raw_stream_receipt_pairs_verified': receipt_count,
+        'snapshot_and_live_files_verified': len(snapshot['files']),
+        'actual_resumed_exits': actual_exits,
+        'historical_failed_exits_retained': True,
+        'prior_review_and_author_inputs_unchanged': True,
+        'final_review_status': verdict['status'],
+        'parent_readback_claimed': False, 'policy_adopted': False,
+    }
+    write_new(REVIEW / 'review-manifest-readback.json', readback)
+    print(json.dumps(readback, indent=2))
+
+
+if __name__ == '__main__':
+    main()

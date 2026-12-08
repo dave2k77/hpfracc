@@ -1,0 +1,22 @@
+{
+  "results": [
+    {
+      "name": "ruff",
+      "returncode": 0
+    },
+    {
+      "name": "docs-tests",
+      "returncode": 0
+    },
+    {
+      "name": "mkdocs",
+      "returncode": 0
+    },
+    {
+      "name": "whitespace",
+      "returncode": 0
+    }
+  ],
+  "source_pins_count": 120,
+  "source_pins_unchanged": true
+}

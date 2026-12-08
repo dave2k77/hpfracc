@@ -1,0 +1,140 @@
+"""Capture the explicitly approved, unchanged four-command reviewer batch."""
+import hashlib
+import json
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+REPO = Path('/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc')
+PACKET = REPO / 'docs/validation/audits/a2-preparation-2026-11-11'
+AUTHOR = PACKET / 'fit-stacked-representability-2026-11-14'
+REVIEW = AUTHOR / 'review'
+SAVED = REVIEW / 'blocked-batch-resumption-inputs.json'
+SAVED_SHA = 'ae307f97c11f9f3518d0901372c8f051a20ed0f5c4dc7b6d8cd849c5145a6768'
+APPROVAL = REPO / 'docs/developer/a2-fit-stacked-followup-plan.md'
+APPROVAL_SHA = 'e7dd28e5091088b25d9c61b991607d0b43f67b4409fd08858a7ce02aee69d3e4'
+AUTHOR_SHA = '485185d749c951c0359593086f1cef518791a56e29979b8d716668296b902152'
+
+
+def identity(path):
+    data = path.read_bytes()
+    return {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+
+
+def save(name, content):
+    with (REVIEW / name).open('x') as stream:
+        json.dump(content, stream, sort_keys=True, indent=2, allow_nan=False)
+        stream.write('\n')
+
+
+def main():
+    assert identity(SAVED)['sha256'] == SAVED_SHA
+    assert identity(APPROVAL)['sha256'] == APPROVAL_SHA
+    manifest_path = AUTHOR / 'author-manifest.json'
+    assert identity(manifest_path)['sha256'] == AUTHOR_SHA
+    saved = json.loads(SAVED.read_text())
+    author = json.loads(manifest_path.read_text())
+    assert saved['cwd'] == str(REPO)
+    assert len(saved['exact_blocked_commands']) == 4
+    for name, sha in saved['current_helper_sha256'].items():
+        assert identity(REVIEW / name)['sha256'] == sha, name
+    for name, expected in author['files'].items():
+        assert identity(AUTHOR / name) == expected, name
+    for name, sha in author['protected_contract_inputs'].items():
+        assert identity(REPO / name)['sha256'] == sha, name
+    required_absent = (
+        saved['blocked_dispatch']['planned_pre_execution_files']
+        + saved['blocked_dispatch']['planned_post_execution_files']
+        + ['final-integrity', 'final-math', 'independent-structure-results.json',
+           'resumption-preflight.json', 'resumption-batch-results.json',
+           'resumption-capture-source.py.txt', 'resumption-run-manifest.json']
+    )
+    for row in saved['exact_blocked_commands']:
+        required_absent += [row['name'] + '-run.stdout', row['name'] + '-run.stderr']
+    for name in required_absent:
+        assert not (REVIEW / name).exists(), 'refusing prior output: ' + name
+    before = {str(p.relative_to(REVIEW)): identity(p)
+              for p in REVIEW.rglob('*') if p.is_file()}
+    with (REVIEW / 'resumption-capture-source.py.txt').open('xb') as stream:
+        stream.write(Path(__file__).read_bytes())
+    preflight = {
+        'approval': {'repo_path': str(APPROVAL.relative_to(REPO)), **identity(APPROVAL)},
+        'saved_commands_sha256': SAVED_SHA,
+        'author_manifest_sha256': AUTHOR_SHA,
+        'helper_sha256': saved['current_helper_sha256'],
+        'protected_author_files': author['files'],
+        'contract_pins': author['protected_contract_inputs'],
+        'prior_review_files': before,
+        'requested_outputs_absent': required_absent,
+        'scope': 'Approved resumption only; no helper repair or policy adoption',
+    }
+    save('resumption-preflight.json', preflight)
+    for row in saved['exact_blocked_commands']:
+        save(row['name'] + '-run-plan.json', {
+            'command': row['command'], 'cwd': str(REPO),
+            'timeout_seconds': saved['blocked_dispatch']['per_terminal_call_timeout_seconds'],
+            'approval_sha256': APPROVAL_SHA, 'saved_commands_sha256': SAVED_SHA,
+            'preflight_sha256': identity(REVIEW / 'resumption-preflight.json')['sha256'],
+            'new_approved_execution_not_retroactive_timeout': True,
+        })
+
+    def run(row):
+        name, command = row['name'], row['command']
+        started = time.monotonic_ns()
+        timed_out = False
+        with (REVIEW / (name + '-run.stdout')).open('xb') as out:
+            with (REVIEW / (name + '-run.stderr')).open('xb') as err:
+                try:
+                    child = subprocess.run(
+                        ['/bin/sh', '-c', command], cwd=REPO,
+                        stdout=out, stderr=err,
+                        timeout=saved['blocked_dispatch']['per_terminal_call_timeout_seconds'],
+                    )
+                    code = child.returncode
+                except subprocess.TimeoutExpired:
+                    code, timed_out = None, True
+        result = {
+            'command': command, 'returncode': code, 'timed_out': timed_out,
+            'elapsed_ns': time.monotonic_ns() - started,
+            'stdout': identity(REVIEW / (name + '-run.stdout')),
+            'stderr': identity(REVIEW / (name + '-run.stderr')),
+            'command_plan_sha256': identity(REVIEW / (name + '-run-plan.json'))['sha256'],
+        }
+        save(name + '-run-result.json', result)
+        return name, result
+
+    with ThreadPoolExecutor(max_workers=saved['blocked_dispatch']['max_workers']) as pool:
+        results = dict(pool.map(run, saved['exact_blocked_commands']))
+    assert all(identity(REVIEW / name) == desc for name, desc in before.items())
+    assert all(identity(AUTHOR / name) == desc for name, desc in author['files'].items())
+    assert all(identity(REPO / name)['sha256'] == sha
+               for name, sha in author['protected_contract_inputs'].items())
+    assert identity(APPROVAL)['sha256'] == APPROVAL_SHA
+    summary = {
+        'actual_exits': {name: record['returncode'] for name, record in results.items()},
+        'all_commands_executed': all(not record['timed_out'] for record in results.values()),
+        'all_commands_passed': all(record['returncode'] == 0 for record in results.values()),
+        'prior_review_files_unchanged': True, 'author_files_unchanged': True,
+        'contract_pins_unchanged': True, 'helpers_unchanged': True,
+        'no_repairs_attempted': True,
+        'full_representability_gate_passed': False,
+        'note': 'final-lint uses &&; a Ruff failure prevents its git diff --check suffix.',
+    }
+    save('resumption-batch-results.json', summary)
+    generated = {str(p.relative_to(REVIEW)): identity(p)
+                 for p in REVIEW.rglob('*')
+                 if p.is_file() and str(p.relative_to(REVIEW)) not in before}
+    save('resumption-run-manifest.json', {
+        'files': generated, 'excluded_self': 'resumption-run-manifest.json',
+        'scope': 'New resumed-command outputs and capture, not original evidence replacement',
+    })
+    assert all(identity(REVIEW / name) == desc for name, desc in generated.items())
+    print(json.dumps(summary, indent=2))
+    print('Verified new output files:', len(generated))
+    return 0 if summary['all_commands_passed'] else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

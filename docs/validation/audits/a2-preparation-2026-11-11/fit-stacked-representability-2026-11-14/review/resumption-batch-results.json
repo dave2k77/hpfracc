@@ -1,0 +1,17 @@
+{
+  "actual_exits": {
+    "final-integrity": 0,
+    "final-lint": 1,
+    "final-math": 0,
+    "structure": 0
+  },
+  "all_commands_executed": true,
+  "all_commands_passed": false,
+  "author_files_unchanged": true,
+  "contract_pins_unchanged": true,
+  "full_representability_gate_passed": false,
+  "helpers_unchanged": true,
+  "no_repairs_attempted": true,
+  "note": "final-lint uses &&; a Ruff failure prevents its git diff --check suffix.",
+  "prior_review_files_unchanged": true
+}

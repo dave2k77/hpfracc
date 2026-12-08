@@ -1,0 +1,20 @@
+{
+  "exits": [
+    {
+      "name": "formatted-schema-replay",
+      "actual_exit_code": 0
+    },
+    {
+      "name": "fragment-replay",
+      "actual_exit_code": 0
+    }
+  ],
+  "byte_identical_outputs": [
+    "record-schemas.profile-proposed.json",
+    "record-schemas.profile-proposed.patch.json",
+    "schema-fragments.json",
+    "fragment-check-result.json"
+  ],
+  "inputs_unchanged": true,
+  "independent_review": false
+}

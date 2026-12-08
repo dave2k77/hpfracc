@@ -1,0 +1,15 @@
+{
+  "command": "sha256sum /home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/review_integrity.py && uv run --frozen --no-sync --extra dev python -B /home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/review_integrity.py final-integrity",
+  "command_plan_sha256": "a48e3517aae70ae186967a589a56b23cf4e9257bcbe2f864c0d611798c2cbe40",
+  "elapsed_ns": 1566851408,
+  "returncode": 0,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 3012,
+    "sha256": "5a9b2ae177381a6f0025e4bfb1fa4fa24c17c381a4e208e465c1839c574b1b49"
+  },
+  "timed_out": false
+}

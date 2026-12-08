@@ -1,0 +1,56 @@
+E501 Line too long (89 > 88)
+   --> /home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/independent_review.py:453:89
+    |
+451 |         ),
+452 |         "missing_provenance_over_incompatibility": (
+453 |             "still gives U even if locally visible fields also establish incompatibility"
+    |                                                                                         ^
+454 |         ),
+455 |         "ineligible_reasons_can_differ": (
+    |
+
+E501 Line too long (90 > 88)
+   --> /home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/independent_review.py:460:89
+    |
+458 |         "entered_violation_not_erased": "preserve that lifecycle violation",
+459 |         "known_D_not_missing": (
+460 |             "Null here means **no agreed mode-independent Boolean**, not missing evidence"
+    |                                                                                         ^^
+461 |         ),
+462 |         "reason_order_retained": (
+    |
+
+E501 Line too long (91 > 88)
+   --> /home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/independent_review.py:506:89
+    |
+504 |         "limitations": [
+505 |             "Static abstract combinations, not numerical producer reachability.",
+506 |             "Reason membership/attribution only; no complete reason-order implementation.",
+    |                                                                                         ^^^
+507 |             "Entry history is stipulated, not observed lifecycle evidence.",
+508 |             "Global invalidity, provenance priority and existing authority checked in prose.",
+    |
+
+E501 Line too long (94 > 88)
+   --> /home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/independent_review.py:508:89
+    |
+506 |             "Reason membership/attribution only; no complete reason-order implementation.",
+507 |             "Entry history is stipulated, not observed lifecycle evidence.",
+508 |             "Global invalidity, provenance priority and existing authority checked in prose.",
+    |                                                                                         ^^^^^^
+509 |             "No worker/JAX/fitter/AD, resource ledger, full export, adoption or project closure.",
+510 |         ],
+    |
+
+E501 Line too long (98 > 88)
+   --> /home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/independent_review.py:509:89
+    |
+507 |             "Entry history is stipulated, not observed lifecycle evidence.",
+508 |             "Global invalidity, provenance priority and existing authority checked in prose.",
+509 |             "No worker/JAX/fitter/AD, resource ledger, full export, adoption or project closure.",
+    |                                                                                         ^^^^^^^^^^
+510 |         ],
+511 |     }
+    |
+
+Found 5 errors.

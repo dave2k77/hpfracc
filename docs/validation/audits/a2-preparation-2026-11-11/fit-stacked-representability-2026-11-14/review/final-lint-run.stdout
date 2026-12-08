@@ -1,0 +1,12 @@
+E501 Line too long (90 > 88)
+  --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/review_structure.py:51:89
+   |
+49 |                 ).validate(body)
+50 |             results.append(
+51 |                 {"filename": filename, "root_and_route_bodies": len(witness["artifacts"])}
+   |                                                                                         ^^
+52 |             )
+53 |     report = {
+   |
+
+Found 1 error.

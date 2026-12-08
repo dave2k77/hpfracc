@@ -1,0 +1,243 @@
+E501 Line too long (109 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_schema.py:99:89
+    |
+ 97 |     schema["title"] = "PROPOSED / NOT APPLIED: FIT-stacked mode-aware profile records"
+ 98 |     schema["$comment"] = (
+ 99 |         "Profile-only candidate; baseline v1 remains authoritative. See predicates.md and OPEN-DECISIONS.md."
+    |                                                                                         ^^^^^^^^^^^^^^^^^^^^^
+100 |     )
+101 |     schema["x-profile-scope"] = {
+    |
+
+E501 Line too long (192 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_schema.py:105:89
+    |
+103 | …
+104 | …
+105 | …er fall back to v1 for this profile once a future amendment is applied. Other profiles continue to use unchanged v1.",
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+106 | …
+107 | …
+    |
+
+E501 Line too long (429 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_schema.py:544:89
+    |
+542 | …
+543 | …
+544 | …tion rule for this profile. Recompute mode facts,… profile amendment explicitly changes them."
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^…^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+545 | …
+546 | …
+    |
+
+E501 Line too long (124 > 88)
+  --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_supplements.py:51:89
+   |
+49 |         "predicates_path": "../predicates.md",
+50 |         "predicates_sha256": digest(HERE / "predicates.md"),
+51 |         "scope": "Trusted target-profile dispatch only; no v1 fallback for this case after separately approved application",
+   |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+52 |         "required_modes": ["eager", "jit"],
+53 |         "reason_extension": "mode_disagreement",
+   |
+
+E501 Line too long (117 > 88)
+  --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_supplements.py:61:89
+   |
+59 |         ],
+60 |         "aggregate_extension": "known_mode_disagreement",
+61 |         "aggregate_rule": "U if either mode U; same known classification if equal; otherwise D; preserve mode facts",
+   |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+62 |         "known_mode_disagreement": {
+63 |             "overall_status": "indeterminate",
+   |
+
+E501 Line too long (173 > 88)
+  --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_supplements.py:67:89
+   |
+65 | …
+66 | …
+67 | … retains its decision and attributed gate_contradiction under D/U outcome precedence; U is not no qualifier",
+   |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+68 | …t unused. Proven never-entered descendants plus an established semantic base prohibition are stage_not_used even with separate base U…
+69 | …mode decisions indeterminate; raw-only invalid-canonical summaries null, no fake empty-list no-qualifier result",
+   |
+
+E501 Line too long (230 > 88)
+  --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_supplements.py:68:89
+   |
+66 | …
+67 | …on and attributed gate_contradiction under D/U outcome precedence; U is not no qualifier",
+68 | …ver-entered descendants plus an established semantic base prohibition are stage_not_used even with separate base U; unfinished base stays unknown",
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+69 | …terminate; raw-only invalid-canonical summaries null, no fake empty-list no-qualifier result",
+70 | …irst; mode_disagreement appended; none exclusive; no truncation",
+   |
+
+E501 Line too long (177 > 88)
+  --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_supplements.py:69:89
+   |
+67 | …etains its decision and attributed gate_contradiction under D/U outcome precedence; U is not no qualifier",
+68 | …unused. Proven never-entered descendants plus an established semantic base prohibition are stage_not_used even with separate base U; …
+69 | …de decisions indeterminate; raw-only invalid-canonical summaries null, no fake empty-list no-qualifier result",
+   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+70 | …ailable reasons first; mode_disagreement appended; none exclusive; no truncation",
+71 | …
+   |
+
+E501 Line too long (148 > 88)
+  --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_supplements.py:70:89
+   |
+68 | …istory is not unused. Proven never-entered descendants plus an established semantic base prohibition are stage_not_used even with sep…
+69 | …_evaluated, mode decisions indeterminate; raw-only invalid-canonical summaries null, no fake empty-list no-qualifier result",
+70 | …ly causal unavailable reasons first; mode_disagreement appended; none exclusive; no truncation",
+   |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+71 | …OC-03"],
+72 | …
+   |
+
+E501 Line too long (132 > 88)
+  --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_supplements.py:96:89
+   |
+94 |             "op": "add",
+95 |             "path": "/default_profile_authority",
+96 |             "value": "Unregistered cases use the immutable baseline v1 policy/schema, not the registry ID as their producer policy",
+   |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+97 |         },
+98 |         {"op": "add", "path": "/profile_contracts", "value": {CASE: registration}},
+   |
+
+E501 Line too long (90 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_supplements.py:148:89
+    |
+146 |         "fixtures.profile-overlay.json",
+147 |         {
+148 |             "status": "PROPOSED / NOT APPLIED; DECLARED INVENTORY ONLY, NOT A RUN RECORD",
+    |                                                                                         ^^
+149 |             "baseline_fixtures_sha256": digest(PACKET / "fixtures.json"),
+150 |             "baseline_case_pointer": f"/cases/{index}",
+    |
+
+E501 Line too long (120 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_supplements.py:171:89
+    |
+169 | …     },
+170 | …     "proposed_expectation_addendum": {
+171 | …         "qualifier_gate": "unchanged tau=1 positive gate independently in both modes; actual winner unobserved",
+    |                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+172 | …         "overall_noqualifier": "indeterminate/gate_contradiction with each known mathematical mode decision retained",
+173 | …         "mixed_mode": "indeterminate/mode_disagreement; no selected-stage entry; retain unrelated unknowns and all established per-…
+    |
+
+E501 Line too long (126 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_supplements.py:172:89
+    |
+170 | …     "proposed_expectation_addendum": {
+171 | …         "qualifier_gate": "unchanged tau=1 positive gate independently in both modes; actual winner unobserved",
+172 | …         "overall_noqualifier": "indeterminate/gate_contradiction with each known mathematical mode decision retained",
+    |                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+173 | …         "mixed_mode": "indeterminate/mode_disagreement; no selected-stage entry; retain unrelated unknowns and all established per-…
+174 | …         "late_failures": "preserve established base facts and actual entered-stage evidence",
+    |
+
+E501 Line too long (159 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_supplements.py:173:89
+    |
+171 | …e gate independently in both modes; actual winner unobserved",
+172 | …_contradiction with each known mathematical mode decision retained",
+173 | …ment; no selected-stage entry; retain unrelated unknowns and all established per-mode gate failures",
+    |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+174 | …e facts and actual entered-stage evidence",
+175 | …
+    |
+
+E501 Line too long (101 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_supplements.py:174:89
+    |
+172 | …         "overall_noqualifier": "indeterminate/gate_contradiction with each known mathematical mode decision retained",
+173 | …         "mixed_mode": "indeterminate/mode_disagreement; no selected-stage entry; retain unrelated unknowns and all established per-…
+174 | …         "late_failures": "preserve established base facts and actual entered-stage evidence",
+    |                                                                                   ^^^^^^^^^^^^^
+175 | …         "future_fit_arrays_populated": False,
+176 | …     },
+    |
+
+E501 Line too long (158 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_supplements.py:177:89
+    |
+175 | …
+176 | …
+177 | …nts and future acceptance cases; no historical fixture rewritten or treated as a v2 complete export",
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+178 | …
+179 | …
+    |
+
+E501 Line too long (737 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_supplements.py:184:89
+    |
+182 | …
+183 | …
+184 | …le policy only, predicates P01–P20 in the version…rize execution or a complete-export claim.",
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^…^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+185 | …
+186 | …
+    |
+
+E501 Line too long (756 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_supplements.py:189:89
+    |
+187 | …ct.md",
+188 | …
+189 | …s and predicates P01–P20 extend the input bundle,…tnesses are not migrated by this addendum.",
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^…^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+190 | …
+191 | …
+    |
+
+E501 Line too long (728 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_supplements.py:194:89
+    |
+192 | …
+193 | …
+194 | …n as metadata over the unchanged named case. The …s complete export or resource sufficiency.",
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^…^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+195 | …
+196 | …
+    |
+
+E501 Line too long (119 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_supplements.py:228:89
+    |
+226 | …     "changes": changes,
+227 | …     "machine_protocol": "protocol.registry-proposed.patch.json",
+228 | …     "schema_and_canonical_predicates": "record-schemas.profile-proposed.patch.json plus predicates.md P01-P20",
+    |                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+229 | …     "fixture_and_expectation_metadata": "fixtures.profile-overlay.json",
+230 | …     "schema_control_fixtures": "Keep original schema-control-fixtures.json immutable. Add new fragment checks now and later separat…
+    |
+
+E501 Line too long (231 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_supplements.py:230:89
+    |
+228 | …ch.json plus predicates.md P01-P20",
+229 | …
+230 | …immutable. Add new fragment checks now and later separately authorized complete-export cases; no original witness is relabeled compatible with v2.",
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+231 | …view/application approval, binding baseline packet SHA, schema, registry, overlay, predicates, clause copies and acceptance records. Do not rewrite or se…
+232 | …
+    |
+
+E501 Line too long (263 > 88)
+   --> docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/prepare_supplements.py:231:89
+    |
+229 | …
+230 | …immutable. Add new fragment checks now and later separately authorized complete-export cases; no original witness is relabeled compatible with v2.",
+231 | …view/application approval, binding baseline packet SHA, schema, registry, overlay, predicates, clause copies and acceptance records. Do not rewrite or self-hash the old manifest.",
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+232 | …
+233 | …
+    |
+
+Found 22 errors.

@@ -1,0 +1,75 @@
+{
+  "exclusions": [
+    "proposal-manifest.json (self)",
+    "review/ (future independent reviewer ownership)"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 21141,
+      "sha256": "3b70bd946ab302dd913ba34267e6b50f21286d6fb90c565a9bd675f145deb1f3"
+    },
+    "candidate-pair-table.json": {
+      "bytes": 4054,
+      "sha256": "536817f039dfa8ba3ef7c44e159f580de8a837cf5aa953926e3e429026c50066"
+    },
+    "checks/docs-tests.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checks/docs-tests.stdout": {
+      "bytes": 99,
+      "sha256": "1cc2d4c9f8f05ffd7d2d078562705701dc5f0379e4d15b54b417f3ef0eefa396"
+    },
+    "checks/docs-tests.xml": {
+      "bytes": 3662,
+      "sha256": "c35881cd9c67256da3a826c8ce47e13878b232dc470f7240cc2e41d5851729b1"
+    },
+    "checks/mkdocs.stderr": {
+      "bytes": 3352,
+      "sha256": "c2480efd6f97c983a6cee794ab8abbf4639fc492e364a7e3ec1777079e5261f8"
+    },
+    "checks/mkdocs.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checks/results.json": {
+      "bytes": 1422,
+      "sha256": "ae6daf366060ea5986f9a04e261095ebb2c994a9ccd28a558f799195a8a0d59b"
+    },
+    "checks/ruff.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checks/ruff.stdout": {
+      "bytes": 485,
+      "sha256": "cf740945228026dd4b7aee33ef79d7856d52d793bb9a04726e54a7ef4d0f4659"
+    },
+    "checks/start.json": {
+      "bytes": 1538,
+      "sha256": "154a2fd32a3a9be409aebcf79fe04bd06147340051421668254fce80e20221fa"
+    },
+    "checks/whitespace.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checks/whitespace.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "draft-consistency-check.json": {
+      "bytes": 3931,
+      "sha256": "2d4afec83cfa57fc4240f93a1b5e981e4c0e4c1270e945ce644c0a7c42f8f76d"
+    },
+    "proposal-inputs.json": {
+      "bytes": 6054,
+      "sha256": "1b2b0ef7fa774c0790357f789aa8a98992d25269585371f25bd881c5fde25591"
+    },
+    "proposal-readback.json": {
+      "bytes": 2212,
+      "sha256": "2ad2a88e4013dbfa087cdb47d4300d5dc32439b1fb445805c95935da1bd0694b"
+    }
+  },
+  "repository_lint": "failed on untouched reviewer helper; see proposal-readback.json",
+  "review_status": "pending",
+  "status": "DRAFT / NOT ADOPTED"
+}

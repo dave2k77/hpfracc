@@ -1,0 +1,23 @@
+{
+  "complete_export_or_resource_claim": false,
+  "independent_reviews": "pending",
+  "proposal_inputs_unchanged": true,
+  "results": [
+    {
+      "actual_exit_code": 0,
+      "name": "repository-lint"
+    },
+    {
+      "actual_exit_code": 0,
+      "name": "docs-tests"
+    },
+    {
+      "actual_exit_code": 0,
+      "name": "strict-docs"
+    },
+    {
+      "actual_exit_code": 0,
+      "name": "whitespace"
+    }
+  ]
+}

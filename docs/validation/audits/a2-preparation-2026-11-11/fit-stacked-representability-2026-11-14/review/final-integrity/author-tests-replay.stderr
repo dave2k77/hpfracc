@@ -1,0 +1,8 @@
+test_distinct_nonwinner_roundtrip (__main__.GateTests.test_distinct_nonwinner_roundtrip) ... ok
+test_inconsistent_qualification_is_rejected (__main__.GateTests.test_inconsistent_qualification_is_rejected) ... ok
+test_resigned_wrong_intermediate_bound_is_rejected (__main__.GateTests.test_resigned_wrong_intermediate_bound_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.709s
+
+OK

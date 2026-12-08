@@ -1,0 +1,55 @@
+{
+  "additional_normative_inputs": {
+    "approved_plan": "6e34e46741d45be17bcc644ba6f52098fdb86159e3b8e407daeb85894a1d4932",
+    "packet-notes.md": "725622f3a90ce0f3569987149e0f742238c2e655196efe76146d616649d98469"
+  },
+  "archive_members_verified": 135,
+  "author_files_verified": 29,
+  "author_manifest_sha256": "485185d749c951c0359593086f1cef518791a56e29979b8d716668296b902152",
+  "contract_pins_verified": 7,
+  "historical_runs": [
+    {
+      "input_count": 11,
+      "record_bindings_verified": true,
+      "returncode": 1,
+      "run": "01-collected-absence-red"
+    },
+    {
+      "input_count": 13,
+      "record_bindings_verified": true,
+      "returncode": 0,
+      "run": "02-base-pair-green"
+    },
+    {
+      "input_count": 13,
+      "record_bindings_verified": true,
+      "returncode": 1,
+      "run": "03-inconsistent-control-red"
+    },
+    {
+      "input_count": 13,
+      "record_bindings_verified": true,
+      "returncode": 0,
+      "run": "04-inconsistent-control-green"
+    },
+    {
+      "input_count": 15,
+      "record_bindings_verified": true,
+      "returncode": 0,
+      "run": "05-final-author-tests"
+    },
+    {
+      "input_count": 15,
+      "record_bindings_verified": true,
+      "returncode": 0,
+      "run": "06-author-exercise"
+    },
+    {
+      "input_count": 20,
+      "record_bindings_verified": true,
+      "returncode": 0,
+      "run": "07-structural-schema-check"
+    }
+  ],
+  "sandbox": "/home/davianc/.hermes/profiles/mathner/cache/scratch/a2-representability-independent-39cxbi4w"
+}

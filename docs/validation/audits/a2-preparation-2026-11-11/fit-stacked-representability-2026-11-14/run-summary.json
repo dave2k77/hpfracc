@@ -1,0 +1,37 @@
+[
+  {
+    "exit_code": 1,
+    "pinned_files_verified": 11,
+    "run": "01-collected-absence-red"
+  },
+  {
+    "exit_code": 0,
+    "pinned_files_verified": 13,
+    "run": "02-base-pair-green"
+  },
+  {
+    "exit_code": 1,
+    "pinned_files_verified": 13,
+    "run": "03-inconsistent-control-red"
+  },
+  {
+    "exit_code": 0,
+    "pinned_files_verified": 13,
+    "run": "04-inconsistent-control-green"
+  },
+  {
+    "exit_code": 0,
+    "pinned_files_verified": 15,
+    "run": "05-final-author-tests"
+  },
+  {
+    "exit_code": 0,
+    "pinned_files_verified": 15,
+    "run": "06-author-exercise"
+  },
+  {
+    "exit_code": 0,
+    "pinned_files_verified": 20,
+    "run": "07-structural-schema-check"
+  }
+]

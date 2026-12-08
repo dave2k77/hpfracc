@@ -1,0 +1,811 @@
+{
+  "approval_sha256": "ad54c47ffc2969ccda73dc546c8512098b4eb548fc5d02d3f8f4635c5d54949d",
+  "archive": {
+    "bytes": 2567733,
+    "path": "pre-repair-evidence.tar.gz",
+    "sha256": "e129d8fbe8feb9b38773243bca926f851b089203bcd642302303674afa134ef5"
+  },
+  "historical_manifest_policy": "Resolve pre-repair helper references to archived old bytes. Do not rewrite old manifests or attach them to new live bytes.",
+  "members": {
+    "APPROVAL/a2-fit-stacked-correction-01.md": {
+      "bytes": 5690,
+      "sha256": "ad54c47ffc2969ccda73dc546c8512098b4eb548fc5d02d3f8f4635c5d54949d"
+    },
+    "AUTHOR/README.md": {
+      "bytes": 10173,
+      "sha256": "6cd3c79ad23dd1c127d636df134f2ff776ca3fa8f4aafd97153aea88d8eca213"
+    },
+    "AUTHOR/archive-manifest.json": {
+      "bytes": 24060,
+      "sha256": "55496472a8659aec89d93eebf2ab854996055a5a4d892fd46beb2da482081e4f"
+    },
+    "AUTHOR/author-manifest.json": {
+      "bytes": 5273,
+      "sha256": "485185d749c951c0359593086f1cef518791a56e29979b8d716668296b902152"
+    },
+    "AUTHOR/author-runs.tar.gz": {
+      "bytes": 2625105,
+      "sha256": "d7e818c8ec4ff212e6125c8c779f1192a0add59608f0ee5e29f19d5a2e96efd1"
+    },
+    "AUTHOR/builder.py": {
+      "bytes": 14083,
+      "sha256": "9fcd701466a390b493fbc1aab477634fb4d8b77f5b58187c96b253c564c3bfd0"
+    },
+    "AUTHOR/capture.py": {
+      "bytes": 4438,
+      "sha256": "faf445846857dfcc72131425b85a20a7e5b4b0aee8831ed24df1657f66d4f57c"
+    },
+    "AUTHOR/checks/portable-exercise.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "AUTHOR/checks/portable-exercise.stdout": {
+      "bytes": 2394,
+      "sha256": "76f09155f41226f530b286c7fb68e66f3b16ddf8c376e92577a7cd5527ab3721"
+    },
+    "AUTHOR/checks/portable-replay.json": {
+      "bytes": 2840,
+      "sha256": "e2984686474eabb2d804ee9d9afe583008b1ecd4009818111541c7ccd9b18a21"
+    },
+    "AUTHOR/checks/portable-tests.stderr": {
+      "bytes": 440,
+      "sha256": "9ec04b849e29f3daaf93e2f9694efba4ac5bbe2b90b177eebbcb57c1d585e73c"
+    },
+    "AUTHOR/checks/portable-tests.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "AUTHOR/checks/qa-docs-tests.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "AUTHOR/checks/qa-docs-tests.stdout": {
+      "bytes": 99,
+      "sha256": "fa6ce27648ded722e217b6cb12d505cc9622bb6ec235ac127b77f4cb02ad113a"
+    },
+    "AUTHOR/checks/qa-docs-tests.xml": {
+      "bytes": 3662,
+      "sha256": "770fcff13b282025ba5bcd4d4f4c97d98c1e9d11ff788564dd51d7cf9d0ef9f3"
+    },
+    "AUTHOR/checks/qa-mkdocs.stderr": {
+      "bytes": 3099,
+      "sha256": "8dbcb9268071b4fbb0734784dc6c2dd18cfb9f3c61d564f38b4fb7034aef10b1"
+    },
+    "AUTHOR/checks/qa-mkdocs.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "AUTHOR/checks/qa-results.json": {
+      "bytes": 325,
+      "sha256": "585d51367e1f2004abd627482a19f4756f892ca3b1ae10aeef66d6eef308abca"
+    },
+    "AUTHOR/checks/qa-ruff.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "AUTHOR/checks/qa-ruff.stdout": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "AUTHOR/checks/qa-start.json": {
+      "bytes": 14578,
+      "sha256": "71e1418c35c3f138061e5fb385fde94818825d37e41003de66bc92ceb0352364"
+    },
+    "AUTHOR/checks/qa-whitespace.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "AUTHOR/checks/qa-whitespace.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "AUTHOR/exercise.py": {
+      "bytes": 6023,
+      "sha256": "c467caa040eee1b431d66011a7591427faffc6eecbe2f89228b955db05536af1"
+    },
+    "AUTHOR/outcome.json": {
+      "bytes": 1655,
+      "sha256": "556592fecc8feeba91e4140b1201fab7618fd3ae72c956f22664520d1e2500dc"
+    },
+    "AUTHOR/preserve.py": {
+      "bytes": 5287,
+      "sha256": "860c86f6804d77940fa0c3a3f38cbbaf571469127e84b8c667b5a91416ebc0b6"
+    },
+    "AUTHOR/readback.json": {
+      "bytes": 1725,
+      "sha256": "fa4baa2ad398887e6dd347ee12ab35dbd95acab44beb3820cd42bc5941e97532"
+    },
+    "AUTHOR/reader.py": {
+      "bytes": 14639,
+      "sha256": "1062ecb8620ed957c3b10432659eea7f09f6c0139edefcc14a24273a1abfbda4"
+    },
+    "AUTHOR/review/README.md": {
+      "bytes": 8177,
+      "sha256": "54c8004be42eec8fa73700ef33ac10a743b187529b8be51d93d94194afdc9d65"
+    },
+    "AUTHOR/review/RESUMPTION.md": {
+      "bytes": 2872,
+      "sha256": "b6968e1e4546d75ce8d3a807a77a2e66b1c540984c67ea8b1f7de9c8f056f684"
+    },
+    "AUTHOR/review/author-exercise-replay-exit.json": {
+      "bytes": 251,
+      "sha256": "44a15eee0de2c7ed4434d5ebe28341f681599a2b016ed4ae1ba1a6ca09b72856"
+    },
+    "AUTHOR/review/author-exercise-replay-start.json": {
+      "bytes": 3417,
+      "sha256": "63e2bbb6ea2348c053decaf3c8a0a0f27faec812a2e8b3eb3d8bb1eba4ce2baa"
+    },
+    "AUTHOR/review/author-exercise-replay.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "AUTHOR/review/author-exercise-replay.stdout": {
+      "bytes": 2394,
+      "sha256": "76f09155f41226f530b286c7fb68e66f3b16ddf8c376e92577a7cd5527ab3721"
+    },
+    "AUTHOR/review/author-tests-replay-exit.json": {
+      "bytes": 251,
+      "sha256": "614ce30151dff57e20b59ff1bd3049926105432d5a4fdaaa0de95bbcc74171f0"
+    },
+    "AUTHOR/review/author-tests-replay-start.json": {
+      "bytes": 3428,
+      "sha256": "e50a93c3f145a8f95938107587bfb6dc52db7a809159286d33549bb75be6fada"
+    },
+    "AUTHOR/review/author-tests-replay.stderr": {
+      "bytes": 440,
+      "sha256": "29acc7d23742ca9b3db0404b5c1f8104e232fe6c716cc98e2fee4168276e924c"
+    },
+    "AUTHOR/review/author-tests-replay.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "AUTHOR/review/blocked-batch-resumption-inputs.json": {
+      "bytes": 5786,
+      "sha256": "ae307f97c11f9f3518d0901372c8f051a20ed0f5c4dc7b6d8cd849c5145a6768"
+    },
+    "AUTHOR/review/delivery-readback-source.py.txt": {
+      "bytes": 5092,
+      "sha256": "eb9f9262fe17a8b6b991a95aefd1ed04cd44f80f09f405e58d526cc0ab5952ee"
+    },
+    "AUTHOR/review/final-integrity-run-plan.json": {
+      "bytes": 917,
+      "sha256": "a48e3517aae70ae186967a589a56b23cf4e9257bcbe2f864c0d611798c2cbe40"
+    },
+    "AUTHOR/review/final-integrity-run-result.json": {
+      "bytes": 871,
+      "sha256": "b74a9e8b9c01fb0733ed94981306eb80b9536e11f5002d469383cbf444ebb065"
+    },
+    "AUTHOR/review/final-integrity-run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "AUTHOR/review/final-integrity-run.stdout": {
+      "bytes": 3012,
+      "sha256": "5a9b2ae177381a6f0025e4bfb1fa4fa24c17c381a4e208e465c1839c574b1b49"
+    },
+    "AUTHOR/review/final-integrity/author-exercise-replay-exit.json": {
+      "bytes": 251,
+      "sha256": "488ed17683dbf814215239b94a1d406390f312ae5569090b583229bd829c3a58"
+    },
+    "AUTHOR/review/final-integrity/author-exercise-replay-start.json": {
+      "bytes": 3417,
+      "sha256": "1bbb952ce9a264e4a220a886c9e6e40760653fe0e17c3a55f075f2acdb43edc0"
+    },
+    "AUTHOR/review/final-integrity/author-exercise-replay.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "AUTHOR/review/final-integrity/author-exercise-replay.stdout": {
+      "bytes": 2394,
+      "sha256": "76f09155f41226f530b286c7fb68e66f3b16ddf8c376e92577a7cd5527ab3721"
+    },
+    "AUTHOR/review/final-integrity/author-tests-replay-exit.json": {
+      "bytes": 251,
+      "sha256": "eb49d32c071108a76c8cf6abf7cd3a30fa102692c650dcfab43ea55b16bb3f3c"
+    },
+    "AUTHOR/review/final-integrity/author-tests-replay-start.json": {
+      "bytes": 3428,
+      "sha256": "67fe5c0ebc84054f653321a5c7d649d315d4a3f305e729a9f5d9626f2162a350"
+    },
+    "AUTHOR/review/final-integrity/author-tests-replay.stderr": {
+      "bytes": 440,
+      "sha256": "deae5f81bf3a5176c7facf9eb000de2a2b3c221abb2afa7db9f45c9486c074fe"
+    },
+    "AUTHOR/review/final-integrity/author-tests-replay.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "AUTHOR/review/final-integrity/initial-integrity.json": {
+      "bytes": 1534,
+      "sha256": "9c8a96fdcbcbb0046d1307ed0bf35b9800103979b011a17e5f888d5d855364be"
+    },
+    "AUTHOR/review/final-integrity/replay-results.json": {
+      "bytes": 1750,
+      "sha256": "5ba3b6dd121c169ff9203ae5090d5eaccb34ae1afebad160ef785294b2ee9651"
+    },
+    "AUTHOR/review/final-lint-run-plan.json": {
+      "bytes": 700,
+      "sha256": "e629d111be1834f3e05cf5027fbaa2821cc3b8c02537254ea36590f7578f39a6"
+    },
+    "AUTHOR/review/final-lint-run-result.json": {
+      "bytes": 651,
+      "sha256": "e9cae189e2b3648c77116c6e559f47713984f79e99ab318bf283ced4d1ccc836"
+    },
+    "AUTHOR/review/final-lint-run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "AUTHOR/review/final-lint-run.stdout": {
+      "bytes": 485,
+      "sha256": "cf740945228026dd4b7aee33ef79d7856d52d793bb9a04726e54a7ef4d0f4659"
+    },
+    "AUTHOR/review/final-math-run-plan.json": {
+      "bytes": 902,
+      "sha256": "588f69d8ce1f1ffeda2e30c08cec1fc42f1592e28ec0c3e72f5445e2d1a13ed0"
+    },
+    "AUTHOR/review/final-math-run-result.json": {
+      "bytes": 855,
+      "sha256": "7199586781f0c83db4e275b05f3a3268ae6ad9226d440a30da92567bff3fb478"
+    },
+    "AUTHOR/review/final-math-run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "AUTHOR/review/final-math-run.stdout": {
+      "bytes": 4913,
+      "sha256": "f8704a8eb6a58245d8e3dec6c01dfe84a2c6709caaeef6f52e44cd680bc64aef"
+    },
+    "AUTHOR/review/final-math/independent-math-results.json": {
+      "bytes": 4663,
+      "sha256": "31e52af2ec3d9299db393f16304d29c2b4415dd91a5c958b210e667b98c27884"
+    },
+    "AUTHOR/review/independent-math-results.json": {
+      "bytes": 4663,
+      "sha256": "31e52af2ec3d9299db393f16304d29c2b4415dd91a5c958b210e667b98c27884"
+    },
+    "AUTHOR/review/independent-structure-results.json": {
+      "bytes": 898,
+      "sha256": "b5bf8741e09882dd3e1fef4e7ac9778cca8cb03f650476c97251966231984754"
+    },
+    "AUTHOR/review/initial-integrity.json": {
+      "bytes": 1534,
+      "sha256": "e333dd2e8869bfb05fa8a29cd0face2aaabf4cb14a720040e2efa3a3a6d1aade"
+    },
+    "AUTHOR/review/integrity-run-plan.json": {
+      "bytes": 424,
+      "sha256": "099ef5e33ee63b9e38958ad879a34af3b5185a1858cac714f8c3561fcf3fb9fd"
+    },
+    "AUTHOR/review/integrity-run-result.json": {
+      "bytes": 3058,
+      "sha256": "16c0e74695f60d91e2570875a36bef45776b19c70197341e8034d50010638f3a"
+    },
+    "AUTHOR/review/math-run-plan.json": {
+      "bytes": 602,
+      "sha256": "794f249e3c30086587ef4c827e32b71356f45d23dcc509911c028fc117f66a4e"
+    },
+    "AUTHOR/review/math-run-result.json": {
+      "bytes": 5393,
+      "sha256": "89358fe90c9b0849e28ab4882ef7d46caf317e631a70ada7ad4e021b74f1fa7a"
+    },
+    "AUTHOR/review/replay-results.json": {
+      "bytes": 1750,
+      "sha256": "fc31e457fb32090c68a291da2ecca4b4b8e50beea03d47af536b7c220048c107"
+    },
+    "AUTHOR/review/resumption-batch-results.json": {
+      "bytes": 482,
+      "sha256": "f7b50b01fa4fecda2905226ad89bf22f7e9a8671641378cfb89306801b563198"
+    },
+    "AUTHOR/review/resumption-capture-source.py.txt": {
+      "bytes": 6929,
+      "sha256": "447b166953fd4dd18d086603fce21fb9a26738bf84eb453675083083f0ba5591"
+    },
+    "AUTHOR/review/resumption-delivery-manifest.json": {
+      "bytes": 5438,
+      "sha256": "9b58fd2b05d19c47674e3bcb571544ec76b61a641b63216ba33790b859c7cf02"
+    },
+    "AUTHOR/review/resumption-preflight.json": {
+      "bytes": 10311,
+      "sha256": "eec05b781c987d536508efcb9814e9fa3816fe501b577d262a2e7ab51e6b3e7f"
+    },
+    "AUTHOR/review/resumption-run-manifest.json": {
+      "bytes": 4859,
+      "sha256": "02faf2ec35a3d57a399c812cbb57a30df25fc6d89314a6796d353712154cc3d9"
+    },
+    "AUTHOR/review/resumption-verdict.json": {
+      "bytes": 2625,
+      "sha256": "51d1067f38efd90a44c6c55051a925005dccbb81da147cbf4571cd07fddc405e"
+    },
+    "AUTHOR/review/review_integrity.py": {
+      "bytes": 8052,
+      "sha256": "99279219f067d5becb5ef1af9a88861d729df6000a91629524eec18cd277dcb0"
+    },
+    "AUTHOR/review/review_integrity.py.pre-format.txt": {
+      "bytes": 7021,
+      "sha256": "1fe73364f85b44a66bf715ec47f585fe77cda83095b50dbaee1100a53821fe84"
+    },
+    "AUTHOR/review/review_math.py": {
+      "bytes": 21398,
+      "sha256": "ae292cf257989ea059268d7fd49596c03ebbcd3565bcb8ec8ad2e8ed74dcd346"
+    },
+    "AUTHOR/review/review_math.py.pre-format.txt": {
+      "bytes": 19127,
+      "sha256": "64bc59b769cf11831d9cefe0f058438b845b8805a11a531c286d5fb63fc3f0cd"
+    },
+    "AUTHOR/review/review_structure.py": {
+      "bytes": 2586,
+      "sha256": "3438bc6bd5e111251e684478dc9cd96e26b3b07784aeb7f35bd8f40d9267758b"
+    },
+    "AUTHOR/review/reviewer-lint-cleanup.json": {
+      "bytes": 1791,
+      "sha256": "5673bfcbeedc4c0b13033ec84a35d66ed40cc483fd70e8d7680fccef50bcb39d"
+    },
+    "AUTHOR/review/reviewer-lint-initial.json": {
+      "bytes": 8425,
+      "sha256": "475c8368879072ea5c0173d0feca17d2de0da2c53f9fc7a22b25eb050ca913ce"
+    },
+    "AUTHOR/review/structure-run-plan.json": {
+      "bytes": 966,
+      "sha256": "d68d5887d3dad59af10852f33474221d8bcb31a69cc438b3dd9d8019e56a7a18"
+    },
+    "AUTHOR/review/structure-run-result.json": {
+      "bytes": 920,
+      "sha256": "31a6f3305b9a8399f7e743bb58eef584ac14c1566532dea422cd3209aaa47aec"
+    },
+    "AUTHOR/review/structure-run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "AUTHOR/review/structure-run.stdout": {
+      "bytes": 1153,
+      "sha256": "fc98225adb0e54b3016a6548ddabe9b30f4abbeb1767c21cbe907af55f3655da"
+    },
+    "AUTHOR/review/verdict.json": {
+      "bytes": 2402,
+      "sha256": "e4b6d60612f20380db3ded694eb738bdcf0e547eae144ea6f75fd3c5671bd4f7"
+    },
+    "AUTHOR/run-summary.json": {
+      "bytes": 698,
+      "sha256": "0fa43c0fb25859b104a0751a82806c7db7a15c94aa0cd03cf27d6501ac6fef9c"
+    },
+    "AUTHOR/schema_check.py": {
+      "bytes": 2566,
+      "sha256": "eccd776074babb4d109baa682b2b5a6ee73731d7b86db1e120a5552e250ec828"
+    },
+    "AUTHOR/test_gate.py": {
+      "bytes": 3760,
+      "sha256": "453a5aed38ed67091bbe03e52b75b0257a86386d5002a5bf0672d26ae213abdc"
+    },
+    "CONTRACTS/docs/developer/a2-compression-budget-protocol.md": {
+      "bytes": 28257,
+      "sha256": "f1a62214e8636f4e8f4862c0824f40e0fe546e5430eee9f8ce6740ae3e5cca03"
+    },
+    "CONTRACTS/docs/validation/audits/a2-preparation-2026-11-11/comparison-policies.json": {
+      "bytes": 15346,
+      "sha256": "b40bf84e1d80307fed190c0beb8f4d2fce7883b8d50a7da37d6adf07010bbcbf"
+    },
+    "CONTRACTS/docs/validation/audits/a2-preparation-2026-11-11/fixtures.json": {
+      "bytes": 8083480,
+      "sha256": "7c50cf5a7ff86a1875f3324d413cc3f11fe6c63f4e1acd7633bf89f564b951e5"
+    },
+    "CONTRACTS/docs/validation/audits/a2-preparation-2026-11-11/packet-manifest.json": {
+      "bytes": 3984,
+      "sha256": "2d572491100e76897bc4c298f1a75387110e6942a027da9eeae14b06aadec481"
+    },
+    "CONTRACTS/docs/validation/audits/a2-preparation-2026-11-11/protocol.json": {
+      "bytes": 33936,
+      "sha256": "4622bd8740f592656a0cdba9ede5d8a6d44476413ae47a4fa576ab4c62b1ac9c"
+    },
+    "CONTRACTS/docs/validation/audits/a2-preparation-2026-11-11/record-schemas.json": {
+      "bytes": 95133,
+      "sha256": "352939c1ff381276a22173f39d8ab02b370be4456740df96fa90c467dca4c706"
+    },
+    "CONTRACTS/docs/validation/audits/a2-preparation-2026-11-11/schema-control-contract.md": {
+      "bytes": 21012,
+      "sha256": "516d46e749ff1a8fe37fb171f50e0eebe9b14c93cbba185f879e1f5e5e5278a1"
+    }
+  },
+  "protected_live_before": {
+    "docs/developer/a2-compression-budget-protocol.md": {
+      "bytes": 28257,
+      "sha256": "f1a62214e8636f4e8f4862c0824f40e0fe546e5430eee9f8ce6740ae3e5cca03"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/comparison-policies.json": {
+      "bytes": 15346,
+      "sha256": "b40bf84e1d80307fed190c0beb8f4d2fce7883b8d50a7da37d6adf07010bbcbf"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/README.md": {
+      "bytes": 10173,
+      "sha256": "6cd3c79ad23dd1c127d636df134f2ff776ca3fa8f4aafd97153aea88d8eca213"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/archive-manifest.json": {
+      "bytes": 24060,
+      "sha256": "55496472a8659aec89d93eebf2ab854996055a5a4d892fd46beb2da482081e4f"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/author-manifest.json": {
+      "bytes": 5273,
+      "sha256": "485185d749c951c0359593086f1cef518791a56e29979b8d716668296b902152"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/author-runs.tar.gz": {
+      "bytes": 2625105,
+      "sha256": "d7e818c8ec4ff212e6125c8c779f1192a0add59608f0ee5e29f19d5a2e96efd1"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/builder.py": {
+      "bytes": 14083,
+      "sha256": "9fcd701466a390b493fbc1aab477634fb4d8b77f5b58187c96b253c564c3bfd0"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/capture.py": {
+      "bytes": 4438,
+      "sha256": "faf445846857dfcc72131425b85a20a7e5b4b0aee8831ed24df1657f66d4f57c"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/portable-exercise.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/portable-exercise.stdout": {
+      "bytes": 2394,
+      "sha256": "76f09155f41226f530b286c7fb68e66f3b16ddf8c376e92577a7cd5527ab3721"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/portable-replay.json": {
+      "bytes": 2840,
+      "sha256": "e2984686474eabb2d804ee9d9afe583008b1ecd4009818111541c7ccd9b18a21"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/portable-tests.stderr": {
+      "bytes": 440,
+      "sha256": "9ec04b849e29f3daaf93e2f9694efba4ac5bbe2b90b177eebbcb57c1d585e73c"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/portable-tests.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-docs-tests.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-docs-tests.stdout": {
+      "bytes": 99,
+      "sha256": "fa6ce27648ded722e217b6cb12d505cc9622bb6ec235ac127b77f4cb02ad113a"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-docs-tests.xml": {
+      "bytes": 3662,
+      "sha256": "770fcff13b282025ba5bcd4d4f4c97d98c1e9d11ff788564dd51d7cf9d0ef9f3"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-mkdocs.stderr": {
+      "bytes": 3099,
+      "sha256": "8dbcb9268071b4fbb0734784dc6c2dd18cfb9f3c61d564f38b4fb7034aef10b1"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-mkdocs.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-results.json": {
+      "bytes": 325,
+      "sha256": "585d51367e1f2004abd627482a19f4756f892ca3b1ae10aeef66d6eef308abca"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-ruff.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-ruff.stdout": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-start.json": {
+      "bytes": 14578,
+      "sha256": "71e1418c35c3f138061e5fb385fde94818825d37e41003de66bc92ceb0352364"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-whitespace.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/checks/qa-whitespace.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/exercise.py": {
+      "bytes": 6023,
+      "sha256": "c467caa040eee1b431d66011a7591427faffc6eecbe2f89228b955db05536af1"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/outcome.json": {
+      "bytes": 1655,
+      "sha256": "556592fecc8feeba91e4140b1201fab7618fd3ae72c956f22664520d1e2500dc"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/preserve.py": {
+      "bytes": 5287,
+      "sha256": "860c86f6804d77940fa0c3a3f38cbbaf571469127e84b8c667b5a91416ebc0b6"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/readback.json": {
+      "bytes": 1725,
+      "sha256": "fa4baa2ad398887e6dd347ee12ab35dbd95acab44beb3820cd42bc5941e97532"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/reader.py": {
+      "bytes": 14639,
+      "sha256": "1062ecb8620ed957c3b10432659eea7f09f6c0139edefcc14a24273a1abfbda4"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/README.md": {
+      "bytes": 8177,
+      "sha256": "54c8004be42eec8fa73700ef33ac10a743b187529b8be51d93d94194afdc9d65"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/RESUMPTION.md": {
+      "bytes": 2872,
+      "sha256": "b6968e1e4546d75ce8d3a807a77a2e66b1c540984c67ea8b1f7de9c8f056f684"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/author-exercise-replay-exit.json": {
+      "bytes": 251,
+      "sha256": "44a15eee0de2c7ed4434d5ebe28341f681599a2b016ed4ae1ba1a6ca09b72856"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/author-exercise-replay-start.json": {
+      "bytes": 3417,
+      "sha256": "63e2bbb6ea2348c053decaf3c8a0a0f27faec812a2e8b3eb3d8bb1eba4ce2baa"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/author-exercise-replay.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/author-exercise-replay.stdout": {
+      "bytes": 2394,
+      "sha256": "76f09155f41226f530b286c7fb68e66f3b16ddf8c376e92577a7cd5527ab3721"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/author-tests-replay-exit.json": {
+      "bytes": 251,
+      "sha256": "614ce30151dff57e20b59ff1bd3049926105432d5a4fdaaa0de95bbcc74171f0"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/author-tests-replay-start.json": {
+      "bytes": 3428,
+      "sha256": "e50a93c3f145a8f95938107587bfb6dc52db7a809159286d33549bb75be6fada"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/author-tests-replay.stderr": {
+      "bytes": 440,
+      "sha256": "29acc7d23742ca9b3db0404b5c1f8104e232fe6c716cc98e2fee4168276e924c"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/author-tests-replay.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/blocked-batch-resumption-inputs.json": {
+      "bytes": 5786,
+      "sha256": "ae307f97c11f9f3518d0901372c8f051a20ed0f5c4dc7b6d8cd849c5145a6768"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/delivery-readback-source.py.txt": {
+      "bytes": 5092,
+      "sha256": "eb9f9262fe17a8b6b991a95aefd1ed04cd44f80f09f405e58d526cc0ab5952ee"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-integrity-run-plan.json": {
+      "bytes": 917,
+      "sha256": "a48e3517aae70ae186967a589a56b23cf4e9257bcbe2f864c0d611798c2cbe40"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-integrity-run-result.json": {
+      "bytes": 871,
+      "sha256": "b74a9e8b9c01fb0733ed94981306eb80b9536e11f5002d469383cbf444ebb065"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-integrity-run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-integrity-run.stdout": {
+      "bytes": 3012,
+      "sha256": "5a9b2ae177381a6f0025e4bfb1fa4fa24c17c381a4e208e465c1839c574b1b49"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-integrity/author-exercise-replay-exit.json": {
+      "bytes": 251,
+      "sha256": "488ed17683dbf814215239b94a1d406390f312ae5569090b583229bd829c3a58"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-integrity/author-exercise-replay-start.json": {
+      "bytes": 3417,
+      "sha256": "1bbb952ce9a264e4a220a886c9e6e40760653fe0e17c3a55f075f2acdb43edc0"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-integrity/author-exercise-replay.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-integrity/author-exercise-replay.stdout": {
+      "bytes": 2394,
+      "sha256": "76f09155f41226f530b286c7fb68e66f3b16ddf8c376e92577a7cd5527ab3721"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-integrity/author-tests-replay-exit.json": {
+      "bytes": 251,
+      "sha256": "eb49d32c071108a76c8cf6abf7cd3a30fa102692c650dcfab43ea55b16bb3f3c"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-integrity/author-tests-replay-start.json": {
+      "bytes": 3428,
+      "sha256": "67fe5c0ebc84054f653321a5c7d649d315d4a3f305e729a9f5d9626f2162a350"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-integrity/author-tests-replay.stderr": {
+      "bytes": 440,
+      "sha256": "deae5f81bf3a5176c7facf9eb000de2a2b3c221abb2afa7db9f45c9486c074fe"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-integrity/author-tests-replay.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-integrity/initial-integrity.json": {
+      "bytes": 1534,
+      "sha256": "9c8a96fdcbcbb0046d1307ed0bf35b9800103979b011a17e5f888d5d855364be"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-integrity/replay-results.json": {
+      "bytes": 1750,
+      "sha256": "5ba3b6dd121c169ff9203ae5090d5eaccb34ae1afebad160ef785294b2ee9651"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-lint-run-plan.json": {
+      "bytes": 700,
+      "sha256": "e629d111be1834f3e05cf5027fbaa2821cc3b8c02537254ea36590f7578f39a6"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-lint-run-result.json": {
+      "bytes": 651,
+      "sha256": "e9cae189e2b3648c77116c6e559f47713984f79e99ab318bf283ced4d1ccc836"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-lint-run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-lint-run.stdout": {
+      "bytes": 485,
+      "sha256": "cf740945228026dd4b7aee33ef79d7856d52d793bb9a04726e54a7ef4d0f4659"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-math-run-plan.json": {
+      "bytes": 902,
+      "sha256": "588f69d8ce1f1ffeda2e30c08cec1fc42f1592e28ec0c3e72f5445e2d1a13ed0"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-math-run-result.json": {
+      "bytes": 855,
+      "sha256": "7199586781f0c83db4e275b05f3a3268ae6ad9226d440a30da92567bff3fb478"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-math-run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-math-run.stdout": {
+      "bytes": 4913,
+      "sha256": "f8704a8eb6a58245d8e3dec6c01dfe84a2c6709caaeef6f52e44cd680bc64aef"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/final-math/independent-math-results.json": {
+      "bytes": 4663,
+      "sha256": "31e52af2ec3d9299db393f16304d29c2b4415dd91a5c958b210e667b98c27884"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/independent-math-results.json": {
+      "bytes": 4663,
+      "sha256": "31e52af2ec3d9299db393f16304d29c2b4415dd91a5c958b210e667b98c27884"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/independent-structure-results.json": {
+      "bytes": 898,
+      "sha256": "b5bf8741e09882dd3e1fef4e7ac9778cca8cb03f650476c97251966231984754"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/initial-integrity.json": {
+      "bytes": 1534,
+      "sha256": "e333dd2e8869bfb05fa8a29cd0face2aaabf4cb14a720040e2efa3a3a6d1aade"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/integrity-run-plan.json": {
+      "bytes": 424,
+      "sha256": "099ef5e33ee63b9e38958ad879a34af3b5185a1858cac714f8c3561fcf3fb9fd"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/integrity-run-result.json": {
+      "bytes": 3058,
+      "sha256": "16c0e74695f60d91e2570875a36bef45776b19c70197341e8034d50010638f3a"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/math-run-plan.json": {
+      "bytes": 602,
+      "sha256": "794f249e3c30086587ef4c827e32b71356f45d23dcc509911c028fc117f66a4e"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/math-run-result.json": {
+      "bytes": 5393,
+      "sha256": "89358fe90c9b0849e28ab4882ef7d46caf317e631a70ada7ad4e021b74f1fa7a"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/replay-results.json": {
+      "bytes": 1750,
+      "sha256": "fc31e457fb32090c68a291da2ecca4b4b8e50beea03d47af536b7c220048c107"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/resumption-batch-results.json": {
+      "bytes": 482,
+      "sha256": "f7b50b01fa4fecda2905226ad89bf22f7e9a8671641378cfb89306801b563198"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/resumption-capture-source.py.txt": {
+      "bytes": 6929,
+      "sha256": "447b166953fd4dd18d086603fce21fb9a26738bf84eb453675083083f0ba5591"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/resumption-delivery-manifest.json": {
+      "bytes": 5438,
+      "sha256": "9b58fd2b05d19c47674e3bcb571544ec76b61a641b63216ba33790b859c7cf02"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/resumption-preflight.json": {
+      "bytes": 10311,
+      "sha256": "eec05b781c987d536508efcb9814e9fa3816fe501b577d262a2e7ab51e6b3e7f"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/resumption-run-manifest.json": {
+      "bytes": 4859,
+      "sha256": "02faf2ec35a3d57a399c812cbb57a30df25fc6d89314a6796d353712154cc3d9"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/resumption-verdict.json": {
+      "bytes": 2625,
+      "sha256": "51d1067f38efd90a44c6c55051a925005dccbb81da147cbf4571cd07fddc405e"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/review_integrity.py": {
+      "bytes": 8052,
+      "sha256": "99279219f067d5becb5ef1af9a88861d729df6000a91629524eec18cd277dcb0"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/review_integrity.py.pre-format.txt": {
+      "bytes": 7021,
+      "sha256": "1fe73364f85b44a66bf715ec47f585fe77cda83095b50dbaee1100a53821fe84"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/review_math.py": {
+      "bytes": 21398,
+      "sha256": "ae292cf257989ea059268d7fd49596c03ebbcd3565bcb8ec8ad2e8ed74dcd346"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/review_math.py.pre-format.txt": {
+      "bytes": 19127,
+      "sha256": "64bc59b769cf11831d9cefe0f058438b845b8805a11a531c286d5fb63fc3f0cd"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/review_structure.py": {
+      "bytes": 2586,
+      "sha256": "3438bc6bd5e111251e684478dc9cd96e26b3b07784aeb7f35bd8f40d9267758b"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/reviewer-lint-cleanup.json": {
+      "bytes": 1791,
+      "sha256": "5673bfcbeedc4c0b13033ec84a35d66ed40cc483fd70e8d7680fccef50bcb39d"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/reviewer-lint-initial.json": {
+      "bytes": 8425,
+      "sha256": "475c8368879072ea5c0173d0feca17d2de0da2c53f9fc7a22b25eb050ca913ce"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/structure-run-plan.json": {
+      "bytes": 966,
+      "sha256": "d68d5887d3dad59af10852f33474221d8bcb31a69cc438b3dd9d8019e56a7a18"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/structure-run-result.json": {
+      "bytes": 920,
+      "sha256": "31a6f3305b9a8399f7e743bb58eef584ac14c1566532dea422cd3209aaa47aec"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/structure-run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/structure-run.stdout": {
+      "bytes": 1153,
+      "sha256": "fc98225adb0e54b3016a6548ddabe9b30f4abbeb1767c21cbe907af55f3655da"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/verdict.json": {
+      "bytes": 2402,
+      "sha256": "e4b6d60612f20380db3ded694eb738bdcf0e547eae144ea6f75fd3c5671bd4f7"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/run-summary.json": {
+      "bytes": 698,
+      "sha256": "0fa43c0fb25859b104a0751a82806c7db7a15c94aa0cd03cf27d6501ac6fef9c"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/schema_check.py": {
+      "bytes": 2566,
+      "sha256": "eccd776074babb4d109baa682b2b5a6ee73731d7b86db1e120a5552e250ec828"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/test_gate.py": {
+      "bytes": 3760,
+      "sha256": "453a5aed38ed67091bbe03e52b75b0257a86386d5002a5bf0672d26ae213abdc"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/proposal-manifest.json": {
+      "bytes": 2539,
+      "sha256": "b3924455b32ba7e31d9d79c3ee0ae494ee8caf2914d224a808c39f687fc754e3"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14/review/review-manifest.json": {
+      "bytes": 1278,
+      "sha256": "d8c969574c4c6b736c2836cd62546ec68c893c3f95610d50dd57b37f5240f5e9"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/fixtures.json": {
+      "bytes": 8083480,
+      "sha256": "7c50cf5a7ff86a1875f3324d413cc3f11fe6c63f4e1acd7633bf89f564b951e5"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/packet-manifest.json": {
+      "bytes": 3984,
+      "sha256": "2d572491100e76897bc4c298f1a75387110e6942a027da9eeae14b06aadec481"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/protocol.json": {
+      "bytes": 33936,
+      "sha256": "4622bd8740f592656a0cdba9ede5d8a6d44476413ae47a4fa576ab4c62b1ac9c"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/record-schemas.json": {
+      "bytes": 95133,
+      "sha256": "352939c1ff381276a22173f39d8ab02b370be4456740df96fa90c467dca4c706"
+    },
+    "docs/validation/audits/a2-preparation-2026-11-11/schema-control-contract.md": {
+      "bytes": 21012,
+      "sha256": "516d46e749ff1a8fe37fb171f50e0eebe9b14c93cbba185f879e1f5e5e5278a1"
+    }
+  },
+  "snapshot_verified_before_edit": true,
+  "sole_allowed_live_delta": "docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/review_structure.py"
+}

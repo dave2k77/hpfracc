@@ -1,0 +1,1 @@
+{"status": "PROPOSED / NOT APPLIED", "case_pointer": "/cases/78", "mode_base_slot_counts": [14, 14, 14, 14, 14, 14], "future_fit_arrays_still_null": true, "complete_export_demonstrated": false}

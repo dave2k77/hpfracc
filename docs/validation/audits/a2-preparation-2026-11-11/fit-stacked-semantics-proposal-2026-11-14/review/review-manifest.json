@@ -1,0 +1,38 @@
+{
+  "excluded_self": "review-manifest.json",
+  "files": {
+    "README.md": {
+      "bytes": 8202,
+      "sha256": "353fef207f8e964384c9966fc9f8d3ab56d2a0283a95a81c5f51fcec32a441f9"
+    },
+    "check_semantics.py": {
+      "bytes": 6770,
+      "sha256": "5e419852444abb507d6acd048349f90bb293d6551eef2782bd76cdef8adb5874"
+    },
+    "delivery-readback-source.py.txt": {
+      "bytes": 5092,
+      "sha256": "eb9f9262fe17a8b6b991a95aefd1ed04cd44f80f09f405e58d526cc0ab5952ee"
+    },
+    "helper-preflight-qa.json": {
+      "bytes": 1747,
+      "sha256": "75d6b56cc213518fceffa4060e18a8fe0c8ed222b6acaca5d022df1f5d0aa82d"
+    },
+    "logical-review-results.json": {
+      "bytes": 5675,
+      "sha256": "b3e403079d58975aa872107facfc7a99881b86ab62cd7bcc82764e33cb3c95de"
+    },
+    "review-run-plan.json": {
+      "bytes": 853,
+      "sha256": "bb9fb2efde7fb37757a1d8dcfd4a4e5330555c4b7149f8965602e51eb9f446a1"
+    },
+    "review-run-result.json": {
+      "bytes": 6743,
+      "sha256": "e2e10cf7f59e84cef70db2445da1c386d3e70f10b6c038f49535f338aaf8844d"
+    },
+    "verdict.json": {
+      "bytes": 2488,
+      "sha256": "9df9698b52879f23d8ebc555ac7c73beed1a13ebf29a266e3797c33ee1f2edde"
+    }
+  },
+  "scope": "Proposal review complete with two required clarifications; no adoption"
+}

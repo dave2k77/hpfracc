@@ -1,0 +1,40 @@
+{
+  "commands": [
+    [
+      "formatted-schema-replay",
+      [
+        "uv",
+        "run",
+        "--frozen",
+        "python",
+        "-B",
+        "/home/davianc/.hermes/profiles/codie/cache/scratch/hpfracc-contract-portable-lzcsm204/schema-source/prepare_schema.py"
+      ]
+    ],
+    [
+      "fragment-replay",
+      [
+        "uv",
+        "run",
+        "--frozen",
+        "/home/davianc/.hermes/installs/ef9ed970fecc6f04/environments/fd5a79d0567f446aab017ba0a84d0f2b/venv/bin/python",
+        "-B",
+        "/home/davianc/.hermes/profiles/codie/cache/scratch/hpfracc-contract-portable-lzcsm204/fragment-before/check_fragments.py"
+      ]
+    ]
+  ],
+  "input_hashes": {
+    "fragment-before/check_fragments.py": "98c4ff9247f4b9b06c36db060eb0c105c0be380ec0028ba6021105768170b0d2",
+    "fragment-before/inputs/baseline-fixtures.json": "7c50cf5a7ff86a1875f3324d413cc3f11fe6c63f4e1acd7633bf89f564b951e5",
+    "fragment-before/inputs/baseline-protocol.json": "4622bd8740f592656a0cdba9ede5d8a6d44476413ae47a4fa576ab4c62b1ac9c",
+    "fragment-before/inputs/baseline-schema.json": "352939c1ff381276a22173f39d8ab02b370be4456740df96fa90c467dca4c706",
+    "fragment-before/inputs/fixture-overlay.json": "b836a8878633d97f4b000df7a1e347bf0aaeed200ee626a02c334b44b507f245",
+    "fragment-before/inputs/predicates.md.txt": "77afe7a9f7c6412da2b5a2d6ed20837d6bef3e287b1ce9c21d321658bc5a6663",
+    "fragment-before/inputs/proposed-protocol.json": "cf46f1f009f57874206ed68ff25dc07e2f3bfb6fc5a1b9b100127338ca9c0292",
+    "fragment-before/inputs/proposed-schema.json": "1e00e5f4784bd4299fadc0b7411c995780882c196fe97c28d2faa032666e9441",
+    "fragment-before/inputs/protocol-patch.json": "7c22d5eb4aa70286c9797118c588a02ea0f08441113dd2a9d203450570168ae5",
+    "fragment-before/inputs/schema-patch.json": "a982e4a98d44d3f3e0c71347a553b91772bd75f13ec3ba0c8dbce6f95510b3be",
+    "record-schemas.json": "352939c1ff381276a22173f39d8ab02b370be4456740df96fa90c467dca4c706",
+    "schema-source/prepare_schema.py": "66f89c0d4b5252d8623ec87a0f12f4def350c555c9cca9314383d861846c612b"
+  }
+}

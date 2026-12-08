@@ -1,0 +1,11 @@
+--- baseline/docs/validation/audits/a2-preparation-2026-11-11/packet-notes.md
++++ proposed-copy/docs/validation/audits/a2-preparation-2026-11-11/packet-notes.md
+@@ -190,3 +190,8 @@
+ Thresholds are empirical; fixed-fit input FD has zero real truncation while
+ smooth-order h-squared heuristics do not cover projected-fit kinks. No derivative,
+ roundoff, continuum, A1/A2/A3/A4, per-state solver or Phase B closure is granted.
++
++
++## Proposed profile amendment — NOT APPLIED
++
++For the new profile authority only, apply fixtures.profile-overlay.json as metadata over the unchanged named case. The supplied candidate order, inputs, actual-fit call specs, comparison/fit-check identities and all numeric slots remain unchanged. Required summary mode order and deterministic base-observation IDs are declared before work. Preserve per-mode known gate failures independently of D/U disposition precedence. Follow P12 for never-entered, entered and unavailable stage history. A versioned manifest must bind the baseline packet and profile overlay/schema/predicates; do not rewrite old manifests or fill future arrays. No field bound or syntax check proves complete export or resource sufficiency.

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "--frozen",
+    "python",
+    "-B",
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-contract-proposal-2026-11-14/checks/build-01/copy/prepare_schema.py"
+  ],
+  "cwd": "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc",
+  "input_hashes": {
+    "copy/prepare_schema.py": "f4bba5c9f5b8540999c8a1bfa1c4357e4cb457329abb257b9906297db1695fed",
+    "record-schemas.json": "352939c1ff381276a22173f39d8ab02b370be4456740df96fa90c467dca4c706"
+  },
+  "scope": "Build proposed schema artifacts only; not a request export"
+}

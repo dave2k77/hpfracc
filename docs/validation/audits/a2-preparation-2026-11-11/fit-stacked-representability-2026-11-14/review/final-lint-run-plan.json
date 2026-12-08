@@ -1,0 +1,9 @@
+{
+  "approval_sha256": "e7dd28e5091088b25d9c61b991607d0b43f67b4409fd08858a7ce02aee69d3e4",
+  "command": "uv run --frozen --no-sync --extra dev ruff check /home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review && git diff --check",
+  "cwd": "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc",
+  "new_approved_execution_not_retroactive_timeout": true,
+  "preflight_sha256": "eec05b781c987d536508efcb9814e9fa3816fe501b577d262a2e7ab51e6b3e7f",
+  "saved_commands_sha256": "ae307f97c11f9f3518d0901372c8f051a20ed0f5c4dc7b6d8cd849c5145a6768",
+  "timeout_seconds": 180
+}

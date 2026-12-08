@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/author-logic/before/check_revision.py", line 245, in <module>
+    main()
+    ~~~~^^
+  File "/home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/author-logic/before/check_revision.py", line 118, in main
+    assert reconstructed.count(change["before"]) == 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

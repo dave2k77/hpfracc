@@ -1,0 +1,59 @@
+{
+  "actual_exit_code": 0,
+  "command": "uv run --frozen python -B -c 'import collections,hashlib,json,pathlib,re; r=pathlib.Path.cwd(); p=r/\"docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-2026-11-14\"; t=json.loads((p/\"candidate-pair-table.json\").read_text()); rows=t[\"rows\"]; names={\"Q\":\"known_qualifying\",\"R\":\"known_rejected_by_bound\",\"I\":\"known_ineligible\",\"U\":\"unknown\",\"D\":\"known_mode_disagreement\"}; vals={\"Q\":True,\"R\":False,\"I\":False,\"U\":None,\"D\":None}; bypair={(x[\"eager\"],x[\"jit\"]):x for x in rows}; assert len(rows)==len(bypair)==16; section=(p/\"README.md\").read_text().split(\"## 4. Proposed aggregate table\",1)[1].split(\"Important consequences:\",1)[0]; checked=0\nfor row in section.splitlines():\n cells=[v.strip() for v in row.strip().strip(\"|\").split(\"|\")]\n if len(cells)!=5 or cells[0] not in (\"Q\",\"R\",\"I\",\"U\"): continue\n for jit,cell in zip((\"Q\",\"R\",\"I\",\"U\"),cells[1:],strict=True):\n  agg,boolean=cell.split(\" / \"); observed=bypair[(names[cells[0]],names[jit])]; assert observed[\"aggregate_status\"]==names[agg]; assert observed[\"aggregate_qualifies\"] is vals[agg]; assert boolean==json.dumps(vals[agg]); assert observed[\"known_pair_disagreement\"] is (agg==\"D\"); assert observed[\"has_unknown_base_mode\"] is (agg==\"U\"); checked+=1\nassert checked==16\nfor (a,b),row in bypair.items(): assert row[\"aggregate_status\"]==bypair[(b,a)][\"aggregate_status\"]\nold=p.parent/\"fit-stacked-representability-2026-11-14\"; outcome=json.loads((old/\"outcome.json\").read_text()); examples=[]\nfor d in outcome[\"decoded\"]:\n symbols=[bypair[(names[\"Q\" if e else \"R\"],names[\"Q\" if j else \"R\"])][\"aggregate_status\"] for e,j in zip(d[\"qualifications\"][\"eager\"],d[\"qualifications\"][\"jit\"],strict=True)]; examples.append({\"preserved_qualifications\":d[\"qualifications\"],\"proposed_aggregates\":symbols,\"preserved_winners\":d[\"winners\"]})\npins=json.loads((p/\"proposal-inputs.json\").read_text());\nfor name,h in pins[\"source_pins\"].items(): assert hashlib.sha256((r/name).read_bytes()).hexdigest()==h,name\nfor name,item in pins[\"author_files_protected\"].items():\n data=(old/name).read_bytes(); assert len(data)==item[\"bytes\"] and hashlib.sha256(data).hexdigest()==item[\"sha256\"],name\nprint(json.dumps({\"scope\":\"Draft table/prose and preserved-example consistency only; no implementation or numerical execution\", \"table_rows_checked\":checked,\"examples\":examples,\"protected_author_files\":len(pins[\"author_files_protected\"]),\"source_pins\":len(pins[\"source_pins\"]),\"adopted\":False},indent=2,sort_keys=True))'",
+  "result": {
+    "adopted": false,
+    "examples": [
+      {
+        "preserved_qualifications": {
+          "eager": [
+            false,
+            true,
+            false
+          ],
+          "jit": [
+            false,
+            true,
+            false
+          ]
+        },
+        "preserved_winners": {
+          "eager": "fit2-f32-GL",
+          "jit": "fit2-f32-GL"
+        },
+        "proposed_aggregates": [
+          "known_rejected_by_bound",
+          "known_qualifying",
+          "known_rejected_by_bound"
+        ]
+      },
+      {
+        "preserved_qualifications": {
+          "eager": [
+            false,
+            true,
+            false
+          ],
+          "jit": [
+            false,
+            true,
+            true
+          ]
+        },
+        "preserved_winners": {
+          "eager": "fit2-f32-GL",
+          "jit": "fit2-f32-GL"
+        },
+        "proposed_aggregates": [
+          "known_rejected_by_bound",
+          "known_qualifying",
+          "known_mode_disagreement"
+        ]
+      }
+    ],
+    "protected_author_files": 29,
+    "scope": "Draft table/prose and preserved-example consistency only; no implementation or numerical execution",
+    "source_pins": 12,
+    "table_rows_checked": 16
+  }
+}

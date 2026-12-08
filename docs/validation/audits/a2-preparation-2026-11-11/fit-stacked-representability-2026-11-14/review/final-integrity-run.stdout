@@ -1,0 +1,90 @@
+99279219f067d5becb5ef1af9a88861d729df6000a91629524eec18cd277dcb0  /home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-representability-2026-11-14/review/review_integrity.py
+{
+  "integrity": {
+    "author_manifest_sha256": "485185d749c951c0359593086f1cef518791a56e29979b8d716668296b902152",
+    "author_files_verified": 29,
+    "archive_members_verified": 135,
+    "contract_pins_verified": 7,
+    "historical_runs": [
+      {
+        "run": "01-collected-absence-red",
+        "returncode": 1,
+        "input_count": 11,
+        "record_bindings_verified": true
+      },
+      {
+        "run": "02-base-pair-green",
+        "returncode": 0,
+        "input_count": 13,
+        "record_bindings_verified": true
+      },
+      {
+        "run": "03-inconsistent-control-red",
+        "returncode": 1,
+        "input_count": 13,
+        "record_bindings_verified": true
+      },
+      {
+        "run": "04-inconsistent-control-green",
+        "returncode": 0,
+        "input_count": 13,
+        "record_bindings_verified": true
+      },
+      {
+        "run": "05-final-author-tests",
+        "returncode": 0,
+        "input_count": 15,
+        "record_bindings_verified": true
+      },
+      {
+        "run": "06-author-exercise",
+        "returncode": 0,
+        "input_count": 15,
+        "record_bindings_verified": true
+      },
+      {
+        "run": "07-structural-schema-check",
+        "returncode": 0,
+        "input_count": 20,
+        "record_bindings_verified": true
+      }
+    ],
+    "sandbox": "/home/davianc/.hermes/profiles/mathner/cache/scratch/a2-representability-independent-39cxbi4w",
+    "additional_normative_inputs": {
+      "packet-notes.md": "725622f3a90ce0f3569987149e0f742238c2e655196efe76146d616649d98469",
+      "approved_plan": "6e34e46741d45be17bcc644ba6f52098fdb86159e3b8e407daeb85894a1d4932"
+    }
+  },
+  "replayed_outputs": {
+    "agreeing-result-shape-probe.json": {
+      "bytes": 12085,
+      "sha256": "88bf5e01eee2f96c0582181d6c740ce931f3b64c8aca096f11a05585246993ee",
+      "exact_replay": true
+    },
+    "agreeing.json": {
+      "bytes": 812642,
+      "sha256": "8f5403431a8148c3b487b1c4cbbabb8945a10b8a86ec58cb8fe992897c6e329a",
+      "exact_replay": true
+    },
+    "author-result.json": {
+      "bytes": 1655,
+      "sha256": "556592fecc8feeba91e4140b1201fab7618fd3ae72c956f22664520d1e2500dc",
+      "exact_replay": true
+    },
+    "inconsistent-result-shape-control.json": {
+      "bytes": 12084,
+      "sha256": "ec37090ebd318193e441d87c945bb13a0edbe251fbd713b3cc949d3dc549ee7a",
+      "exact_replay": true
+    },
+    "nonwinner-discordant.json": {
+      "bytes": 816976,
+      "sha256": "491459a53d308eb650df12267814f453d3973d6fd1b8c526971993b7c7b082f2",
+      "exact_replay": true
+    },
+    "resigned-intermediate-bound-control.json": {
+      "bytes": 816976,
+      "sha256": "3f6b1d60ac782fa53e39f5effdf6e13bb2fa6b8cdeca473e3c923866af1657b7",
+      "exact_replay": true
+    }
+  }
+}

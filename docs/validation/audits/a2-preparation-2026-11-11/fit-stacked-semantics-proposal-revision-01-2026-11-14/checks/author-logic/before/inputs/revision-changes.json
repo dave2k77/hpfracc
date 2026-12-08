@@ -1,0 +1,86 @@
+{
+  "authorized_findings": [
+    "SEM-01",
+    "SEM-02",
+    "DOC-01"
+  ],
+  "candidate_pair_table_changed": false,
+  "changes": [
+    {
+      "after": "# Mixed-mode assessment semantics \u2014 revision 01",
+      "before": "# Mixed-mode assessment semantics \u2014 proposal for owner decision",
+      "finding": "versioning"
+    },
+    {
+      "after": "requires separate approval after independent review.\n\nRevision 01 implements only the separately approved SEM-01, SEM-02 and DOC-01\ndraft corrections and their necessary consistency updates. The\n[correction authorization](../../../../developer/a2-fit-stacked-correction-01.md)\napproves drafting/review, not adoption. The\n[original proposal](../fit-stacked-semantics-proposal-2026-11-14/README.md), its\nreview and failed/qualified evidence remain unchanged. The candidate-pair table\nis copied byte-for-byte; the other policy choices are retained. Further\nsubstantive review failure returns to the owner; no automatic second cycle.\n\nAuthorization:",
+      "before": "requires separate approval after independent review.\n\nAuthorization:",
+      "finding": "versioning"
+    },
+    {
+      "after": "Authorization: [initial drafting plan](../../../../developer/a2-fit-stacked-followup-plan.md),",
+      "before": "Authorization: *** plan](../../../../developer/a2-fit-stacked-followup-plan.md),",
+      "finding": "DOC-01"
+    },
+    {
+      "after": "  both unknown evidence and a separate known disagreement. For never-entered\n  derivative descendants, an established stage-entry prohibition takes precedence\n  over separate base U; this does not change the base U or the request's unknown\n  reasons. The stage/obligation ordering in section 5 governs this distinction.",
+      "before": "  both unknown evidence and a separate known disagreement.",
+      "finding": "SEM-01"
+    },
+    {
+      "after": "existing reason enumeration so historical relative ordering is unchanged.\n\nReason accumulation is independent of which request-precedence row supplies the\noverall status. Preserve every established, applicable per-mode gate failure,\nincluding `gate_contradiction` for a fully assessed no-qualifier mode, under an\nearlier D or U disposition. Attribute that failure to the same mode's\n`mode_decisions` entry; deduplicate the code in request reasons without losing\nits per-mode attribution. Do not attach that failure to the other mode or to an\nindividual candidate merely because it shares an overall request. The precise\nper-mode failure predicate and combined cases follow in section 5.",
+      "before": "existing reason enumeration so historical relative ordering is unchanged.",
+      "finding": "SEM-02"
+    },
+    {
+      "after": "### Independent per-mode gate-failure accumulation (SEM-02)\n\nFor this tau=1 profile, a mode establishes its no-qualifier `gate_contradiction`\n**iff all its supplied base assessments are known (Q/R/I) and none is Q**.\nEquivalently, its exhaustive base decision is\n`no_supplied_candidate_meets_bound`. Record that mathematical decision and\n`gate_contradiction` in that mode's `mode_decisions.reasons`, and include the\nsame reason code in request reasons, regardless of the other mode's decision or\nan earlier D/U request disposition. If both modes meet the predicate, both mode\nentries retain the failure even though the request reason code occurs once.\n\nA mode containing U does not establish a no-qualifier contradiction. Lack of a\nknown Q is not proof that no Q exists. A known Q alongside U can establish that\na qualifier exists, but U still blocks exhaustive selection; neither circumstance\npermits a fictitious no-qualifier failure or entry past an unresolved base gate.\nKeep the actual unavailable cause(s), not an invented generic no-qualifier cause.\n\nFirst collect the applicable established facts/reasons; then choose the overall\nstatus under the table below. A matching earlier row is not a reason to skip\nfacts established in another mode or obligation. Preserve other known comparison,\neligibility and integrity causes as well. Global request precedence and the\nrequirement that a fact's evidence remains valid are unchanged; this rule does\nnot manufacture a mode assessment for an invalid/unassessed request.\n\n### Proposed request-level precedence",
+      "before": "### Proposed request-level precedence",
+      "finding": "SEM-02"
+    },
+    {
+      "after": "| Required request/base evidence unavailable, any aggregate U, or resource/process failure | `indeterminate`, null ID; causal reasons, retaining any independent D and established per-mode gate failures | Forbidden before base completion; stop if failure occurs later. Descendant applicability follows the separate stage/obligation ordering below. |",
+      "before": "| Required request/base evidence unavailable, any aggregate U, or resource/process failure | `indeterminate`, null ID; causal reasons, retaining any independent D reason | Forbidden before base completion; stop if failure occurs later. |",
+      "finding": "SEM-02"
+    },
+    {
+      "after": "| Any aggregate D, including same-winner/nonwinner disagreement | `indeterminate`, null ID; `mode_disagreement` and all other established causes, including attributed per-mode gate failures | Forbidden. Both mode decisions and all mode assessments remain recorded; known prohibition controls genuinely never-entered derivative descendants even with separate base U. |",
+      "before": "| Any aggregate D, including same-winner/nonwinner disagreement | `indeterminate`, null ID; `mode_disagreement` and other observed causes | Forbidden. Both mode winners and all mode assessments remain recorded. |",
+      "finding": "SEM-02"
+    },
+    {
+      "after": "| At least one fully assessed mode has no qualifier, whether the other mode selects, also has no qualifier, or is unknown | For this tau=1 profile: `indeterminate`, null ID; attributed `gate_contradiction`, accumulated also under earlier D/U rows | Forbidden. Preserve each established no-supplied mode decision; never infer one for an unknown mode. |",
+      "before": "| Known agreeing base decisions have no qualifier | For this tau=1 profile: `indeterminate`, null ID; `gate_contradiction` | Forbidden. Preserve each mode's known no-supplied decision. |",
+      "finding": "SEM-02"
+    },
+    {
+      "after": "Apply the following **stage/obligation precedence**, not the overall request\nstatus alone (SEM-01):\n\n1. **Base obligations stay base obligations.** Every unfinished required base\n   assessment/slot/check remains unknown/not_evaluated with its actual cause,\n   even when D or a known per-mode gate failure independently prohibits the\n   derivative stage. Do not excuse base evidence as `stage_not_used`.\n2. **Actual history cannot be erased.** If the derivative stage was entered,\n   retain its completed/partial observations and failed checks; mark missing\n   required remainders unavailable. Do not relabel that stage or its required\n   unfinished work unused. If entry occurred despite a prohibition, preserve\n   that lifecycle violation rather than disguising it as non-entry. An unknown\n   entry history likewise cannot be treated as proved non-entry merely because\n   no payload was found.\n3. **Proved non-entry plus an established applicable base-gate prohibition:**\n   genuinely never-entered derivative descendants are\n   `not_applicable/stage_not_used`, even if a different base obligation is U.\n   A known D, a known per-mode tau=1 gate contradiction, or another established\n   failing required base gate is sufficient. Unfinished base evidence and all\n   its reasons stay unknown. These are two different sets of obligations, not\n   competing descriptions of the same slot.\n4. **No such proved prohibition:** unresolved selection/eligibility caused only\n   by unavailable base evidence leaves pending derivative obligations\n   unknown/not_evaluated; absence of authorization so far is not proof that the\n   stage is semantically inapplicable. Do not infer step 3 merely from\n   `indeterminate`, an unavailable observation, resource exhaustion or process\n   termination. Those retain the existing incomplete-evidence/failure rules.\n   After a valid agreed selection, genuinely nonselected branches still use\n   `not_applicable/unselected_candidate` as before.\n\nThus a proved semantic prohibition determines applicability of a genuinely\nnever-entered derivative stage before separate base U is considered for those\n*descendants*. It never determines completeness of the base evidence itself.\nFor eager R,Q,U versus JIT Q,Q,R, aggregates remain D,Q,U: derivative entry is\nprohibited and proved-never-entered derivative descendants are\n`not_applicable/stage_not_used`; eager's third base assessment and its missing\nbase obligations remain U/unavailable. Request reasons retain both the actual\nunavailable cause and `mode_disagreement`. Neither mode establishes a no-qualifier\ncontradiction in this example.\n\nPublished partial prefixes remain terminal; no replacement or upgrade is\nintroduced. No new observation, lifecycle receipt, checkpoint or resource-limit\nclaim is supplied by these proposed applicability rules.",
+      "before": "If a known base stop means the selected stage was never authorized, its genuinely\nunused descendant slots/checks use explicit `not_applicable/stage_not_used`.\nIf selection/eligibility is unresolved because base evidence is unavailable,\nunfinished obligations retain unknown/not_evaluated dispositions rather than\nbeing excused as unselected. After the working stage has started, a late stop\nretains its actual committed evidence and marks missing required remainders\nunavailable. Published partial prefixes remain terminal; no replacement or\nupgrade is introduced. Nonselected branches after a valid agreed selection keep\n`not_applicable/unselected_candidate` as before.",
+      "finding": "SEM-01"
+    },
+    {
+      "after": "   These are recomputable summaries, not an unexported authority or new ranking.\n   A fully assessed no-qualifier mode keeps `gate_contradiction` in its own\n   `reasons`; the request accumulates the code without losing mode attribution,\n   including under D/U precedence. Unknown modes get their actual unavailable\n   reasons, not an inferred no-qualifier failure. No new overall-result status\n   is proposed: D uses `indeterminate` plus the new explicit reason and known\n   aggregate status.",
+      "before": "   These are recomputable summaries, not an unexported authority or new ranking.\n   No new overall-result status is proposed: D uses `indeterminate` plus the new\n   explicit reason and known aggregate status.",
+      "finding": "SEM-02"
+    },
+    {
+      "after": "   interrupted states. Preserve SEM-01's separation of unfinished base evidence\n   from genuinely never-entered, prohibited derivative descendants, and SEM-02's\n   independently accumulated, mode-attributed gate failures. Declare required\n   modes/summary identities before work in the profile's inventory contract;\n   no late uncharged metadata is assumed.",
+      "before": "   interrupted states. Declare required modes/summary identities before work in\n   the profile's inventory contract; no late uncharged metadata is assumed.",
+      "finding": "SEM-01/SEM-02"
+    },
+    {
+      "after": "   precedence and stop/continuation rules, including stage/obligation precedence\n   and independent per-mode failure accumulation. A known failed comparison and\n   unknown comparison must remain distinguishable even when both stop the request.",
+      "before": "   precedence and stop/continuation rules. A known failed comparison and unknown\n   comparison must remain distinguishable even when both stop the request.",
+      "finding": "SEM-01/SEM-02"
+    },
+    {
+      "after": "### Reviewed combined cases clarified in revision 01\n\nAll vectors below are logical controls in supplied order (8,2,4), not observed\nfits. The derivative stage is **proved never entered** for these examples.\nWhere a U is present, `incomplete_evidence` is an explicitly stipulated example\ncause; it does not identify a measured production failure. Replace it with the\nactual established cause in a future observation, without dropping other causes.\n\n| Finding | Eager / JIT | Aggregate | Mode decisions / gate-failure attribution | Overall reasons and derivative descendants |\n| --- | --- | --- | --- | --- |\n| SEM-01 | R,Q,U / Q,Q,R | D,Q,U | Eager indeterminate; JIT selects fit2. No mode establishes no qualifier. | `incomplete_evidence` and `mode_disagreement`; never-entered derivative descendants `not_applicable/stage_not_used`. Eager's third base obligation remains unknown. |\n| SEM-02a | R,R,R / R,Q,R | R,D,R | Eager known no-supplied with eager `gate_contradiction`; JIT selects fit2. | Both `gate_contradiction` and `mode_disagreement`; never-entered derivative descendants `not_applicable/stage_not_used`. |\n| SEM-02b | R,R,R / U,R,R | U,R,R | Eager known no-supplied with eager `gate_contradiction`; JIT indeterminate, no inferred JIT contradiction. | Both actual `incomplete_evidence` and eager-attributed `gate_contradiction`; never-entered derivative descendants `not_applicable/stage_not_used`, while JIT's first base obligation remains unknown. |\n\nEach overall result remains `indeterminate` with null selected ID. The listed\nreason sets illustrate membership, not a replacement ordering rule: use the\nunchanged ordering/causal-priority convention already specified in section 4.\nThe declarations and regression cases in `combined-cases.json` make stage history,\nunknown locations and failure attribution explicit. They are static policy\ncontrols, not executable production records or a complete-export demonstration.\n\n## 9. Requested independent review and owner boundary",
+      "before": "## 9. Requested independent review and owner boundary",
+      "finding": "SEM-01/SEM-02"
+    },
+    {
+      "after": "- The unchanged full candidate-pair table; I/I with differing reasons; R/I; U\n  paired with each known state; SEM-01's D+U obligation precedence, including\n  proved non-entry, actual entry and unavailable entry history.\n- SEM-02's attributed gate failures for no-qualifier/selected and\n  no-qualifier/unknown mode pairs, their mode-swapped counterparts, and retention\n  of unrelated established reasons. An unknown mode must not become no-supplied.",
+      "before": "- The full candidate-pair table; I/I with differing reasons; R/I; U paired with\n  each known state; separate U and D occurrences in one request.",
+      "finding": "SEM-01/SEM-02"
+    }
+  ],
+  "status": "DRAFT / NOT ADOPTED"
+}

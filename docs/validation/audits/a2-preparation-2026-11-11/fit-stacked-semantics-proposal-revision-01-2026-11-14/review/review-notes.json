@@ -1,0 +1,5 @@
+{
+  "discovery_issue": "A read-only lookup initially used nonexistent original review/review-verdict.json; file discovery found review/verdict.json. No author or review artifacts were altered by that failed lookup.",
+  "runner": "uv 0.11.20; frozen existing Python 3.13.13 environment via --no-sync; no install",
+  "concurrency": "No broad lint/build; live separately authorized formatting helper excluded; original manifests unchanged."
+}

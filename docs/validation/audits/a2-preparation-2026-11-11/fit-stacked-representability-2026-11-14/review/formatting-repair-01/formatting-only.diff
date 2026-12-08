@@ -1,0 +1,14 @@
+--- review_structure.before.py
++++ review_structure.after.py
+@@ -48,7 +48,10 @@
+                     {"$defs": schema["$defs"], "$ref": definitions[0]}
+                 ).validate(body)
+             results.append(
+-                {"filename": filename, "root_and_route_bodies": len(witness["artifacts"])}
++                {
++                    "filename": filename,
++                    "root_and_route_bodies": len(witness["artifacts"]),
++                }
+             )
+     report = {
+         "scope": "root/route structure only; negative semantic controls also pass",

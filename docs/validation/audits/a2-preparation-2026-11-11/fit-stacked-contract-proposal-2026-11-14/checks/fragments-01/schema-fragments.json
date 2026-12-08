@@ -1,0 +1,1240 @@
+[
+  {
+    "actual_schema_valid": true,
+    "boundary": null,
+    "definition": "profile_mode_assessment",
+    "errors": [],
+    "expected_schema_valid": true,
+    "instance": {
+      "evidence_input_candidate": null,
+      "evidence_observation": null,
+      "evidence_slot_ids": [],
+      "mode": "eager",
+      "qualifies": null,
+      "reasons": [
+        "not_evaluated"
+      ],
+      "status": "unknown"
+    },
+    "name": "initial-U"
+  },
+  {
+    "actual_schema_valid": false,
+    "boundary": null,
+    "definition": "profile_mode_assessment",
+    "errors": [
+      "None was expected"
+    ],
+    "expected_schema_valid": false,
+    "instance": {
+      "evidence_input_candidate": null,
+      "evidence_observation": null,
+      "evidence_slot_ids": [],
+      "mode": "eager",
+      "qualifies": false,
+      "reasons": [
+        "not_evaluated"
+      ],
+      "status": "unknown"
+    },
+    "name": "U-with-false-qualification"
+  },
+  {
+    "actual_schema_valid": true,
+    "boundary": "P04/P05 still require real same-mode evidence and exact mathematics",
+    "definition": "profile_mode_assessment",
+    "errors": [],
+    "expected_schema_valid": true,
+    "instance": {
+      "evidence_input_candidate": null,
+      "evidence_observation": {
+        "bytes": 1,
+        "observation_id": "eager-1-base",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "evidence_slot_ids": [],
+      "mode": "eager",
+      "qualifies": true,
+      "reasons": [
+        "none"
+      ],
+      "status": "known_qualifying"
+    },
+    "name": "Q-field-syntax-only"
+  },
+  {
+    "actual_schema_valid": false,
+    "boundary": null,
+    "definition": "profile_mode_assessment",
+    "errors": [
+      "None is not of type 'object'"
+    ],
+    "expected_schema_valid": false,
+    "instance": {
+      "evidence_input_candidate": null,
+      "evidence_observation": null,
+      "evidence_slot_ids": [],
+      "mode": "eager",
+      "qualifies": true,
+      "reasons": [
+        "none"
+      ],
+      "status": "known_qualifying"
+    },
+    "name": "Q-without-observation-reference"
+  },
+  {
+    "actual_schema_valid": false,
+    "boundary": null,
+    "definition": "profile_mode_assessment",
+    "errors": [
+      "True was expected"
+    ],
+    "expected_schema_valid": false,
+    "instance": {
+      "evidence_input_candidate": null,
+      "evidence_observation": {
+        "bytes": 1,
+        "observation_id": "eager-1-base",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "evidence_slot_ids": [],
+      "mode": "eager",
+      "qualifies": false,
+      "reasons": [
+        "none"
+      ],
+      "status": "known_qualifying"
+    },
+    "name": "Q-with-false-qualification"
+  },
+  {
+    "actual_schema_valid": true,
+    "boundary": "A reference alone does not establish authenticated ineligibility",
+    "definition": "profile_mode_assessment",
+    "errors": [],
+    "expected_schema_valid": true,
+    "instance": {
+      "evidence_input_candidate": null,
+      "evidence_observation": {
+        "bytes": 1,
+        "observation_id": "eager-1-base",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "evidence_slot_ids": [],
+      "mode": "eager",
+      "qualifies": false,
+      "reasons": [
+        "malformed_fit"
+      ],
+      "status": "known_ineligible"
+    },
+    "name": "I-carrier-reference-syntax"
+  },
+  {
+    "actual_schema_valid": false,
+    "boundary": null,
+    "definition": "profile_mode_assessment",
+    "errors": [
+      "{'mode': 'eager', 'status': 'known_ineligible', 'qualifies': False, 'reasons': ['malformed_fit'], 'evidence_slot_ids': [], 'evidence_input_candidate': None, 'evidence_observation': None} is not valid under any of the given schemas"
+    ],
+    "expected_schema_valid": false,
+    "instance": {
+      "evidence_input_candidate": null,
+      "evidence_observation": null,
+      "evidence_slot_ids": [],
+      "mode": "eager",
+      "qualifies": false,
+      "reasons": [
+        "malformed_fit"
+      ],
+      "status": "known_ineligible"
+    },
+    "name": "I-without-evidence-basis"
+  },
+  {
+    "actual_schema_valid": false,
+    "boundary": null,
+    "definition": "profile_mode_assessment",
+    "errors": [
+      "'none' is not one of ['invalid_type', 'configuration_mismatch', 'malformed_fit', 'nonfinite_fit', 'negative_coefficient', 'invalid_rho']"
+    ],
+    "expected_schema_valid": false,
+    "instance": {
+      "evidence_input_candidate": null,
+      "evidence_observation": {
+        "bytes": 1,
+        "observation_id": "eager-1-base",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "evidence_slot_ids": [],
+      "mode": "eager",
+      "qualifies": false,
+      "reasons": [
+        "none"
+      ],
+      "status": "known_ineligible"
+    },
+    "name": "I-with-none-reason"
+  },
+  {
+    "actual_schema_valid": true,
+    "boundary": null,
+    "definition": "profile_mode_assessment_pair",
+    "errors": [],
+    "expected_schema_valid": true,
+    "instance": [
+      {
+        "evidence_input_candidate": null,
+        "evidence_observation": null,
+        "evidence_slot_ids": [],
+        "mode": "eager",
+        "qualifies": null,
+        "reasons": [
+          "not_evaluated"
+        ],
+        "status": "unknown"
+      },
+      {
+        "evidence_input_candidate": null,
+        "evidence_observation": null,
+        "evidence_slot_ids": [],
+        "mode": "jit",
+        "qualifies": null,
+        "reasons": [
+          "not_evaluated"
+        ],
+        "status": "unknown"
+      }
+    ],
+    "name": "mode-pair"
+  },
+  {
+    "actual_schema_valid": false,
+    "boundary": null,
+    "definition": "profile_mode_assessment_pair",
+    "errors": [
+      "'jit' was expected"
+    ],
+    "expected_schema_valid": false,
+    "instance": [
+      {
+        "evidence_input_candidate": null,
+        "evidence_observation": null,
+        "evidence_slot_ids": [],
+        "mode": "eager",
+        "qualifies": null,
+        "reasons": [
+          "not_evaluated"
+        ],
+        "status": "unknown"
+      },
+      {
+        "evidence_input_candidate": null,
+        "evidence_observation": null,
+        "evidence_slot_ids": [],
+        "mode": "eager",
+        "qualifies": null,
+        "reasons": [
+          "not_evaluated"
+        ],
+        "status": "unknown"
+      }
+    ],
+    "name": "duplicate-eager-mode"
+  },
+  {
+    "actual_schema_valid": false,
+    "boundary": null,
+    "definition": "profile_mode_assessment_pair",
+    "errors": [
+      "Expected at most 2 items but found 1 extra: {'mode': 'eager', 'status': 'unknown', 'qualifies': None, 'reasons': ['not_evaluated'], 'evidence_slot_ids': [], 'evidence_input_candidate': None, 'evidence_observation': None}",
+      "[{'mode': 'eager', 'status': 'unknown', 'qualifies': None, 'reasons': ['not_evaluated'], 'evidence_slot_ids': [], 'evidence_input_candidate': None, 'evidence_observation': None}, {'mode': 'jit', 'status': 'unknown', 'qualifies': None, 'reasons': ['not_evaluated'], 'evidence_slot_ids': [], 'evidence_input_candidate': None, 'evidence_observation': None}, {'mode': 'eager', 'status': 'unknown', 'qualifies': None, 'reasons': ['not_evaluated'], 'evidence_slot_ids': [], 'evidence_input_candidate': None, 'evidence_observation': None}] is too long"
+    ],
+    "expected_schema_valid": false,
+    "instance": [
+      {
+        "evidence_input_candidate": null,
+        "evidence_observation": null,
+        "evidence_slot_ids": [],
+        "mode": "eager",
+        "qualifies": null,
+        "reasons": [
+          "not_evaluated"
+        ],
+        "status": "unknown"
+      },
+      {
+        "evidence_input_candidate": null,
+        "evidence_observation": null,
+        "evidence_slot_ids": [],
+        "mode": "jit",
+        "qualifies": null,
+        "reasons": [
+          "not_evaluated"
+        ],
+        "status": "unknown"
+      },
+      {
+        "evidence_input_candidate": null,
+        "evidence_observation": null,
+        "evidence_slot_ids": [],
+        "mode": "eager",
+        "qualifies": null,
+        "reasons": [
+          "not_evaluated"
+        ],
+        "status": "unknown"
+      }
+    ],
+    "name": "third-mode-entry"
+  },
+  {
+    "actual_schema_valid": false,
+    "boundary": null,
+    "definition": "profile_mode_assessment",
+    "errors": [
+      "Additional properties are not allowed ('guessed_fit' was unexpected)"
+    ],
+    "expected_schema_valid": false,
+    "instance": {
+      "evidence_input_candidate": null,
+      "evidence_observation": null,
+      "evidence_slot_ids": [],
+      "guessed_fit": 0,
+      "mode": "eager",
+      "qualifies": null,
+      "reasons": [
+        "not_evaluated"
+      ],
+      "status": "unknown"
+    },
+    "name": "mode-extra-field"
+  },
+  {
+    "actual_schema_valid": true,
+    "boundary": null,
+    "definition": "profile_mode_decision",
+    "errors": [],
+    "expected_schema_valid": true,
+    "instance": {
+      "mode": "eager",
+      "reasons": [
+        "gate_contradiction"
+      ],
+      "selected_id": null,
+      "status": "no_supplied_candidate_meets_bound"
+    },
+    "name": "noqual-with-gate-reason"
+  },
+  {
+    "actual_schema_valid": false,
+    "boundary": null,
+    "definition": "profile_mode_decision",
+    "errors": [
+      "['none'] does not contain items matching the given schema"
+    ],
+    "expected_schema_valid": false,
+    "instance": {
+      "mode": "eager",
+      "reasons": [
+        "none"
+      ],
+      "selected_id": null,
+      "status": "no_supplied_candidate_meets_bound"
+    },
+    "name": "noqual-gate-reason-omitted"
+  },
+  {
+    "actual_schema_valid": false,
+    "boundary": null,
+    "definition": "profile_mode_decision",
+    "errors": [
+      "None was expected"
+    ],
+    "expected_schema_valid": false,
+    "instance": {
+      "mode": "eager",
+      "reasons": [
+        "gate_contradiction"
+      ],
+      "selected_id": "fit2-f32-GL",
+      "status": "indeterminate"
+    },
+    "name": "unknown-decision-cannot-select"
+  },
+  {
+    "actual_schema_valid": true,
+    "boundary": null,
+    "definition": "profile_context",
+    "errors": [],
+    "expected_schema_valid": true,
+    "instance": {
+      "case_id": "FIT-stacked-tau1-f32-GL",
+      "contract_id": "a2-fit-stacked-mixed-mode-v2-proposed",
+      "inventory_state": "typed_occurrences",
+      "occurrences": [
+        {
+          "candidate_id": "fit8-f32-GL",
+          "candidate_index": 0,
+          "modes": [
+            {
+              "base_evidence_slot_ids": [
+                "eager-0-exact-g_hat",
+                "eager-0-exact-residual",
+                "eager-0-exact-signed_fitted_weights",
+                "eager-0-exact-L_hat",
+                "eager-0-exact-D_hat",
+                "eager-0-exact-error",
+                "eager-0-exact-B",
+                "eager-0-exact-epsilon",
+                "eager-0-exact-analytic_input_gradient",
+                "eager-0-base-input",
+                "eager-0-base-alpha",
+                "eager-0-base-dt",
+                "eager-0-base-rhos",
+                "eager-0-base-coefficients"
+              ],
+              "base_observation_id": "eager-0-base",
+              "mode": "eager"
+            },
+            {
+              "base_evidence_slot_ids": [
+                "jit-0-exact-g_hat",
+                "jit-0-exact-residual",
+                "jit-0-exact-signed_fitted_weights",
+                "jit-0-exact-L_hat",
+                "jit-0-exact-D_hat",
+                "jit-0-exact-error",
+                "jit-0-exact-B",
+                "jit-0-exact-epsilon",
+                "jit-0-exact-analytic_input_gradient",
+                "jit-0-base-input",
+                "jit-0-base-alpha",
+                "jit-0-base-dt",
+                "jit-0-base-rhos",
+                "jit-0-base-coefficients"
+              ],
+              "base_observation_id": "jit-0-base",
+              "mode": "jit"
+            }
+          ]
+        },
+        {
+          "candidate_id": "fit2-f32-GL",
+          "candidate_index": 1,
+          "modes": [
+            {
+              "base_evidence_slot_ids": [
+                "eager-1-exact-g_hat",
+                "eager-1-exact-residual",
+                "eager-1-exact-signed_fitted_weights",
+                "eager-1-exact-L_hat",
+                "eager-1-exact-D_hat",
+                "eager-1-exact-error",
+                "eager-1-exact-B",
+                "eager-1-exact-epsilon",
+                "eager-1-exact-analytic_input_gradient",
+                "eager-1-base-input",
+                "eager-1-base-alpha",
+                "eager-1-base-dt",
+                "eager-1-base-rhos",
+                "eager-1-base-coefficients"
+              ],
+              "base_observation_id": "eager-1-base",
+              "mode": "eager"
+            },
+            {
+              "base_evidence_slot_ids": [
+                "jit-1-exact-g_hat",
+                "jit-1-exact-residual",
+                "jit-1-exact-signed_fitted_weights",
+                "jit-1-exact-L_hat",
+                "jit-1-exact-D_hat",
+                "jit-1-exact-error",
+                "jit-1-exact-B",
+                "jit-1-exact-epsilon",
+                "jit-1-exact-analytic_input_gradient",
+                "jit-1-base-input",
+                "jit-1-base-alpha",
+                "jit-1-base-dt",
+                "jit-1-base-rhos",
+                "jit-1-base-coefficients"
+              ],
+              "base_observation_id": "jit-1-base",
+              "mode": "jit"
+            }
+          ]
+        },
+        {
+          "candidate_id": "fit4-f32-GL",
+          "candidate_index": 2,
+          "modes": [
+            {
+              "base_evidence_slot_ids": [
+                "eager-2-exact-g_hat",
+                "eager-2-exact-residual",
+                "eager-2-exact-signed_fitted_weights",
+                "eager-2-exact-L_hat",
+                "eager-2-exact-D_hat",
+                "eager-2-exact-error",
+                "eager-2-exact-B",
+                "eager-2-exact-epsilon",
+                "eager-2-exact-analytic_input_gradient",
+                "eager-2-base-input",
+                "eager-2-base-alpha",
+                "eager-2-base-dt",
+                "eager-2-base-rhos",
+                "eager-2-base-coefficients"
+              ],
+              "base_observation_id": "eager-2-base",
+              "mode": "eager"
+            },
+            {
+              "base_evidence_slot_ids": [
+                "jit-2-exact-g_hat",
+                "jit-2-exact-residual",
+                "jit-2-exact-signed_fitted_weights",
+                "jit-2-exact-L_hat",
+                "jit-2-exact-D_hat",
+                "jit-2-exact-error",
+                "jit-2-exact-B",
+                "jit-2-exact-epsilon",
+                "jit-2-exact-analytic_input_gradient",
+                "jit-2-base-input",
+                "jit-2-base-alpha",
+                "jit-2-base-dt",
+                "jit-2-base-rhos",
+                "jit-2-base-coefficients"
+              ],
+              "base_observation_id": "jit-2-base",
+              "mode": "jit"
+            }
+          ]
+        }
+      ],
+      "raw_only_reasons": [
+        "none"
+      ]
+    },
+    "name": "declared-profile-context"
+  },
+  {
+    "actual_schema_valid": false,
+    "boundary": null,
+    "definition": "profile_context",
+    "errors": [
+      "'FIT-stacked-tau1-f32-GL' was expected"
+    ],
+    "expected_schema_valid": false,
+    "instance": {
+      "case_id": "FIT-ramp-tau1-f32-GL",
+      "contract_id": "a2-fit-stacked-mixed-mode-v2-proposed",
+      "inventory_state": "typed_occurrences",
+      "occurrences": [
+        {
+          "candidate_id": "fit8-f32-GL",
+          "candidate_index": 0,
+          "modes": [
+            {
+              "base_evidence_slot_ids": [
+                "eager-0-exact-g_hat",
+                "eager-0-exact-residual",
+                "eager-0-exact-signed_fitted_weights",
+                "eager-0-exact-L_hat",
+                "eager-0-exact-D_hat",
+                "eager-0-exact-error",
+                "eager-0-exact-B",
+                "eager-0-exact-epsilon",
+                "eager-0-exact-analytic_input_gradient",
+                "eager-0-base-input",
+                "eager-0-base-alpha",
+                "eager-0-base-dt",
+                "eager-0-base-rhos",
+                "eager-0-base-coefficients"
+              ],
+              "base_observation_id": "eager-0-base",
+              "mode": "eager"
+            },
+            {
+              "base_evidence_slot_ids": [
+                "jit-0-exact-g_hat",
+                "jit-0-exact-residual",
+                "jit-0-exact-signed_fitted_weights",
+                "jit-0-exact-L_hat",
+                "jit-0-exact-D_hat",
+                "jit-0-exact-error",
+                "jit-0-exact-B",
+                "jit-0-exact-epsilon",
+                "jit-0-exact-analytic_input_gradient",
+                "jit-0-base-input",
+                "jit-0-base-alpha",
+                "jit-0-base-dt",
+                "jit-0-base-rhos",
+                "jit-0-base-coefficients"
+              ],
+              "base_observation_id": "jit-0-base",
+              "mode": "jit"
+            }
+          ]
+        },
+        {
+          "candidate_id": "fit2-f32-GL",
+          "candidate_index": 1,
+          "modes": [
+            {
+              "base_evidence_slot_ids": [
+                "eager-1-exact-g_hat",
+                "eager-1-exact-residual",
+                "eager-1-exact-signed_fitted_weights",
+                "eager-1-exact-L_hat",
+                "eager-1-exact-D_hat",
+                "eager-1-exact-error",
+                "eager-1-exact-B",
+                "eager-1-exact-epsilon",
+                "eager-1-exact-analytic_input_gradient",
+                "eager-1-base-input",
+                "eager-1-base-alpha",
+                "eager-1-base-dt",
+                "eager-1-base-rhos",
+                "eager-1-base-coefficients"
+              ],
+              "base_observation_id": "eager-1-base",
+              "mode": "eager"
+            },
+            {
+              "base_evidence_slot_ids": [
+                "jit-1-exact-g_hat",
+                "jit-1-exact-residual",
+                "jit-1-exact-signed_fitted_weights",
+                "jit-1-exact-L_hat",
+                "jit-1-exact-D_hat",
+                "jit-1-exact-error",
+                "jit-1-exact-B",
+                "jit-1-exact-epsilon",
+                "jit-1-exact-analytic_input_gradient",
+                "jit-1-base-input",
+                "jit-1-base-alpha",
+                "jit-1-base-dt",
+                "jit-1-base-rhos",
+                "jit-1-base-coefficients"
+              ],
+              "base_observation_id": "jit-1-base",
+              "mode": "jit"
+            }
+          ]
+        },
+        {
+          "candidate_id": "fit4-f32-GL",
+          "candidate_index": 2,
+          "modes": [
+            {
+              "base_evidence_slot_ids": [
+                "eager-2-exact-g_hat",
+                "eager-2-exact-residual",
+                "eager-2-exact-signed_fitted_weights",
+                "eager-2-exact-L_hat",
+                "eager-2-exact-D_hat",
+                "eager-2-exact-error",
+                "eager-2-exact-B",
+                "eager-2-exact-epsilon",
+                "eager-2-exact-analytic_input_gradient",
+                "eager-2-base-input",
+                "eager-2-base-alpha",
+                "eager-2-base-dt",
+                "eager-2-base-rhos",
+                "eager-2-base-coefficients"
+              ],
+              "base_observation_id": "eager-2-base",
+              "mode": "eager"
+            },
+            {
+              "base_evidence_slot_ids": [
+                "jit-2-exact-g_hat",
+                "jit-2-exact-residual",
+                "jit-2-exact-signed_fitted_weights",
+                "jit-2-exact-L_hat",
+                "jit-2-exact-D_hat",
+                "jit-2-exact-error",
+                "jit-2-exact-B",
+                "jit-2-exact-epsilon",
+                "jit-2-exact-analytic_input_gradient",
+                "jit-2-base-input",
+                "jit-2-base-alpha",
+                "jit-2-base-dt",
+                "jit-2-base-rhos",
+                "jit-2-base-coefficients"
+              ],
+              "base_observation_id": "jit-2-base",
+              "mode": "jit"
+            }
+          ]
+        }
+      ],
+      "raw_only_reasons": [
+        "none"
+      ]
+    },
+    "name": "wrong-profile-context"
+  },
+  {
+    "actual_schema_valid": true,
+    "boundary": "No full input bundle is constructed; P02 raw capture/ownership remains untested",
+    "definition": "profile_context",
+    "errors": [],
+    "expected_schema_valid": true,
+    "instance": {
+      "case_id": "FIT-stacked-tau1-f32-GL",
+      "contract_id": "a2-fit-stacked-mixed-mode-v2-proposed",
+      "inventory_state": "raw_only",
+      "occurrences": [],
+      "raw_only_reasons": [
+        "invalid_type"
+      ]
+    },
+    "name": "raw-only-context"
+  },
+  {
+    "actual_schema_valid": false,
+    "boundary": null,
+    "definition": "profile_context",
+    "errors": [
+      "[] was expected"
+    ],
+    "expected_schema_valid": false,
+    "instance": {
+      "case_id": "FIT-stacked-tau1-f32-GL",
+      "contract_id": "a2-fit-stacked-mixed-mode-v2-proposed",
+      "inventory_state": "raw_only",
+      "occurrences": [
+        {
+          "candidate_id": "fit8-f32-GL",
+          "candidate_index": 0,
+          "modes": [
+            {
+              "base_evidence_slot_ids": [
+                "eager-0-exact-g_hat",
+                "eager-0-exact-residual",
+                "eager-0-exact-signed_fitted_weights",
+                "eager-0-exact-L_hat",
+                "eager-0-exact-D_hat",
+                "eager-0-exact-error",
+                "eager-0-exact-B",
+                "eager-0-exact-epsilon",
+                "eager-0-exact-analytic_input_gradient",
+                "eager-0-base-input",
+                "eager-0-base-alpha",
+                "eager-0-base-dt",
+                "eager-0-base-rhos",
+                "eager-0-base-coefficients"
+              ],
+              "base_observation_id": "eager-0-base",
+              "mode": "eager"
+            },
+            {
+              "base_evidence_slot_ids": [
+                "jit-0-exact-g_hat",
+                "jit-0-exact-residual",
+                "jit-0-exact-signed_fitted_weights",
+                "jit-0-exact-L_hat",
+                "jit-0-exact-D_hat",
+                "jit-0-exact-error",
+                "jit-0-exact-B",
+                "jit-0-exact-epsilon",
+                "jit-0-exact-analytic_input_gradient",
+                "jit-0-base-input",
+                "jit-0-base-alpha",
+                "jit-0-base-dt",
+                "jit-0-base-rhos",
+                "jit-0-base-coefficients"
+              ],
+              "base_observation_id": "jit-0-base",
+              "mode": "jit"
+            }
+          ]
+        },
+        {
+          "candidate_id": "fit2-f32-GL",
+          "candidate_index": 1,
+          "modes": [
+            {
+              "base_evidence_slot_ids": [
+                "eager-1-exact-g_hat",
+                "eager-1-exact-residual",
+                "eager-1-exact-signed_fitted_weights",
+                "eager-1-exact-L_hat",
+                "eager-1-exact-D_hat",
+                "eager-1-exact-error",
+                "eager-1-exact-B",
+                "eager-1-exact-epsilon",
+                "eager-1-exact-analytic_input_gradient",
+                "eager-1-base-input",
+                "eager-1-base-alpha",
+                "eager-1-base-dt",
+                "eager-1-base-rhos",
+                "eager-1-base-coefficients"
+              ],
+              "base_observation_id": "eager-1-base",
+              "mode": "eager"
+            },
+            {
+              "base_evidence_slot_ids": [
+                "jit-1-exact-g_hat",
+                "jit-1-exact-residual",
+                "jit-1-exact-signed_fitted_weights",
+                "jit-1-exact-L_hat",
+                "jit-1-exact-D_hat",
+                "jit-1-exact-error",
+                "jit-1-exact-B",
+                "jit-1-exact-epsilon",
+                "jit-1-exact-analytic_input_gradient",
+                "jit-1-base-input",
+                "jit-1-base-alpha",
+                "jit-1-base-dt",
+                "jit-1-base-rhos",
+                "jit-1-base-coefficients"
+              ],
+              "base_observation_id": "jit-1-base",
+              "mode": "jit"
+            }
+          ]
+        },
+        {
+          "candidate_id": "fit4-f32-GL",
+          "candidate_index": 2,
+          "modes": [
+            {
+              "base_evidence_slot_ids": [
+                "eager-2-exact-g_hat",
+                "eager-2-exact-residual",
+                "eager-2-exact-signed_fitted_weights",
+                "eager-2-exact-L_hat",
+                "eager-2-exact-D_hat",
+                "eager-2-exact-error",
+                "eager-2-exact-B",
+                "eager-2-exact-epsilon",
+                "eager-2-exact-analytic_input_gradient",
+                "eager-2-base-input",
+                "eager-2-base-alpha",
+                "eager-2-base-dt",
+                "eager-2-base-rhos",
+                "eager-2-base-coefficients"
+              ],
+              "base_observation_id": "eager-2-base",
+              "mode": "eager"
+            },
+            {
+              "base_evidence_slot_ids": [
+                "jit-2-exact-g_hat",
+                "jit-2-exact-residual",
+                "jit-2-exact-signed_fitted_weights",
+                "jit-2-exact-L_hat",
+                "jit-2-exact-D_hat",
+                "jit-2-exact-error",
+                "jit-2-exact-B",
+                "jit-2-exact-epsilon",
+                "jit-2-exact-analytic_input_gradient",
+                "jit-2-base-input",
+                "jit-2-base-alpha",
+                "jit-2-base-dt",
+                "jit-2-base-rhos",
+                "jit-2-base-coefficients"
+              ],
+              "base_observation_id": "jit-2-base",
+              "mode": "jit"
+            }
+          ]
+        }
+      ],
+      "raw_only_reasons": [
+        "invalid_type"
+      ]
+    },
+    "name": "raw-only-with-typed-occurrences"
+  },
+  {
+    "actual_schema_valid": false,
+    "boundary": null,
+    "definition": "profile_context",
+    "errors": [
+      "['empty_candidates'] does not contain items matching the given schema"
+    ],
+    "expected_schema_valid": false,
+    "instance": {
+      "case_id": "FIT-stacked-tau1-f32-GL",
+      "contract_id": "a2-fit-stacked-mixed-mode-v2-proposed",
+      "inventory_state": "raw_only",
+      "occurrences": [],
+      "raw_only_reasons": [
+        "empty_candidates"
+      ]
+    },
+    "name": "raw-only-without-global-type-reason"
+  },
+  {
+    "actual_schema_valid": true,
+    "boundary": "Actual shape [2,1] cannot satisfy expected [2] ordinary-slot predicate; no fit observed",
+    "definition": "profile_retained_fit_evidence",
+    "errors": [],
+    "expected_schema_valid": true,
+    "instance": {
+      "coefficients": {
+        "byte_order": "little",
+        "dtype": "float32",
+        "layout": "C",
+        "nbytes": 8,
+        "raw_hex": "0000000000000000",
+        "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "rhos": null
+    },
+    "name": "synthetic-wrong-shape-carrier"
+  },
+  {
+    "actual_schema_valid": false,
+    "boundary": null,
+    "definition": "profile_retained_fit_evidence",
+    "errors": [
+      "{'rhos': None, 'coefficients': None} is not valid under any of the given schemas"
+    ],
+    "expected_schema_valid": false,
+    "instance": {
+      "coefficients": null,
+      "rhos": null
+    },
+    "name": "empty-retained-carrier"
+  },
+  {
+    "actual_schema_valid": false,
+    "boundary": null,
+    "definition": "profile_retained_fit_evidence",
+    "errors": [
+      "{'rhos': None, 'coefficients': {'dtype': 'float32', 'shape': [1, 1, 2], 'byte_order': 'little', 'layout': 'C', 'nbytes': 8, 'raw_hex': '0000000000000000', 'sha256': 'af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc'}} is not valid under any of the given schemas",
+      "{'dtype': 'float32', 'shape': [1, 1, 2], 'byte_order': 'little', 'layout': 'C', 'nbytes': 8, 'raw_hex': '0000000000000000', 'sha256': 'af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc'} is not valid under any of the given schemas"
+    ],
+    "expected_schema_valid": false,
+    "instance": {
+      "coefficients": {
+        "byte_order": "little",
+        "dtype": "float32",
+        "layout": "C",
+        "nbytes": 8,
+        "raw_hex": "0000000000000000",
+        "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+        "shape": [
+          1,
+          1,
+          2
+        ]
+      },
+      "rhos": null
+    },
+    "name": "rank-three-outside-carrier-OC01"
+  },
+  {
+    "actual_schema_valid": true,
+    "boundary": "P06/canonical raw-size check must reject; schema syntax is not byte-relationship validation",
+    "definition": "profile_retained_fit_evidence",
+    "errors": [],
+    "expected_schema_valid": true,
+    "instance": {
+      "coefficients": {
+        "byte_order": "little",
+        "dtype": "float32",
+        "layout": "C",
+        "nbytes": 4,
+        "raw_hex": "0000000000000000",
+        "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "rhos": null
+    },
+    "name": "wrong-length-structural-only"
+  },
+  {
+    "actual_schema_valid": true,
+    "boundary": null,
+    "definition": "profile_stage_history",
+    "errors": [],
+    "expected_schema_valid": true,
+    "instance": {
+      "basis": "unavailable",
+      "control_observed_through_confirmed_exit": null,
+      "entry_observed": null,
+      "entry_permitted": null,
+      "observed_monotonic_ns": null,
+      "observer_source": null,
+      "reasons": [
+        "not_evaluated"
+      ],
+      "state": "unverified",
+      "working_observation": null
+    },
+    "name": "unverified-stage"
+  },
+  {
+    "actual_schema_valid": false,
+    "boundary": null,
+    "definition": "profile_stage_history",
+    "errors": [
+      "None was expected"
+    ],
+    "expected_schema_valid": false,
+    "instance": {
+      "basis": "unavailable",
+      "control_observed_through_confirmed_exit": null,
+      "entry_observed": false,
+      "entry_permitted": null,
+      "observed_monotonic_ns": null,
+      "observer_source": null,
+      "reasons": [
+        "not_evaluated"
+      ],
+      "state": "unverified",
+      "working_observation": null
+    },
+    "name": "unknown-history-fake-false-entry"
+  },
+  {
+    "actual_schema_valid": false,
+    "boundary": null,
+    "definition": "profile_stage_history",
+    "errors": [
+      "['none'] should not be valid under {'contains': {'const': 'none'}}"
+    ],
+    "expected_schema_valid": false,
+    "instance": {
+      "basis": "unavailable",
+      "control_observed_through_confirmed_exit": null,
+      "entry_observed": null,
+      "entry_permitted": null,
+      "observed_monotonic_ns": null,
+      "observer_source": null,
+      "reasons": [
+        "none"
+      ],
+      "state": "unverified",
+      "working_observation": null
+    },
+    "name": "unknown-history-none-reason"
+  },
+  {
+    "actual_schema_valid": true,
+    "boundary": "Must agree with actual process/launch evidence; this is not an event observation",
+    "definition": "profile_stage_history",
+    "errors": [],
+    "expected_schema_valid": true,
+    "instance": {
+      "basis": "not_launched",
+      "control_observed_through_confirmed_exit": false,
+      "entry_observed": false,
+      "entry_permitted": false,
+      "observed_monotonic_ns": null,
+      "observer_source": null,
+      "reasons": [
+        "none"
+      ],
+      "state": "never_entered",
+      "working_observation": null
+    },
+    "name": "never-launched-stage-syntax"
+  },
+  {
+    "actual_schema_valid": false,
+    "boundary": null,
+    "definition": "profile_stage_history",
+    "errors": [
+      "'unavailable' is not one of ['not_launched', 'barrier_held', 'supervisor_observation']"
+    ],
+    "expected_schema_valid": false,
+    "instance": {
+      "basis": "unavailable",
+      "control_observed_through_confirmed_exit": false,
+      "entry_observed": false,
+      "entry_permitted": false,
+      "observed_monotonic_ns": null,
+      "observer_source": null,
+      "reasons": [
+        "none"
+      ],
+      "state": "never_entered",
+      "working_observation": null
+    },
+    "name": "nonentry-with-unavailable-basis"
+  },
+  {
+    "actual_schema_valid": false,
+    "boundary": null,
+    "definition": "profile_stage_history",
+    "errors": [
+      "False was expected"
+    ],
+    "expected_schema_valid": false,
+    "instance": {
+      "basis": "not_launched",
+      "control_observed_through_confirmed_exit": false,
+      "entry_observed": true,
+      "entry_permitted": false,
+      "observed_monotonic_ns": null,
+      "observer_source": null,
+      "reasons": [
+        "none"
+      ],
+      "state": "never_entered",
+      "working_observation": null
+    },
+    "name": "nonentry-with-entry-observed"
+  },
+  {
+    "actual_schema_valid": true,
+    "boundary": "P05 forbids this; schema-fragment validity deliberately does not claim aggregate semantic correctness",
+    "definition": "profile_index_assessment",
+    "errors": [],
+    "expected_schema_valid": true,
+    "instance": {
+      "candidate_id": "fit2-f32-GL",
+      "candidate_index": 1,
+      "mode_assessments": [
+        {
+          "evidence_input_candidate": null,
+          "evidence_observation": {
+            "bytes": 1,
+            "observation_id": "eager-1-base",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "evidence_slot_ids": [],
+          "mode": "eager",
+          "qualifies": true,
+          "reasons": [
+            "none"
+          ],
+          "status": "known_qualifying"
+        },
+        {
+          "evidence_input_candidate": null,
+          "evidence_observation": {
+            "bytes": 1,
+            "observation_id": "eager-1-base",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "evidence_slot_ids": [],
+          "mode": "jit",
+          "qualifies": true,
+          "reasons": [
+            "none"
+          ],
+          "status": "known_qualifying"
+        }
+      ],
+      "qualifies": null,
+      "reasons": [
+        "mode_disagreement"
+      ],
+      "status": "known_mode_disagreement"
+    },
+    "name": "D-agreeing-modes-semantic-negative"
+  },
+  {
+    "actual_schema_valid": false,
+    "boundary": null,
+    "definition": "profile_index_assessment",
+    "errors": [
+      "None was expected"
+    ],
+    "expected_schema_valid": false,
+    "instance": {
+      "candidate_id": "fit2-f32-GL",
+      "candidate_index": 1,
+      "mode_assessments": [
+        {
+          "evidence_input_candidate": null,
+          "evidence_observation": {
+            "bytes": 1,
+            "observation_id": "eager-1-base",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "evidence_slot_ids": [],
+          "mode": "eager",
+          "qualifies": true,
+          "reasons": [
+            "none"
+          ],
+          "status": "known_qualifying"
+        },
+        {
+          "evidence_input_candidate": null,
+          "evidence_observation": {
+            "bytes": 1,
+            "observation_id": "eager-1-base",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "evidence_slot_ids": [],
+          "mode": "jit",
+          "qualifies": true,
+          "reasons": [
+            "none"
+          ],
+          "status": "known_qualifying"
+        }
+      ],
+      "qualifies": false,
+      "reasons": [
+        "mode_disagreement"
+      ],
+      "status": "known_mode_disagreement"
+    },
+    "name": "D-cannot-have-false-qualification"
+  },
+  {
+    "actual_schema_valid": false,
+    "boundary": "Not a realizability/OC02 proof; duplicate reasons are separately forbidden",
+    "definition": "reasons",
+    "errors": [
+      "['incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence', 'incomplete_evidence'] is too long"
+    ],
+    "expected_schema_valid": false,
+    "instance": [
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence",
+      "incomplete_evidence"
+    ],
+    "name": "reason-overflow-no-cap-increase"
+  }
+]

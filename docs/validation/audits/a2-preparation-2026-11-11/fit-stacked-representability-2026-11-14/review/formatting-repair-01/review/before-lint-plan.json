@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--frozen",
+    "--no-sync",
+    "--extra",
+    "dev",
+    "ruff",
+    "check",
+    "/home/davianc/.hermes/profiles/simo/cache/scratch/hpfracc-formatting-independent-bvxqjzbm/before/AUTHOR/review/review_structure.py"
+  ],
+  "cwd": "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc",
+  "inputs": {
+    "/home/davianc/.hermes/profiles/simo/cache/scratch/hpfracc-formatting-independent-bvxqjzbm/before/AUTHOR/review/review_structure.py": {
+      "bytes": 2586,
+      "sha256": "3438bc6bd5e111251e684478dc9cd96e26b3b07784aeb7f35bd8f40d9267758b"
+    }
+  }
+}

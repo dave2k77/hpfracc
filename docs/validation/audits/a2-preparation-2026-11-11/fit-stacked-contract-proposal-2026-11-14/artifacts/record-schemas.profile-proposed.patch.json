@@ -1,0 +1,2667 @@
+[
+  {
+    "op": "add",
+    "path": "/$comment",
+    "value": "Profile-only candidate; baseline v1 remains authoritative. See predicates.md and OPEN-DECISIONS.md."
+  },
+  {
+    "op": "add",
+    "path": "/x-profile-open-decisions",
+    "value": [
+      "OC-01 raw return outside raw_array envelope",
+      "OC-02 preservation of every established reason within unchanged list bound",
+      "OC-03 observer authority and invalidation evidence operational proof"
+    ]
+  },
+  {
+    "op": "add",
+    "path": "/x-profile-required-predicates",
+    "value": "predicates.md P01-P20; JSON Schema acceptance alone is insufficient."
+  },
+  {
+    "op": "add",
+    "path": "/x-profile-scope",
+    "value": {
+      "baseline_schema_sha256": "352939c1ff381276a22173f39d8ab02b370be4456740df96fa90c467dca4c706",
+      "case_id": "FIT-stacked-tau1-f32-GL",
+      "dispatch": "Trusted profile registration selects this schema; never fall back to v1 for this profile once a future amendment is applied. Other profiles continue to use unchanged v1.",
+      "policy_id": "a2-fit-stacked-mixed-mode-v2-proposed"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/$defs/profile_context",
+    "value": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "inventory_state": {
+                "const": "typed_occurrences"
+              }
+            },
+            "required": [
+              "inventory_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "raw_only_reasons": {
+                "const": [
+                  "none"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "inventory_state": {
+                "const": "raw_only"
+              }
+            },
+            "required": [
+              "inventory_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "occurrences": {
+                "const": []
+              },
+              "raw_only_reasons": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/reasons"
+                  },
+                  {
+                    "contains": {
+                      "const": "invalid_type"
+                    }
+                  },
+                  {
+                    "items": {
+                      "enum": [
+                        "invalid_type",
+                        "invalid_tau",
+                        "duplicate_id",
+                        "duplicate_content",
+                        "empty_candidates"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "case_id": {
+          "const": "FIT-stacked-tau1-f32-GL"
+        },
+        "contract_id": {
+          "const": "a2-fit-stacked-mixed-mode-v2-proposed"
+        },
+        "inventory_state": {
+          "enum": [
+            "typed_occurrences",
+            "raw_only"
+          ]
+        },
+        "occurrences": {
+          "items": {
+            "$ref": "#/$defs/profile_occurrence_inventory"
+          },
+          "maxItems": 32,
+          "minItems": 0,
+          "type": "array"
+        },
+        "raw_only_reasons": {
+          "$ref": "#/$defs/reasons"
+        }
+      },
+      "required": [
+        "contract_id",
+        "case_id",
+        "inventory_state",
+        "raw_only_reasons",
+        "occurrences"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/$defs/profile_index_assessment",
+    "value": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known_qualifying"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "qualifies": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known_rejected_by_bound"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "qualifies": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known_ineligible"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "qualifies": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "qualifies": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known_mode_disagreement"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "qualifies": {
+                "const": null
+              },
+              "reasons": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/reasons"
+                  },
+                  {
+                    "contains": {
+                      "const": "mode_disagreement"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "candidate_id": {
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "type": "string"
+        },
+        "candidate_index": {
+          "maximum": 31,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mode_assessments": {
+          "$ref": "#/$defs/profile_mode_assessment_pair"
+        },
+        "qualifies": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reasons": {
+          "items": {
+            "enum": [
+              "none",
+              "invalid_type",
+              "invalid_tau",
+              "duplicate_id",
+              "duplicate_content",
+              "empty_candidates",
+              "unsupported_reference",
+              "input_envelope_exceeded",
+              "configuration_mismatch",
+              "malformed_fit",
+              "nonfinite_fit",
+              "negative_coefficient",
+              "invalid_rho",
+              "missing_raw_artifact",
+              "corrupt_raw_artifact",
+              "missing_producer_binding",
+              "corrupt_producer_binding",
+              "primitive_cap",
+              "normalized_bit_cap",
+              "evidence_cap",
+              "watchdog",
+              "not_evaluated",
+              "incomplete_evidence",
+              "shape_mismatch",
+              "comparison_failed",
+              "nonsmooth_unresolved",
+              "gate_contradiction",
+              "process_failed",
+              "unselected_candidate",
+              "stage_not_used",
+              "unused_quantity",
+              "singleton_fd_adjacency",
+              "timing_unavailable",
+              "timing_out_of_envelope",
+              "unsafe_output_target",
+              "reservation_exceeded",
+              "exit_unconfirmed",
+              "mode_disagreement"
+            ]
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "known_qualifying",
+            "known_rejected_by_bound",
+            "known_ineligible",
+            "unknown",
+            "known_mode_disagreement"
+          ]
+        }
+      },
+      "required": [
+        "candidate_id",
+        "status",
+        "reasons",
+        "qualifies",
+        "candidate_index",
+        "mode_assessments"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/$defs/profile_mode_assessment",
+    "value": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known_qualifying"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "evidence_observation": {
+                "$ref": "#/$defs/profile_observation_ref"
+              },
+              "qualifies": {
+                "const": true
+              },
+              "reasons": {
+                "const": [
+                  "none"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known_rejected_by_bound"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "evidence_observation": {
+                "$ref": "#/$defs/profile_observation_ref"
+              },
+              "qualifies": {
+                "const": false
+              },
+              "reasons": {
+                "const": [
+                  "none"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known_ineligible"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "allOf": [
+              {
+                "properties": {
+                  "qualifies": {
+                    "const": false
+                  },
+                  "reasons": {
+                    "items": {
+                      "enum": [
+                        "invalid_type",
+                        "configuration_mismatch",
+                        "malformed_fit",
+                        "nonfinite_fit",
+                        "negative_coefficient",
+                        "invalid_rho"
+                      ]
+                    },
+                    "maxItems": 32,
+                    "minItems": 1,
+                    "type": "array",
+                    "uniqueItems": true
+                  }
+                }
+              },
+              {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "evidence_input_candidate": {
+                        "maximum": 31,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "evidence_observation": {
+                        "$ref": "#/$defs/profile_observation_ref"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "qualifies": {
+                "const": null
+              },
+              "reasons": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/reasons"
+                  },
+                  {
+                    "not": {
+                      "contains": {
+                        "const": "none"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "evidence_input_candidate": {
+          "anyOf": [
+            {
+              "maximum": 31,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_observation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/profile_observation_ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_slot_ids": {
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "maxItems": 2048,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "mode": {
+          "enum": [
+            "eager",
+            "jit"
+          ]
+        },
+        "qualifies": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "reasons": {
+          "$ref": "#/$defs/reasons"
+        },
+        "status": {
+          "enum": [
+            "known_qualifying",
+            "known_rejected_by_bound",
+            "known_ineligible",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "mode",
+        "status",
+        "qualifies",
+        "reasons",
+        "evidence_slot_ids",
+        "evidence_input_candidate",
+        "evidence_observation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/$defs/profile_mode_assessment_pair",
+    "value": {
+      "items": false,
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/profile_mode_assessment"
+            },
+            {
+              "properties": {
+                "mode": {
+                  "const": "eager"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/profile_mode_assessment"
+            },
+            {
+              "properties": {
+                "mode": {
+                  "const": "jit"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "type": "array"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/$defs/profile_mode_decision",
+    "value": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "selected"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "selected_id": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "no_supplied_candidate_meets_bound"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reasons": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/reasons"
+                  },
+                  {
+                    "contains": {
+                      "const": "gate_contradiction"
+                    }
+                  }
+                ]
+              },
+              "selected_id": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "indeterminate"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "selected_id": {
+                "const": null
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "eager",
+            "jit"
+          ]
+        },
+        "reasons": {
+          "$ref": "#/$defs/reasons"
+        },
+        "selected_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "selected",
+            "no_supplied_candidate_meets_bound",
+            "indeterminate"
+          ]
+        }
+      },
+      "required": [
+        "mode",
+        "status",
+        "selected_id",
+        "reasons"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/$defs/profile_mode_decision_pair",
+    "value": {
+      "items": false,
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/profile_mode_decision"
+            },
+            {
+              "properties": {
+                "mode": {
+                  "const": "eager"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/profile_mode_decision"
+            },
+            {
+              "properties": {
+                "mode": {
+                  "const": "jit"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "type": "array"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/$defs/profile_mode_inventory",
+    "value": {
+      "additionalProperties": false,
+      "properties": {
+        "base_evidence_slot_ids": {
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "maxItems": 2048,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "base_observation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "mode": {
+          "enum": [
+            "eager",
+            "jit"
+          ]
+        }
+      },
+      "required": [
+        "mode",
+        "base_observation_id",
+        "base_evidence_slot_ids"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/$defs/profile_mode_inventory_pair",
+    "value": {
+      "items": false,
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/profile_mode_inventory"
+            },
+            {
+              "properties": {
+                "mode": {
+                  "const": "eager"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/profile_mode_inventory"
+            },
+            {
+              "properties": {
+                "mode": {
+                  "const": "jit"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "type": "array"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/$defs/profile_observation_ref",
+    "value": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "maximum": 16777216,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "observation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha"
+        }
+      },
+      "required": [
+        "observation_id",
+        "bytes",
+        "sha256"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/$defs/profile_occurrence_inventory",
+    "value": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "$ref": "#/$defs/id"
+        },
+        "candidate_index": {
+          "maximum": 31,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "modes": {
+          "$ref": "#/$defs/profile_mode_inventory_pair"
+        }
+      },
+      "required": [
+        "candidate_index",
+        "candidate_id",
+        "modes"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/$defs/profile_process_ref",
+    "value": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "maximum": 16777216,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "path": {
+          "const": "records/process.json"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha"
+        }
+      },
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/$defs/profile_retained_fit_evidence",
+    "value": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "properties": {
+            "rhos": {
+              "$ref": "#/$defs/raw_array"
+            }
+          }
+        },
+        {
+          "properties": {
+            "coefficients": {
+              "$ref": "#/$defs/raw_array"
+            }
+          }
+        }
+      ],
+      "properties": {
+        "coefficients": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/raw_array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rhos": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/raw_array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "rhos",
+        "coefficients"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/$defs/profile_stage_history",
+    "value": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "unverified"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "basis": {
+                "const": "unavailable"
+              },
+              "control_observed_through_confirmed_exit": {
+                "const": null
+              },
+              "entry_observed": {
+                "const": null
+              },
+              "entry_permitted": {
+                "const": null
+              },
+              "observed_monotonic_ns": {
+                "const": null
+              },
+              "observer_source": {
+                "const": null
+              },
+              "reasons": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/reasons"
+                  },
+                  {
+                    "not": {
+                      "contains": {
+                        "const": "none"
+                      }
+                    }
+                  }
+                ]
+              },
+              "working_observation": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "never_entered"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "basis": {
+                "enum": [
+                  "not_launched",
+                  "barrier_held",
+                  "supervisor_observation"
+                ]
+              },
+              "entry_observed": {
+                "const": false
+              },
+              "entry_permitted": {
+                "const": false
+              },
+              "reasons": {
+                "const": [
+                  "none"
+                ]
+              },
+              "working_observation": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "entered"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "basis": {
+                "enum": [
+                  "supervisor_observation",
+                  "working_observation"
+                ]
+              },
+              "entry_observed": {
+                "const": true
+              },
+              "reasons": {
+                "const": [
+                  "none"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "not_launched"
+              }
+            },
+            "required": [
+              "basis"
+            ]
+          },
+          "then": {
+            "properties": {
+              "control_observed_through_confirmed_exit": {
+                "const": false
+              },
+              "observed_monotonic_ns": {
+                "const": null
+              },
+              "observer_source": {
+                "const": null
+              },
+              "state": {
+                "const": "never_entered"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "barrier_held"
+              }
+            },
+            "required": [
+              "basis"
+            ]
+          },
+          "then": {
+            "properties": {
+              "control_observed_through_confirmed_exit": {
+                "const": true
+              },
+              "observed_monotonic_ns": {
+                "const": null
+              },
+              "observer_source": {
+                "const": null
+              },
+              "state": {
+                "const": "never_entered"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "supervisor_observation"
+              }
+            },
+            "required": [
+              "basis"
+            ]
+          },
+          "then": {
+            "properties": {
+              "observed_monotonic_ns": {
+                "maximum": 9223372036854775807,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "observer_source": {
+                "$ref": "#/$defs/source"
+              },
+              "working_observation": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "working_observation"
+              }
+            },
+            "required": [
+              "basis"
+            ]
+          },
+          "then": {
+            "properties": {
+              "control_observed_through_confirmed_exit": {
+                "const": null
+              },
+              "observed_monotonic_ns": {
+                "const": null
+              },
+              "observer_source": {
+                "const": null
+              },
+              "state": {
+                "const": "entered"
+              },
+              "working_observation": {
+                "$ref": "#/$defs/profile_observation_ref"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "supervisor_observation"
+              },
+              "state": {
+                "const": "never_entered"
+              }
+            },
+            "required": [
+              "state",
+              "basis"
+            ]
+          },
+          "then": {
+            "properties": {
+              "control_observed_through_confirmed_exit": {
+                "const": true
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "basis": {
+          "enum": [
+            "not_launched",
+            "barrier_held",
+            "supervisor_observation",
+            "working_observation",
+            "unavailable"
+          ]
+        },
+        "control_observed_through_confirmed_exit": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "entry_observed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "entry_permitted": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "observed_monotonic_ns": {
+          "anyOf": [
+            {
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observer_source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/source"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reasons": {
+          "$ref": "#/$defs/reasons"
+        },
+        "state": {
+          "enum": [
+            "never_entered",
+            "entered",
+            "unverified"
+          ]
+        },
+        "working_observation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/profile_observation_ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "state",
+        "basis",
+        "observer_source",
+        "observed_monotonic_ns",
+        "control_observed_through_confirmed_exit",
+        "entry_permitted",
+        "entry_observed",
+        "working_observation",
+        "reasons"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/$defs/assessment/allOf",
+    "value": [
+      {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "known_qualifying"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        "then": {
+          "properties": {
+            "qualifies": {
+              "const": true
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "known_rejected_by_bound"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        "then": {
+          "properties": {
+            "qualifies": {
+              "const": false
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "known_ineligible"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        "then": {
+          "properties": {
+            "qualifies": {
+              "const": false
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        "then": {
+          "properties": {
+            "qualifies": {
+              "const": null
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "known_mode_disagreement"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        "then": {
+          "properties": {
+            "qualifies": {
+              "const": null
+            },
+            "reasons": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/reasons"
+                },
+                {
+                  "contains": {
+                    "const": "mode_disagreement"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "op": "add",
+    "path": "/$defs/assessment/properties/mode_assessments",
+    "value": {
+      "$ref": "#/$defs/profile_mode_assessment_pair"
+    }
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/assessment/properties/candidate_index/anyOf"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/assessment/properties/candidate_index/maximum",
+    "value": 31
+  },
+  {
+    "op": "add",
+    "path": "/$defs/assessment/properties/candidate_index/minimum",
+    "value": 0
+  },
+  {
+    "op": "add",
+    "path": "/$defs/assessment/properties/candidate_index/type",
+    "value": "integer"
+  },
+  {
+    "op": "replace",
+    "path": "/$defs/assessment/properties/reasons/items/enum",
+    "value": [
+      "none",
+      "invalid_type",
+      "invalid_tau",
+      "duplicate_id",
+      "duplicate_content",
+      "empty_candidates",
+      "unsupported_reference",
+      "input_envelope_exceeded",
+      "configuration_mismatch",
+      "malformed_fit",
+      "nonfinite_fit",
+      "negative_coefficient",
+      "invalid_rho",
+      "missing_raw_artifact",
+      "corrupt_raw_artifact",
+      "missing_producer_binding",
+      "corrupt_producer_binding",
+      "primitive_cap",
+      "normalized_bit_cap",
+      "evidence_cap",
+      "watchdog",
+      "not_evaluated",
+      "incomplete_evidence",
+      "shape_mismatch",
+      "comparison_failed",
+      "nonsmooth_unresolved",
+      "gate_contradiction",
+      "process_failed",
+      "unselected_candidate",
+      "stage_not_used",
+      "unused_quantity",
+      "singleton_fd_adjacency",
+      "timing_unavailable",
+      "timing_out_of_envelope",
+      "unsafe_output_target",
+      "reservation_exceeded",
+      "exit_unconfirmed",
+      "mode_disagreement"
+    ]
+  },
+  {
+    "op": "replace",
+    "path": "/$defs/assessment/properties/status/enum",
+    "value": [
+      "known_qualifying",
+      "known_rejected_by_bound",
+      "known_ineligible",
+      "unknown",
+      "known_mode_disagreement"
+    ]
+  },
+  {
+    "op": "replace",
+    "path": "/$defs/assessment/required",
+    "value": [
+      "candidate_id",
+      "status",
+      "reasons",
+      "qualifies",
+      "slots",
+      "candidate_index",
+      "mode_assessments"
+    ]
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/binding_check/properties/case_id/maxLength"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/binding_check/properties/case_id/pattern"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/binding_check/properties/case_id/type"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/binding_check/properties/case_id/const",
+    "value": "FIT-stacked-tau1-f32-GL"
+  },
+  {
+    "op": "replace",
+    "path": "/$defs/binding_check/properties/reasons/items/enum",
+    "value": [
+      "none",
+      "invalid_type",
+      "invalid_tau",
+      "duplicate_id",
+      "duplicate_content",
+      "empty_candidates",
+      "unsupported_reference",
+      "input_envelope_exceeded",
+      "configuration_mismatch",
+      "malformed_fit",
+      "nonfinite_fit",
+      "negative_coefficient",
+      "invalid_rho",
+      "missing_raw_artifact",
+      "corrupt_raw_artifact",
+      "missing_producer_binding",
+      "corrupt_producer_binding",
+      "primitive_cap",
+      "normalized_bit_cap",
+      "evidence_cap",
+      "watchdog",
+      "not_evaluated",
+      "incomplete_evidence",
+      "shape_mismatch",
+      "comparison_failed",
+      "nonsmooth_unresolved",
+      "gate_contradiction",
+      "process_failed",
+      "unselected_candidate",
+      "stage_not_used",
+      "unused_quantity",
+      "singleton_fd_adjacency",
+      "timing_unavailable",
+      "timing_out_of_envelope",
+      "unsafe_output_target",
+      "reservation_exceeded",
+      "exit_unconfirmed",
+      "mode_disagreement"
+    ]
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/bounded_failure/properties/request_id/anyOf"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/bounded_failure/properties/request_id/enum",
+    "value": [
+      "FIT-stacked-tau1-f32-GL",
+      null
+    ]
+  },
+  {
+    "op": "replace",
+    "path": "/$defs/candidate/properties/reasons/items/enum",
+    "value": [
+      "none",
+      "invalid_type",
+      "invalid_tau",
+      "duplicate_id",
+      "duplicate_content",
+      "empty_candidates",
+      "unsupported_reference",
+      "input_envelope_exceeded",
+      "configuration_mismatch",
+      "malformed_fit",
+      "nonfinite_fit",
+      "negative_coefficient",
+      "invalid_rho",
+      "missing_raw_artifact",
+      "corrupt_raw_artifact",
+      "missing_producer_binding",
+      "corrupt_producer_binding",
+      "primitive_cap",
+      "normalized_bit_cap",
+      "evidence_cap",
+      "watchdog",
+      "not_evaluated",
+      "incomplete_evidence",
+      "shape_mismatch",
+      "comparison_failed",
+      "nonsmooth_unresolved",
+      "gate_contradiction",
+      "process_failed",
+      "unselected_candidate",
+      "stage_not_used",
+      "unused_quantity",
+      "singleton_fd_adjacency",
+      "timing_unavailable",
+      "timing_out_of_envelope",
+      "unsafe_output_target",
+      "reservation_exceeded",
+      "exit_unconfirmed",
+      "mode_disagreement"
+    ]
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/comparison/properties/case_id/maxLength"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/comparison/properties/case_id/pattern"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/comparison/properties/case_id/type"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/comparison/properties/case_id/const",
+    "value": "FIT-stacked-tau1-f32-GL"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/comparison/properties/policy_id/maxLength"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/comparison/properties/policy_id/pattern"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/comparison/properties/policy_id/type"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/comparison/properties/policy_id/const",
+    "value": "a2-fit-stacked-mixed-mode-v2-proposed"
+  },
+  {
+    "op": "replace",
+    "path": "/$defs/comparison/properties/reasons/items/enum",
+    "value": [
+      "none",
+      "invalid_type",
+      "invalid_tau",
+      "duplicate_id",
+      "duplicate_content",
+      "empty_candidates",
+      "unsupported_reference",
+      "input_envelope_exceeded",
+      "configuration_mismatch",
+      "malformed_fit",
+      "nonfinite_fit",
+      "negative_coefficient",
+      "invalid_rho",
+      "missing_raw_artifact",
+      "corrupt_raw_artifact",
+      "missing_producer_binding",
+      "corrupt_producer_binding",
+      "primitive_cap",
+      "normalized_bit_cap",
+      "evidence_cap",
+      "watchdog",
+      "not_evaluated",
+      "incomplete_evidence",
+      "shape_mismatch",
+      "comparison_failed",
+      "nonsmooth_unresolved",
+      "gate_contradiction",
+      "process_failed",
+      "unselected_candidate",
+      "stage_not_used",
+      "unused_quantity",
+      "singleton_fd_adjacency",
+      "timing_unavailable",
+      "timing_out_of_envelope",
+      "unsafe_output_target",
+      "reservation_exceeded",
+      "exit_unconfirmed",
+      "mode_disagreement"
+    ]
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/comparison_inventory/properties/policy_id/$ref"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/comparison_inventory/properties/policy_id/const",
+    "value": "a2-fit-stacked-mixed-mode-v2-proposed"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/failure_index/allOf",
+    "value": [
+      {
+        "else": {
+          "properties": {
+            "mode_assessments": {
+              "items": {
+                "$ref": "#/$defs/profile_index_assessment"
+              },
+              "maxItems": 32,
+              "minItems": 0,
+              "type": "array"
+            },
+            "mode_decisions": {
+              "$ref": "#/$defs/profile_mode_decision_pair"
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "profile_context": {
+              "properties": {
+                "inventory_state": {
+                  "const": "raw_only"
+                }
+              }
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "binding_checks": {
+              "const": []
+            },
+            "candidate_ids": {
+              "const": []
+            },
+            "candidate_occurrences": {
+              "const": []
+            },
+            "comparisons": {
+              "const": []
+            },
+            "mode_assessments": {
+              "const": null
+            },
+            "mode_decisions": {
+              "const": null
+            },
+            "slots": {
+              "const": []
+            },
+            "status": {
+              "const": "invalid_request"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "op": "add",
+    "path": "/$defs/failure_index/properties/mode_assessments",
+    "value": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/profile_index_assessment"
+          },
+          "maxItems": 32,
+          "minItems": 0,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "path": "/$defs/failure_index/properties/mode_decisions",
+    "value": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/profile_mode_decision_pair"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "path": "/$defs/failure_index/properties/profile_context",
+    "value": {
+      "$ref": "#/$defs/profile_context"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/$defs/failure_index/properties/reasons/items/enum",
+    "value": [
+      "none",
+      "invalid_type",
+      "invalid_tau",
+      "duplicate_id",
+      "duplicate_content",
+      "empty_candidates",
+      "unsupported_reference",
+      "input_envelope_exceeded",
+      "configuration_mismatch",
+      "malformed_fit",
+      "nonfinite_fit",
+      "negative_coefficient",
+      "invalid_rho",
+      "missing_raw_artifact",
+      "corrupt_raw_artifact",
+      "missing_producer_binding",
+      "corrupt_producer_binding",
+      "primitive_cap",
+      "normalized_bit_cap",
+      "evidence_cap",
+      "watchdog",
+      "not_evaluated",
+      "incomplete_evidence",
+      "shape_mismatch",
+      "comparison_failed",
+      "nonsmooth_unresolved",
+      "gate_contradiction",
+      "process_failed",
+      "unselected_candidate",
+      "stage_not_used",
+      "unused_quantity",
+      "singleton_fd_adjacency",
+      "timing_unavailable",
+      "timing_out_of_envelope",
+      "unsafe_output_target",
+      "reservation_exceeded",
+      "exit_unconfirmed",
+      "mode_disagreement"
+    ]
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/failure_index/properties/request_id/maxLength"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/failure_index/properties/request_id/pattern"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/failure_index/properties/request_id/type"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/failure_index/properties/request_id/const",
+    "value": "FIT-stacked-tau1-f32-GL"
+  },
+  {
+    "op": "replace",
+    "path": "/$defs/failure_index/required",
+    "value": [
+      "record_type",
+      "request_id",
+      "input_bundle_sha256",
+      "candidate_ids",
+      "slots",
+      "status",
+      "reasons",
+      "process",
+      "candidate_occurrences",
+      "comparisons",
+      "binding_checks",
+      "bytes_accounting",
+      "profile_context",
+      "mode_decisions",
+      "mode_assessments"
+    ]
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/full_producer/properties/policy_id/$ref"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/full_producer/properties/policy_id/const",
+    "value": "a2-fit-stacked-mixed-mode-v2-proposed"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/host_producer/properties/policy_id/$ref"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/host_producer/properties/policy_id/const",
+    "value": "a2-fit-stacked-mixed-mode-v2-proposed"
+  },
+  {
+    "op": "replace",
+    "path": "/$defs/index_slot/properties/reason/enum",
+    "value": [
+      "none",
+      "invalid_type",
+      "invalid_tau",
+      "duplicate_id",
+      "duplicate_content",
+      "empty_candidates",
+      "unsupported_reference",
+      "input_envelope_exceeded",
+      "configuration_mismatch",
+      "malformed_fit",
+      "nonfinite_fit",
+      "negative_coefficient",
+      "invalid_rho",
+      "missing_raw_artifact",
+      "corrupt_raw_artifact",
+      "missing_producer_binding",
+      "corrupt_producer_binding",
+      "primitive_cap",
+      "normalized_bit_cap",
+      "evidence_cap",
+      "watchdog",
+      "not_evaluated",
+      "incomplete_evidence",
+      "shape_mismatch",
+      "comparison_failed",
+      "nonsmooth_unresolved",
+      "gate_contradiction",
+      "process_failed",
+      "unselected_candidate",
+      "stage_not_used",
+      "unused_quantity",
+      "singleton_fd_adjacency",
+      "timing_unavailable",
+      "timing_out_of_envelope",
+      "unsafe_output_target",
+      "reservation_exceeded",
+      "exit_unconfirmed",
+      "mode_disagreement"
+    ]
+  },
+  {
+    "op": "add",
+    "path": "/$defs/input_bundle/allOf",
+    "value": [
+      {
+        "else": {
+          "properties": {
+            "required_slots": {
+              "minItems": 1
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "profile_context": {
+              "properties": {
+                "inventory_state": {
+                  "const": "raw_only"
+                }
+              }
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "candidate_ids": {
+              "const": []
+            },
+            "candidate_occurrences": {
+              "const": []
+            },
+            "raw_request_utf8_hex": {
+              "minLength": 2
+            },
+            "request": {
+              "const": null
+            },
+            "required_binding_checks": {
+              "const": []
+            },
+            "required_comparisons": {
+              "const": []
+            },
+            "required_slots": {
+              "const": []
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "op": "add",
+    "path": "/$defs/input_bundle/properties/profile_context",
+    "value": {
+      "$ref": "#/$defs/profile_context"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/$defs/input_bundle/properties/required_slots/minItems",
+    "value": 0
+  },
+  {
+    "op": "replace",
+    "path": "/$defs/input_bundle/required",
+    "value": [
+      "record_type",
+      "request",
+      "sources",
+      "required_slots",
+      "raw_request_utf8_hex",
+      "raw_request_sha256",
+      "candidate_ids",
+      "candidate_occurrences",
+      "required_comparisons",
+      "required_binding_checks",
+      "profile_context"
+    ]
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/launch_receipt/properties/case_id/$ref"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/launch_receipt/properties/case_id/const",
+    "value": "FIT-stacked-tau1-f32-GL"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/launch_receipt/properties/request_id/$ref"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/launch_receipt/properties/request_id/const",
+    "value": "FIT-stacked-tau1-f32-GL"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/observation/properties/retained_fit_evidence",
+    "value": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/profile_retained_fit_evidence"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/observation/properties/case_id/maxLength"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/observation/properties/case_id/pattern"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/observation/properties/case_id/type"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/observation/properties/case_id/const",
+    "value": "FIT-stacked-tau1-f32-GL"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/observation/properties/policy_id/maxLength"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/observation/properties/policy_id/pattern"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/observation/properties/policy_id/type"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/observation/properties/policy_id/const",
+    "value": "a2-fit-stacked-mixed-mode-v2-proposed"
+  },
+  {
+    "op": "replace",
+    "path": "/$defs/observation/properties/reasons/items/enum",
+    "value": [
+      "none",
+      "invalid_type",
+      "invalid_tau",
+      "duplicate_id",
+      "duplicate_content",
+      "empty_candidates",
+      "unsupported_reference",
+      "input_envelope_exceeded",
+      "configuration_mismatch",
+      "malformed_fit",
+      "nonfinite_fit",
+      "negative_coefficient",
+      "invalid_rho",
+      "missing_raw_artifact",
+      "corrupt_raw_artifact",
+      "missing_producer_binding",
+      "corrupt_producer_binding",
+      "primitive_cap",
+      "normalized_bit_cap",
+      "evidence_cap",
+      "watchdog",
+      "not_evaluated",
+      "incomplete_evidence",
+      "shape_mismatch",
+      "comparison_failed",
+      "nonsmooth_unresolved",
+      "gate_contradiction",
+      "process_failed",
+      "unselected_candidate",
+      "stage_not_used",
+      "unused_quantity",
+      "singleton_fd_adjacency",
+      "timing_unavailable",
+      "timing_out_of_envelope",
+      "unsafe_output_target",
+      "reservation_exceeded",
+      "exit_unconfirmed",
+      "mode_disagreement"
+    ]
+  },
+  {
+    "op": "replace",
+    "path": "/$defs/observation/required",
+    "value": [
+      "record_type",
+      "observation_id",
+      "case_id",
+      "candidate_id",
+      "policy_id",
+      "producer",
+      "configuration",
+      "mode",
+      "branch",
+      "input_bundle_sha256",
+      "base_observation_id",
+      "slots",
+      "status",
+      "reasons",
+      "candidate_index",
+      "run_id",
+      "process_id",
+      "invocation_id",
+      "launch_receipt_sha256",
+      "producer_binding_sha256",
+      "retained_fit_evidence"
+    ]
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/output_control/properties/request_id/$ref"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/output_control/properties/request_id/const",
+    "value": "FIT-stacked-tau1-f32-GL"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/process/properties/selected_stage_history",
+    "value": {
+      "$ref": "#/$defs/profile_stage_history"
+    }
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/process/properties/case_id/$ref"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/process/properties/case_id/const",
+    "value": "FIT-stacked-tau1-f32-GL"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/process/properties/request_id/$ref"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/process/properties/request_id/const",
+    "value": "FIT-stacked-tau1-f32-GL"
+  },
+  {
+    "op": "replace",
+    "path": "/$defs/process/required",
+    "value": [
+      "record_type",
+      "run_id",
+      "command",
+      "exit_code",
+      "termination",
+      "elapsed_monotonic_ns",
+      "watchdog_triggered",
+      "stdout_sha256",
+      "stderr_sha256",
+      "stdout_truncated",
+      "stderr_truncated",
+      "process_id",
+      "case_id",
+      "request_id",
+      "input_bundle_sha256",
+      "launch_receipt_sha256",
+      "exit_confirmed",
+      "barrier",
+      "phases",
+      "selected_stage_history"
+    ]
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/producer/properties/policy_id/maxLength"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/producer/properties/policy_id/pattern"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/producer/properties/policy_id/type"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/producer/properties/policy_id/const",
+    "value": "a2-fit-stacked-mixed-mode-v2-proposed"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/producer_binding/properties/case_id/$ref"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/producer_binding/properties/case_id/const",
+    "value": "FIT-stacked-tau1-f32-GL"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/producer_binding/properties/policy_id/$ref"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/producer_binding/properties/policy_id/const",
+    "value": "a2-fit-stacked-mixed-mode-v2-proposed"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/producer_binding/properties/request_id/$ref"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/producer_binding/properties/request_id/const",
+    "value": "FIT-stacked-tau1-f32-GL"
+  },
+  {
+    "op": "replace",
+    "path": "/$defs/reason/enum",
+    "value": [
+      "none",
+      "invalid_type",
+      "invalid_tau",
+      "duplicate_id",
+      "duplicate_content",
+      "empty_candidates",
+      "unsupported_reference",
+      "input_envelope_exceeded",
+      "configuration_mismatch",
+      "malformed_fit",
+      "nonfinite_fit",
+      "negative_coefficient",
+      "invalid_rho",
+      "missing_raw_artifact",
+      "corrupt_raw_artifact",
+      "missing_producer_binding",
+      "corrupt_producer_binding",
+      "primitive_cap",
+      "normalized_bit_cap",
+      "evidence_cap",
+      "watchdog",
+      "not_evaluated",
+      "incomplete_evidence",
+      "shape_mismatch",
+      "comparison_failed",
+      "nonsmooth_unresolved",
+      "gate_contradiction",
+      "process_failed",
+      "unselected_candidate",
+      "stage_not_used",
+      "unused_quantity",
+      "singleton_fd_adjacency",
+      "timing_unavailable",
+      "timing_out_of_envelope",
+      "unsafe_output_target",
+      "reservation_exceeded",
+      "exit_unconfirmed",
+      "mode_disagreement"
+    ]
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/request/properties/case_id/maxLength"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/request/properties/case_id/pattern"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/request/properties/case_id/type"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/request/properties/case_id/const",
+    "value": "FIT-stacked-tau1-f32-GL"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/request/properties/policy_id/maxLength"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/request/properties/policy_id/pattern"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/request/properties/policy_id/type"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/request/properties/policy_id/const",
+    "value": "a2-fit-stacked-mixed-mode-v2-proposed"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/request/properties/request_id/maxLength"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/request/properties/request_id/pattern"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/request/properties/request_id/type"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/request/properties/request_id/const",
+    "value": "FIT-stacked-tau1-f32-GL"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/result/allOf",
+    "value": [
+      {
+        "else": {
+          "properties": {
+            "mode_decisions": {
+              "$ref": "#/$defs/profile_mode_decision_pair"
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "profile_context": {
+              "properties": {
+                "inventory_state": {
+                  "const": "raw_only"
+                }
+              }
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "assessments": {
+              "const": []
+            },
+            "mode_decisions": {
+              "const": null
+            },
+            "selected_id": {
+              "const": null
+            },
+            "shared_slots": {
+              "const": []
+            },
+            "status": {
+              "const": "invalid_request"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "op": "add",
+    "path": "/$defs/result/properties/mode_decisions",
+    "value": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/profile_mode_decision_pair"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "path": "/$defs/result/properties/process_ref",
+    "value": {
+      "$ref": "#/$defs/profile_process_ref"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/$defs/result/properties/profile_context",
+    "value": {
+      "$ref": "#/$defs/profile_context"
+    }
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/result/properties/case_id/maxLength"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/result/properties/case_id/pattern"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/result/properties/case_id/type"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/result/properties/case_id/const",
+    "value": "FIT-stacked-tau1-f32-GL"
+  },
+  {
+    "op": "replace",
+    "path": "/$defs/result/properties/reasons/items/enum",
+    "value": [
+      "none",
+      "invalid_type",
+      "invalid_tau",
+      "duplicate_id",
+      "duplicate_content",
+      "empty_candidates",
+      "unsupported_reference",
+      "input_envelope_exceeded",
+      "configuration_mismatch",
+      "malformed_fit",
+      "nonfinite_fit",
+      "negative_coefficient",
+      "invalid_rho",
+      "missing_raw_artifact",
+      "corrupt_raw_artifact",
+      "missing_producer_binding",
+      "corrupt_producer_binding",
+      "primitive_cap",
+      "normalized_bit_cap",
+      "evidence_cap",
+      "watchdog",
+      "not_evaluated",
+      "incomplete_evidence",
+      "shape_mismatch",
+      "comparison_failed",
+      "nonsmooth_unresolved",
+      "gate_contradiction",
+      "process_failed",
+      "unselected_candidate",
+      "stage_not_used",
+      "unused_quantity",
+      "singleton_fd_adjacency",
+      "timing_unavailable",
+      "timing_out_of_envelope",
+      "unsafe_output_target",
+      "reservation_exceeded",
+      "exit_unconfirmed",
+      "mode_disagreement"
+    ]
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/result/properties/request_id/maxLength"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/result/properties/request_id/pattern"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/result/properties/request_id/type"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/result/properties/request_id/const",
+    "value": "FIT-stacked-tau1-f32-GL"
+  },
+  {
+    "op": "replace",
+    "path": "/$defs/result/required",
+    "value": [
+      "record_type",
+      "case_id",
+      "request_id",
+      "input_bundle_sha256",
+      "packet_manifest_sha256",
+      "status",
+      "selected_id",
+      "reasons",
+      "assessments",
+      "shared_slots",
+      "primitive_count",
+      "max_normalized_bits",
+      "evidence_bytes",
+      "arithmetic_verified",
+      "total_numerical_certified",
+      "a2_acceptance_passed",
+      "implementation_authorized",
+      "profile_context",
+      "mode_decisions",
+      "process_ref"
+    ]
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/run_manifest/properties/case_id/$ref"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/run_manifest/properties/case_id/const",
+    "value": "FIT-stacked-tau1-f32-GL"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/slot/properties/case_id/maxLength"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/slot/properties/case_id/pattern"
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/slot/properties/case_id/type"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/slot/properties/case_id/const",
+    "value": "FIT-stacked-tau1-f32-GL"
+  },
+  {
+    "op": "replace",
+    "path": "/$defs/slot/properties/reason/enum",
+    "value": [
+      "none",
+      "invalid_type",
+      "invalid_tau",
+      "duplicate_id",
+      "duplicate_content",
+      "empty_candidates",
+      "unsupported_reference",
+      "input_envelope_exceeded",
+      "configuration_mismatch",
+      "malformed_fit",
+      "nonfinite_fit",
+      "negative_coefficient",
+      "invalid_rho",
+      "missing_raw_artifact",
+      "corrupt_raw_artifact",
+      "missing_producer_binding",
+      "corrupt_producer_binding",
+      "primitive_cap",
+      "normalized_bit_cap",
+      "evidence_cap",
+      "watchdog",
+      "not_evaluated",
+      "incomplete_evidence",
+      "shape_mismatch",
+      "comparison_failed",
+      "nonsmooth_unresolved",
+      "gate_contradiction",
+      "process_failed",
+      "unselected_candidate",
+      "stage_not_used",
+      "unused_quantity",
+      "singleton_fd_adjacency",
+      "timing_unavailable",
+      "timing_out_of_envelope",
+      "unsafe_output_target",
+      "reservation_exceeded",
+      "exit_unconfirmed",
+      "mode_disagreement"
+    ]
+  },
+  {
+    "op": "remove",
+    "path": "/$defs/supervisor_export/properties/case_id/$ref"
+  },
+  {
+    "op": "add",
+    "path": "/$defs/supervisor_export/properties/case_id/const",
+    "value": "FIT-stacked-tau1-f32-GL"
+  },
+  {
+    "op": "replace",
+    "path": "/$id",
+    "value": "urn:hpfracc:a2:fit-stacked:mixed-mode:records:v2-proposed"
+  },
+  {
+    "op": "replace",
+    "path": "/title",
+    "value": "PROPOSED / NOT APPLIED: FIT-stacked mode-aware profile records"
+  },
+  {
+    "op": "replace",
+    "path": "/x-canonical-parse-predicate",
+    "value": [
+      "Before decoding: UTF-8 ASCII JSON only; per-record byte length <=16777216 and cumulative evidence <=16777216, with tighter input_bundle<=262144 and failure_index<=524288 bounds. Depth <=16, nodes <=32768 per record, strings <=256 ASCII bytes except raw_hex <=8192 and rational fields <=8193/8192; IDs <=64; bounded decoder must count before allocation. No comments/BOM/trailing data. raw_request_utf8_hex is a bounded escape exception (<=524288 hex characters), but the WHOLE serialized input bundle must still fit 262144 bytes including that copy; do not duplicate raw bytes unnecessarily.",
+      "Reject duplicate object keys using object_pairs_hook or equivalent; reject NaN/Infinity/-Infinity via parse_constant; every JSON numeric token must use integer lexical form (no decimal point/exponent). For integer fields require type(value) is int, not bool/float; for boolean fields require type(value) is bool. In particular JSON 1.0 and true are not integer 1, and 0/1 are not booleans. Schema integer checks alone are insufficient.",
+      "Only declared keys allowed, ALL keys required, no implicit default. Exact enums require type as well as value: certification flags are genuine false bool, not 0. Preserve malformed request bytes for negative fixtures rather than coercing them.",
+      "Rationals use lowercase hex, no 0x/plus/leading zeros/-0; den>0; gcd(abs(num),den)==1; zero ONLY num=0,den=1. Validate lengths BEFORE int conversion, normalized bits <=32768; request tau <=256 bits each, tau>=0. Negative/noncanonical tau is invalid_request; oversized canonical tau is unsupported_reference.",
+      "Raw arrays: nbytes == len(raw_hex)//2 == product(shape)*itemsize (float32=4, float64=8, complex64=8, complex128=16; complex input is structurally decodable but unsupported by this reference), scalar [] has one item; rank/shape validated before allocation, C order, explicit byte order, SHA256 over decoded raw bytes. Finite check follows artifact authentication. Signed zero bytes remain identity data. Exact arrays have product(shape) values, each canonical rational. N by N analytic matrix may have 289 values.",
+      "Evidence IDs unique per case+record kind; candidate IDs need not be unique in bounded INVALID raw input. Candidate occurrences retain supplied-order candidate_index including duplicate IDs, no coercion. Exact post-mutation slot/comparison/binding inventory required. Typed disposition table and schema-control-contract.md are mandatory: known-ineligible slots not_applicable with actual ineligibility reasons, never not_evaluated; unknown/not_evaluated null payloads/binding; complete exactly one payload/binding; partial proper prefix with explicit index remainder. reason equals reasons[0], preserve every observable reason.",
+      "Producer binding has the exact closed payload/digest recipe in x-binding-digest-recipe and schema-control-contract.md; enforce launch/run/process/invocation/case/request/input/source/config/mode/branch and actual returned payload descriptor crosslinks. Candidate-free full observations use full_configuration/full_producer and null candidate ID/index, source fractional.py, never fit attribution. Hashes establish consistency, not execution authentication.",
+      "Recompute shared exact identities, every fitted kernel/output/residual/B/analytic gradient, qualification, completeness and rank from authenticated bytes; compare all required empirical operands using named policies. Checksums alone and synthetic expected fields are not semantic proof or worker results.",
+      "PROFILE V2 PROPOSED: predicates.md P01-P20 supersede the scalar-only selection rule for this profile. Recompute mode facts, Q/R/I/U/D aggregation, mode decisions and attributed gates. Initial/invalid/raw-only and interrupted states are not completed no-qualifier cases. Overall precedence never discards established reasons. All other baseline predicates remain unless a named profile amendment explicitly changes them.",
+      "External manifests exclude themselves. Input bundle precedes launch receipt, raw payload descriptors precede producer binding, then slot wrappers and observations, final process, final index, later supervisor export and external run manifest. Never require own digest or own write duration. No binding hashes a wrapper containing its own binding hash.",
+      "Apply field-type failure at its ownership boundary: request/global metadata errors invalidate request; authenticated candidate-local errors are known-ineligible. Structurally valid out-of-tiny-domain values are unsupported_reference, not malformed. Parsed request may be null when raw input cannot form a canonical request record; bounded raw request bytes plus explicit ID/slot inventory preserve the error without coercing invalid fields. Request JSON duplicate keys/nonfinite number tokens are global syntax failures; nonfinite IEEE bytes inside authenticated arrays are candidate-local numeric failures.",
+      "Working quantity shapes: input/v/D/D_hat/error/B/analytic_input_gradient/output/full_output/input_AD/direction = input shape; w/g/g_hat/residual/signed_fitted_weights = [N]; L_hat = [N,N]; rhos/coefficients/zero_pattern = [P]; epsilon/alpha/dt/h/objective/order_AD/directional_AD/input_FD/order_FD = []. zero_pattern is an exact 0/1 rational vector derived from returned coefficients, not an untyped JSON boolean/float coercion. Full-output comparison has candidate_id=null. Nonselected preinventoried working branches and singleton FD adjacency are explicitly not_applicable, never missing.",
+      "Comparison records must exactly bind a_slot_id and reference_slot_id as enumerated in fixtures; singleton FD adjacency is an explicit not_applicable comparison with null operand IDs. It is not a missing row. Exact full D is independent of candidate, hence candidate_id may be null.",
+      "Each future actual-fit base/perturbation additionally has a preinventoried fit identity check in fixtures. Input perturbations require same-mode fit raw identity; order perturbations require source/config binding to actual strong perturbed alpha and recomputed dt**(-alpha), not equality to base coefficients. Preserve all check outcomes, including nonselected not_applicable entries.",
+      "AD uses a distinct ad-base observation as explicitly inventoried. Retain its actual auxiliary rhos/coefficients/output together with joint input/order cotangents from the same forward composition. Exact base-reference cache reuse is permitted only after authenticated SAME-mode raw input/fit/alpha/dt equality; no cross-mode borrowing. Binding_check records are complete for every predeclared fit identity check, including unknown/not_evaluated/not_applicable outcomes.",
+      "Source repo_path is a bounded relative POSIX path, with no empty, dot or dot-dot component, absolute prefix, drive prefix or backslash; resolve only under repository root. Synthetic producer source denotes the preparation-contract specification, not the production fitter or a claimed JAX execution. Actual-fitter producer source is the pinned _soe.py bytes. Every received raw input or candidate error is preserved as bounded raw data, never a coercion of unknown bytes.",
+      "failure_index.slots uses compact index_slot references to immutable record_type=slot artifacts routed by x-artifact-routing and accepted by schema root. Preserve true bounded unsupported expected shapes (including [18] and [18,18]); no arithmetic support extension. Complete/partial artifacts retain actual shapes; unavailable/inapplicable have null artifact/completed shape. Prepersist and budget ALL comparison and fit-binding dispositions and candidate occurrences too. Safe fresh-root/no-follow ownership, immutable array versus atomic index replacement, cumulative/live byte accounting, phase timing and acyclic later index-write export are mandatory per schema-control-contract.md. Reservation failure is bounded indeterminate before numerical work, never omission.",
+      "All JSON output artifacts must match both root oneOf and x-artifact-routing; raw logs and owned temporary files are explicitly routed exceptions. STATIC/HYPOTHETICAL witness containers are not observed run artifacts. Full timing/ownership/binding relationships and disposition table are mandatory, not waived by false acceptance flags."
+    ]
+  }
+]

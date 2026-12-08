@@ -1,0 +1,5267 @@
+{
+  "$comment": "Profile-only candidate; baseline v1 remains authoritative. See predicates.md and OPEN-DECISIONS.md.",
+  "$defs": {
+    "assessment": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known_qualifying"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "qualifies": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known_rejected_by_bound"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "qualifies": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known_ineligible"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "qualifies": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "qualifies": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known_mode_disagreement"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "qualifies": {
+                "const": null
+              },
+              "reasons": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/reasons"
+                  },
+                  {
+                    "contains": {
+                      "const": "mode_disagreement"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "candidate_id": {
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "type": "string"
+        },
+        "candidate_index": {
+          "maximum": 31,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mode_assessments": {
+          "$ref": "#/$defs/profile_mode_assessment_pair"
+        },
+        "qualifies": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reasons": {
+          "items": {
+            "enum": [
+              "none",
+              "invalid_type",
+              "invalid_tau",
+              "duplicate_id",
+              "duplicate_content",
+              "empty_candidates",
+              "unsupported_reference",
+              "input_envelope_exceeded",
+              "configuration_mismatch",
+              "malformed_fit",
+              "nonfinite_fit",
+              "negative_coefficient",
+              "invalid_rho",
+              "missing_raw_artifact",
+              "corrupt_raw_artifact",
+              "missing_producer_binding",
+              "corrupt_producer_binding",
+              "primitive_cap",
+              "normalized_bit_cap",
+              "evidence_cap",
+              "watchdog",
+              "not_evaluated",
+              "incomplete_evidence",
+              "shape_mismatch",
+              "comparison_failed",
+              "nonsmooth_unresolved",
+              "gate_contradiction",
+              "process_failed",
+              "unselected_candidate",
+              "stage_not_used",
+              "unused_quantity",
+              "singleton_fd_adjacency",
+              "timing_unavailable",
+              "timing_out_of_envelope",
+              "unsafe_output_target",
+              "reservation_exceeded",
+              "exit_unconfirmed",
+              "mode_disagreement"
+            ]
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "slots": {
+          "items": {
+            "$ref": "#/$defs/slot"
+          },
+          "maxItems": 2048,
+          "minItems": 0,
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "known_qualifying",
+            "known_rejected_by_bound",
+            "known_ineligible",
+            "unknown",
+            "known_mode_disagreement"
+          ]
+        }
+      },
+      "required": [
+        "candidate_id",
+        "status",
+        "reasons",
+        "qualifies",
+        "slots",
+        "candidate_index",
+        "mode_assessments"
+      ],
+      "type": "object"
+    },
+    "binding_check": {
+      "additionalProperties": false,
+      "properties": {
+        "branch": {
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "type": "string"
+        },
+        "candidate_id": {
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "type": "string"
+        },
+        "candidate_index": {
+          "anyOf": [
+            {
+              "maximum": 31,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "case_id": {
+          "const": "FIT-stacked-tau1-f32-GL"
+        },
+        "check_id": {
+          "$ref": "#/$defs/id"
+        },
+        "comparison": {
+          "enum": [
+            "actual_rhos_and_coefficients_raw_identity_to_same_mode_base",
+            "actual_returned_fit_source_configuration_and_actual_alpha_dt_binding",
+            "actual_rhos_coefficients_input_alpha_dt_identity_to_same_mode_base"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "eager",
+            "jit"
+          ]
+        },
+        "observation_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reasons": {
+          "items": {
+            "enum": [
+              "none",
+              "invalid_type",
+              "invalid_tau",
+              "duplicate_id",
+              "duplicate_content",
+              "empty_candidates",
+              "unsupported_reference",
+              "input_envelope_exceeded",
+              "configuration_mismatch",
+              "malformed_fit",
+              "nonfinite_fit",
+              "negative_coefficient",
+              "invalid_rho",
+              "missing_raw_artifact",
+              "corrupt_raw_artifact",
+              "missing_producer_binding",
+              "corrupt_producer_binding",
+              "primitive_cap",
+              "normalized_bit_cap",
+              "evidence_cap",
+              "watchdog",
+              "not_evaluated",
+              "incomplete_evidence",
+              "shape_mismatch",
+              "comparison_failed",
+              "nonsmooth_unresolved",
+              "gate_contradiction",
+              "process_failed",
+              "unselected_candidate",
+              "stage_not_used",
+              "unused_quantity",
+              "singleton_fd_adjacency",
+              "timing_unavailable",
+              "timing_out_of_envelope",
+              "unsafe_output_target",
+              "reservation_exceeded",
+              "exit_unconfirmed",
+              "mode_disagreement"
+            ]
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "record_type": {
+          "enum": [
+            "binding_check"
+          ]
+        },
+        "reference_branch": {
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "type": "string"
+        },
+        "reference_observation_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown",
+            "not_evaluated",
+            "not_applicable"
+          ]
+        }
+      },
+      "required": [
+        "record_type",
+        "case_id",
+        "candidate_id",
+        "mode",
+        "branch",
+        "reference_branch",
+        "observation_id",
+        "reference_observation_id",
+        "comparison",
+        "status",
+        "reasons",
+        "candidate_index",
+        "check_id"
+      ],
+      "type": "object"
+    },
+    "binding_inventory": {
+      "additionalProperties": false,
+      "properties": {
+        "branch": {
+          "$ref": "#/$defs/id"
+        },
+        "candidate_id": {
+          "$ref": "#/$defs/id"
+        },
+        "candidate_index": {
+          "maximum": 31,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "check_id": {
+          "$ref": "#/$defs/id"
+        },
+        "comparison": {
+          "enum": [
+            "actual_rhos_and_coefficients_raw_identity_to_same_mode_base",
+            "actual_returned_fit_source_configuration_and_actual_alpha_dt_binding",
+            "actual_rhos_coefficients_input_alpha_dt_identity_to_same_mode_base"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "eager",
+            "jit"
+          ]
+        },
+        "reference_branch": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "check_id",
+        "candidate_id",
+        "candidate_index",
+        "mode",
+        "branch",
+        "reference_branch",
+        "comparison"
+      ],
+      "type": "object"
+    },
+    "bounded_failure": {
+      "additionalProperties": false,
+      "properties": {
+        "a2_acceptance_passed": {
+          "enum": [
+            false
+          ]
+        },
+        "arithmetic_verified": {
+          "enum": [
+            false
+          ]
+        },
+        "implementation_authorized": {
+          "enum": [
+            false
+          ]
+        },
+        "reasons": {
+          "$ref": "#/$defs/reasons"
+        },
+        "received_bytes": {
+          "anyOf": [
+            {
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record_type": {
+          "enum": [
+            "bounded_failure"
+          ]
+        },
+        "request_id": {
+          "enum": [
+            "FIT-stacked-tau1-f32-GL",
+            null
+          ]
+        },
+        "retained_prefix_hex": {
+          "maxLength": 512,
+          "pattern": "^(?:[0-9a-f]{2})*$",
+          "type": "string"
+        },
+        "retained_prefix_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "status": {
+          "enum": [
+            "indeterminate"
+          ]
+        },
+        "total_numerical_certified": {
+          "enum": [
+            false
+          ]
+        },
+        "worker_launched": {
+          "enum": [
+            false
+          ]
+        }
+      },
+      "required": [
+        "record_type",
+        "request_id",
+        "received_bytes",
+        "retained_prefix_hex",
+        "retained_prefix_sha256",
+        "status",
+        "reasons",
+        "worker_launched",
+        "implementation_authorized",
+        "a2_acceptance_passed",
+        "arithmetic_verified",
+        "total_numerical_certified"
+      ],
+      "type": "object"
+    },
+    "candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_status": {
+          "enum": [
+            "provided",
+            "missing",
+            "corrupt",
+            "not_evaluated"
+          ]
+        },
+        "coefficients": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/raw_array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "configuration": {
+          "$ref": "#/$defs/configuration"
+        },
+        "producer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/producer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reasons": {
+          "items": {
+            "enum": [
+              "none",
+              "invalid_type",
+              "invalid_tau",
+              "duplicate_id",
+              "duplicate_content",
+              "empty_candidates",
+              "unsupported_reference",
+              "input_envelope_exceeded",
+              "configuration_mismatch",
+              "malformed_fit",
+              "nonfinite_fit",
+              "negative_coefficient",
+              "invalid_rho",
+              "missing_raw_artifact",
+              "corrupt_raw_artifact",
+              "missing_producer_binding",
+              "corrupt_producer_binding",
+              "primitive_cap",
+              "normalized_bit_cap",
+              "evidence_cap",
+              "watchdog",
+              "not_evaluated",
+              "incomplete_evidence",
+              "shape_mismatch",
+              "comparison_failed",
+              "nonsmooth_unresolved",
+              "gate_contradiction",
+              "process_failed",
+              "unselected_candidate",
+              "stage_not_used",
+              "unused_quantity",
+              "singleton_fd_adjacency",
+              "timing_unavailable",
+              "timing_out_of_envelope",
+              "unsafe_output_target",
+              "reservation_exceeded",
+              "exit_unconfirmed",
+              "mode_disagreement"
+            ]
+          },
+          "maxItems": 32,
+          "minItems": 0,
+          "type": "array"
+        },
+        "record_type": {
+          "enum": [
+            "candidate"
+          ]
+        },
+        "rhos": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/raw_array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stable_id": {
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_type",
+        "stable_id",
+        "configuration",
+        "producer",
+        "rhos",
+        "coefficients",
+        "artifact_status",
+        "reasons"
+      ],
+      "type": "object"
+    },
+    "candidate_occurrence": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "$ref": "#/$defs/id"
+        },
+        "candidate_index": {
+          "maximum": 31,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "candidate_index",
+        "candidate_id"
+      ],
+      "type": "object"
+    },
+    "candidate_spec": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_status": {
+          "enum": [
+            "not_evaluated"
+          ]
+        },
+        "coefficients": {
+          "enum": [
+            null
+          ]
+        },
+        "configuration": {
+          "$ref": "#/$defs/configuration"
+        },
+        "producer_call": {
+          "$ref": "#/$defs/producer_call_spec"
+        },
+        "reasons": {
+          "$ref": "#/$defs/reasons"
+        },
+        "record_type": {
+          "enum": [
+            "candidate_spec"
+          ]
+        },
+        "rhos": {
+          "enum": [
+            null
+          ]
+        },
+        "stable_id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "record_type",
+        "stable_id",
+        "configuration",
+        "producer_call",
+        "rhos",
+        "coefficients",
+        "artifact_status",
+        "reasons"
+      ],
+      "type": "object"
+    },
+    "comparison": {
+      "additionalProperties": false,
+      "properties": {
+        "a_slot_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidate_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidate_index": {
+          "anyOf": [
+            {
+              "maximum": 31,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "case_id": {
+          "const": "FIT-stacked-tau1-f32-GL"
+        },
+        "comparison_id": {
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "type": "string"
+        },
+        "policy_id": {
+          "const": "a2-fit-stacked-mixed-mode-v2-proposed"
+        },
+        "reasons": {
+          "items": {
+            "enum": [
+              "none",
+              "invalid_type",
+              "invalid_tau",
+              "duplicate_id",
+              "duplicate_content",
+              "empty_candidates",
+              "unsupported_reference",
+              "input_envelope_exceeded",
+              "configuration_mismatch",
+              "malformed_fit",
+              "nonfinite_fit",
+              "negative_coefficient",
+              "invalid_rho",
+              "missing_raw_artifact",
+              "corrupt_raw_artifact",
+              "missing_producer_binding",
+              "corrupt_producer_binding",
+              "primitive_cap",
+              "normalized_bit_cap",
+              "evidence_cap",
+              "watchdog",
+              "not_evaluated",
+              "incomplete_evidence",
+              "shape_mismatch",
+              "comparison_failed",
+              "nonsmooth_unresolved",
+              "gate_contradiction",
+              "process_failed",
+              "unselected_candidate",
+              "stage_not_used",
+              "unused_quantity",
+              "singleton_fd_adjacency",
+              "timing_unavailable",
+              "timing_out_of_envelope",
+              "unsafe_output_target",
+              "reservation_exceeded",
+              "exit_unconfirmed",
+              "mode_disagreement"
+            ]
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "record_type": {
+          "enum": [
+            "comparison"
+          ]
+        },
+        "reference_slot_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown",
+            "not_evaluated",
+            "not_applicable"
+          ]
+        }
+      },
+      "required": [
+        "record_type",
+        "comparison_id",
+        "case_id",
+        "candidate_id",
+        "policy_id",
+        "a_slot_id",
+        "reference_slot_id",
+        "status",
+        "reasons",
+        "candidate_index"
+      ],
+      "type": "object"
+    },
+    "comparison_inventory": {
+      "additionalProperties": false,
+      "properties": {
+        "a_slot_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidate_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidate_index": {
+          "anyOf": [
+            {
+              "maximum": 31,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "comparison_id": {
+          "$ref": "#/$defs/id"
+        },
+        "policy_id": {
+          "const": "a2-fit-stacked-mixed-mode-v2-proposed"
+        },
+        "reference_slot_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "comparison_id",
+        "candidate_id",
+        "candidate_index",
+        "policy_id",
+        "a_slot_id",
+        "reference_slot_id"
+      ],
+      "type": "object"
+    },
+    "configuration": {
+      "additionalProperties": false,
+      "properties": {
+        "alpha": {
+          "$ref": "#/$defs/rat"
+        },
+        "dt": {
+          "$ref": "#/$defs/rat"
+        },
+        "exact_head": {
+          "type": "boolean"
+        },
+        "grid": {
+          "enum": [
+            "uniform",
+            "nonuniform"
+          ]
+        },
+        "kernel": {
+          "enum": [
+            "gl_prefix",
+            "l1",
+            "gl"
+          ]
+        },
+        "lower_terminal": {
+          "$ref": "#/$defs/rat"
+        },
+        "method": {
+          "enum": [
+            "scaled_tail",
+            "legacy"
+          ]
+        },
+        "n": {
+          "maximum": 1024,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "pole_count": {
+          "maximum": 512,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "prehistory": {
+          "enum": [
+            "zero",
+            "nonzero"
+          ]
+        },
+        "t_max": {
+          "$ref": "#/$defs/rat"
+        }
+      },
+      "required": [
+        "n",
+        "pole_count",
+        "kernel",
+        "method",
+        "exact_head",
+        "alpha",
+        "dt",
+        "t_max",
+        "grid",
+        "lower_terminal",
+        "prehistory"
+      ],
+      "type": "object"
+    },
+    "exact_array": {
+      "additionalProperties": false,
+      "properties": {
+        "shape": {
+          "items": {
+            "maximum": 1024,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 0,
+          "type": "array"
+        },
+        "values": {
+          "items": {
+            "$ref": "#/$defs/rat"
+          },
+          "maxItems": 289,
+          "minItems": 0,
+          "type": "array"
+        }
+      },
+      "required": [
+        "shape",
+        "values"
+      ],
+      "type": "object"
+    },
+    "exact_descriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "payload_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "shape": {
+          "items": {
+            "maximum": 1024,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 0,
+          "type": "array"
+        },
+        "values_count": {
+          "maximum": 289,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "shape",
+        "values_count",
+        "payload_sha256"
+      ],
+      "type": "object"
+    },
+    "failure_index": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "mode_assessments": {
+                "items": {
+                  "$ref": "#/$defs/profile_index_assessment"
+                },
+                "maxItems": 32,
+                "minItems": 0,
+                "type": "array"
+              },
+              "mode_decisions": {
+                "$ref": "#/$defs/profile_mode_decision_pair"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "profile_context": {
+                "properties": {
+                  "inventory_state": {
+                    "const": "raw_only"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "binding_checks": {
+                "const": []
+              },
+              "candidate_ids": {
+                "const": []
+              },
+              "candidate_occurrences": {
+                "const": []
+              },
+              "comparisons": {
+                "const": []
+              },
+              "mode_assessments": {
+                "const": null
+              },
+              "mode_decisions": {
+                "const": null
+              },
+              "slots": {
+                "const": []
+              },
+              "status": {
+                "const": "invalid_request"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "binding_checks": {
+          "items": {
+            "$ref": "#/$defs/binding_check"
+          },
+          "maxItems": 2048,
+          "minItems": 0,
+          "type": "array"
+        },
+        "bytes_accounting": {
+          "additionalProperties": false,
+          "properties": {
+            "cumulative_written_bytes": {
+              "maximum": 16777216,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "live_bytes": {
+              "maximum": 16777216,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "reserved_final_transaction_bytes": {
+              "maximum": 524288,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "live_bytes",
+            "cumulative_written_bytes",
+            "reserved_final_transaction_bytes"
+          ],
+          "type": "object"
+        },
+        "candidate_ids": {
+          "items": {
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 0,
+          "type": "array"
+        },
+        "candidate_occurrences": {
+          "items": {
+            "$ref": "#/$defs/candidate_occurrence"
+          },
+          "maxItems": 32,
+          "minItems": 0,
+          "type": "array"
+        },
+        "comparisons": {
+          "items": {
+            "$ref": "#/$defs/comparison"
+          },
+          "maxItems": 2048,
+          "minItems": 0,
+          "type": "array"
+        },
+        "input_bundle_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "mode_assessments": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/profile_index_assessment"
+              },
+              "maxItems": 32,
+              "minItems": 0,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mode_decisions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/profile_mode_decision_pair"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "process": {
+          "$ref": "#/$defs/process"
+        },
+        "profile_context": {
+          "$ref": "#/$defs/profile_context"
+        },
+        "reasons": {
+          "items": {
+            "enum": [
+              "none",
+              "invalid_type",
+              "invalid_tau",
+              "duplicate_id",
+              "duplicate_content",
+              "empty_candidates",
+              "unsupported_reference",
+              "input_envelope_exceeded",
+              "configuration_mismatch",
+              "malformed_fit",
+              "nonfinite_fit",
+              "negative_coefficient",
+              "invalid_rho",
+              "missing_raw_artifact",
+              "corrupt_raw_artifact",
+              "missing_producer_binding",
+              "corrupt_producer_binding",
+              "primitive_cap",
+              "normalized_bit_cap",
+              "evidence_cap",
+              "watchdog",
+              "not_evaluated",
+              "incomplete_evidence",
+              "shape_mismatch",
+              "comparison_failed",
+              "nonsmooth_unresolved",
+              "gate_contradiction",
+              "process_failed",
+              "unselected_candidate",
+              "stage_not_used",
+              "unused_quantity",
+              "singleton_fd_adjacency",
+              "timing_unavailable",
+              "timing_out_of_envelope",
+              "unsafe_output_target",
+              "reservation_exceeded",
+              "exit_unconfirmed",
+              "mode_disagreement"
+            ]
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "record_type": {
+          "enum": [
+            "failure_index"
+          ]
+        },
+        "request_id": {
+          "const": "FIT-stacked-tau1-f32-GL"
+        },
+        "slots": {
+          "items": {
+            "$ref": "#/$defs/index_slot"
+          },
+          "maxItems": 2048,
+          "minItems": 0,
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "not_evaluated",
+            "indeterminate",
+            "invalid_request",
+            "complete"
+          ]
+        }
+      },
+      "required": [
+        "record_type",
+        "request_id",
+        "input_bundle_sha256",
+        "candidate_ids",
+        "slots",
+        "status",
+        "reasons",
+        "process",
+        "candidate_occurrences",
+        "comparisons",
+        "binding_checks",
+        "bytes_accounting",
+        "profile_context",
+        "mode_decisions",
+        "mode_assessments"
+      ],
+      "type": "object"
+    },
+    "full_configuration": {
+      "additionalProperties": false,
+      "properties": {
+        "alpha": {
+          "$ref": "#/$defs/rat"
+        },
+        "dt": {
+          "$ref": "#/$defs/rat"
+        },
+        "grid": {
+          "enum": [
+            "uniform"
+          ]
+        },
+        "history": {
+          "enum": [
+            "full"
+          ]
+        },
+        "kernel": {
+          "enum": [
+            "gl_signed"
+          ]
+        },
+        "lower_terminal": {
+          "$ref": "#/$defs/rat"
+        },
+        "n": {
+          "maximum": 1024,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "operator": {
+          "enum": [
+            "GL",
+            "RL"
+          ]
+        },
+        "prehistory": {
+          "enum": [
+            "zero"
+          ]
+        }
+      },
+      "required": [
+        "history",
+        "operator",
+        "kernel",
+        "n",
+        "alpha",
+        "dt",
+        "grid",
+        "lower_terminal",
+        "prehistory"
+      ],
+      "type": "object"
+    },
+    "full_producer": {
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "enum": [
+            "cpu",
+            "cuda"
+          ]
+        },
+        "device_class": {
+          "maxLength": 256,
+          "pattern": "^[ -~]*$",
+          "type": "string"
+        },
+        "entrypoint": {
+          "enum": [
+            "hpfracc.ops.fractional.grunwald_letnikov",
+            "hpfracc.ops.fractional.riemann_liouville"
+          ]
+        },
+        "jax_version": {
+          "maxLength": 256,
+          "pattern": "^[ -~]*$",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "actual_full_history"
+          ]
+        },
+        "lock_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "mode": {
+          "enum": [
+            "eager",
+            "jit"
+          ]
+        },
+        "policy_id": {
+          "const": "a2-fit-stacked-mixed-mode-v2-proposed"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "working_dtype": {
+          "enum": [
+            "float32",
+            "float64"
+          ]
+        },
+        "x64": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "entrypoint",
+        "source",
+        "lock_sha256",
+        "policy_id",
+        "backend",
+        "working_dtype",
+        "x64",
+        "jax_version",
+        "device_class",
+        "mode"
+      ],
+      "type": "object"
+    },
+    "host_configuration": {
+      "additionalProperties": false,
+      "properties": {
+        "alpha": {
+          "$ref": "#/$defs/rat"
+        },
+        "dt": {
+          "$ref": "#/$defs/rat"
+        },
+        "grid": {
+          "enum": [
+            "uniform"
+          ]
+        },
+        "history": {
+          "enum": [
+            "host_exact"
+          ]
+        },
+        "lower_terminal": {
+          "$ref": "#/$defs/rat"
+        },
+        "n": {
+          "maximum": 17,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "operator": {
+          "enum": [
+            "GL",
+            "RL"
+          ]
+        },
+        "prehistory": {
+          "enum": [
+            "zero"
+          ]
+        }
+      },
+      "required": [
+        "history",
+        "operator",
+        "n",
+        "alpha",
+        "dt",
+        "grid",
+        "lower_terminal",
+        "prehistory"
+      ],
+      "type": "object"
+    },
+    "host_producer": {
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "enum": [
+            "host"
+          ]
+        },
+        "entrypoint": {
+          "maxLength": 256,
+          "pattern": "^[ -~]*$",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "host_exact"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "shared",
+            "synthetic",
+            "eager",
+            "jit"
+          ]
+        },
+        "policy_id": {
+          "const": "a2-fit-stacked-mixed-mode-v2-proposed"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      },
+      "required": [
+        "kind",
+        "entrypoint",
+        "source",
+        "policy_id",
+        "backend",
+        "mode"
+      ],
+      "type": "object"
+    },
+    "id": {
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+      "type": "string"
+    },
+    "index_artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "maximum": 16777216,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "path": {
+          "maxLength": 76,
+          "pattern": "^arrays/[A-Za-z0-9][A-Za-z0-9._-]{0,63}\\.json$",
+          "type": "string"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "index_slot": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/index_artifact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "branch": {
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "type": "string"
+        },
+        "candidate_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidate_index": {
+          "anyOf": [
+            {
+              "maximum": 31,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "completed_shape": {
+          "anyOf": [
+            {
+              "items": {
+                "maximum": 1024,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 0,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected_shape": {
+          "items": {
+            "maximum": 1024,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 0,
+          "type": "array"
+        },
+        "mode": {
+          "enum": [
+            "shared",
+            "synthetic",
+            "eager",
+            "jit"
+          ]
+        },
+        "quantity": {
+          "enum": [
+            "w",
+            "g",
+            "v",
+            "D",
+            "g_hat",
+            "residual",
+            "signed_fitted_weights",
+            "L_hat",
+            "D_hat",
+            "error",
+            "B",
+            "epsilon",
+            "analytic_input_gradient",
+            "rhos",
+            "coefficients",
+            "input",
+            "alpha",
+            "dt",
+            "h",
+            "direction",
+            "output",
+            "full_output",
+            "objective",
+            "input_AD",
+            "order_AD",
+            "directional_AD",
+            "input_FD",
+            "order_FD",
+            "zero_pattern"
+          ]
+        },
+        "reason": {
+          "enum": [
+            "none",
+            "invalid_type",
+            "invalid_tau",
+            "duplicate_id",
+            "duplicate_content",
+            "empty_candidates",
+            "unsupported_reference",
+            "input_envelope_exceeded",
+            "configuration_mismatch",
+            "malformed_fit",
+            "nonfinite_fit",
+            "negative_coefficient",
+            "invalid_rho",
+            "missing_raw_artifact",
+            "corrupt_raw_artifact",
+            "missing_producer_binding",
+            "corrupt_producer_binding",
+            "primitive_cap",
+            "normalized_bit_cap",
+            "evidence_cap",
+            "watchdog",
+            "not_evaluated",
+            "incomplete_evidence",
+            "shape_mismatch",
+            "comparison_failed",
+            "nonsmooth_unresolved",
+            "gate_contradiction",
+            "process_failed",
+            "unselected_candidate",
+            "stage_not_used",
+            "unused_quantity",
+            "singleton_fd_adjacency",
+            "timing_unavailable",
+            "timing_out_of_envelope",
+            "unsafe_output_target",
+            "reservation_exceeded",
+            "exit_unconfirmed",
+            "mode_disagreement"
+          ]
+        },
+        "reasons": {
+          "$ref": "#/$defs/reasons"
+        },
+        "slot_id": {
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "partial",
+            "unknown",
+            "not_evaluated",
+            "not_applicable"
+          ]
+        }
+      },
+      "required": [
+        "slot_id",
+        "candidate_id",
+        "mode",
+        "branch",
+        "quantity",
+        "status",
+        "reason",
+        "expected_shape",
+        "completed_shape",
+        "artifact",
+        "candidate_index",
+        "reasons"
+      ],
+      "type": "object"
+    },
+    "input_bundle": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "required_slots": {
+                "minItems": 1
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "profile_context": {
+                "properties": {
+                  "inventory_state": {
+                    "const": "raw_only"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate_ids": {
+                "const": []
+              },
+              "candidate_occurrences": {
+                "const": []
+              },
+              "raw_request_utf8_hex": {
+                "minLength": 2
+              },
+              "request": {
+                "const": null
+              },
+              "required_binding_checks": {
+                "const": []
+              },
+              "required_comparisons": {
+                "const": []
+              },
+              "required_slots": {
+                "const": []
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "candidate_ids": {
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "maxItems": 32,
+          "minItems": 0,
+          "type": "array"
+        },
+        "candidate_occurrences": {
+          "items": {
+            "$ref": "#/$defs/candidate_occurrence"
+          },
+          "maxItems": 32,
+          "minItems": 0,
+          "type": "array"
+        },
+        "profile_context": {
+          "$ref": "#/$defs/profile_context"
+        },
+        "raw_request_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "raw_request_utf8_hex": {
+          "maxLength": 524288,
+          "pattern": "^(?:[0-9a-f]{2})*$",
+          "type": "string"
+        },
+        "record_type": {
+          "enum": [
+            "input_bundle"
+          ]
+        },
+        "request": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/request"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "required_binding_checks": {
+          "items": {
+            "$ref": "#/$defs/binding_inventory"
+          },
+          "maxItems": 2048,
+          "minItems": 0,
+          "type": "array"
+        },
+        "required_comparisons": {
+          "items": {
+            "$ref": "#/$defs/comparison_inventory"
+          },
+          "maxItems": 2048,
+          "minItems": 0,
+          "type": "array"
+        },
+        "required_slots": {
+          "items": {
+            "$ref": "#/$defs/inventory_entry"
+          },
+          "maxItems": 2048,
+          "minItems": 0,
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "maxItems": 125,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "record_type",
+        "request",
+        "sources",
+        "required_slots",
+        "raw_request_utf8_hex",
+        "raw_request_sha256",
+        "candidate_ids",
+        "candidate_occurrences",
+        "required_comparisons",
+        "required_binding_checks",
+        "profile_context"
+      ],
+      "type": "object"
+    },
+    "inventory_entry": {
+      "additionalProperties": false,
+      "properties": {
+        "branch": {
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "type": "string"
+        },
+        "candidate_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidate_index": {
+          "anyOf": [
+            {
+              "maximum": 31,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mode": {
+          "enum": [
+            "shared",
+            "synthetic",
+            "eager",
+            "jit"
+          ]
+        },
+        "quantity": {
+          "enum": [
+            "w",
+            "g",
+            "v",
+            "D",
+            "g_hat",
+            "residual",
+            "signed_fitted_weights",
+            "L_hat",
+            "D_hat",
+            "error",
+            "B",
+            "epsilon",
+            "analytic_input_gradient",
+            "rhos",
+            "coefficients",
+            "input",
+            "alpha",
+            "dt",
+            "h",
+            "direction",
+            "output",
+            "full_output",
+            "objective",
+            "input_AD",
+            "order_AD",
+            "directional_AD",
+            "input_FD",
+            "order_FD",
+            "zero_pattern"
+          ]
+        },
+        "slot_id": {
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slot_id",
+        "candidate_id",
+        "mode",
+        "branch",
+        "quantity",
+        "candidate_index"
+      ],
+      "type": "object"
+    },
+    "launch_receipt": {
+      "additionalProperties": false,
+      "properties": {
+        "barrier": {
+          "enum": [
+            "held",
+            "not_used"
+          ]
+        },
+        "case_id": {
+          "const": "FIT-stacked-tau1-f32-GL"
+        },
+        "command": {
+          "items": {
+            "maxLength": 256,
+            "pattern": "^[ -~]*$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "input_bundle_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "launch_monotonic_ns": {
+          "anyOf": [
+            {
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pid": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "process_id": {
+          "$ref": "#/$defs/id"
+        },
+        "record_type": {
+          "enum": [
+            "launch_receipt"
+          ]
+        },
+        "request_id": {
+          "const": "FIT-stacked-tau1-f32-GL"
+        },
+        "run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "maxItems": 125,
+          "minItems": 1,
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "launched",
+            "not_launched"
+          ]
+        }
+      },
+      "required": [
+        "record_type",
+        "run_id",
+        "process_id",
+        "case_id",
+        "request_id",
+        "input_bundle_sha256",
+        "command",
+        "pid",
+        "launch_monotonic_ns",
+        "status",
+        "barrier",
+        "sources"
+      ],
+      "type": "object"
+    },
+    "named_payload": {
+      "additionalProperties": false,
+      "properties": {
+        "descriptor": {
+          "$ref": "#/$defs/payload_descriptor"
+        },
+        "quantity": {
+          "enum": [
+            "w",
+            "g",
+            "v",
+            "D",
+            "g_hat",
+            "residual",
+            "signed_fitted_weights",
+            "L_hat",
+            "D_hat",
+            "error",
+            "B",
+            "epsilon",
+            "analytic_input_gradient",
+            "rhos",
+            "coefficients",
+            "input",
+            "alpha",
+            "dt",
+            "h",
+            "direction",
+            "output",
+            "full_output",
+            "objective",
+            "input_AD",
+            "order_AD",
+            "directional_AD",
+            "input_FD",
+            "order_FD",
+            "zero_pattern"
+          ]
+        },
+        "slot_id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "slot_id",
+        "quantity",
+        "descriptor"
+      ],
+      "type": "object"
+    },
+    "observation": {
+      "additionalProperties": false,
+      "properties": {
+        "base_observation_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "branch": {
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "type": "string"
+        },
+        "candidate_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidate_index": {
+          "anyOf": [
+            {
+              "maximum": 31,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "case_id": {
+          "const": "FIT-stacked-tau1-f32-GL"
+        },
+        "configuration": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/configuration"
+            },
+            {
+              "$ref": "#/$defs/full_configuration"
+            }
+          ]
+        },
+        "input_bundle_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "invocation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "launch_receipt_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "mode": {
+          "enum": [
+            "eager",
+            "jit"
+          ]
+        },
+        "observation_id": {
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "type": "string"
+        },
+        "policy_id": {
+          "const": "a2-fit-stacked-mixed-mode-v2-proposed"
+        },
+        "process_id": {
+          "$ref": "#/$defs/id"
+        },
+        "producer": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/producer"
+                },
+                {
+                  "$ref": "#/$defs/full_producer"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "producer_binding_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reasons": {
+          "items": {
+            "enum": [
+              "none",
+              "invalid_type",
+              "invalid_tau",
+              "duplicate_id",
+              "duplicate_content",
+              "empty_candidates",
+              "unsupported_reference",
+              "input_envelope_exceeded",
+              "configuration_mismatch",
+              "malformed_fit",
+              "nonfinite_fit",
+              "negative_coefficient",
+              "invalid_rho",
+              "missing_raw_artifact",
+              "corrupt_raw_artifact",
+              "missing_producer_binding",
+              "corrupt_producer_binding",
+              "primitive_cap",
+              "normalized_bit_cap",
+              "evidence_cap",
+              "watchdog",
+              "not_evaluated",
+              "incomplete_evidence",
+              "shape_mismatch",
+              "comparison_failed",
+              "nonsmooth_unresolved",
+              "gate_contradiction",
+              "process_failed",
+              "unselected_candidate",
+              "stage_not_used",
+              "unused_quantity",
+              "singleton_fd_adjacency",
+              "timing_unavailable",
+              "timing_out_of_envelope",
+              "unsafe_output_target",
+              "reservation_exceeded",
+              "exit_unconfirmed",
+              "mode_disagreement"
+            ]
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "record_type": {
+          "enum": [
+            "observation"
+          ]
+        },
+        "retained_fit_evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/profile_retained_fit_evidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "slots": {
+          "items": {
+            "$ref": "#/$defs/slot"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "unknown",
+            "not_evaluated",
+            "not_applicable"
+          ]
+        }
+      },
+      "required": [
+        "record_type",
+        "observation_id",
+        "case_id",
+        "candidate_id",
+        "policy_id",
+        "producer",
+        "configuration",
+        "mode",
+        "branch",
+        "input_bundle_sha256",
+        "base_observation_id",
+        "slots",
+        "status",
+        "reasons",
+        "candidate_index",
+        "run_id",
+        "process_id",
+        "invocation_id",
+        "launch_receipt_sha256",
+        "producer_binding_sha256",
+        "retained_fit_evidence"
+      ],
+      "type": "object"
+    },
+    "output_control": {
+      "additionalProperties": false,
+      "properties": {
+        "containment_verified": {
+          "type": "boolean"
+        },
+        "fresh_private_root": {
+          "type": "boolean"
+        },
+        "nofollow_verified": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "$ref": "#/$defs/reasons"
+        },
+        "record_type": {
+          "enum": [
+            "output_control"
+          ]
+        },
+        "regular_owned_single_link": {
+          "type": "boolean"
+        },
+        "request_id": {
+          "const": "FIT-stacked-tau1-f32-GL"
+        },
+        "root_token": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "safe",
+            "unsafe",
+            "unavailable"
+          ]
+        },
+        "subdirs_private": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "record_type",
+        "request_id",
+        "root_token",
+        "status",
+        "fresh_private_root",
+        "subdirs_private",
+        "nofollow_verified",
+        "regular_owned_single_link",
+        "containment_verified",
+        "reasons"
+      ],
+      "type": "object"
+    },
+    "payload_descriptor": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/raw_descriptor"
+        },
+        {
+          "$ref": "#/$defs/exact_descriptor"
+        }
+      ]
+    },
+    "phase_timing": {
+      "additionalProperties": false,
+      "properties": {
+        "elapsed_ns": {
+          "anyOf": [
+            {
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "end_ns": {
+          "anyOf": [
+            {
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "$ref": "#/$defs/reason"
+        },
+        "start_ns": {
+          "anyOf": [
+            {
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "observed",
+            "unavailable",
+            "not_applicable",
+            "not_evaluated"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "start_ns",
+        "end_ns",
+        "elapsed_ns",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "process": {
+      "additionalProperties": false,
+      "properties": {
+        "barrier": {
+          "enum": [
+            "held",
+            "released",
+            "not_used",
+            "not_launched"
+          ]
+        },
+        "case_id": {
+          "const": "FIT-stacked-tau1-f32-GL"
+        },
+        "command": {
+          "items": {
+            "maxLength": 256,
+            "pattern": "^[ -~]*$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "elapsed_monotonic_ns": {
+          "anyOf": [
+            {
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exit_code": {
+          "anyOf": [
+            {
+              "maximum": 255,
+              "minimum": -255,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exit_confirmed": {
+          "type": "boolean"
+        },
+        "input_bundle_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "launch_receipt_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "phases": {
+          "additionalProperties": false,
+          "properties": {
+            "grace": {
+              "$ref": "#/$defs/phase_timing"
+            },
+            "kill_to_exit": {
+              "$ref": "#/$defs/phase_timing"
+            },
+            "preflight": {
+              "$ref": "#/$defs/phase_timing"
+            },
+            "watchdog": {
+              "$ref": "#/$defs/phase_timing"
+            }
+          },
+          "required": [
+            "preflight",
+            "watchdog",
+            "grace",
+            "kill_to_exit"
+          ],
+          "type": "object"
+        },
+        "process_id": {
+          "$ref": "#/$defs/id"
+        },
+        "record_type": {
+          "enum": [
+            "process"
+          ]
+        },
+        "request_id": {
+          "const": "FIT-stacked-tau1-f32-GL"
+        },
+        "run_id": {
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "type": "string"
+        },
+        "selected_stage_history": {
+          "$ref": "#/$defs/profile_stage_history"
+        },
+        "stderr_sha256": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stderr_truncated": {
+          "type": "boolean"
+        },
+        "stdout_sha256": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stdout_truncated": {
+          "type": "boolean"
+        },
+        "termination": {
+          "enum": [
+            "normal",
+            "terminate",
+            "kill",
+            "not_launched"
+          ]
+        },
+        "watchdog_triggered": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "record_type",
+        "run_id",
+        "command",
+        "exit_code",
+        "termination",
+        "elapsed_monotonic_ns",
+        "watchdog_triggered",
+        "stdout_sha256",
+        "stderr_sha256",
+        "stdout_truncated",
+        "stderr_truncated",
+        "process_id",
+        "case_id",
+        "request_id",
+        "input_bundle_sha256",
+        "launch_receipt_sha256",
+        "exit_confirmed",
+        "barrier",
+        "phases",
+        "selected_stage_history"
+      ],
+      "type": "object"
+    },
+    "producer": {
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "enum": [
+            "host",
+            "cpu",
+            "cuda",
+            "unobserved"
+          ]
+        },
+        "device_class": {
+          "maxLength": 256,
+          "pattern": "^[ -~]*$",
+          "type": "string"
+        },
+        "entrypoint": {
+          "maxLength": 256,
+          "pattern": "^[ -~]*$",
+          "type": "string"
+        },
+        "iterations": {
+          "maximum": 400,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "jax_version": {
+          "maxLength": 256,
+          "pattern": "^[ -~]*$",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "synthetic_control",
+            "actual_fitter"
+          ]
+        },
+        "lock_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "synthetic",
+            "eager",
+            "jit",
+            "unobserved"
+          ]
+        },
+        "policy_id": {
+          "const": "a2-fit-stacked-mixed-mode-v2-proposed"
+        },
+        "rate_grid": {
+          "maxLength": 256,
+          "pattern": "^[ -~]*$",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "working_dtype": {
+          "enum": [
+            "float32",
+            "float64"
+          ]
+        },
+        "x64": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "entrypoint",
+        "source",
+        "lock_sha256",
+        "policy_id",
+        "iterations",
+        "rate_grid",
+        "backend",
+        "working_dtype",
+        "x64",
+        "jax_version",
+        "device_class",
+        "mode"
+      ],
+      "type": "object"
+    },
+    "producer_binding": {
+      "additionalProperties": false,
+      "properties": {
+        "alpha": {
+          "$ref": "#/$defs/raw_descriptor"
+        },
+        "binding_id": {
+          "$ref": "#/$defs/id"
+        },
+        "branch": {
+          "$ref": "#/$defs/id"
+        },
+        "candidate_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidate_index": {
+          "anyOf": [
+            {
+              "maximum": 31,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "case_id": {
+          "const": "FIT-stacked-tau1-f32-GL"
+        },
+        "configuration": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/configuration"
+            },
+            {
+              "$ref": "#/$defs/full_configuration"
+            },
+            {
+              "$ref": "#/$defs/host_configuration"
+            }
+          ]
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/raw_descriptor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dt": {
+          "$ref": "#/$defs/raw_descriptor"
+        },
+        "h": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/raw_descriptor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "input": {
+          "$ref": "#/$defs/raw_descriptor"
+        },
+        "input_bundle_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "invocation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "launch_receipt_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "mode": {
+          "enum": [
+            "shared",
+            "synthetic",
+            "eager",
+            "jit"
+          ]
+        },
+        "observation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "packet_manifest_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "policy_id": {
+          "const": "a2-fit-stacked-mixed-mode-v2-proposed"
+        },
+        "process_id": {
+          "$ref": "#/$defs/id"
+        },
+        "producer": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/producer"
+            },
+            {
+              "$ref": "#/$defs/full_producer"
+            },
+            {
+              "$ref": "#/$defs/host_producer"
+            }
+          ]
+        },
+        "record_type": {
+          "enum": [
+            "producer_binding"
+          ]
+        },
+        "request_id": {
+          "const": "FIT-stacked-tau1-f32-GL"
+        },
+        "returned": {
+          "items": {
+            "$ref": "#/$defs/named_payload"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "type": "array"
+        },
+        "run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "maxItems": 125,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "record_type",
+        "binding_id",
+        "run_id",
+        "process_id",
+        "invocation_id",
+        "observation_id",
+        "case_id",
+        "request_id",
+        "candidate_id",
+        "candidate_index",
+        "input_bundle_sha256",
+        "packet_manifest_sha256",
+        "launch_receipt_sha256",
+        "policy_id",
+        "mode",
+        "branch",
+        "configuration",
+        "producer",
+        "sources",
+        "input",
+        "alpha",
+        "dt",
+        "h",
+        "direction",
+        "returned"
+      ],
+      "type": "object"
+    },
+    "producer_call_spec": {
+      "additionalProperties": false,
+      "properties": {
+        "alpha_ref": {
+          "enum": [
+            "request/alpha"
+          ]
+        },
+        "entrypoint": {
+          "maxLength": 256,
+          "pattern": "^[ -~]*$",
+          "type": "string"
+        },
+        "expected_dtype": {
+          "enum": [
+            "float32",
+            "float64"
+          ]
+        },
+        "kernel": {
+          "enum": [
+            "gl"
+          ]
+        },
+        "lock_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "method": {
+          "enum": [
+            "scaled_tail"
+          ]
+        },
+        "n": {
+          "maximum": 1024,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "n_poles": {
+          "maximum": 512,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "t_max": {
+          "$ref": "#/$defs/rat"
+        },
+        "x64": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "entrypoint",
+        "source",
+        "lock_sha256",
+        "alpha_ref",
+        "n",
+        "n_poles",
+        "t_max",
+        "kernel",
+        "method",
+        "expected_dtype",
+        "x64"
+      ],
+      "type": "object"
+    },
+    "profile_context": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "inventory_state": {
+                "const": "typed_occurrences"
+              }
+            },
+            "required": [
+              "inventory_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "raw_only_reasons": {
+                "const": [
+                  "none"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "inventory_state": {
+                "const": "raw_only"
+              }
+            },
+            "required": [
+              "inventory_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "occurrences": {
+                "const": []
+              },
+              "raw_only_reasons": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/reasons"
+                  },
+                  {
+                    "contains": {
+                      "const": "invalid_type"
+                    }
+                  },
+                  {
+                    "items": {
+                      "enum": [
+                        "invalid_type",
+                        "invalid_tau",
+                        "duplicate_id",
+                        "duplicate_content",
+                        "empty_candidates"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "case_id": {
+          "const": "FIT-stacked-tau1-f32-GL"
+        },
+        "contract_id": {
+          "const": "a2-fit-stacked-mixed-mode-v2-proposed"
+        },
+        "inventory_state": {
+          "enum": [
+            "typed_occurrences",
+            "raw_only"
+          ]
+        },
+        "occurrences": {
+          "items": {
+            "$ref": "#/$defs/profile_occurrence_inventory"
+          },
+          "maxItems": 32,
+          "minItems": 0,
+          "type": "array"
+        },
+        "raw_only_reasons": {
+          "$ref": "#/$defs/reasons"
+        }
+      },
+      "required": [
+        "contract_id",
+        "case_id",
+        "inventory_state",
+        "raw_only_reasons",
+        "occurrences"
+      ],
+      "type": "object"
+    },
+    "profile_index_assessment": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known_qualifying"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "qualifies": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known_rejected_by_bound"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "qualifies": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known_ineligible"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "qualifies": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "qualifies": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known_mode_disagreement"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "qualifies": {
+                "const": null
+              },
+              "reasons": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/reasons"
+                  },
+                  {
+                    "contains": {
+                      "const": "mode_disagreement"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "candidate_id": {
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "type": "string"
+        },
+        "candidate_index": {
+          "maximum": 31,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mode_assessments": {
+          "$ref": "#/$defs/profile_mode_assessment_pair"
+        },
+        "qualifies": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reasons": {
+          "items": {
+            "enum": [
+              "none",
+              "invalid_type",
+              "invalid_tau",
+              "duplicate_id",
+              "duplicate_content",
+              "empty_candidates",
+              "unsupported_reference",
+              "input_envelope_exceeded",
+              "configuration_mismatch",
+              "malformed_fit",
+              "nonfinite_fit",
+              "negative_coefficient",
+              "invalid_rho",
+              "missing_raw_artifact",
+              "corrupt_raw_artifact",
+              "missing_producer_binding",
+              "corrupt_producer_binding",
+              "primitive_cap",
+              "normalized_bit_cap",
+              "evidence_cap",
+              "watchdog",
+              "not_evaluated",
+              "incomplete_evidence",
+              "shape_mismatch",
+              "comparison_failed",
+              "nonsmooth_unresolved",
+              "gate_contradiction",
+              "process_failed",
+              "unselected_candidate",
+              "stage_not_used",
+              "unused_quantity",
+              "singleton_fd_adjacency",
+              "timing_unavailable",
+              "timing_out_of_envelope",
+              "unsafe_output_target",
+              "reservation_exceeded",
+              "exit_unconfirmed",
+              "mode_disagreement"
+            ]
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "known_qualifying",
+            "known_rejected_by_bound",
+            "known_ineligible",
+            "unknown",
+            "known_mode_disagreement"
+          ]
+        }
+      },
+      "required": [
+        "candidate_id",
+        "status",
+        "reasons",
+        "qualifies",
+        "candidate_index",
+        "mode_assessments"
+      ],
+      "type": "object"
+    },
+    "profile_mode_assessment": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known_qualifying"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "evidence_observation": {
+                "$ref": "#/$defs/profile_observation_ref"
+              },
+              "qualifies": {
+                "const": true
+              },
+              "reasons": {
+                "const": [
+                  "none"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known_rejected_by_bound"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "evidence_observation": {
+                "$ref": "#/$defs/profile_observation_ref"
+              },
+              "qualifies": {
+                "const": false
+              },
+              "reasons": {
+                "const": [
+                  "none"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known_ineligible"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "allOf": [
+              {
+                "properties": {
+                  "qualifies": {
+                    "const": false
+                  },
+                  "reasons": {
+                    "items": {
+                      "enum": [
+                        "invalid_type",
+                        "configuration_mismatch",
+                        "malformed_fit",
+                        "nonfinite_fit",
+                        "negative_coefficient",
+                        "invalid_rho"
+                      ]
+                    },
+                    "maxItems": 32,
+                    "minItems": 1,
+                    "type": "array",
+                    "uniqueItems": true
+                  }
+                }
+              },
+              {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "evidence_input_candidate": {
+                        "maximum": 31,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "evidence_observation": {
+                        "$ref": "#/$defs/profile_observation_ref"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "qualifies": {
+                "const": null
+              },
+              "reasons": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/reasons"
+                  },
+                  {
+                    "not": {
+                      "contains": {
+                        "const": "none"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "evidence_input_candidate": {
+          "anyOf": [
+            {
+              "maximum": 31,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_observation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/profile_observation_ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_slot_ids": {
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "maxItems": 2048,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "mode": {
+          "enum": [
+            "eager",
+            "jit"
+          ]
+        },
+        "qualifies": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "reasons": {
+          "$ref": "#/$defs/reasons"
+        },
+        "status": {
+          "enum": [
+            "known_qualifying",
+            "known_rejected_by_bound",
+            "known_ineligible",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "mode",
+        "status",
+        "qualifies",
+        "reasons",
+        "evidence_slot_ids",
+        "evidence_input_candidate",
+        "evidence_observation"
+      ],
+      "type": "object"
+    },
+    "profile_mode_assessment_pair": {
+      "items": false,
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/profile_mode_assessment"
+            },
+            {
+              "properties": {
+                "mode": {
+                  "const": "eager"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/profile_mode_assessment"
+            },
+            {
+              "properties": {
+                "mode": {
+                  "const": "jit"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "type": "array"
+    },
+    "profile_mode_decision": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "selected"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "selected_id": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "no_supplied_candidate_meets_bound"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reasons": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/reasons"
+                  },
+                  {
+                    "contains": {
+                      "const": "gate_contradiction"
+                    }
+                  }
+                ]
+              },
+              "selected_id": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "indeterminate"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "selected_id": {
+                "const": null
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "eager",
+            "jit"
+          ]
+        },
+        "reasons": {
+          "$ref": "#/$defs/reasons"
+        },
+        "selected_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "selected",
+            "no_supplied_candidate_meets_bound",
+            "indeterminate"
+          ]
+        }
+      },
+      "required": [
+        "mode",
+        "status",
+        "selected_id",
+        "reasons"
+      ],
+      "type": "object"
+    },
+    "profile_mode_decision_pair": {
+      "items": false,
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/profile_mode_decision"
+            },
+            {
+              "properties": {
+                "mode": {
+                  "const": "eager"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/profile_mode_decision"
+            },
+            {
+              "properties": {
+                "mode": {
+                  "const": "jit"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "type": "array"
+    },
+    "profile_mode_inventory": {
+      "additionalProperties": false,
+      "properties": {
+        "base_evidence_slot_ids": {
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "maxItems": 2048,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "base_observation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "mode": {
+          "enum": [
+            "eager",
+            "jit"
+          ]
+        }
+      },
+      "required": [
+        "mode",
+        "base_observation_id",
+        "base_evidence_slot_ids"
+      ],
+      "type": "object"
+    },
+    "profile_mode_inventory_pair": {
+      "items": false,
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/profile_mode_inventory"
+            },
+            {
+              "properties": {
+                "mode": {
+                  "const": "eager"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/profile_mode_inventory"
+            },
+            {
+              "properties": {
+                "mode": {
+                  "const": "jit"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "type": "array"
+    },
+    "profile_observation_ref": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "maximum": 16777216,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "observation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha"
+        }
+      },
+      "required": [
+        "observation_id",
+        "bytes",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "profile_occurrence_inventory": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "$ref": "#/$defs/id"
+        },
+        "candidate_index": {
+          "maximum": 31,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "modes": {
+          "$ref": "#/$defs/profile_mode_inventory_pair"
+        }
+      },
+      "required": [
+        "candidate_index",
+        "candidate_id",
+        "modes"
+      ],
+      "type": "object"
+    },
+    "profile_process_ref": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "maximum": 16777216,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "path": {
+          "const": "records/process.json"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha"
+        }
+      },
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "profile_retained_fit_evidence": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "properties": {
+            "rhos": {
+              "$ref": "#/$defs/raw_array"
+            }
+          }
+        },
+        {
+          "properties": {
+            "coefficients": {
+              "$ref": "#/$defs/raw_array"
+            }
+          }
+        }
+      ],
+      "properties": {
+        "coefficients": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/raw_array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rhos": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/raw_array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "rhos",
+        "coefficients"
+      ],
+      "type": "object"
+    },
+    "profile_stage_history": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "unverified"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "basis": {
+                "const": "unavailable"
+              },
+              "control_observed_through_confirmed_exit": {
+                "const": null
+              },
+              "entry_observed": {
+                "const": null
+              },
+              "entry_permitted": {
+                "const": null
+              },
+              "observed_monotonic_ns": {
+                "const": null
+              },
+              "observer_source": {
+                "const": null
+              },
+              "reasons": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/reasons"
+                  },
+                  {
+                    "not": {
+                      "contains": {
+                        "const": "none"
+                      }
+                    }
+                  }
+                ]
+              },
+              "working_observation": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "never_entered"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "basis": {
+                "enum": [
+                  "not_launched",
+                  "barrier_held",
+                  "supervisor_observation"
+                ]
+              },
+              "entry_observed": {
+                "const": false
+              },
+              "entry_permitted": {
+                "const": false
+              },
+              "reasons": {
+                "const": [
+                  "none"
+                ]
+              },
+              "working_observation": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "entered"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "basis": {
+                "enum": [
+                  "supervisor_observation",
+                  "working_observation"
+                ]
+              },
+              "entry_observed": {
+                "const": true
+              },
+              "reasons": {
+                "const": [
+                  "none"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "not_launched"
+              }
+            },
+            "required": [
+              "basis"
+            ]
+          },
+          "then": {
+            "properties": {
+              "control_observed_through_confirmed_exit": {
+                "const": false
+              },
+              "observed_monotonic_ns": {
+                "const": null
+              },
+              "observer_source": {
+                "const": null
+              },
+              "state": {
+                "const": "never_entered"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "barrier_held"
+              }
+            },
+            "required": [
+              "basis"
+            ]
+          },
+          "then": {
+            "properties": {
+              "control_observed_through_confirmed_exit": {
+                "const": true
+              },
+              "observed_monotonic_ns": {
+                "const": null
+              },
+              "observer_source": {
+                "const": null
+              },
+              "state": {
+                "const": "never_entered"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "supervisor_observation"
+              }
+            },
+            "required": [
+              "basis"
+            ]
+          },
+          "then": {
+            "properties": {
+              "observed_monotonic_ns": {
+                "maximum": 9223372036854775807,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "observer_source": {
+                "$ref": "#/$defs/source"
+              },
+              "working_observation": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "working_observation"
+              }
+            },
+            "required": [
+              "basis"
+            ]
+          },
+          "then": {
+            "properties": {
+              "control_observed_through_confirmed_exit": {
+                "const": null
+              },
+              "observed_monotonic_ns": {
+                "const": null
+              },
+              "observer_source": {
+                "const": null
+              },
+              "state": {
+                "const": "entered"
+              },
+              "working_observation": {
+                "$ref": "#/$defs/profile_observation_ref"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "supervisor_observation"
+              },
+              "state": {
+                "const": "never_entered"
+              }
+            },
+            "required": [
+              "state",
+              "basis"
+            ]
+          },
+          "then": {
+            "properties": {
+              "control_observed_through_confirmed_exit": {
+                "const": true
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "basis": {
+          "enum": [
+            "not_launched",
+            "barrier_held",
+            "supervisor_observation",
+            "working_observation",
+            "unavailable"
+          ]
+        },
+        "control_observed_through_confirmed_exit": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "entry_observed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "entry_permitted": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "observed_monotonic_ns": {
+          "anyOf": [
+            {
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observer_source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/source"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reasons": {
+          "$ref": "#/$defs/reasons"
+        },
+        "state": {
+          "enum": [
+            "never_entered",
+            "entered",
+            "unverified"
+          ]
+        },
+        "working_observation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/profile_observation_ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "state",
+        "basis",
+        "observer_source",
+        "observed_monotonic_ns",
+        "control_observed_through_confirmed_exit",
+        "entry_permitted",
+        "entry_observed",
+        "working_observation",
+        "reasons"
+      ],
+      "type": "object"
+    },
+    "rat": {
+      "additionalProperties": false,
+      "properties": {
+        "den": {
+          "maxLength": 8192,
+          "pattern": "^[1-9a-f][0-9a-f]*$",
+          "type": "string"
+        },
+        "num": {
+          "maxLength": 8193,
+          "pattern": "^(0|-?[1-9a-f][0-9a-f]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "num",
+        "den"
+      ],
+      "type": "object"
+    },
+    "raw_array": {
+      "additionalProperties": false,
+      "properties": {
+        "byte_order": {
+          "enum": [
+            "little",
+            "big"
+          ]
+        },
+        "dtype": {
+          "enum": [
+            "float32",
+            "float64",
+            "complex64",
+            "complex128"
+          ]
+        },
+        "layout": {
+          "enum": [
+            "C"
+          ]
+        },
+        "nbytes": {
+          "maximum": 4096,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "raw_hex": {
+          "maxLength": 8192,
+          "pattern": "^(?:[0-9a-f]{2})*$",
+          "type": "string"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "shape": {
+          "items": {
+            "maximum": 1024,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 0,
+          "type": "array"
+        }
+      },
+      "required": [
+        "dtype",
+        "shape",
+        "byte_order",
+        "layout",
+        "nbytes",
+        "raw_hex",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "raw_descriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "byte_order": {
+          "enum": [
+            "little",
+            "big"
+          ]
+        },
+        "dtype": {
+          "enum": [
+            "float32",
+            "float64",
+            "complex64",
+            "complex128"
+          ]
+        },
+        "layout": {
+          "enum": [
+            "C"
+          ]
+        },
+        "nbytes": {
+          "maximum": 4096,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "shape": {
+          "items": {
+            "maximum": 1024,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 0,
+          "type": "array"
+        }
+      },
+      "required": [
+        "dtype",
+        "shape",
+        "byte_order",
+        "layout",
+        "nbytes",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "reason": {
+      "enum": [
+        "none",
+        "invalid_type",
+        "invalid_tau",
+        "duplicate_id",
+        "duplicate_content",
+        "empty_candidates",
+        "unsupported_reference",
+        "input_envelope_exceeded",
+        "configuration_mismatch",
+        "malformed_fit",
+        "nonfinite_fit",
+        "negative_coefficient",
+        "invalid_rho",
+        "missing_raw_artifact",
+        "corrupt_raw_artifact",
+        "missing_producer_binding",
+        "corrupt_producer_binding",
+        "primitive_cap",
+        "normalized_bit_cap",
+        "evidence_cap",
+        "watchdog",
+        "not_evaluated",
+        "incomplete_evidence",
+        "shape_mismatch",
+        "comparison_failed",
+        "nonsmooth_unresolved",
+        "gate_contradiction",
+        "process_failed",
+        "unselected_candidate",
+        "stage_not_used",
+        "unused_quantity",
+        "singleton_fd_adjacency",
+        "timing_unavailable",
+        "timing_out_of_envelope",
+        "unsafe_output_target",
+        "reservation_exceeded",
+        "exit_unconfirmed",
+        "mode_disagreement"
+      ]
+    },
+    "reasons": {
+      "items": {
+        "$ref": "#/$defs/reason"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "type": "array"
+    },
+    "request": {
+      "additionalProperties": false,
+      "properties": {
+        "alpha": {
+          "$ref": "#/$defs/rat"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/supplied_candidate"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "caps": {
+          "additionalProperties": false,
+          "properties": {
+            "candidates": {
+              "maximum": 100000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "evidence_bytes": {
+              "maximum": 16777216,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "failure_index_bytes": {
+              "maximum": 524288,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "id_ascii_bytes": {
+              "maximum": 100000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "input_bundle_bytes": {
+              "maximum": 262144,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "inventory_candidates": {
+              "maximum": 100000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "json_depth": {
+              "maximum": 100000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "json_nodes": {
+              "maximum": 100000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "normalized_bits": {
+              "maximum": 100000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "poles": {
+              "maximum": 100000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "rational_primitives": {
+              "maximum": 100000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "raw_array_bytes": {
+              "maximum": 100000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "slots_per_request": {
+              "maximum": 100000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "source_entries": {
+              "maximum": 100000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "stderr_bytes": {
+              "maximum": 100000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "stdout_bytes": {
+              "maximum": 100000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "string_ascii_bytes": {
+              "maximum": 100000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "tau_bits": {
+              "maximum": 100000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "wall_seconds": {
+              "maximum": 100000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "candidates",
+            "poles",
+            "rational_primitives",
+            "normalized_bits",
+            "evidence_bytes",
+            "wall_seconds",
+            "input_bundle_bytes",
+            "failure_index_bytes",
+            "raw_array_bytes",
+            "tau_bits",
+            "json_depth",
+            "json_nodes",
+            "string_ascii_bytes",
+            "id_ascii_bytes",
+            "inventory_candidates",
+            "source_entries",
+            "slots_per_request",
+            "stdout_bytes",
+            "stderr_bytes"
+          ],
+          "type": "object"
+        },
+        "case_id": {
+          "const": "FIT-stacked-tau1-f32-GL"
+        },
+        "dt": {
+          "$ref": "#/$defs/rat"
+        },
+        "grid": {
+          "enum": [
+            "uniform",
+            "nonuniform"
+          ]
+        },
+        "input": {
+          "$ref": "#/$defs/raw_array"
+        },
+        "lower_terminal": {
+          "$ref": "#/$defs/rat"
+        },
+        "operator": {
+          "enum": [
+            "GL",
+            "RL",
+            "Caputo"
+          ]
+        },
+        "packet_manifest_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "policy_id": {
+          "const": "a2-fit-stacked-mixed-mode-v2-proposed"
+        },
+        "prehistory": {
+          "enum": [
+            "zero",
+            "nonzero"
+          ]
+        },
+        "record_type": {
+          "enum": [
+            "request"
+          ]
+        },
+        "request_id": {
+          "const": "FIT-stacked-tau1-f32-GL"
+        },
+        "tau": {
+          "$ref": "#/$defs/rat"
+        }
+      },
+      "required": [
+        "record_type",
+        "request_id",
+        "case_id",
+        "policy_id",
+        "packet_manifest_sha256",
+        "operator",
+        "alpha",
+        "dt",
+        "lower_terminal",
+        "prehistory",
+        "grid",
+        "input",
+        "tau",
+        "candidates",
+        "caps"
+      ],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "mode_decisions": {
+                "$ref": "#/$defs/profile_mode_decision_pair"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "profile_context": {
+                "properties": {
+                  "inventory_state": {
+                    "const": "raw_only"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "assessments": {
+                "const": []
+              },
+              "mode_decisions": {
+                "const": null
+              },
+              "selected_id": {
+                "const": null
+              },
+              "shared_slots": {
+                "const": []
+              },
+              "status": {
+                "const": "invalid_request"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "a2_acceptance_passed": {
+          "enum": [
+            false
+          ]
+        },
+        "arithmetic_verified": {
+          "enum": [
+            false
+          ]
+        },
+        "assessments": {
+          "items": {
+            "$ref": "#/$defs/assessment"
+          },
+          "maxItems": 32,
+          "minItems": 0,
+          "type": "array"
+        },
+        "case_id": {
+          "const": "FIT-stacked-tau1-f32-GL"
+        },
+        "evidence_bytes": {
+          "maximum": 16777216,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "implementation_authorized": {
+          "enum": [
+            false
+          ]
+        },
+        "input_bundle_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "max_normalized_bits": {
+          "maximum": 32768,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mode_decisions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/profile_mode_decision_pair"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "packet_manifest_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "primitive_count": {
+          "maximum": 100000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "process_ref": {
+          "$ref": "#/$defs/profile_process_ref"
+        },
+        "profile_context": {
+          "$ref": "#/$defs/profile_context"
+        },
+        "reasons": {
+          "items": {
+            "enum": [
+              "none",
+              "invalid_type",
+              "invalid_tau",
+              "duplicate_id",
+              "duplicate_content",
+              "empty_candidates",
+              "unsupported_reference",
+              "input_envelope_exceeded",
+              "configuration_mismatch",
+              "malformed_fit",
+              "nonfinite_fit",
+              "negative_coefficient",
+              "invalid_rho",
+              "missing_raw_artifact",
+              "corrupt_raw_artifact",
+              "missing_producer_binding",
+              "corrupt_producer_binding",
+              "primitive_cap",
+              "normalized_bit_cap",
+              "evidence_cap",
+              "watchdog",
+              "not_evaluated",
+              "incomplete_evidence",
+              "shape_mismatch",
+              "comparison_failed",
+              "nonsmooth_unresolved",
+              "gate_contradiction",
+              "process_failed",
+              "unselected_candidate",
+              "stage_not_used",
+              "unused_quantity",
+              "singleton_fd_adjacency",
+              "timing_unavailable",
+              "timing_out_of_envelope",
+              "unsafe_output_target",
+              "reservation_exceeded",
+              "exit_unconfirmed",
+              "mode_disagreement"
+            ]
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "record_type": {
+          "enum": [
+            "result"
+          ]
+        },
+        "request_id": {
+          "const": "FIT-stacked-tau1-f32-GL"
+        },
+        "selected_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shared_slots": {
+          "items": {
+            "$ref": "#/$defs/slot"
+          },
+          "maxItems": 2048,
+          "minItems": 0,
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "invalid_request",
+            "indeterminate",
+            "selected",
+            "no_supplied_candidate_meets_bound"
+          ]
+        },
+        "total_numerical_certified": {
+          "enum": [
+            false
+          ]
+        }
+      },
+      "required": [
+        "record_type",
+        "case_id",
+        "request_id",
+        "input_bundle_sha256",
+        "packet_manifest_sha256",
+        "status",
+        "selected_id",
+        "reasons",
+        "assessments",
+        "shared_slots",
+        "primitive_count",
+        "max_normalized_bits",
+        "evidence_bytes",
+        "arithmetic_verified",
+        "total_numerical_certified",
+        "a2_acceptance_passed",
+        "implementation_authorized",
+        "profile_context",
+        "mode_decisions",
+        "process_ref"
+      ],
+      "type": "object"
+    },
+    "run_manifest": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "const": "FIT-stacked-tau1-f32-GL"
+        },
+        "files": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "bytes": {
+                "maximum": 16777216,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "path": {
+                "maxLength": 96,
+                "pattern": "^[ -~]*$",
+                "type": "string"
+              },
+              "sha256": {
+                "$ref": "#/$defs/sha"
+              }
+            },
+            "required": [
+              "path",
+              "bytes",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "maxItems": 4096,
+          "minItems": 0,
+          "type": "array"
+        },
+        "record_type": {
+          "enum": [
+            "run_manifest"
+          ]
+        },
+        "run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "self_hash_excluded": {
+          "enum": [
+            true
+          ]
+        }
+      },
+      "required": [
+        "record_type",
+        "run_id",
+        "case_id",
+        "files",
+        "self_hash_excluded"
+      ],
+      "type": "object"
+    },
+    "sha": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "slot": {
+      "additionalProperties": false,
+      "properties": {
+        "branch": {
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "type": "string"
+        },
+        "candidate_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidate_index": {
+          "anyOf": [
+            {
+              "maximum": 31,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "case_id": {
+          "const": "FIT-stacked-tau1-f32-GL"
+        },
+        "exact_array": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/exact_array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mode": {
+          "enum": [
+            "shared",
+            "synthetic",
+            "eager",
+            "jit"
+          ]
+        },
+        "producer_binding_sha256": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quantity": {
+          "enum": [
+            "w",
+            "g",
+            "v",
+            "D",
+            "g_hat",
+            "residual",
+            "signed_fitted_weights",
+            "L_hat",
+            "D_hat",
+            "error",
+            "B",
+            "epsilon",
+            "analytic_input_gradient",
+            "rhos",
+            "coefficients",
+            "input",
+            "alpha",
+            "dt",
+            "h",
+            "direction",
+            "output",
+            "full_output",
+            "objective",
+            "input_AD",
+            "order_AD",
+            "directional_AD",
+            "input_FD",
+            "order_FD",
+            "zero_pattern"
+          ]
+        },
+        "raw_array": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/raw_array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "enum": [
+            "none",
+            "invalid_type",
+            "invalid_tau",
+            "duplicate_id",
+            "duplicate_content",
+            "empty_candidates",
+            "unsupported_reference",
+            "input_envelope_exceeded",
+            "configuration_mismatch",
+            "malformed_fit",
+            "nonfinite_fit",
+            "negative_coefficient",
+            "invalid_rho",
+            "missing_raw_artifact",
+            "corrupt_raw_artifact",
+            "missing_producer_binding",
+            "corrupt_producer_binding",
+            "primitive_cap",
+            "normalized_bit_cap",
+            "evidence_cap",
+            "watchdog",
+            "not_evaluated",
+            "incomplete_evidence",
+            "shape_mismatch",
+            "comparison_failed",
+            "nonsmooth_unresolved",
+            "gate_contradiction",
+            "process_failed",
+            "unselected_candidate",
+            "stage_not_used",
+            "unused_quantity",
+            "singleton_fd_adjacency",
+            "timing_unavailable",
+            "timing_out_of_envelope",
+            "unsafe_output_target",
+            "reservation_exceeded",
+            "exit_unconfirmed",
+            "mode_disagreement"
+          ]
+        },
+        "reasons": {
+          "$ref": "#/$defs/reasons"
+        },
+        "record_type": {
+          "enum": [
+            "slot"
+          ]
+        },
+        "slot_id": {
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "partial",
+            "unknown",
+            "not_evaluated",
+            "not_applicable"
+          ]
+        }
+      },
+      "required": [
+        "slot_id",
+        "case_id",
+        "candidate_id",
+        "mode",
+        "branch",
+        "quantity",
+        "status",
+        "reason",
+        "raw_array",
+        "exact_array",
+        "producer_binding_sha256",
+        "candidate_index",
+        "reasons",
+        "record_type"
+      ],
+      "type": "object"
+    },
+    "source": {
+      "additionalProperties": false,
+      "properties": {
+        "repo_path": {
+          "maxLength": 256,
+          "pattern": "^[ -~]*$",
+          "type": "string"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo_path",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "supervisor_export": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "const": "FIT-stacked-tau1-f32-GL"
+        },
+        "failure_index_bytes": {
+          "maximum": 524288,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "failure_index_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "index_write": {
+          "$ref": "#/$defs/phase_timing"
+        },
+        "input_bundle_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "process_id": {
+          "$ref": "#/$defs/id"
+        },
+        "process_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "reasons": {
+          "$ref": "#/$defs/reasons"
+        },
+        "record_type": {
+          "enum": [
+            "supervisor_export"
+          ]
+        },
+        "run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "indeterminate"
+          ]
+        }
+      },
+      "required": [
+        "record_type",
+        "run_id",
+        "process_id",
+        "case_id",
+        "input_bundle_sha256",
+        "process_sha256",
+        "failure_index_sha256",
+        "failure_index_bytes",
+        "index_write",
+        "status",
+        "reasons"
+      ],
+      "type": "object"
+    },
+    "supplied_candidate": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/candidate"
+        },
+        {
+          "$ref": "#/$defs/candidate_spec"
+        }
+      ]
+    }
+  },
+  "$id": "urn:hpfracc:a2:fit-stacked:mixed-mode:records:v2-proposed",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/bounded_failure"
+    },
+    {
+      "$ref": "#/$defs/candidate_spec"
+    },
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/candidate"
+    },
+    {
+      "$ref": "#/$defs/observation"
+    },
+    {
+      "$ref": "#/$defs/comparison"
+    },
+    {
+      "$ref": "#/$defs/process"
+    },
+    {
+      "$ref": "#/$defs/result"
+    },
+    {
+      "$ref": "#/$defs/failure_index"
+    },
+    {
+      "$ref": "#/$defs/input_bundle"
+    },
+    {
+      "$ref": "#/$defs/binding_check"
+    },
+    {
+      "$ref": "#/$defs/slot"
+    },
+    {
+      "$ref": "#/$defs/launch_receipt"
+    },
+    {
+      "$ref": "#/$defs/producer_binding"
+    },
+    {
+      "$ref": "#/$defs/supervisor_export"
+    },
+    {
+      "$ref": "#/$defs/run_manifest"
+    },
+    {
+      "$ref": "#/$defs/output_control"
+    }
+  ],
+  "title": "PROPOSED / NOT APPLIED: FIT-stacked mode-aware profile records",
+  "x-artifact-routing": {
+    "arrays/{slot_id}.json": "#/$defs/slot",
+    "failure-index.json": "#/$defs/failure_index",
+    "input-bundle.json": "#/$defs/input_bundle",
+    "logs/stderr.bin": "bounded raw bytes <=16384",
+    "logs/stdout.bin": "bounded raw bytes <=16384",
+    "records/binding-{binding_id}.json": "#/$defs/producer_binding",
+    "records/candidate-{candidate_index}.json": "#/$defs/supplied_candidate",
+    "records/check-{check_id}.json": "#/$defs/binding_check",
+    "records/comparison-{comparison_id}.json": "#/$defs/comparison",
+    "records/export.json": "#/$defs/supervisor_export",
+    "records/launch.json": "#/$defs/launch_receipt",
+    "records/observation-{observation_id}.json": "#/$defs/observation",
+    "records/output-control.json": "#/$defs/output_control",
+    "records/preflight-failure.json": "#/$defs/bounded_failure",
+    "records/process.json": "#/$defs/process",
+    "records/request.json": "#/$defs/request",
+    "result.json": "#/$defs/result",
+    "run-manifest.json": "#/$defs/run_manifest",
+    "tmp/{id}.part": "charged owned uncommitted bounded bytes; never a successful final artifact"
+  },
+  "x-binding-digest-recipe": "sha256(json.dumps(entire producer_binding payload,sort_keys=True,separators=(comma,colon),ensure_ascii=True,allow_nan=False).encode(UTF-8)); no newline, no own digest. returned raw descriptors hash raw bytes; exact descriptors hash canonical exact_array only, never slot wrapper. Mandatory crosslinks and acyclic order in schema-control-contract.md.",
+  "x-canonical-parse-predicate": [
+    "Before decoding: UTF-8 ASCII JSON only; per-record byte length <=16777216 and cumulative evidence <=16777216, with tighter input_bundle<=262144 and failure_index<=524288 bounds. Depth <=16, nodes <=32768 per record, strings <=256 ASCII bytes except raw_hex <=8192 and rational fields <=8193/8192; IDs <=64; bounded decoder must count before allocation. No comments/BOM/trailing data. raw_request_utf8_hex is a bounded escape exception (<=524288 hex characters), but the WHOLE serialized input bundle must still fit 262144 bytes including that copy; do not duplicate raw bytes unnecessarily.",
+    "Reject duplicate object keys using object_pairs_hook or equivalent; reject NaN/Infinity/-Infinity via parse_constant; every JSON numeric token must use integer lexical form (no decimal point/exponent). For integer fields require type(value) is int, not bool/float; for boolean fields require type(value) is bool. In particular JSON 1.0 and true are not integer 1, and 0/1 are not booleans. Schema integer checks alone are insufficient.",
+    "Only declared keys allowed, ALL keys required, no implicit default. Exact enums require type as well as value: certification flags are genuine false bool, not 0. Preserve malformed request bytes for negative fixtures rather than coercing them.",
+    "Rationals use lowercase hex, no 0x/plus/leading zeros/-0; den>0; gcd(abs(num),den)==1; zero ONLY num=0,den=1. Validate lengths BEFORE int conversion, normalized bits <=32768; request tau <=256 bits each, tau>=0. Negative/noncanonical tau is invalid_request; oversized canonical tau is unsupported_reference.",
+    "Raw arrays: nbytes == len(raw_hex)//2 == product(shape)*itemsize (float32=4, float64=8, complex64=8, complex128=16; complex input is structurally decodable but unsupported by this reference), scalar [] has one item; rank/shape validated before allocation, C order, explicit byte order, SHA256 over decoded raw bytes. Finite check follows artifact authentication. Signed zero bytes remain identity data. Exact arrays have product(shape) values, each canonical rational. N by N analytic matrix may have 289 values.",
+    "Evidence IDs unique per case+record kind; candidate IDs need not be unique in bounded INVALID raw input. Candidate occurrences retain supplied-order candidate_index including duplicate IDs, no coercion. Exact post-mutation slot/comparison/binding inventory required. Typed disposition table and schema-control-contract.md are mandatory: known-ineligible slots not_applicable with actual ineligibility reasons, never not_evaluated; unknown/not_evaluated null payloads/binding; complete exactly one payload/binding; partial proper prefix with explicit index remainder. reason equals reasons[0], preserve every observable reason.",
+    "Producer binding has the exact closed payload/digest recipe in x-binding-digest-recipe and schema-control-contract.md; enforce launch/run/process/invocation/case/request/input/source/config/mode/branch and actual returned payload descriptor crosslinks. Candidate-free full observations use full_configuration/full_producer and null candidate ID/index, source fractional.py, never fit attribution. Hashes establish consistency, not execution authentication.",
+    "Recompute shared exact identities, every fitted kernel/output/residual/B/analytic gradient, qualification, completeness and rank from authenticated bytes; compare all required empirical operands using named policies. Checksums alone and synthetic expected fields are not semantic proof or worker results.",
+    "PROFILE V2 PROPOSED: predicates.md P01-P20 supersede the scalar-only selection rule for this profile. Recompute mode facts, Q/R/I/U/D aggregation, mode decisions and attributed gates. Initial/invalid/raw-only and interrupted states are not completed no-qualifier cases. Overall precedence never discards established reasons. All other baseline predicates remain unless a named profile amendment explicitly changes them.",
+    "External manifests exclude themselves. Input bundle precedes launch receipt, raw payload descriptors precede producer binding, then slot wrappers and observations, final process, final index, later supervisor export and external run manifest. Never require own digest or own write duration. No binding hashes a wrapper containing its own binding hash.",
+    "Apply field-type failure at its ownership boundary: request/global metadata errors invalidate request; authenticated candidate-local errors are known-ineligible. Structurally valid out-of-tiny-domain values are unsupported_reference, not malformed. Parsed request may be null when raw input cannot form a canonical request record; bounded raw request bytes plus explicit ID/slot inventory preserve the error without coercing invalid fields. Request JSON duplicate keys/nonfinite number tokens are global syntax failures; nonfinite IEEE bytes inside authenticated arrays are candidate-local numeric failures.",
+    "Working quantity shapes: input/v/D/D_hat/error/B/analytic_input_gradient/output/full_output/input_AD/direction = input shape; w/g/g_hat/residual/signed_fitted_weights = [N]; L_hat = [N,N]; rhos/coefficients/zero_pattern = [P]; epsilon/alpha/dt/h/objective/order_AD/directional_AD/input_FD/order_FD = []. zero_pattern is an exact 0/1 rational vector derived from returned coefficients, not an untyped JSON boolean/float coercion. Full-output comparison has candidate_id=null. Nonselected preinventoried working branches and singleton FD adjacency are explicitly not_applicable, never missing.",
+    "Comparison records must exactly bind a_slot_id and reference_slot_id as enumerated in fixtures; singleton FD adjacency is an explicit not_applicable comparison with null operand IDs. It is not a missing row. Exact full D is independent of candidate, hence candidate_id may be null.",
+    "Each future actual-fit base/perturbation additionally has a preinventoried fit identity check in fixtures. Input perturbations require same-mode fit raw identity; order perturbations require source/config binding to actual strong perturbed alpha and recomputed dt**(-alpha), not equality to base coefficients. Preserve all check outcomes, including nonselected not_applicable entries.",
+    "AD uses a distinct ad-base observation as explicitly inventoried. Retain its actual auxiliary rhos/coefficients/output together with joint input/order cotangents from the same forward composition. Exact base-reference cache reuse is permitted only after authenticated SAME-mode raw input/fit/alpha/dt equality; no cross-mode borrowing. Binding_check records are complete for every predeclared fit identity check, including unknown/not_evaluated/not_applicable outcomes.",
+    "Source repo_path is a bounded relative POSIX path, with no empty, dot or dot-dot component, absolute prefix, drive prefix or backslash; resolve only under repository root. Synthetic producer source denotes the preparation-contract specification, not the production fitter or a claimed JAX execution. Actual-fitter producer source is the pinned _soe.py bytes. Every received raw input or candidate error is preserved as bounded raw data, never a coercion of unknown bytes.",
+    "failure_index.slots uses compact index_slot references to immutable record_type=slot artifacts routed by x-artifact-routing and accepted by schema root. Preserve true bounded unsupported expected shapes (including [18] and [18,18]); no arithmetic support extension. Complete/partial artifacts retain actual shapes; unavailable/inapplicable have null artifact/completed shape. Prepersist and budget ALL comparison and fit-binding dispositions and candidate occurrences too. Safe fresh-root/no-follow ownership, immutable array versus atomic index replacement, cumulative/live byte accounting, phase timing and acyclic later index-write export are mandatory per schema-control-contract.md. Reservation failure is bounded indeterminate before numerical work, never omission.",
+    "All JSON output artifacts must match both root oneOf and x-artifact-routing; raw logs and owned temporary files are explicitly routed exceptions. STATIC/HYPOTHETICAL witness containers are not observed run artifacts. Full timing/ownership/binding relationships and disposition table are mandatory, not waived by false acceptance flags."
+  ],
+  "x-disposition-table": {
+    "check_fail": {
+      "reasons": "non-none mismatch reason",
+      "status": "fail"
+    },
+    "check_inapplicable": {
+      "reasons": "same causal inapplicability reasons as slots",
+      "status": "not_applicable"
+    },
+    "check_pass": {
+      "reasons": [
+        "none"
+      ],
+      "status": "pass"
+    },
+    "check_pending": {
+      "reasons": "non-none unavailable/not_evaluated reason",
+      "status": [
+        "unknown",
+        "not_evaluated"
+      ]
+    },
+    "slot_complete": {
+      "binding": "required",
+      "payloads": 1,
+      "reasons": [
+        "none"
+      ],
+      "status": "complete"
+    },
+    "slot_inapplicable": {
+      "binding": null,
+      "payloads": 0,
+      "reasons": [
+        "configuration_mismatch",
+        "malformed_fit",
+        "invalid_type",
+        "nonfinite_fit",
+        "negative_coefficient",
+        "invalid_rho",
+        "unselected_candidate",
+        "stage_not_used",
+        "unused_quantity",
+        "singleton_fd_adjacency"
+      ],
+      "status": "not_applicable"
+    },
+    "slot_partial": {
+      "binding": "required",
+      "payloads": 1,
+      "reasons": "non-none unavailable reason; proper prefix only",
+      "status": "partial"
+    },
+    "slot_pending": {
+      "binding": null,
+      "payloads": 0,
+      "reasons": "non-none unavailable reason or not_evaluated",
+      "status": [
+        "unknown",
+        "not_evaluated"
+      ]
+    }
+  },
+  "x-profile-open-decisions": [
+    "OC-01 raw return outside raw_array envelope",
+    "OC-02 preservation of every established reason within unchanged list bound",
+    "OC-03 observer authority and invalidation evidence operational proof"
+  ],
+  "x-profile-required-predicates": "predicates.md P01-P20; JSON Schema acceptance alone is insufficient.",
+  "x-profile-scope": {
+    "baseline_schema_sha256": "352939c1ff381276a22173f39d8ab02b370be4456740df96fa90c467dca4c706",
+    "case_id": "FIT-stacked-tau1-f32-GL",
+    "dispatch": "Trusted profile registration selects this schema; never fall back to v1 for this profile once a future amendment is applied. Other profiles continue to use unchanged v1.",
+    "policy_id": "a2-fit-stacked-mixed-mode-v2-proposed"
+  }
+}

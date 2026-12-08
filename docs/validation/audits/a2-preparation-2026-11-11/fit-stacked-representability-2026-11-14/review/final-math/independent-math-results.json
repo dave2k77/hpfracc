@@ -1,0 +1,169 @@
+{
+  "aggregate_semantics_resolved": false,
+  "changed_mode_occurrence": [
+    [
+      "jit",
+      2
+    ]
+  ],
+  "changed_record_paths": [
+    "arrays/jit-2-base-alpha.json",
+    "arrays/jit-2-base-coefficients.json",
+    "arrays/jit-2-base-dt.json",
+    "arrays/jit-2-base-input.json",
+    "arrays/jit-2-base-rhos.json",
+    "arrays/jit-2-exact-B.json",
+    "arrays/jit-2-exact-D_hat.json",
+    "arrays/jit-2-exact-L_hat.json",
+    "arrays/jit-2-exact-analytic_input_gradient.json",
+    "arrays/jit-2-exact-epsilon.json",
+    "arrays/jit-2-exact-error.json",
+    "arrays/jit-2-exact-g_hat.json",
+    "arrays/jit-2-exact-residual.json",
+    "arrays/jit-2-exact-signed_fitted_weights.json",
+    "records/binding-jit-2-base.json",
+    "records/binding-jit-2-exact.json"
+  ],
+  "controls": [
+    {
+      "name": "archived_resigned_intermediate_bound",
+      "outer_digests_valid": true,
+      "rejection": "false mathematics: jit-2-exact-B"
+    },
+    {
+      "name": "reviewer_resigned_intermediate_bound",
+      "outer_digests_valid": true,
+      "rejection": "false mathematics: jit-2-exact-B"
+    },
+    {
+      "name": "reviewer_missing_bound_row",
+      "outer_digests_valid": true,
+      "rejection": "exact length"
+    },
+    {
+      "name": "archived_flag_only_control",
+      "outer_digests_valid": true,
+      "rejection": "declared qualification contradicts independently recomputed bound"
+    }
+  ],
+  "decoder_reads_expected_outcomes": false,
+  "decodings": [
+    {
+      "bound_values_checked": 306,
+      "epsilons": {
+        "eager": [
+          "1/2",
+          "14947566967753/140737488355328",
+          "1/2"
+        ],
+        "jit": [
+          "1/2",
+          "14947566967753/140737488355328",
+          "1/2"
+        ]
+      },
+      "exact_slots_checked": 58,
+      "exact_values_checked": 3406,
+      "max_B": {
+        "eager": [
+          "31/8",
+          "463374576000343/562949953421312",
+          "31/8"
+        ],
+        "jit": [
+          "31/8",
+          "463374576000343/562949953421312",
+          "31/8"
+        ]
+      },
+      "qualifications": {
+        "eager": [
+          false,
+          true,
+          false
+        ],
+        "jit": [
+          false,
+          true,
+          false
+        ]
+      },
+      "routed_records": 970,
+      "slot_status_counts": {
+        "complete": 88,
+        "not_evaluated": 866
+      },
+      "winners": {
+        "eager": "fit2-f32-GL",
+        "jit": "fit2-f32-GL"
+      }
+    },
+    {
+      "bound_values_checked": 306,
+      "epsilons": {
+        "eager": [
+          "1/2",
+          "14947566967753/140737488355328",
+          "1/2"
+        ],
+        "jit": [
+          "1/2",
+          "14947566967753/140737488355328",
+          "14947566967753/140737488355328"
+        ]
+      },
+      "exact_slots_checked": 58,
+      "exact_values_checked": 3406,
+      "max_B": {
+        "eager": [
+          "31/8",
+          "463374576000343/562949953421312",
+          "31/8"
+        ],
+        "jit": [
+          "31/8",
+          "463374576000343/562949953421312",
+          "463374576000343/562949953421312"
+        ]
+      },
+      "qualifications": {
+        "eager": [
+          false,
+          true,
+          false
+        ],
+        "jit": [
+          false,
+          true,
+          true
+        ]
+      },
+      "routed_records": 970,
+      "slot_status_counts": {
+        "complete": 88,
+        "not_evaluated": 866
+      },
+      "winners": {
+        "eager": "fit2-f32-GL",
+        "jit": "fit2-f32-GL"
+      }
+    }
+  ],
+  "full_gate_passed": false,
+  "normative_pointers": {
+    "assessment_fields": [
+      "candidate_id",
+      "status",
+      "reasons",
+      "qualifies",
+      "slots",
+      "candidate_index"
+    ],
+    "fixture_base_candidates": "ALL 3 supplied candidates in order [8,2,4], independently return arrays and exact-assess each mode; require selected ID/outcome agreement or stop",
+    "result_route": "#/$defs/result",
+    "selection_predicate": "If result status selected, all assessments known, selected ID minimum eligible qualifier; no_supplied requires all known and none qualify. Any unknown or missing required slot makes result indeterminate under EXHAUSTIVE policy. known_ineligible remains completed only for authenticated, fully characterized invalidity; no numerical arrays need be invented. Retain all observable reason codes."
+  },
+  "reader_uses_author_code": false,
+  "recorded_auxiliary_schema_interpreter": "/home/davianc/.hermes/installs/ef9ed970fecc6f04/environments/fd5a79d0567f446aab017ba0a84d0f2b/venv/bin/python",
+  "scope": "independent exact base-projection review, NOT complete export or fitter execution"
+}

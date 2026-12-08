@@ -1,0 +1,11 @@
+--- baseline/docs/validation/audits/a2-preparation-2026-11-11/schema-control-contract.md
++++ proposed-copy/docs/validation/audits/a2-preparation-2026-11-11/schema-control-contract.md
+@@ -293,3 +293,8 @@
+ or stop gate is retuned, and no universal admission/feasibility claim is made.
+ Resolving broader empirical attainability or resource feasibility is not granted
+ by this final preparation repair. Preserve-and-stop still applies.
++
++
++## Proposed profile amendment — NOT APPLIED
++
++For this registered profile only, the exact proposed schema definitions and predicates P01–P20 extend the input bundle, assessments, observations, process, failure index and result. Raw-only invalid-canonical capture must not manufacture valid IDs or empty-list selection. The retained-fit carrier is an observation subobject, never a payload in an inapplicable slot. Returned descriptors may bind that same-mode carrier only under P06. Source-bound stage-history observations are not inferred from missing arrays; terminal result process linkage follows P11–P14. Every new nested field/copy remains charged under unchanged limits; routes and immutable publication remain unchanged. Historical v1 witnesses are not migrated by this addendum.

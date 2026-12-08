@@ -1,0 +1,226 @@
+{
+  "approval_sha256": "00709ba17c5b355bf2361cca11b0823c95670c0209bc6ffc9716c1c7f13e2445",
+  "exact_one_assertion_change": true,
+  "fresh_sandbox": "/home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-sem-review-v2-vhx4t68q",
+  "hashes_measured_at_resumption_not_during_block": true,
+  "new_v2_sha256": "23b350f47758027c4a9a02e449778755ea23c2dbe5f7e74a311116675a0e03ed",
+  "old_v1_sha256": "21f5be1ed9d12926edd18687c14cfbb3168f80a35d59771a2c66b0cb641becb8",
+  "prior_review_files": {
+    "REPORT.md": {
+      "bytes": 7737,
+      "sha256": "2aafc3336d8b3082f32e6e8d219e4c01d3b2bc669131998340e057635bbcbb4b"
+    },
+    "blocked-execution.json": {
+      "bytes": 2549,
+      "sha256": "fa89245048e88c6f8c65798ad9d4a75d8f9c57a77912cb6d531e89d06f3eb498"
+    },
+    "independent_review.py": {
+      "bytes": 21488,
+      "sha256": "21f5be1ed9d12926edd18687c14cfbb3168f80a35d59771a2c66b0cb641becb8"
+    },
+    "input-manifest.json": {
+      "bytes": 81122,
+      "sha256": "3ffa126593dabbf277c8c88ae03317eac044c72c337e0acb77075eff82f2c184"
+    },
+    "inputs.tar.gz": {
+      "bytes": 3010694,
+      "sha256": "d687374dc988d1e88bc58f7324d438f56609b069f7290e3678aa2c8a44ceecdb"
+    },
+    "preflight-clean/format-check.json": {
+      "bytes": 688,
+      "sha256": "eaaec5ef1113d2fa6c7dcf51d1b881bd55cc1b1c690cee3d36d02ad1aa71bc4f"
+    },
+    "preflight-clean/format-check.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "preflight-clean/format-check.stdout": {
+      "bytes": 25,
+      "sha256": "fd2299c9f1c6dc869070883e281051bfe93aacf66c1a3b0069f45b4aa410ca50"
+    },
+    "preflight-clean/lint.json": {
+      "bytes": 672,
+      "sha256": "3aff376135eb08d30c4bb9d121c14c7943801b161bc224afed850489df1cdcc0"
+    },
+    "preflight-clean/lint.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "preflight-clean/lint.stdout": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "preflight-final/format-check.json": {
+      "bytes": 688,
+      "sha256": "eaaec5ef1113d2fa6c7dcf51d1b881bd55cc1b1c690cee3d36d02ad1aa71bc4f"
+    },
+    "preflight-final/format-check.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "preflight-final/format-check.stdout": {
+      "bytes": 25,
+      "sha256": "fd2299c9f1c6dc869070883e281051bfe93aacf66c1a3b0069f45b4aa410ca50"
+    },
+    "preflight-final/lint-rejected-source.py.txt": {
+      "bytes": 21413,
+      "sha256": "6e8f052a16a79ac7981a6b5a2a815319e3fa326811b55951f8368f05c85a5a2c"
+    },
+    "preflight-final/lint.json": {
+      "bytes": 674,
+      "sha256": "d130fff4cf9e7079db25d8785f932f60192295e228982037291e206252d6f397"
+    },
+    "preflight-final/lint.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "preflight-final/lint.stdout": {
+      "bytes": 2981,
+      "sha256": "9307d2c546347cdf3214fd84ca26adda45354d1adc28f5383bb5e00ad3fd0b70"
+    },
+    "preflight/format.json": {
+      "bytes": 673,
+      "sha256": "3a403bdb7c24a56a03b0fbb04edeeca338d28fd5cf03b62fff57041a5eba627d"
+    },
+    "preflight/format.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "preflight/format.stdout": {
+      "bytes": 19,
+      "sha256": "413a709001976657cb743636fd34e48fc41d8d302d665460d3f874b3313da127"
+    },
+    "preflight/lint-rejected-source.py.txt": {
+      "bytes": 21269,
+      "sha256": "e5cc3d925daa96fef2f2f275aca94ff49f5dde35142b2749bf6dd68052766912"
+    },
+    "preflight/lint.json": {
+      "bytes": 674,
+      "sha256": "bdada2d4b747a62fb113f85e86302d35dc12beadb15b2a7ddac6a50d9aa86cee"
+    },
+    "preflight/lint.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "preflight/lint.stdout": {
+      "bytes": 6609,
+      "sha256": "f45d43c3e3b8e08b0466e8c4c0c7d5f8edfc38aa6155f7fd270f5b753fc60432"
+    },
+    "preflight/unformatted-source.py.txt": {
+      "bytes": 20553,
+      "sha256": "5de3910969d1c7bc8d97c2f7a122c9fe64b807a37dbb272f1f3a7888ebd5b6e8"
+    },
+    "review-notes.json": {
+      "bytes": 440,
+      "sha256": "6fe3f48e106ff7d159ec2a573431f2e6b0a4565c14f3a84b506ba7c7e63c99d1"
+    },
+    "runs/author-logic-02.json": {
+      "bytes": 581,
+      "sha256": "bc4c1953a277227c9b82601d75bb8b0fb17cdb0adabfd2fe4ea8652dbec8377a"
+    },
+    "runs/author-logic-02.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/author-logic-02.stdout": {
+      "bytes": 8335,
+      "sha256": "029a97e4e6188b9e769db6bcf29e8f43d085d6928720d2affae4a9e77bc2ef5a"
+    },
+    "runs/author-logic.json": {
+      "bytes": 577,
+      "sha256": "ec1eb16ffdf8eca13c1f24f1005684e5839e40add12b75740fcf28ba58a442d8"
+    },
+    "runs/author-logic.stderr": {
+      "bytes": 492,
+      "sha256": "430e49cf2b8f8e3958257427560cbf78ad3654158a57b5f108db1f8056720a36"
+    },
+    "runs/author-logic.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/author-replayed-logical-check-result.json": {
+      "bytes": 8335,
+      "sha256": "029a97e4e6188b9e769db6bcf29e8f43d085d6928720d2affae4a9e77bc2ef5a"
+    },
+    "runs/independent-start.json": {
+      "bytes": 2213,
+      "sha256": "4f594d16f639f31102da3c92b84bcd7d3c70df1cf652496af4088c8197e31bf1"
+    },
+    "runs/independent.json": {
+      "bytes": 1511,
+      "sha256": "077152a07553cc3056b695d490cbd317a1cb4f62be2bc4c2399bc14c6d598510"
+    },
+    "runs/independent.stderr": {
+      "bytes": 1120,
+      "sha256": "21669b1592b77db24f86644468a12f589596c1939fdbb4e66c3af77da1158eca"
+    },
+    "runs/independent.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/reviewer-attempt-01/classification.json": {
+      "bytes": 950,
+      "sha256": "bb05fc33bc911782f20aeb2a81acbf426bbd0a64495e5e23864a73d62ab8956b"
+    },
+    "runs/reviewer-attempt-01/executed-source.py.txt": {
+      "bytes": 21488,
+      "sha256": "21f5be1ed9d12926edd18687c14cfbb3168f80a35d59771a2c66b0cb641becb8"
+    },
+    "runs/reviewer-attempt-01/independent-start.json": {
+      "bytes": 2213,
+      "sha256": "4f594d16f639f31102da3c92b84bcd7d3c70df1cf652496af4088c8197e31bf1"
+    },
+    "runs/reviewer-attempt-01/independent.json": {
+      "bytes": 1511,
+      "sha256": "077152a07553cc3056b695d490cbd317a1cb4f62be2bc4c2399bc14c6d598510"
+    },
+    "runs/reviewer-attempt-01/independent.stderr": {
+      "bytes": 1120,
+      "sha256": "21669b1592b77db24f86644468a12f589596c1939fdbb4e66c3af77da1158eca"
+    },
+    "runs/reviewer-attempt-01/independent.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "revision_manifest_sha256": "3bc30f81a1d0e0c9a38c1953886f3ff464f0754af1e4ecc25ac01013b666be44",
+  "snapshot_files_verified": 250,
+  "source_inputs": {
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-sem-review-v2-vhx4t68q/check_revision.py": {
+      "bytes": 9716,
+      "sha256": "4d172ebfd02552f82cc4ca734417af08c29168d5ac75bd54b88c86b1ba91422a"
+    },
+    "/home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-sem-review-v2-vhx4t68q/independent_review_v2.py": {
+      "bytes": 21514,
+      "sha256": "23b350f47758027c4a9a02e449778755ea23c2dbe5f7e74a311116675a0e03ed"
+    },
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/developer/a2-fit-stacked-review-resumption.md": {
+      "bytes": 3143,
+      "sha256": "00709ba17c5b355bf2361cca11b0823c95670c0209bc6ffc9716c1c7f13e2445"
+    },
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/review/blocked-execution.json": {
+      "bytes": 2549,
+      "sha256": "fa89245048e88c6f8c65798ad9d4a75d8f9c57a77912cb6d531e89d06f3eb498"
+    },
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/review/independent_review.py": {
+      "bytes": 21488,
+      "sha256": "21f5be1ed9d12926edd18687c14cfbb3168f80a35d59771a2c66b0cb641becb8"
+    },
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/review/input-manifest.json": {
+      "bytes": 81122,
+      "sha256": "3ffa126593dabbf277c8c88ae03317eac044c72c337e0acb77075eff82f2c184"
+    },
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/review/inputs.tar.gz": {
+      "bytes": 3010694,
+      "sha256": "d687374dc988d1e88bc58f7324d438f56609b069f7290e3678aa2c8a44ceecdb"
+    },
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/review/resumption-01/independent_review_v2.py": {
+      "bytes": 21514,
+      "sha256": "23b350f47758027c4a9a02e449778755ea23c2dbe5f7e74a311116675a0e03ed"
+    },
+    "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/revision-manifest.json": {
+      "bytes": 10600,
+      "sha256": "3bc30f81a1d0e0c9a38c1953886f3ff464f0754af1e4ecc25ac01013b666be44"
+    }
+  }
+}

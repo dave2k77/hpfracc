@@ -1,0 +1,271 @@
+{
+  "author_files_verified": 29,
+  "contract_modified": false,
+  "counts": {
+    "fully_known_agreeing_vectors": 27,
+    "known_different_mode_decisions": 532,
+    "known_tau1_gate_failure_with_D": 840,
+    "known_tau1_gate_failure_with_U": 592,
+    "logical_vector_pairs": 4096,
+    "mixed_D_and_U": 2394
+  },
+  "examples": {
+    "both_modes_noqualifier": {
+      "aggregates": [
+        "R",
+        "R",
+        "R"
+      ],
+      "eager": [
+        "R",
+        "R",
+        "R"
+      ],
+      "jit": [
+        "R",
+        "R",
+        "R"
+      ],
+      "known_disagreement": false,
+      "known_tau1_noqualifier_modes": [
+        "eager",
+        "jit"
+      ],
+      "mode_decisions": {
+        "eager": {
+          "selected_id": null,
+          "status": "no_supplied_candidate_meets_bound"
+        },
+        "jit": {
+          "selected_id": null,
+          "status": "no_supplied_candidate_meets_bound"
+        }
+      },
+      "unknown_base_information": false
+    },
+    "different_ineligible_vs_rejected": {
+      "aggregates": [
+        "D",
+        "Q",
+        "R"
+      ],
+      "eager": [
+        "R",
+        "Q",
+        "R"
+      ],
+      "jit": [
+        "I",
+        "Q",
+        "R"
+      ],
+      "known_disagreement": true,
+      "known_tau1_noqualifier_modes": [],
+      "mode_decisions": {
+        "eager": {
+          "selected_id": "fit2-f32-GL",
+          "status": "selected"
+        },
+        "jit": {
+          "selected_id": "fit2-f32-GL",
+          "status": "selected"
+        }
+      },
+      "unknown_base_information": false
+    },
+    "mixed_disagreement_and_unknown": {
+      "aggregates": [
+        "D",
+        "Q",
+        "U"
+      ],
+      "eager": [
+        "R",
+        "Q",
+        "U"
+      ],
+      "jit": [
+        "Q",
+        "Q",
+        "R"
+      ],
+      "known_disagreement": true,
+      "known_tau1_noqualifier_modes": [],
+      "mode_decisions": {
+        "eager": {
+          "selected_id": null,
+          "status": "indeterminate"
+        },
+        "jit": {
+          "selected_id": "fit2-f32-GL",
+          "status": "selected"
+        }
+      },
+      "unknown_base_information": true
+    },
+    "one_mode_noqualifier_other_selected": {
+      "aggregates": [
+        "R",
+        "D",
+        "R"
+      ],
+      "eager": [
+        "R",
+        "R",
+        "R"
+      ],
+      "jit": [
+        "R",
+        "Q",
+        "R"
+      ],
+      "known_disagreement": true,
+      "known_tau1_noqualifier_modes": [
+        "eager"
+      ],
+      "mode_decisions": {
+        "eager": {
+          "selected_id": null,
+          "status": "no_supplied_candidate_meets_bound"
+        },
+        "jit": {
+          "selected_id": "fit2-f32-GL",
+          "status": "selected"
+        }
+      },
+      "unknown_base_information": false
+    },
+    "one_mode_noqualifier_other_unknown": {
+      "aggregates": [
+        "U",
+        "R",
+        "R"
+      ],
+      "eager": [
+        "R",
+        "R",
+        "R"
+      ],
+      "jit": [
+        "U",
+        "R",
+        "R"
+      ],
+      "known_disagreement": false,
+      "known_tau1_noqualifier_modes": [
+        "eager"
+      ],
+      "mode_decisions": {
+        "eager": {
+          "selected_id": null,
+          "status": "no_supplied_candidate_meets_bound"
+        },
+        "jit": {
+          "selected_id": null,
+          "status": "indeterminate"
+        }
+      },
+      "unknown_base_information": true
+    },
+    "preserved_agreeing": {
+      "aggregates": [
+        "R",
+        "Q",
+        "R"
+      ],
+      "eager": [
+        "R",
+        "Q",
+        "R"
+      ],
+      "jit": [
+        "R",
+        "Q",
+        "R"
+      ],
+      "known_disagreement": false,
+      "known_tau1_noqualifier_modes": [],
+      "mode_decisions": {
+        "eager": {
+          "selected_id": "fit2-f32-GL",
+          "status": "selected"
+        },
+        "jit": {
+          "selected_id": "fit2-f32-GL",
+          "status": "selected"
+        }
+      },
+      "unknown_base_information": false
+    },
+    "preserved_nonwinner_disagreement": {
+      "aggregates": [
+        "R",
+        "Q",
+        "D"
+      ],
+      "eager": [
+        "R",
+        "Q",
+        "R"
+      ],
+      "jit": [
+        "R",
+        "Q",
+        "Q"
+      ],
+      "known_disagreement": true,
+      "known_tau1_noqualifier_modes": [],
+      "mode_decisions": {
+        "eager": {
+          "selected_id": "fit2-f32-GL",
+          "status": "selected"
+        },
+        "jit": {
+          "selected_id": "fit2-f32-GL",
+          "status": "selected"
+        }
+      },
+      "unknown_base_information": false
+    },
+    "qualifier_with_higher_rank_unknown": {
+      "aggregates": [
+        "U",
+        "Q",
+        "R"
+      ],
+      "eager": [
+        "U",
+        "Q",
+        "R"
+      ],
+      "jit": [
+        "R",
+        "Q",
+        "R"
+      ],
+      "known_disagreement": false,
+      "known_tau1_noqualifier_modes": [],
+      "mode_decisions": {
+        "eager": {
+          "selected_id": null,
+          "status": "indeterminate"
+        },
+        "jit": {
+          "selected_id": "fit2-f32-GL",
+          "status": "selected"
+        }
+      },
+      "unknown_base_information": true
+    }
+  },
+  "pair_rows_verified": 16,
+  "policy_adopted": false,
+  "proposal_manifest_sha256": "b3924455b32ba7e31d9d79c3ee0ae494ee8caf2914d224a808c39f687fc754e3",
+  "proposal_members_verified": 16,
+  "review_questions": [
+    "Resolve descendant-slot dispositions when known D and separate U coexist.",
+    "Accumulate per-mode tau=1 gate contradictions under D/U precedence."
+  ],
+  "scope": "Logical combinations only; no fitter attainability claim",
+  "source_pins_verified": 12
+}

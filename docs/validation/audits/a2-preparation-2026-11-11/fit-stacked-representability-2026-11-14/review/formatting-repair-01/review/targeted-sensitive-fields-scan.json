@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "archive_members": 234,
+    "json_bodies": 93,
+    "unique_bodies": 149
+  },
+  "exhaustive_privacy_clearance": false,
+  "field_allowlist": [
+    "access_token",
+    "api_key",
+    "bot_token",
+    "chat_id",
+    "password",
+    "phone_number",
+    "private_key",
+    "refresh_token",
+    "telegram_chat_id",
+    "telegram_user_id"
+  ],
+  "findings": [],
+  "scope": "Declared repair archives and this independent review only"
+}

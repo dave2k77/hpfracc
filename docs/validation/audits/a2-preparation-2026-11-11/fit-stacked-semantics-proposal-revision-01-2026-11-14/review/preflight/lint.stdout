@@ -1,0 +1,100 @@
+E501 Line too long (104 > 88)
+   --> /home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/independent_review.py:449:89
+    |
+447 |         require(old == new, "unchanged authority/base/alternatives section")
+448 |     predicates = {
+449 |         "global_invalidity_no_fabricated_states": "must not generate artificial completed Q/R/I states",
+    |                                                                                         ^^^^^^^^^^^^^^^^
+450 |         "missing_provenance_over_incompatibility": "still gives U even if locally visible fields also establish incompatibility",
+451 |         "ineligible_reasons_can_differ": "I/I remains I even if its two ineligibility reasons differ",
+    |
+
+E501 Line too long (129 > 88)
+   --> /home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/independent_review.py:450:89
+    |
+448 |     predicates = {
+449 |         "global_invalidity_no_fabricated_states": "must not generate artificial completed Q/R/I states",
+450 |         "missing_provenance_over_incompatibility": "still gives U even if locally visible fields also establish incompatibility",
+    |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+451 |         "ineligible_reasons_can_differ": "I/I remains I even if its two ineligibility reasons differ",
+452 |         "entered_violation_not_erased": "preserve that lifecycle violation",
+    |
+
+E501 Line too long (102 > 88)
+   --> /home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/independent_review.py:451:89
+    |
+449 |         "global_invalidity_no_fabricated_states": "must not generate artificial completed Q/R/I states",
+450 |         "missing_provenance_over_incompatibility": "still gives U even if locally visible fields also establish incompatibility",
+451 |         "ineligible_reasons_can_differ": "I/I remains I even if its two ineligibility reasons differ",
+    |                                                                                         ^^^^^^^^^^^^^^
+452 |         "entered_violation_not_erased": "preserve that lifecycle violation",
+453 |         "known_D_not_missing": "Null here means **no agreed mode-independent Boolean**, not missing evidence",
+    |
+
+E501 Line too long (110 > 88)
+   --> /home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/independent_review.py:453:89
+    |
+451 |         "ineligible_reasons_can_differ": "I/I remains I even if its two ineligibility reasons differ",
+452 |         "entered_violation_not_erased": "preserve that lifecycle violation",
+453 |         "known_D_not_missing": "Null here means **no agreed mode-independent Boolean**, not missing evidence",
+    |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^
+454 |         "reason_order_retained": "causal unavailable reason first as required by the frozen rule",
+455 |         "new_conservative_policy_disclosed": "proposed conservative workflow policy and representational change",
+    |
+
+E501 Line too long (98 > 88)
+   --> /home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/independent_review.py:454:89
+    |
+452 |         "entered_violation_not_erased": "preserve that lifecycle violation",
+453 |         "known_D_not_missing": "Null here means **no agreed mode-independent Boolean**, not missing evidence",
+454 |         "reason_order_retained": "causal unavailable reason first as required by the frozen rule",
+    |                                                                                         ^^^^^^^^^^
+455 |         "new_conservative_policy_disclosed": "proposed conservative workflow policy and representational change",
+456 |         "tau1_new_mapping_disclosed": "explicit proposed change/clarification",
+    |
+
+E501 Line too long (113 > 88)
+   --> /home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/independent_review.py:455:89
+    |
+453 |         "known_D_not_missing": "Null here means **no agreed mode-independent Boolean**, not missing evidence",
+454 |         "reason_order_retained": "causal unavailable reason first as required by the frozen rule",
+455 |         "new_conservative_policy_disclosed": "proposed conservative workflow policy and representational change",
+    |                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+456 |         "tau1_new_mapping_disclosed": "explicit proposed change/clarification",
+457 |     }
+    |
+
+E501 Line too long (91 > 88)
+   --> /home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/independent_review.py:494:89
+    |
+492 |         "limitations": [
+493 |             "Static abstract combinations, not numerical producer reachability.",
+494 |             "Reason membership/attribution only; no complete reason-order implementation.",
+    |                                                                                         ^^^
+495 |             "Entry history is stipulated, not observed lifecycle evidence.",
+496 |             "Global invalidity, provenance priority and existing authority checked in prose.",
+    |
+
+E501 Line too long (94 > 88)
+   --> /home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/independent_review.py:496:89
+    |
+494 |             "Reason membership/attribution only; no complete reason-order implementation.",
+495 |             "Entry history is stipulated, not observed lifecycle evidence.",
+496 |             "Global invalidity, provenance priority and existing authority checked in prose.",
+    |                                                                                         ^^^^^^
+497 |             "No worker/JAX/fitter/AD, resource ledger, full export, adoption or project closure.",
+498 |         ],
+    |
+
+E501 Line too long (98 > 88)
+   --> /home/davianc/.hermes/profiles/mathner/cache/scratch/hpfracc-revision01-review-niosekp_/independent_review.py:497:89
+    |
+495 |             "Entry history is stipulated, not observed lifecycle evidence.",
+496 |             "Global invalidity, provenance priority and existing authority checked in prose.",
+497 |             "No worker/JAX/fitter/AD, resource ledger, full export, adoption or project closure.",
+    |                                                                                         ^^^^^^^^^^
+498 |         ],
+499 |     }
+    |
+
+Found 9 errors.

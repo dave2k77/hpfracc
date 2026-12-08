@@ -1,0 +1,50 @@
+{
+  "durable_replay_source": "author-runs.tar.gz#runs/06-author-exercise/",
+  "exercise": {
+    "elapsed_ns": 465039256,
+    "inputs_unchanged": true,
+    "returncode": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "76f09155f41226f530b286c7fb68e66f3b16ddf8c376e92577a7cd5527ab3721"
+  },
+  "outputs": {
+    "agreeing-result-shape-probe.json": {
+      "bytes": 12085,
+      "exact_replay": true,
+      "sha256": "88bf5e01eee2f96c0582181d6c740ce931f3b64c8aca096f11a05585246993ee"
+    },
+    "agreeing.json": {
+      "bytes": 812642,
+      "exact_replay": true,
+      "sha256": "8f5403431a8148c3b487b1c4cbbabb8945a10b8a86ec58cb8fe992897c6e329a"
+    },
+    "author-result.json": {
+      "bytes": 1655,
+      "exact_replay": true,
+      "sha256": "556592fecc8feeba91e4140b1201fab7618fd3ae72c956f22664520d1e2500dc"
+    },
+    "inconsistent-result-shape-control.json": {
+      "bytes": 12084,
+      "exact_replay": true,
+      "sha256": "ec37090ebd318193e441d87c945bb13a0edbe251fbd713b3cc949d3dc549ee7a"
+    },
+    "nonwinner-discordant.json": {
+      "bytes": 816976,
+      "exact_replay": true,
+      "sha256": "491459a53d308eb650df12267814f453d3973d6fd1b8c526971993b7c7b082f2"
+    },
+    "resigned-intermediate-bound-control.json": {
+      "bytes": 816976,
+      "exact_replay": true,
+      "sha256": "3f6b1d60ac782fa53e39f5effdf6e13bb2fa6b8cdeca473e3c923866af1657b7"
+    }
+  },
+  "sandbox_is_disposable": true,
+  "tests": {
+    "elapsed_ns": 765557999,
+    "inputs_unchanged": true,
+    "returncode": 0,
+    "stderr_sha256": "29acc7d23742ca9b3db0404b5c1f8104e232fe6c716cc98e2fee4168276e924c",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

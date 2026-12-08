@@ -1,0 +1,11 @@
+{
+  "files_verified": 48,
+  "formatting_repair_independently_approved": true,
+  "full_representability_gate_passed": false,
+  "manifest": {
+    "bytes": 7095,
+    "sha256": "aa3ec698cf15eb6e42c8ec69ed2d1ab50e1cc8eb1134735fb29c534a22d6d7b1"
+  },
+  "parent_readback_required": true,
+  "protected_inputs_unchanged": true
+}

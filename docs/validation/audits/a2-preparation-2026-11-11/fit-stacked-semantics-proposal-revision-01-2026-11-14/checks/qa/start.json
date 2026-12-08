@@ -1,0 +1,86 @@
+{
+  "author_inputs": {
+    "CHECKPOINT.md": "9f23f33fb87f02c6d612d3a7e19923425952911303f6f89c9ae14e4aa1c60332",
+    "README.md": "a8afce6efd2806b1d8dd2e82490c3959599578f8f4835f947e4d8e8a8299d656",
+    "candidate-pair-table.json": "536817f039dfa8ba3ef7c44e159f580de8a837cf5aa953926e3e429026c50066",
+    "check_revision.py": "4d172ebfd02552f82cc4ca734417af08c29168d5ac75bd54b88c86b1ba91422a",
+    "combined-cases.json": "b69b5b7a238b91f03ae573d885ca0a6a2218e19f6025cef7aa7a271b912a94f5",
+    "doc-link-readback.json": "16ebe337b3d612d66d0840ceae2f888ade807d9dc0d101943716715170e7bb22",
+    "revision-changes.json": "74a85c05431e0b05297e982bb67c2ff31f404a11494c12ad143e9374555793bb",
+    "revision.diff": "ca7a8e8189a3baa27f52ed5beaebb434bbff1b90f57db4ef0bcf1081f0085f75"
+  },
+  "commands": [
+    [
+      "portable-logical-replay",
+      [
+        "uv",
+        "run",
+        "--frozen",
+        "python",
+        "-B",
+        "/home/davianc/.hermes/profiles/codie/cache/scratch/hpfracc-semantics-rev01-x544ivo4/before/check_revision.py"
+      ]
+    ],
+    [
+      "scoped-lint",
+      [
+        "uv",
+        "run",
+        "--frozen",
+        "ruff",
+        "check",
+        "/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/check_revision.py"
+      ]
+    ],
+    [
+      "repository-lint",
+      [
+        "uv",
+        "run",
+        "--frozen",
+        "ruff",
+        "check",
+        "."
+      ]
+    ],
+    [
+      "docs-tests",
+      [
+        "uv",
+        "run",
+        "--frozen",
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/unit/test_docs_consistency.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=/home/davianc/.hermes/profiles/codie/cache/scratch/hpfracc-semantics-rev01-x544ivo4/pytest",
+        "--junitxml=/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc/docs/validation/audits/a2-preparation-2026-11-11/fit-stacked-semantics-proposal-revision-01-2026-11-14/checks/qa/docs-tests.xml"
+      ]
+    ],
+    [
+      "strict-docs",
+      [
+        "uv",
+        "run",
+        "--frozen",
+        "mkdocs",
+        "build",
+        "--strict",
+        "--site-dir",
+        "/home/davianc/.hermes/profiles/codie/cache/scratch/hpfracc-semantics-rev01-x544ivo4/site"
+      ]
+    ],
+    [
+      "whitespace",
+      [
+        "git",
+        "diff",
+        "--check"
+      ]
+    ]
+  ]
+}

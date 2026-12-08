@@ -1,0 +1,182 @@
+"""Capture explicitly renewed reviewer-v2 QA and independent execution."""
+
+import difflib
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = Path('/home/davianc/Documents/biomedical_engineering/fractional_models/hpfracc')
+PACKET = ROOT / 'docs/validation/audits/a2-preparation-2026-11-11'
+TARGET = PACKET / 'fit-stacked-semantics-proposal-revision-01-2026-11-14'
+REVIEW = TARGET / 'review'
+OUT = REVIEW / 'resumption-01'
+APPROVAL = ROOT / 'docs/developer/a2-fit-stacked-review-resumption.md'
+APPROVAL_SHA = '00709ba17c5b355bf2361cca11b0823c95670c0209bc6ffc9716c1c7f13e2445'
+V1_SHA = '21f5be1ed9d12926edd18687c14cfbb3168f80a35d59771a2c66b0cb641becb8'
+V2_SHA = '23b350f47758027c4a9a02e449778755ea23c2dbe5f7e74a311116675a0e03ed'
+REV_SHA = '3bc30f81a1d0e0c9a38c1953886f3ff464f0754af1e4ecc25ac01013b666be44'
+V2_SOURCE = Path('/home/davianc/.hermes/profiles/mathner/cache/scratch/'
+                 'hpfracc-revision01-review-niosekp_/independent_review_v2.py')
+
+
+def desc(path):
+    body = path.read_bytes()
+    return {'bytes': len(body), 'sha256': hashlib.sha256(body).hexdigest()}
+
+
+def load(path):
+    return json.loads(path.read_bytes())
+
+
+def save(name, value):
+    with (OUT / name).open('x') as f:
+        json.dump(value, f, indent=2, sort_keys=True, allow_nan=False)
+        print(file=f)
+
+
+def run(name, argv, pinned):
+    save(name + '-plan.json', {
+        'argv': argv, 'cwd': str(ROOT), 'timeout_seconds': 180,
+        'inputs': pinned, 'approval_sha256': APPROVAL_SHA,
+        'pending_commands_sha256': desc(OUT / 'pending-commands.json')['sha256'],
+    })
+    started = time.monotonic_ns()
+    with (OUT / (name + '.stdout')).open('xb') as stdout:
+        with (OUT / (name + '.stderr')).open('xb') as stderr:
+            child = subprocess.run(argv, cwd=ROOT, stdout=stdout, stderr=stderr,
+                                   timeout=180)
+    result = {
+        'actual_exit_code': child.returncode,
+        'elapsed_ns': time.monotonic_ns() - started,
+        'stdout': desc(OUT / (name + '.stdout')),
+        'stderr': desc(OUT / (name + '.stderr')),
+        'inputs_unchanged': all(desc(Path(p)) == d for p, d in pinned.items()),
+    }
+    save(name + '-result.json', result)
+    assert result['inputs_unchanged'], 'Input changed during reviewer execution'
+    return result
+
+
+def main():
+    assert not OUT.exists(), 'Refuse to overwrite a previous resumption'
+    assert desc(APPROVAL)['sha256'] == APPROVAL_SHA
+    assert desc(TARGET / 'revision-manifest.json')['sha256'] == REV_SHA
+    assert desc(REVIEW / 'independent_review.py')['sha256'] == V1_SHA
+    assert desc(V2_SOURCE)['sha256'] == V2_SHA
+    assert (REVIEW / 'blocked-execution.json').is_file()
+    v1 = (REVIEW / 'independent_review.py').read_bytes()
+    v2 = V2_SOURCE.read_bytes()
+    old = b'        fragment.encode() in line and b"***" not in line,\n'
+    new = (b'        ("[follow-up plan](" + href + ")").encode() '
+           b'in line and b"***" not in line,\n')
+    assert v1.count(old) == 1 and v1.replace(old, new, 1) == v2
+    snapshot = load(REVIEW / 'input-manifest.json')
+    assert desc(REVIEW / snapshot['archive']['path']) == {
+        k: snapshot['archive'][k] for k in ('bytes', 'sha256')
+    }
+    for name, expected in snapshot['files'].items():
+        assert desc(ROOT / name) == expected, name
+    with tarfile.open(REVIEW / 'inputs.tar.gz') as archive:
+        regular = [m for m in archive.getmembers() if m.isfile()]
+        assert len(regular) == len(snapshot['files'])
+        assert {m.name for m in regular} == set(snapshot['files'])
+        for member in regular:
+            stream = archive.extractfile(member)
+            assert stream is not None
+            data = stream.read()
+            assert {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()} == (
+                snapshot['files'][member.name]
+            )
+    prior = {str(p.relative_to(REVIEW)): desc(p)
+             for p in REVIEW.rglob('*') if p.is_file()}
+    OUT.mkdir(mode=0o700)
+    (OUT / 'independent_review_v2.py').write_bytes(v2)
+    (OUT / 'capture-source.py.txt').write_bytes(Path(__file__).read_bytes())
+    diff = ''.join(difflib.unified_diff(
+        v1.decode().splitlines(True), v2.decode().splitlines(True),
+        fromfile='failed-reviewer-v1.py', tofile='corrected-reviewer-v2.py'))
+    (OUT / 'reviewer-one-assertion.diff').write_text(diff)
+    sandbox = Path(tempfile.mkdtemp(prefix='hpfracc-sem-review-v2-',
+                                    dir=os.environ['TMPDIR']))
+    assert sandbox.stat().st_mode & 0o777 == 0o700
+    shutil.copyfile(OUT / 'independent_review_v2.py', sandbox / 'independent_review_v2.py')
+    shutil.copyfile(TARGET / 'check_revision.py', sandbox / 'check_revision.py')
+    uv = ['uv', 'run', '--frozen', '--no-sync']
+    commands = {
+        'format-check': [*uv, 'ruff', 'format', '--check',
+                         str(OUT / 'independent_review_v2.py')],
+        'scoped-lint': [*uv, 'ruff', 'check', str(OUT / 'independent_review_v2.py')],
+        'independent-check': [
+            *uv, 'python', '-B', str(sandbox / 'independent_review_v2.py'),
+            '--archive', str(REVIEW / 'inputs.tar.gz'),
+            '--input-manifest', str(REVIEW / 'input-manifest.json'),
+            '--author-helper', str(sandbox / 'check_revision.py'),
+            '--live-root', str(ROOT),
+            '--output', str(OUT / 'independent-results.json'),
+        ],
+    }
+    inputs = [
+        APPROVAL, REVIEW / 'independent_review.py', OUT / 'independent_review_v2.py',
+        sandbox / 'independent_review_v2.py', sandbox / 'check_revision.py',
+        REVIEW / 'inputs.tar.gz', REVIEW / 'input-manifest.json',
+        TARGET / 'revision-manifest.json', REVIEW / 'blocked-execution.json',
+    ]
+    pinned = {str(p): desc(p) for p in inputs}
+    save('preflight.json', {
+        'approval_sha256': APPROVAL_SHA, 'revision_manifest_sha256': REV_SHA,
+        'old_v1_sha256': V1_SHA, 'new_v2_sha256': V2_SHA,
+        'exact_one_assertion_change': True,
+        'hashes_measured_at_resumption_not_during_block': True,
+        'snapshot_files_verified': len(snapshot['files']),
+        'prior_review_files': prior, 'fresh_sandbox': str(sandbox),
+        'source_inputs': pinned,
+    })
+    save('pending-commands.json', {
+        'argv': commands, 'cwd': str(ROOT), 'timeout_seconds_each': 180,
+        'sequence': ['format-check', 'scoped-lint', 'independent-check'],
+        'stop_on_nonzero': True, 'new_approved_execution': True,
+        'not_a_reconstruction_of_historical_blocked_script': True,
+        'runner_interpreter': sys.executable, 'python_version': sys.version,
+        'relevant_environment': {k: os.environ.get(k) for k in (
+            'UV_PROJECT_ENVIRONMENT', 'VIRTUAL_ENV', 'PYTHONDONTWRITEBYTECODE', 'TMPDIR')},
+        'source_inputs': pinned,
+    })
+    results = {}
+    for name, argv in commands.items():
+        results[name] = run(name, argv, pinned)
+        if results[name]['actual_exit_code']:
+            save('execution-stop.json', {
+                'failed_step': name, 'actual_results': results,
+                'no_subsequent_step_executed': True, 'no_repair_attempted': True,
+            })
+            print(json.dumps({'status': 'STOP', 'failed_step': name, 'result': results[name]}))
+            return 1
+    report = load(OUT / 'independent-results.json')
+    assert report['status'] == 'PASS_SCOPED_DRAFT_LOGIC_AND_INTEGRITY_NOT_ADOPTED'
+    for name, expected in prior.items():
+        assert desc(REVIEW / name) == expected, name
+    for name, expected in snapshot['files'].items():
+        assert desc(ROOT / name) == expected, name
+    save('execution-summary.json', {
+        'actual_exits': {k: v['actual_exit_code'] for k, v in results.items()},
+        'prior_review_files_unchanged': True, 'all_snapshot_inputs_unchanged': True,
+        'independent_output': desc(OUT / 'independent-results.json'),
+        'reviewed_revision_manifest_sha256': REV_SHA,
+        'counts': report['logic']['counts'],
+        'declared_controls': report['logic']['declared_controls'],
+        'mutants_killed': report['logic']['mutants_killed'],
+        'policy_adopted': False,
+    })
+    print(json.dumps(load(OUT / 'execution-summary.json'), indent=2))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
