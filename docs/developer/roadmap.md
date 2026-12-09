@@ -5,7 +5,7 @@ evidence before later scientific or domain-specific layers depend on it.
 
 ## Current Development State
 
-Active phase: Phase C
+Active phase: Phase D
 
 Latest tagged release: `0.1.0a2` (2026-12-09).
 
@@ -13,10 +13,11 @@ Phases 0-6 delivered the original `0.1.0a0` baseline, and `0.1.0a1` added
 initial Phase A capabilities. Phase A closed at `0.1.0a2` on the reviewed core,
 SOE/GPU hardening, and explicit deferrals documented in the
 [Phase A completion programme](phase-a-completion.md#ratified-phase-a-deferrals)
-and [v0.1.0a2 Report Bundle](../validation/reports/v0.1.0a2/README.md). Phase B
-is complete on `main` (unreleased, covering experimental `hp.nn`, pure-JAX
-`hp.train`, and JAX-native `hp.prob` VI/HMC/PPC/SBC); Phase C is now active and
-Phase D remains planned.
+and [v0.1.0a2 Report Bundle](../validation/reports/v0.1.0a2/README.md). Phases B
+and C are complete on `main` (unreleased, covering experimental `hp.nn`,
+pure-JAX `hp.train`, JAX-native `hp.prob` VI/HMC/PPC/SBC, and guarded
+`hp.brain`/`hp.observe`/`hp.metrics`/`hp.data` prototypes); Phase D is now
+active.
 
 This page is the current milestone map; the
 [validation status](../validation/status.md) defines the evidence boundary and
@@ -401,7 +402,7 @@ Exit criteria:
 
 ## Phase C: Brain MVP - Observation, Metrics, Phantom Brain
 
-Status: Active.
+Status: Complete (unreleased on main; experimental `hp.brain`, `hp.observe`, `hp.metrics`, `hp.data`, `benchmarks/criticality/`, and `examples/phantom_brain/` validated under domain-model guardrails).
 
 Goal: deliver the blueprint headline, the end-to-end phantom-brain to EEG to
 criticality demonstration.
@@ -433,6 +434,8 @@ Exit criteria:
   all brain APIs are labeled experimental.
 
 ## Phase D: Reproducibility Infrastructure, Scaling, and Research Release
+
+Status: Active.
 
 Goal: make the expanded platform reproducible, benchmarked, and publishable.
 

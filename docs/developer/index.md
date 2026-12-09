@@ -1,6 +1,6 @@
 # Developer Notes
 
-Active phase: Phase C
+Active phase: Phase D
 
 Latest tagged release: `0.1.0a2` (2026-12-09).
 
