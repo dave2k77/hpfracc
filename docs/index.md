@@ -11,7 +11,7 @@ subject-specific decision software.
 
 ## Current Development Focus
 
-Active phase: Phase B
+Active phase: Phase C
 
 Latest tagged release: `0.1.0a2` (2026-12-09).
 
@@ -31,5 +31,6 @@ post-Phase A deferrals.
   not an executed release record. Runtime provenance can be captured with
   `hp.config.current_provenance()` and must identify the source used.
 
-Neural mass, neural field, EEG, and phantom-brain workflows remain future domain
-phases and should not be interpreted as current validated capabilities.
+Neural mass, neural field, EEG, and phantom-brain workflows are experimental
+Phase C prototypes only and remain strictly non-clinical research software,
+not validated biological or diagnostic capabilities.

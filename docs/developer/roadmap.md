@@ -5,7 +5,7 @@ evidence before later scientific or domain-specific layers depend on it.
 
 ## Current Development State
 
-Active phase: Phase B
+Active phase: Phase C
 
 Latest tagged release: `0.1.0a2` (2026-12-09).
 
@@ -14,7 +14,9 @@ initial Phase A capabilities. Phase A closed at `0.1.0a2` on the reviewed core,
 SOE/GPU hardening, and explicit deferrals documented in the
 [Phase A completion programme](phase-a-completion.md#ratified-phase-a-deferrals)
 and [v0.1.0a2 Report Bundle](../validation/reports/v0.1.0a2/README.md). Phase B
-is now active; Phases C-D remain planned.
+is complete on `main` (unreleased, covering experimental `hp.nn`, pure-JAX
+`hp.train`, and JAX-native `hp.prob` VI/HMC/PPC/SBC); Phase C is now active and
+Phase D remains planned.
 
 This page is the current milestone map; the
 [validation status](../validation/status.md) defines the evidence boundary and
@@ -371,7 +373,7 @@ Exit criteria:
 
 ## Phase B: SciML Depth
 
-Status: Active.
+Status: Complete (unreleased on main; experimental SciML models, pure-JAX training, and JAX-native VI/HMC/PPC/SBC validated on closed-form and synthetic FODE/FSDE cases).
 
 Goal: turn the single `NeuralFODE` into a real differentiable-modelling layer and
 grow inference natively (no NumPyro).
@@ -398,6 +400,8 @@ Exit criteria:
   fit-to-predict round trip.
 
 ## Phase C: Brain MVP - Observation, Metrics, Phantom Brain
+
+Status: Active.
 
 Goal: deliver the blueprint headline, the end-to-end phantom-brain to EEG to
 criticality demonstration.
