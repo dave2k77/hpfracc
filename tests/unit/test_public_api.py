@@ -32,6 +32,22 @@ def test_public_namespaces_are_exported() -> None:
     assert hp.prob.SBCResult is not None
     assert hp.config is not None
     assert hp.metrics is not None
+    assert hp.metrics.criticality is not None
+    assert hp.metrics.criticality.report is not None
+    assert hp.metrics.psd_slope is not None
+    assert hp.metrics.dfa_exponent is not None
+    assert hp.metrics.avalanche_metrics is not None
+    assert hp.metrics.branching_ratio is not None
+    assert hp.metrics.trajectory_summary is not None
+    assert hp.metrics.power_spectral_density is not None
+    assert hp.metrics.uncertainty_summary is not None
+    assert hp.data is not None
+    assert hp.data.RegimeSpec is not None
+    assert hp.data.SyntheticEEGDataset is not None
+    assert hp.data.default_regime_specs is not None
+    assert hp.data.generate_synthetic_eeg is not None
+    assert hp.data.save_synthetic_dataset is not None
+    assert hp.data.load_synthetic_dataset is not None
     assert hp.nn is not None
     assert hp.nn.NeuralFSDE is not None
     assert hp.nn.GraphCoupledDynamics is not None
@@ -91,6 +107,28 @@ def test_placeholder_namespaces_are_importable() -> None:
     assert "random_modular" in hpfracc.brain.__all__
     assert "LinearLeadField" in hpfracc.observe.__all__
     assert "run" in hpfracc.observe.__all__
-    assert hpfracc.metrics.__all__ == []
-    assert hpfracc.data.__all__ == []
+    assert hpfracc.metrics.__all__ != []
+    for name in (
+        "CriticalityReport",
+        "MetricEstimate",
+        "criticality",
+        "psd_slope",
+        "dfa_exponent",
+        "avalanche_metrics",
+        "branching_ratio",
+        "trajectory_summary",
+        "power_spectral_density",
+        "uncertainty_summary",
+    ):
+        assert name in hpfracc.metrics.__all__
+    assert hpfracc.data.__all__ != []
+    for name in (
+        "RegimeSpec",
+        "SyntheticEEGDataset",
+        "default_regime_specs",
+        "generate_synthetic_eeg",
+        "save_synthetic_dataset",
+        "load_synthetic_dataset",
+    ):
+        assert name in hpfracc.data.__all__
     assert hpfracc.viz.__all__ == []

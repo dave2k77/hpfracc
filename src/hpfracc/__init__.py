@@ -3,6 +3,7 @@
 from hpfracc import (
     brain,
     config,
+    data,
     experimental,
     metrics,
     nn,
@@ -19,6 +20,7 @@ __all__ = [
     "__version__",
     "brain",
     "config",
+    "data",
     "experimental",
     "metrics",
     "nn",

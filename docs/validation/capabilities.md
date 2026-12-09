@@ -124,13 +124,16 @@ is not supplied automatically.
 | Scalar-grid calibration / prediction | Gaussian likelihood, `jax.vmap` parameter-grid evaluation, normalized scalar-grid posterior weights and weighted predictive summaries. Host-orchestrated wrappers trace per call rather than providing a persistent JIT inference engine. |
 | JAX-native VI, HMC, sample PPC & SBC | Mean-field Gaussian VI (`fit_vi`, `sample_vi`), multi-chain HMC with warmup dual averaging and frozen post-warmup step size (`HMCSampler`, `sample_hmc`), `split_rhat` / FFT-Geyer `effective_sample_size` / `flatten_chains`, sample-based predictive checks (`posterior_predictive_samples`, `posterior_predictive_check`), and `simulation_based_calibration`. Tested on closed-form diagonal/correlated Normal-Normal posteriors, `float32` preservation under `enable_x64`, divergence guards, conjugate & FODE SBC, and end-to-end `tests/integration/test_phase_b_roundtrip.py` fit-to-predict round trips. General non-Gaussian/hierarchical geometries and unconstrained parameter transforms remain caller responsibility. |
 | `brain.random_modular`, `brain.FractionalWilsonCowan`, `brain.PhantomBrain`, `observe.LinearLeadField`, `observe.run` | Synthetic block-modular connectomes (`spectral_radius`/`row_sum`/`none`), E/I Wilson-Cowan Caputo node dynamics with `precision="highest"`, linear lead-field projection (`deterministic`/`probabilistic`), and `PhantomBrain.simulate`. Model-relative decoupled Mittag-Leffler checks, regime Jacobian shifts, sensitivity (`dt`, `alpha`, params, seeds), JIT/FD gradients, `float32` preservation, and explicit `NON_CLINICAL_DISCLAIMER` + `Provenance` exports are tested; no biological, clinical, or biophysical realism is implied. |
-| Metrics/data/viz namespaces | Importable planning stubs only beyond the implemented helpers above. No domain-model functionality or biological validity is implied. |
+| `metrics.*`, `metrics.criticality.report`, & `data.*` | Trajectory, Welch PSD/slope, uncertainty coverage/Winkler, DFA, discrete Clauset avalanche size exponent, branching ratio (`ols`/`ratio`), point-vs-interval `CriticalityReport`, `default_regime_specs`, `generate_synthetic_eeg`, and pickle-free `.npz` dataset persistence. Tested against Parseval variance, fractional additive-noise `-2*alpha` slopes, white/Brownian DFA, Poisson branching recovery, degenerate-signal `valid=False` guards, `benchmarks.criticality.regime_control --check`, and `tests/integration/test_phase_c_phantom_roundtrip.py`; strictly model- and measurement-relative. |
+| Visualization (`viz`) namespace | Importable planning stub only beyond the implemented helpers above. No domain-model functionality or biological validity is implied. |
 
 Evidence: `tests/unit/test_nn_fode.py`, `test_probabilistic_phase5.py`,
 `test_phase_b_models.py`, `test_phase_b_train.py`, `test_phase_b_prob.py`,
 `tests/unit/test_phase_c_brain_observe.py`,
-`tests/integration/test_phase_b_roundtrip.py`, and the runnable examples in
-`examples/fractional_ode/` and `examples/sciml/`. The package remains research
+`tests/unit/test_phase_c_metrics_data.py`,
+`tests/integration/test_phase_b_roundtrip.py`,
+`tests/integration/test_phase_c_phantom_roundtrip.py`, and the runnable examples in
+`examples/fractional_ode/`, `examples/sciml/`, and `examples/phantom_brain/`. The package remains research
 software with the existing domain-model guardrails.
 
 ## Executable gates versus measurement audits

@@ -46,8 +46,10 @@ Current assignments:
 | `hp.train` | Experimental | Pure-JAX `Trainer`, optimizers (`sgd`, `adam`, duck-typed Optax transforms), losses, callbacks, and pickle-free `.npz` checkpoints. |
 | `hp.brain` | Experimental | Synthetic modular connectomes (`random_modular`, `Connectome`), `FractionalWilsonCowan`, and `PhantomBrain` wrappers carrying non-clinical guardrails. |
 | `hp.observe` | Experimental | Synthetic `LinearLeadField` projection and deterministic/probabilistic `run` observation helper carrying non-clinical guardrails. |
+| `hp.metrics` | Experimental | Trajectory, Welch spectral (`psd_slope`), uncertainty, and criticality (`dfa_exponent`, `avalanche_metrics`, `branching_ratio`, `criticality.report`) diagnostics separating point and interval estimates. |
+| `hp.data` | Experimental | Multi-regime `RegimeSpec`, `generate_synthetic_eeg`, and pickle-free `.npz` `save_synthetic_dataset` / `load_synthetic_dataset` helpers (`SyntheticEEGDataset`). |
 | `hp.experimental` | Experimental | Staging namespace for APIs that are not ready for the main contract. |
-| Placeholder domain namespaces such as `hpfracc.metrics`, `hpfracc.data`, and `hpfracc.viz` | Experimental | Importable planning stubs only; no biological or clinical claims. |
+| Placeholder domain namespace `hpfracc.viz` | Experimental | Importable planning stub only; no biological or clinical claims. |
 | Underscored modules, helper functions, and implementation details | Private | Use documented namespace exports instead. |
 
 ## Provenance Metadata
@@ -516,3 +518,26 @@ implying biological or clinical realism:
   `disclaimer = hp.brain.NON_CLINICAL_DISCLAIMER`, `Provenance`, and a
   JSON-compatible `to_dict()` export. See
   [brain and observation theory](../theory/brain_models.md).
+
+## Criticality Metrics and Synthetic Data
+
+The experimental `hp.metrics` and `hp.data` layers provide model-relative
+summary diagnostics and dataset generation without clinical claims:
+
+- **Summary & spectral metrics**: `hp.metrics.trajectory_summary` returns
+  `hp.metrics.TrajectorySummaryResult`, `hp.metrics.uncertainty_summary` returns
+  `hp.metrics.UncertaintySummaryResult`, `hp.metrics.power_spectral_density`
+  returns `hp.metrics.SpectralDensityResult`, and `hp.metrics.psd_slope` fits
+  the signed log-log slope returning `hp.metrics.MetricEstimate`.
+- **Criticality suite**: `hp.metrics.criticality.report` computes requested
+  metrics (`"psd_slope"`, `"dfa"`, `"avalanche"`, `"branching_ratio"`, also
+  exported via `hp.metrics.dfa_exponent`, `hp.metrics.avalanche_metrics`, and
+  `hp.metrics.branching_ratio`) and returns `hp.metrics.CriticalityReport`
+  explicitly separating `point_estimates` from `interval_estimates`, setting
+  `valid=False` and `point=None` on degenerate inputs. See
+  [criticality metrics theory](../theory/criticality_metrics.md).
+- **Synthetic EEG-like datasets**: `hp.data.default_regime_specs`,
+  `hp.data.RegimeSpec`, `hp.data.generate_synthetic_eeg`,
+  `hp.data.save_synthetic_dataset`, and `hp.data.load_synthetic_dataset`
+  produce and serialize pickle-free `.npz` `hp.data.SyntheticEEGDataset` archives
+  preserving `float32` arrays, `disclaimer`, and `Provenance`.

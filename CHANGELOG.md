@@ -38,6 +38,21 @@
     sensor noise modes, `ObservationResult`), with non-clinical
     `NON_CLINICAL_DISCLAIMER`, `Provenance`, `tests/unit/test_phase_c_brain_observe.py`,
     and `docs/theory/brain_models.md`.
+- Add Phase C Increment C2 experimental metrics, synthetic datasets, benchmarks,
+  and phantom-brain demonstration (`hp.metrics`, `hp.data`,
+  `benchmarks/criticality/`, `examples/phantom_brain/`):
+  - Implement `hp.metrics` (`trajectory_summary`, `power_spectral_density`,
+    `psd_slope`, `uncertainty_summary`, `dfa_exponent`, `avalanche_metrics`,
+    `branching_ratio`, and `hp.metrics.criticality.report` returning
+    `CriticalityReport` with separated point and interval estimates).
+  - Implement `hp.data` (`RegimeSpec`, `default_regime_specs`,
+    `generate_synthetic_eeg`, and pickle-free `.npz`
+    `save_synthetic_dataset` / `load_synthetic_dataset`).
+  - Add `benchmarks.criticality.regime_control`,
+    `examples/phantom_brain/phantom_eeg_criticality.py`,
+    `tests/unit/test_phase_c_metrics_data.py`,
+    `tests/integration/test_phase_c_phantom_roundtrip.py`, and
+    `docs/theory/criticality_metrics.md`.
 
 ## 0.1.0a2
 
