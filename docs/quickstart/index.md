@@ -113,8 +113,9 @@ these smoke tests.
 ## API Stability
 
 The public API is intentionally small for v0.1. See
-[API Contract](../api/contract.md) for stability tiers and current assignments.
-In short:
+[API Contract](../api/contract.md), [API Reference](../api/reference.md), and
+[Research Cookbooks](../tutorials/index.md) for stability tiers and end-to-end
+workflows. In short:
 
 - operators and deterministic solver result contracts are provisional;
 - `hp.nn` and `hp.prob` are experimental;

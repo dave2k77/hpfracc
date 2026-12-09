@@ -192,3 +192,27 @@ Remaining Phase A work includes general state-dependent adaptive error calibrati
 (`SCI-001`), remote CI verification on the final reviewed revision, and final
 clean-source candidate sign-off. The matrix records these open boundaries rather
 than treating implemented combinations as universally validated.
+
+### Inference and Scaling Benchmark Suites (`benchmarks.inference` & `benchmarks.scaling`)
+
+Alongside `benchmarks.numerical` and `benchmarks.criticality.regime_control`,
+Phase D Increment D2 adds inference and scaling suites (also runnable via
+`python -m hpfracc.cli validate --suite all`):
+
+```bash
+uv run --frozen python -m benchmarks.inference.suite --check --json
+uv run --frozen python -m benchmarks.scaling.suite --check --json
+```
+
+Measured `float32` results on Linux (`AMD Ryzen AI 7 350` CPU vs.
+`NVIDIA GeForce RTX 5070 Laptop GPU`, JAX `0.10.1`, commit `541d277`):
+
+| Suite / Case (`float32`) | CPU | RTX 5070 CUDA 13 | GPU `dev_peak_B` |
+| --- | ---: | ---: | ---: |
+| `inference.vi_linear_fode` (`250` steps, `abs_error`) | `0.6286 s` (`err=5.13e-3`) | `0.9883 s` (`err=5.13e-3`) | `80.00 MiB` |
+| `inference.hmc_linear_fode` (`2x200`, `ess=400`, `ppc_cov=0.905`) | `3.5232 s` (`113.5 ESS/s`) | `5.5944 s` (`71.5 ESS/s`) | `144.05 MiB` |
+| `inference.sbc_conjugate_normal` (`24` reps, `chi2_pvalue`) | `2.0784 s` (`p=0.7006`) | `3.5532 s` (`p=0.5397`) | `144.05 MiB` |
+| `scaling.sequence_caputo_fft` (`n=2048, feat=16`, median) | `0.4678 ms` (`compile 45.90 ms`) | `0.0445 ms` (`compile 54.81 ms`) | `32.30 MiB` |
+| `scaling.sequence_caputo_soe` (`n=2048, feat=16`, `12` poles) | `0.3606 ms` (`compile 132.11 ms`) | `0.3545 ms` (`compile 1454.17 ms`) | `128.02 MiB` |
+| `scaling.node_phantom_brain` (`32` nodes, `65` steps) | `0.2594 ms` (`compile 179.64 ms`) | `0.8131 ms` (`compile 399.25 ms`) | `128.14 MiB` |
+| `scaling.batching_vmap_solver` (`b=64, D=8`, per-traj speedup) | `7.19x` (`0.0317 ms/traj`) | `64.14x` (`0.0073 ms/traj`) | `128.14 MiB` |

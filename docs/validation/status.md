@@ -293,12 +293,17 @@ research infrastructure yet:
   design-matrix cost and documented poor regimes; scaled-tail fitting is an
   explicit opt-in. Solver histories remain uncompressed.
 - Biological, neural, EEG, clinical, diagnostic, or subject-specific realism.
-- Phase D Increment D1 experiment/CLI/visualization infrastructure (`hp.config.ExperimentConfig`,
-  `ExperimentManifest`, `run_experiment`, `verify_manifest`, `hp.cli`,
-  dependency-free SVG `hp.viz`, `experiments/{configs,scripts,reports,manifests}`,
-  and forward-compatible multi-device `ADR 0003`) on `main` (unreleased),
-  verified in `tests/unit/test_phase_d_infra_viz.py` including lazy-JAX guards
-  and checked-in manifest SHA-256 verification.
+- Phase D Increments D1 + D2 infrastructure, benchmarks, and docs on `main`
+  (unreleased): `hp.config.ExperimentConfig`, `ExperimentManifest`,
+  `run_experiment`, `verify_manifest`, `hp.cli`, dependency-free SVG `hp.viz`,
+  `experiments/{configs,scripts,reports,manifests}`, forward-compatible
+  multi-device `ADR 0003`, `benchmarks.inference.suite` (`vi_linear_fode`,
+  `hmc_linear_fode`, `sbc_conjugate_normal`), `benchmarks.scaling.suite`
+  (`sequence_scaling`, `node_scaling`, `batching_efficiency` with compile/steady
+  timing and RSS/VRAM accounting), `docs/tutorials/`, and `docs/api/reference.md`,
+  verified across CPU and RTX 5070 CUDA 13 in
+  `tests/unit/test_phase_d_infra_viz.py` and
+  `tests/unit/test_phase_d_benchmarks_docs.py`.
 - Experimental pure-Python SVG visualization helpers (`hpfracc.viz`:
   `PlotArtifact`, `plot_trajectory`, `plot_spectrum`, `plot_connectome`,
   `plot_posterior`, `plot_benchmark`), strictly non-clinical and requiring no

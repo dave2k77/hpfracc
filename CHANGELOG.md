@@ -70,6 +70,20 @@
     MVP bundles (`fode_vi_hmc_mvp`, `phantom_criticality_mvp`), add
     `docs/developer/adr-0003-multi-device-sharding.md`, and add
     `tests/unit/test_phase_d_infra_viz.py`.
+- Add Phase D Increment D2 benchmark suites, research tutorials, and full API
+  reference:
+  - Add `benchmarks.inference.suite` covering VI (`vi_linear_fode`), warm-started
+    multi-chain HMC + PPC (`hmc_linear_fode`), and conjugate SBC
+    (`sbc_conjugate_normal`) with `--check` and `--json` provenance/memory exports.
+  - Add `benchmarks.scaling.suite` measuring JIT compile time, steady-state
+    median runtime, host RSS/`tracemalloc`, and accelerator `device.memory_stats()`
+    across sequence-length (`fft`/`soe`), `PhantomBrain` node-count, and
+    `jax.vmap` batching speedup workloads.
+  - Extend `hp.cli.validate` (`python -m hpfracc.cli validate --suite ...`) to
+    support `numerical`, `criticality`, `inference`, `scaling`, and `all`.
+  - Add `docs/api/reference.md`, `docs/tutorials/` (operators/solvers,
+    SciML/Bayesian inference, phantom-brain/reproducibility cookbooks), and
+    `tests/unit/test_phase_d_benchmarks_docs.py`.
 
 ## 0.1.0a2
 

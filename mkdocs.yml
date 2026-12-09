@@ -6,6 +6,11 @@ nav:
   - Home: index.md
   - Quickstart:
       - Overview: quickstart/index.md
+  - Tutorials:
+      - Overview: tutorials/index.md
+      - Operators and Solvers: tutorials/fractional_operators_and_solvers.md
+      - SciML and Bayesian Inference: tutorials/sciml_and_bayesian_inference.md
+      - Phantom Brain and Reproducibility: tutorials/phantom_brain_and_reproducibility.md
   - Theory:
       - Operators: theory/operators.md
       - Solvers: theory/solvers.md
@@ -15,6 +20,7 @@ nav:
       - Probabilistic Workflows: theory/probabilistic.md
   - API:
       - Contract: api/contract.md
+      - Reference: api/reference.md
   - Validation:
       - Status: validation/status.md
       - Capability Matrix: validation/capabilities.md

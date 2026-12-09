@@ -25,8 +25,10 @@ post-Phase A deferrals.
   capabilities, unreleased changes, and remaining Phase A gates.
 - The [validation status](validation/status.md) defines case-specific evidence
   and limitations; a passing check is not a universal accuracy guarantee.
-- The [API contract](api/contract.md) records supported interfaces and stability
-  tiers. Numerical validation does not make the experimental layers stable.
+- The [API contract](api/contract.md) and [API reference](api/reference.md)
+  record supported interfaces and stability tiers. Numerical validation does
+  not make the experimental layers stable.
+- Step-by-step workflows are in the [research tutorials](tutorials/index.md).
 - The [release checklist](developer/release-checklist.md) is a candidate template,
   not an executed release record. Runtime provenance can be captured with
   `hp.config.current_provenance()` and must identify the source used.

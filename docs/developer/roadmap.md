@@ -16,8 +16,11 @@ SOE/GPU hardening, and explicit deferrals documented in the
 and [v0.1.0a2 Report Bundle](../validation/reports/v0.1.0a2/README.md). Phases B
 and C are complete on `main` (unreleased, covering experimental `hp.nn`,
 pure-JAX `hp.train`, JAX-native `hp.prob` VI/HMC/PPC/SBC, and guarded
-`hp.brain`/`hp.observe`/`hp.metrics`/`hp.data` prototypes); Phase D is now
-active.
+`hp.brain`/`hp.observe`/`hp.metrics`/`hp.data` prototypes); Phase D Increment D1
+(reproducibility infrastructure, CLI, SVG `hp.viz`, `ADR 0003`) and Increment D2
+(`benchmarks/inference/`, `benchmarks/scaling/`, tutorials, and full API
+reference) are implemented on `main` (unreleased), leaving only the explicit
+versioned research-release tagging and packaging sign-off.
 
 This page is the current milestone map; the
 [validation status](../validation/status.md) defines the evidence boundary and
@@ -435,7 +438,7 @@ Exit criteria:
 
 ## Phase D: Reproducibility Infrastructure, Scaling, and Research Release
 
-Status: Active.
+Status: Active (Increments D1 and D2 implemented on `main`, unreleased; release tagging/signing remains explicit).
 
 Goal: make the expanded platform reproducible, benchmarked, and publishable.
 

@@ -72,7 +72,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     validate_parser.add_argument(
         "--suite",
-        choices=("numerical", "criticality", "all"),
+        choices=("numerical", "criticality", "inference", "scaling", "all"),
         default="all",
         help="Validation benchmark suite to execute (default: all).",
     )
@@ -140,14 +140,22 @@ def _cmd_verify_manifest(args: argparse.Namespace) -> int:
 
 
 def _cmd_validate(args: argparse.Namespace) -> int:
-    suites = ("numerical", "criticality") if args.suite == "all" else (args.suite,)
+    suites = (
+        ("numerical", "criticality", "inference", "scaling")
+        if args.suite == "all"
+        else (args.suite,)
+    )
     overall_rc = 0
     for suite in suites:
         try:
             if suite == "numerical":
                 from benchmarks.numerical.validation_summary import main as suite_main
-            else:
+            elif suite == "criticality":
                 from benchmarks.criticality.regime_control import main as suite_main
+            elif suite == "inference":
+                from benchmarks.inference.suite import main as suite_main
+            else:
+                from benchmarks.scaling.suite import main as suite_main
         except ModuleNotFoundError as exc:
             print(
                 f"Benchmark suite {suite!r} unavailable in this environment: {exc}",
