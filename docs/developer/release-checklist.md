@@ -2,7 +2,7 @@
 
 Status: Reusable candidate template; not an executed release record.
 
-Latest tagged release: `0.1.0a1` (2026-06-26).
+Latest tagged release: `0.1.0a2` (2026-12-09).
 
 Goal: define the minimum checks required before tagging the next reviewed
 pre-alpha candidate. No next version or release date is selected here. The

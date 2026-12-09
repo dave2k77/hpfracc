@@ -1,0 +1,19 @@
+{
+  "package_version": "0.1.0a2",
+  "commit_hash": "88b9e5b2963ca445085a961bd911ddbe771ea763",
+  "backend": "jax",
+  "runtime_target": "cpu",
+  "timestamp_utc": "2026-12-09T07:18:19.131464+00:00",
+  "config": {
+    "jax_backend": "cpu",
+    "jax_version": "0.10.1",
+    "jax_enable_x64": false,
+    "jax_devices": [
+      "cpu:0"
+    ],
+    "python_version": "3.13.13",
+    "platform": "Linux-7.3.0-11-generic-x86_64-with-glibc2.44",
+    "report_bundle": "v0.1.0a2",
+    "numerical_base_commit": "88b9e5b2963ca445085a961bd911ddbe771ea763"
+  }
+}

@@ -5,15 +5,16 @@ evidence before later scientific or domain-specific layers depend on it.
 
 ## Current Development State
 
-Active phase: Phase A
+Active phase: Phase B
 
-Latest tagged release: `0.1.0a1` (2026-06-26).
+Latest tagged release: `0.1.0a2` (2026-12-09).
 
-Phases 0-6 delivered the original `0.1.0a0` baseline. The `0.1.0a1` release
-added Phase A capabilities; it did **not** close Phase A. The hardening changes
-listed below are **unreleased**, even while package metadata still reads
-`0.1.0a1`. Use the changelog, commit and working-tree state to distinguish the
-development code from that tag. Phases B-D remain planned.
+Phases 0-6 delivered the original `0.1.0a0` baseline, and `0.1.0a1` added
+initial Phase A capabilities. Phase A closed at `0.1.0a2` on the reviewed core,
+SOE/GPU hardening, and explicit deferrals documented in the
+[Phase A completion programme](phase-a-completion.md#ratified-phase-a-deferrals)
+and [v0.1.0a2 Report Bundle](../validation/reports/v0.1.0a2/README.md). Phase B
+is now active; Phases C-D remain planned.
 
 This page is the current milestone map; the
 [validation status](../validation/status.md) defines the evidence boundary and
@@ -218,7 +219,7 @@ Release gate: see the [v0.1 Alpha Release Checklist](release-checklist.md).
 
 ## Phase A: Harden the Numerical Core
 
-Status: Active; not closed.
+Status: Complete (closed at `0.1.0a2` on the explicitly documented scope and deferrals; see [v0.1.0a2 Report Bundle](../validation/reports/v0.1.0a2/README.md)).
 
 Goal: make the mathematical engine broad, fast, and trustworthy enough to carry
 the SciML and brain layers before any domain code depends on it.
@@ -369,6 +370,8 @@ Exit criteria:
   covers the new areas; `docs/validation/status.md` is updated.
 
 ## Phase B: SciML Depth
+
+Status: Active.
 
 Goal: turn the single `NeuralFODE` into a real differentiable-modelling layer and
 grow inference natively (no NumPyro).

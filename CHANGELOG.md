@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+No unreleased changes yet.
+
+## 0.1.0a2
+
+Status: pre-alpha, released 2026-12-09.
+
+Phase A closure release on the reviewed scope (explicit post-Phase A deferrals
+recorded in `docs/developer/phase-a-completion.md` and
+`docs/validation/reports/v0.1.0a2/README.md`).
+
 - Harden remaining bare `@` SOE contractions with `precision="highest"` (`NUM-006`),
   avoid XLA:GPU autotuning VJP drops in SOE projected-gradient fitting via
   threshold masking (`GPU-002`), and add chunked checkpointed

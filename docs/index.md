@@ -11,14 +11,15 @@ subject-specific decision software.
 
 ## Current Development Focus
 
-Active phase: Phase A
+Active phase: Phase B
 
-Latest tagged release: `0.1.0a1` (2026-06-26).
+Latest tagged release: `0.1.0a2` (2026-12-09).
 
-Phases 0-6 delivered the original alpha baseline. The tagged release adds nonuniform/adaptive
-and implicit solvers, per-state operator orders, and selected order-gradient
-validation. Further precision, input-validation, solver-diagnostic, and reporting
-hardening is unreleased, not part of that tag.
+Phases 0-6 delivered the original alpha baseline, `0.1.0a1` added nonuniform/adaptive
+and implicit solvers, and `0.1.0a2` closes Phase A on the reviewed precision,
+GPU/parallel SOE, diagnostic, and reporting scope recorded in the
+[v0.1.0a2 Report Bundle](validation/reports/v0.1.0a2/README.md) with explicit
+post-Phase A deferrals.
 
 - The [roadmap](developer/roadmap.md#current-development-state) separates released
   capabilities, unreleased changes, and remaining Phase A gates.

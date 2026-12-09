@@ -27,13 +27,15 @@ The current implementation targets:
 
 ## Current Surface
 
-Active phase: Phase A
+Active phase: Phase B
 
-Latest tagged release: `0.1.0a1` (2026-06-26).
+Latest tagged release: `0.1.0a2` (2026-12-09).
 
-Further core hardening is unreleased. See the [current development state](docs/developer/roadmap.md#current-development-state)
-and [validation boundary](docs/validation/status.md) for supported combinations
-and remaining gates. Per-state orders are supported by uniform operators, not
+Phase A core/GPU hardening is shipped in `0.1.0a2`; see the
+[current development state](docs/developer/roadmap.md#current-development-state),
+[v0.1.0a2 Report Bundle](docs/validation/reports/v0.1.0a2/README.md), and
+[validation boundary](docs/validation/status.md) for supported combinations
+and ratified post-Phase A deferrals. Per-state orders are supported by uniform operators, not
 the scalar-order solvers; nonuniform Caputo is scalar-order/full-history only.
 
 The examples below start with the uniform full-history operator and explicit

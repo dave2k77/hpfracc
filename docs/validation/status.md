@@ -2,9 +2,9 @@
 
 Status: Current development validation boundary.
 
-Active phase: Phase A
+Active phase: Phase B
 
-Latest tagged release: `0.1.0a1` (2026-06-26).
+Latest tagged release: `0.1.0a2` (2026-12-09).
 
 HPFRACC validation is scoped to research software claims for fractional
 operators, deterministic fractional differential equation solvers, differentiable
@@ -17,12 +17,11 @@ use.
 
 ## Released Features and Current Evidence
 
-The features in this table shipped through `0.1.0a1`; the evidence references
-describe the current development tests, not a newly archived release dossier.
-The additional hardening described below is **unreleased** and must not be
-attributed to the a1 tag. The [roadmap](../developer/roadmap.md#current-development-state)
-separates implemented capabilities from the remaining Phase A completion gates.
-Selected numerical validation does not promote provisional public APIs to stable.
+The features in this table and the hardening evidence below shipped through
+`0.1.0a2`, closing Phase A on the reviewed scope and explicit deferrals
+recorded in the [Phase A completion programme](../developer/phase-a-completion.md#ratified-phase-a-deferrals)
+and [v0.1.0a2 Report Bundle](reports/v0.1.0a2/README.md). Selected numerical
+validation does not promote provisional public APIs to stable.
 
 The [capability/evidence matrix](capabilities.md) consolidates supported
 combinations and their transformation, precision and coverage limits. The current
@@ -55,7 +54,7 @@ remain separate evidence.
 | Scalar-grid probabilistic calibration behavior | Tested for Gaussian likelihood preference, nearby scalar parameter recovery, normalized posterior weights, posterior-predictive summary shape, and posterior-weighted credible intervals (the band tracks the posterior and stays within trajectory support). | Unit tests in `tests/unit/test_probabilistic_phase5.py` and the calibration example. |
 | Runtime provenance capture | Tested for JSON-compatible runtime context and graceful operation without git. | Unit tests in `tests/unit/test_provenance.py`. |
 
-## Unreleased Hardening Evidence
+## Hardening Evidence Closed at 0.1.0a2
 
 ### Selected Implicit Scientific Acceptance
 
@@ -369,9 +368,10 @@ uv run python -m benchmarks.numerical.baseline
 
 See [Validation Methodology](methodology.md) for report formats, command
 options, and provenance capture guidance. See the
-[v0.1.0a0 Report Bundle](reports/v0.1.0a0/README.md) for historical artifacts from
-the original alpha baseline. Those files are not evidence for the a1 extensions
-or unreleased hardening and must not be relabeled as a new candidate bundle.
+[v0.1.0a2 Report Bundle](reports/v0.1.0a2/README.md) for the Phase A closure
+candidate bundle (`0.1.0a2`) and the historical
+[v0.1.0a0 Report Bundle](reports/v0.1.0a0/README.md) for the original alpha
+baseline. The `v0.1.0a0` files must not be relabeled for later releases.
 
 ## Interpreting Validation Output
 

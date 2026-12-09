@@ -1,11 +1,12 @@
 # Phase A completion work programme
 
-Status: Active work programme; not a phase-closure or release record.
+Status: Closed at `0.1.0a2` (`2026-12-09`) on the reviewed numerical scope and explicit post-Phase A deferrals documented below and in [v0.1.0a2 Report Bundle](../validation/reports/v0.1.0a2/README.md) and its executed [v0.1.0a2 release checklist](../validation/reports/v0.1.0a2/release-checklist.md).
 
 The [roadmap](roadmap.md#phase-a-gates), engineering contract and
-[release checklist](release-checklist.md) remain authoritative. This ledger makes
-remaining gates explicit; it does not reduce them or approve deferrals. No release
-version, tag, publication or remote write is authorized by this document.
+[release checklist template](release-checklist.md) define the closure criteria.
+Remote CI on `88b9e5b2963ca445085a961bd911ddbe771ea763` passed all jobs
+(`docs`, `lint`, `test (3.11)`, `test (3.12)`, `test (3.13)`, and non-gating
+`performance`) in [GitHub Actions run 48245080561](https://github.com/dave2k77/hpfracc/actions/runs/48245080561).
 
 ## Baseline and verified first increment
 
@@ -321,3 +322,33 @@ Acceptance:
    evidence against those fixed claims.
 4. Independent review, clean-candidate checks, distribution and remote CI evidence.
 5. Review the closure dossier; only then update the phase status.
+
+## Ratified Phase A Deferrals
+
+Phase A is closed at `0.1.0a2` (`2026-12-09`) on the verified numerical core
+without silently claiming unvalidated capabilities. The following items remain
+explicitly deferred beyond Phase A:
+
+1. **`SCI-001` / `SCI-003` General adaptive error control and conditioning**:
+   `AdaptivePredictorCorrector` remains a heuristic step-doubling indicator
+   (with the documented startup underestimation and cubic blind-spot
+   counterexamples, plus the experimental `subdivision` option). Quantitative
+   interpolation error control remains scoped to `BoundedForcing` /
+   `AdaptiveForcingQuadrature` for prescribed $C^2$ forcing with supplied
+   curvature bounds, and fixed-order cancellation (`SCI-003`) remains outside
+   checked floating-point arithmetic.
+2. **`A2` / `OP-F06` SOE fitting and solver history compression**:
+   `soe_fit="legacy"` remains the default SOE compatibility policy; the fixed
+   400-iteration PGD `scaled_tail` fitter retains its documented `~1.7e-3`
+   kernel floor at `alpha=0.3, n=256`; SOE remains scalar-order (`soe_tol` /
+   `select_soe_poles` operate over explicit discrete pole candidates without
+   silent full-history fallback); `legacy` `gl` (`_least_squares_solve`)
+   retains `~1.5e-7` `float64` JVP sensitivity across autotuned GPU reduction
+   orders (`GPU-002`); and deterministic/stochastic FDE solver histories remain
+   uncompressed (`full` history).
+3. **`A3` API scope and stability tiers**:
+   Per-state deterministic solver orders (`SOL-01`), nonuniform GL/RL operators,
+   adaptive+implicit solver coupling, and dense solver output remain out of
+   scope for `0.1.0a2`. Validated core and `alpha`-gradient paths remain labeled
+   `provisional` (`hp.nn` / `hp.prob` remain `experimental`) pending Phase B
+   stabilization.
