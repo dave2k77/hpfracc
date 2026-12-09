@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+(No unreleased changes yet.)
+
+## 0.1.0
+
+Status: research release (v0.1), released 2026-12-09.
+
 - Add Phase B experimental SciML model and training layers (`hp.nn` and `hp.train`):
   - Implement `hp.nn.NeuralFSDE` (single and `ensemble` trajectories),
     Caputo PINN residuals (`caputo_residual`, `caputo_pinn_loss`,

@@ -2,10 +2,10 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20942679.svg)](https://doi.org/10.5281/zenodo.20942679)
 
-HPFRACC is a pre-alpha research-support library for fractional calculus and
-fractional dynamical systems in differentiable scientific computing.
+HPFRACC is a research-support library for fractional calculus and fractional
+dynamical systems in differentiable scientific computing.
 
-The v0.1 alpha line prioritizes numerical correctness, numerical stability,
+The v0.1 release line prioritizes numerical correctness, numerical stability,
 differentiability, and reproducibility before domain-specific phantom-brain or
 brain-model workflows.
 
@@ -29,10 +29,11 @@ The current implementation targets:
 
 Active phase: Phase D
 
-Latest tagged release: `0.1.0a2` (2026-12-09).
+Latest tagged release: `0.1.0` (2026-12-09).
 
-Phase A core/GPU hardening is shipped in `0.1.0a2`; see the
+Research release `0.1.0` graduates from pre-alpha and ships Phases A–D; see the
 [current development state](docs/developer/roadmap.md#current-development-state),
+[v0.1.0 Report Bundle](docs/validation/reports/v0.1.0/README.md),
 [v0.1.0a2 Report Bundle](docs/validation/reports/v0.1.0a2/README.md), and
 [validation boundary](docs/validation/status.md) for supported combinations
 and ratified post-Phase A deferrals. Per-state orders are supported by uniform operators, not

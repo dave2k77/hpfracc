@@ -1,7 +1,7 @@
 {
   "artifact_sha256": {
     "posterior_plot": "3b4b61c41272235845b1a27b8c512d5666a3e1b52ae51acab858490bc6789d2f",
-    "report": "e9a7ae2d17a1e982993f2abc84cffd77a53e39ce1783e1988103a6bd1f044444",
+    "report": "3958541086b2c36c8957c9b27ae18763dce93aa134c30e72a40dd85fbe5e10e2",
     "trajectory_plot": "966f2d8c965e58793ef9e051d6b0dcc3629e19f4cd3ebe6ca602985f54d79240"
   },
   "artifacts": {
@@ -49,7 +49,7 @@
   "disclaimer": "Experimental research-software model output only. Not biological, clinical, diagnostic, or subject-specific evidence; ground truth and criticality signatures are strictly model- and measurement-relative.",
   "provenance": {
     "backend": "jax",
-    "commit_hash": "12f9c589b89a6ceadb9cbd2dcc3fe84db8358c92",
+    "commit_hash": "c3f65521b5688decd3a0247762133af7bca94577",
     "config": {
       "config_sha256": "f0a54eec673e3a8b656f534439434a24ffaa23c1d3021295dee3cca92e997ef6",
       "experiment_name": "fode_vi_hmc_mvp",
@@ -64,9 +64,9 @@
       "seed": 0,
       "workflow": "probabilistic_vi_hmc"
     },
-    "package_version": "0.1.0a2",
+    "package_version": "0.1.0",
     "runtime_target": "cpu",
-    "timestamp_utc": "2026-12-09T11:06:54.136931+00:00"
+    "timestamp_utc": "2026-12-09T15:39:40.831424+00:00"
   },
   "status": "completed",
   "summary": {

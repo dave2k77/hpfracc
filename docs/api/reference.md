@@ -21,7 +21,7 @@ SVG plotting (`hp.viz`) do not eagerly import `jax`.
 
 ## Top-Level Surface (`hp`)
 
-- `hp.__version__` (`Stable` string) — package version (`"0.1.0a2"`).
+- `hp.__version__` (`Stable` string) — package version (`"0.1.0"`).
 - `hp.ops` (`Stable` namespace) — uniform/nonuniform fractional derivatives and SOE helpers.
 - `hp.solvers` (`Stable` namespace) — deterministic Caputo FDE solvers and result containers.
 - `hp.config` (`Stable` namespace) — runtime provenance, experiment configs, manifests, and workflow runner.

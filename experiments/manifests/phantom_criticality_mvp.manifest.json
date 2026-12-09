@@ -1,7 +1,7 @@
 {
   "artifact_sha256": {
     "connectome_plot": "e77e8c93565f35e597f5e54581cc8be48572efc15e78a6d400769b812cf3ff15",
-    "report": "0f5dcbcab313ae868ebced42e327195efcd4abe478e2f668ead634652cec7eda",
+    "report": "3053bb1cacdacebcdb7ebadf2ea12c4ffba150a55cae3aac57c21ae6899bf007",
     "spectrum_plot": "b4515c12caabb0c5c3a9f29133a5b1a9ef248eae233d4f03914c6bac167651ed",
     "trajectory_plot": "ea91ae24b5f274552a102b8ce7598c0c9f1cdf863313f98405e8af7a5a5405d4"
   },
@@ -48,7 +48,7 @@
   "disclaimer": "Experimental research-software model output only. Not biological, clinical, diagnostic, or subject-specific evidence; ground truth and criticality signatures are strictly model- and measurement-relative.",
   "provenance": {
     "backend": "jax",
-    "commit_hash": "12f9c589b89a6ceadb9cbd2dcc3fe84db8358c92",
+    "commit_hash": "c3f65521b5688decd3a0247762133af7bca94577",
     "config": {
       "config_sha256": "dd2ae1718d3f9dbca9a35e55b3cf68bc35c8114a3e9da4970880a02516cda2b7",
       "experiment_name": "phantom_criticality_mvp",
@@ -63,9 +63,9 @@
       "seed": 2026,
       "workflow": "phantom_criticality"
     },
-    "package_version": "0.1.0a2",
+    "package_version": "0.1.0",
     "runtime_target": "cpu",
-    "timestamp_utc": "2026-12-09T11:07:04.874282+00:00"
+    "timestamp_utc": "2026-12-09T15:39:51.233952+00:00"
   },
   "status": "completed",
   "summary": {

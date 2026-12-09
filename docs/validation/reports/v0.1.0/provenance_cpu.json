@@ -1,0 +1,17 @@
+{
+  "backend": "jax",
+  "commit_hash": "c3f65521b5688decd3a0247762133af7bca94577",
+  "config": {
+    "jax_backend": "cpu",
+    "jax_devices": [
+      "cpu:0"
+    ],
+    "jax_enable_x64": false,
+    "jax_version": "0.10.1",
+    "platform": "Linux-7.3.0-11-generic-x86_64-with-glibc2.44",
+    "python_version": "3.13.13"
+  },
+  "package_version": "0.1.0",
+  "runtime_target": "cpu",
+  "timestamp_utc": "2026-12-09T15:39:52.085174+00:00"
+}

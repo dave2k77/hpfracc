@@ -4,7 +4,7 @@ Status: Current development validation boundary.
 
 Active phase: Phase D
 
-Latest tagged release: `0.1.0a2` (2026-12-09).
+Latest tagged release: `0.1.0` (2026-12-09).
 
 HPFRACC validation is scoped to research software claims for fractional
 operators, deterministic fractional differential equation solvers, differentiable
@@ -397,8 +397,10 @@ uv run python -m benchmarks.numerical.baseline
 
 See [Validation Methodology](methodology.md) for report formats, command
 options, and provenance capture guidance. See the
+[v0.1.0 Report Bundle](reports/v0.1.0/README.md) for the `0.1.0` research release
+artifacts, the
 [v0.1.0a2 Report Bundle](reports/v0.1.0a2/README.md) for the Phase A closure
-candidate bundle (`0.1.0a2`) and the historical
+candidate bundle (`0.1.0a2`), and the historical
 [v0.1.0a0 Report Bundle](reports/v0.1.0a0/README.md) for the original alpha
 baseline. The `v0.1.0a0` files must not be relabeled for later releases.
 

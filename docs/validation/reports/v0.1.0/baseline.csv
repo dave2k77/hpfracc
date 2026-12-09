@@ -1,0 +1,13 @@
+target,case,n_steps,state_dim,order,repeats,seconds,backend,platform
+caputo,full_history_operator,32,1,0.7,3,0.0012332116699932765,cpu,Linux-7.3.0-11-generic-x86_64-with-glibc2.44
+grunwald_letnikov,full_history_operator,32,1,0.7,3,0.000856344006024301,cpu,Linux-7.3.0-11-generic-x86_64-with-glibc2.44
+predictor_corrector,linear_caputo_fde,32,1,0.7,3,0.11227072167093866,cpu,Linux-7.3.0-11-generic-x86_64-with-glibc2.44
+caputo,full_history_operator,32,4,0.7,3,0.0011502703321942438,cpu,Linux-7.3.0-11-generic-x86_64-with-glibc2.44
+grunwald_letnikov,full_history_operator,32,4,0.7,3,0.0008106620031564186,cpu,Linux-7.3.0-11-generic-x86_64-with-glibc2.44
+predictor_corrector,linear_caputo_fde,32,4,0.7,3,0.117302270004681,cpu,Linux-7.3.0-11-generic-x86_64-with-glibc2.44
+caputo,full_history_operator,64,1,0.7,3,0.0011400140065234154,cpu,Linux-7.3.0-11-generic-x86_64-with-glibc2.44
+grunwald_letnikov,full_history_operator,64,1,0.7,3,0.0009114670004540434,cpu,Linux-7.3.0-11-generic-x86_64-with-glibc2.44
+predictor_corrector,linear_caputo_fde,64,1,0.7,3,0.10135086366790347,cpu,Linux-7.3.0-11-generic-x86_64-with-glibc2.44
+caputo,full_history_operator,64,4,0.7,3,0.0011579143271471064,cpu,Linux-7.3.0-11-generic-x86_64-with-glibc2.44
+grunwald_letnikov,full_history_operator,64,4,0.7,3,0.000844144660125797,cpu,Linux-7.3.0-11-generic-x86_64-with-glibc2.44
+predictor_corrector,linear_caputo_fde,64,4,0.7,3,0.14738529066865644,cpu,Linux-7.3.0-11-generic-x86_64-with-glibc2.44

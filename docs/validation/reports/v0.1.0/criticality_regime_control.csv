@@ -1,0 +1,5 @@
+area,case,metric,value,passed,details
+criticality,regime_control_activity,mean_E_spread,0.7603504620492458,True,mean_E=0.0327|0.1850|0.7931; std_E=0.0010|0.1907|0.2873; eig=-0.6059|0.7892|1.3028
+criticality,spectral_slope_order_control,max_slope_abs_error,0.3367493322421926,True,"alphas=(0.6, 0.75, 0.9); slopes=[-0.863, -1.29, -1.637]; expected=[-1.2, -1.5, -1.8]"
+criticality,dfa_correlation_control,dfa_exponent_gap,0.9153134146583797,True,white=0.5308; brownian=1.4461
+criticality,branching_and_avalanche_control,branching_spread,0.40462098917543754,True,branching=0.647|0.939|1.051; avalanche_tau=1.544; const_all_invalid=True

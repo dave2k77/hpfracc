@@ -1,0 +1,100 @@
+{
+  "details": [
+    {
+      "abs_error": 0.005133283138275102,
+      "backend": "cpu",
+      "case": "vi_linear_fode",
+      "device": "cpu:0",
+      "device_peak_bytes": null,
+      "dtype": "float32",
+      "passed": true,
+      "ru_maxrss_kib": 386952,
+      "steps": 250,
+      "vi_mean": -0.8051332831382751,
+      "vi_std": 0.024139637127518654,
+      "wall_seconds": 0.6690120479906909
+    },
+    {
+      "abs_error": 0.004316520690917924,
+      "backend": "cpu",
+      "case": "hmc_linear_fode",
+      "device": "cpu:0",
+      "device_peak_bytes": null,
+      "dtype": "float32",
+      "ess": 400.0,
+      "ess_per_sec": 112.03857866562805,
+      "hmc_mean": -0.804316520690918,
+      "n_divergences": 0,
+      "passed": true,
+      "ppc_coverage": 0.9047619104385376,
+      "ppc_rmse": 0.030651221051812172,
+      "rhat": 0.995274543762207,
+      "ru_maxrss_kib": 598496,
+      "wall_seconds": 3.5701988079817966
+    },
+    {
+      "backend": "cpu",
+      "case": "sbc_conjugate_normal",
+      "chi2_pvalue": 0.7005660533905029,
+      "device": "cpu:0",
+      "device_peak_bytes": null,
+      "dtype": "float32",
+      "max_ecdf_diff": 0.1458333283662796,
+      "n_bins": 8,
+      "n_posterior_draws": 15,
+      "n_replications": 24,
+      "passed": true,
+      "rank_mean_z": 1.1955801248550415,
+      "ru_maxrss_kib": 737504,
+      "wall_seconds": 2.125067457993282
+    }
+  ],
+  "disclaimer": "Experimental research-software model output only. Not biological, clinical, diagnostic, or subject-specific evidence; ground truth and criticality signatures are strictly model- and measurement-relative.",
+  "provenance": {
+    "backend": "jax",
+    "commit_hash": "c3f65521b5688decd3a0247762133af7bca94577",
+    "config": {
+      "benchmark": "benchmarks.inference.suite",
+      "dtype": "float32",
+      "jax_backend": "cpu",
+      "jax_devices": [
+        "cpu:0"
+      ],
+      "jax_enable_x64": false,
+      "jax_version": "0.10.1",
+      "platform": "Linux-7.3.0-11-generic-x86_64-with-glibc2.44",
+      "python_version": "3.13.13",
+      "quick": false,
+      "seed": 0
+    },
+    "package_version": "0.1.0",
+    "runtime_target": "cpu",
+    "timestamp_utc": "2026-12-09T15:41:33.251438+00:00"
+  },
+  "rows": [
+    {
+      "area": "inference",
+      "case": "vi_linear_fode",
+      "details": "wall_s=0.6690; vi_mean=-0.8051; vi_std=0.0241; steps=250; dtype=float32; backend=cpu; dev_peak_B=None",
+      "metric": "abs_error",
+      "passed": true,
+      "value": 0.005133283138275102
+    },
+    {
+      "area": "inference",
+      "case": "hmc_linear_fode",
+      "details": "wall_s=3.5702; mean=-0.8043; err=0.0043; rhat=0.9953; ess=400.0; divergences=0; ppc_cov=0.905; ppc_rmse=0.0307; backend=cpu",
+      "metric": "ess_per_sec",
+      "passed": true,
+      "value": 112.03857866562805
+    },
+    {
+      "area": "inference",
+      "case": "sbc_conjugate_normal",
+      "details": "wall_s=2.1251; reps=24; bins=8; max_ecdf_diff=0.1458; rank_mean_z=1.1956; backend=cpu; dev_peak_B=None",
+      "metric": "chi2_pvalue",
+      "passed": true,
+      "value": 0.7005660533905029
+    }
+  ]
+}

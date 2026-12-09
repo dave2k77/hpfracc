@@ -7,20 +7,17 @@ evidence before later scientific or domain-specific layers depend on it.
 
 Active phase: Phase D
 
-Latest tagged release: `0.1.0a2` (2026-12-09).
+Latest tagged release: `0.1.0` (2026-12-09).
 
-Phases 0-6 delivered the original `0.1.0a0` baseline, and `0.1.0a1` added
-initial Phase A capabilities. Phase A closed at `0.1.0a2` on the reviewed core,
+Phases 0-6 delivered the original `0.1.0a0` baseline, `0.1.0a1` added initial
+Phase A capabilities, and `0.1.0a2` closed Phase A on the reviewed core,
 SOE/GPU hardening, and explicit deferrals documented in the
 [Phase A completion programme](phase-a-completion.md#ratified-phase-a-deferrals)
-and [v0.1.0a2 Report Bundle](../validation/reports/v0.1.0a2/README.md). Phases B
-and C are complete on `main` (unreleased, covering experimental `hp.nn`,
-pure-JAX `hp.train`, JAX-native `hp.prob` VI/HMC/PPC/SBC, and guarded
-`hp.brain`/`hp.observe`/`hp.metrics`/`hp.data` prototypes); Phase D Increment D1
-(reproducibility infrastructure, CLI, SVG `hp.viz`, `ADR 0003`) and Increment D2
-(`benchmarks/inference/`, `benchmarks/scaling/`, tutorials, and full API
-reference) are implemented on `main` (unreleased), leaving only the explicit
-versioned research-release tagging and packaging sign-off.
+and [v0.1.0a2 Report Bundle](../validation/reports/v0.1.0a2/README.md). Research
+release `0.1.0` (`2026-12-09`) graduates from the pre-alpha line and ships
+Phases A–D on the documented scope in the
+[v0.1.0 Report Bundle](../validation/reports/v0.1.0/README.md), retaining
+explicit `Provisional`/`Experimental` API tiers and domain-model guardrails.
 
 This page is the current milestone map; the
 [validation status](../validation/status.md) defines the evidence boundary and
@@ -438,7 +435,7 @@ Exit criteria:
 
 ## Phase D: Reproducibility Infrastructure, Scaling, and Research Release
 
-Status: Active (Increments D1 and D2 implemented on `main`, unreleased; release tagging/signing remains explicit).
+Status: Complete (released as `0.1.0` on `2026-12-09`; see [v0.1.0 Report Bundle](../validation/reports/v0.1.0/README.md)).
 
 Goal: make the expanded platform reproducible, benchmarked, and publishable.
 

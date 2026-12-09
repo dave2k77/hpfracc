@@ -1,10 +1,10 @@
 # HPFRACC
 
-HPFRACC is a pre-alpha research-support library for fractional calculus and
-fractional dynamical systems in differentiable scientific computing.
+HPFRACC is a research-support library for fractional calculus and fractional
+dynamical systems in differentiable scientific computing.
 
-The v0.1 alpha line focuses on a validated JAX-native numerical core before
-adding domain-specific brain-model or phantom-brain workflows.
+The v0.1 release line focuses on a validated JAX-native numerical core alongside
+experimental SciML, Bayesian inference, phantom-brain, and reproducibility workflows.
 
 HPFRACC is research software only. It is not clinical, diagnostic, or
 subject-specific decision software.
@@ -13,13 +13,14 @@ subject-specific decision software.
 
 Active phase: Phase D
 
-Latest tagged release: `0.1.0a2` (2026-12-09).
+Latest tagged release: `0.1.0` (2026-12-09).
 
-Phases 0-6 delivered the original alpha baseline, `0.1.0a1` added nonuniform/adaptive
-and implicit solvers, and `0.1.0a2` closes Phase A on the reviewed precision,
-GPU/parallel SOE, diagnostic, and reporting scope recorded in the
-[v0.1.0a2 Report Bundle](validation/reports/v0.1.0a2/README.md) with explicit
-post-Phase A deferrals.
+Phases 0-6 delivered the original alpha baseline, `0.1.0a1`–`0.1.0a2` closed
+Phase A on the reviewed precision, GPU/parallel SOE, diagnostic, and reporting
+scope ([v0.1.0a2 Report Bundle](validation/reports/v0.1.0a2/README.md)), and
+research release `0.1.0` delivers Phases B–D reproducibility, benchmark, CLI,
+visualization, and experimental modeling layers documented in the
+[v0.1.0 Report Bundle](validation/reports/v0.1.0/README.md).
 
 - The [roadmap](developer/roadmap.md#current-development-state) separates released
   capabilities, unreleased changes, and remaining Phase A gates.

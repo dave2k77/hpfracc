@@ -1,0 +1,100 @@
+{
+  "details": [
+    {
+      "abs_error": 0.005133283138275102,
+      "backend": "gpu",
+      "case": "vi_linear_fode",
+      "device": "cuda:0",
+      "device_peak_bytes": 83889152,
+      "dtype": "float32",
+      "passed": true,
+      "ru_maxrss_kib": 1054528,
+      "steps": 250,
+      "vi_mean": -0.8051332831382751,
+      "vi_std": 0.0241396427154541,
+      "wall_seconds": 1.0132582889928017
+    },
+    {
+      "abs_error": 0.004820716381072954,
+      "backend": "gpu",
+      "case": "hmc_linear_fode",
+      "device": "cuda:0",
+      "device_peak_bytes": 151045376,
+      "dtype": "float32",
+      "ess": 400.0,
+      "ess_per_sec": 69.70703389068638,
+      "hmc_mean": -0.804820716381073,
+      "n_divergences": 0,
+      "passed": true,
+      "ppc_coverage": 0.9047619104385376,
+      "ppc_rmse": 0.03065349906682968,
+      "rhat": 0.995705246925354,
+      "ru_maxrss_kib": 1303200,
+      "wall_seconds": 5.738301828008844
+    },
+    {
+      "backend": "gpu",
+      "case": "sbc_conjugate_normal",
+      "chi2_pvalue": 0.5397492051124573,
+      "device": "cuda:0",
+      "device_peak_bytes": 151045376,
+      "dtype": "float32",
+      "max_ecdf_diff": 0.1666666716337204,
+      "n_bins": 8,
+      "n_posterior_draws": 15,
+      "n_replications": 24,
+      "passed": true,
+      "rank_mean_z": 1.0184571743011475,
+      "ru_maxrss_kib": 1473556,
+      "wall_seconds": 3.6040614449884742
+    }
+  ],
+  "disclaimer": "Experimental research-software model output only. Not biological, clinical, diagnostic, or subject-specific evidence; ground truth and criticality signatures are strictly model- and measurement-relative.",
+  "provenance": {
+    "backend": "jax",
+    "commit_hash": "c3f65521b5688decd3a0247762133af7bca94577",
+    "config": {
+      "benchmark": "benchmarks.inference.suite",
+      "dtype": "float32",
+      "jax_backend": "gpu",
+      "jax_devices": [
+        "cuda:0"
+      ],
+      "jax_enable_x64": false,
+      "jax_version": "0.10.1",
+      "platform": "Linux-7.3.0-11-generic-x86_64-with-glibc2.44",
+      "python_version": "3.13.13",
+      "quick": false,
+      "seed": 0
+    },
+    "package_version": "0.1.0",
+    "runtime_target": "gpu",
+    "timestamp_utc": "2026-12-09T15:42:13.036468+00:00"
+  },
+  "rows": [
+    {
+      "area": "inference",
+      "case": "vi_linear_fode",
+      "details": "wall_s=1.0133; vi_mean=-0.8051; vi_std=0.0241; steps=250; dtype=float32; backend=gpu; dev_peak_B=83889152",
+      "metric": "abs_error",
+      "passed": true,
+      "value": 0.005133283138275102
+    },
+    {
+      "area": "inference",
+      "case": "hmc_linear_fode",
+      "details": "wall_s=5.7383; mean=-0.8048; err=0.0048; rhat=0.9957; ess=400.0; divergences=0; ppc_cov=0.905; ppc_rmse=0.0307; backend=gpu",
+      "metric": "ess_per_sec",
+      "passed": true,
+      "value": 69.70703389068638
+    },
+    {
+      "area": "inference",
+      "case": "sbc_conjugate_normal",
+      "details": "wall_s=3.6041; reps=24; bins=8; max_ecdf_diff=0.1667; rank_mean_z=1.0185; backend=gpu; dev_peak_B=151045376",
+      "metric": "chi2_pvalue",
+      "passed": true,
+      "value": 0.5397492051124573
+    }
+  ]
+}
