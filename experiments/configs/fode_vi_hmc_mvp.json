@@ -1,0 +1,36 @@
+{
+  "description": "Calibrated linear Caputo NeuralFODE parameter recovery with VI initialization, dual-averaged HMC, and posterior predictive check.",
+  "name": "fode_vi_hmc_mvp",
+  "parameters": {
+    "hmc_chains": 2,
+    "hmc_samples": 200,
+    "hmc_warmup": 100,
+    "init_rate": -0.5,
+    "interval_mass": 0.9,
+    "n_leapfrog": 3,
+    "n_steps": 21,
+    "noise_scale": 0.03,
+    "prior_scale": 2.0,
+    "step_size": 0.008,
+    "t_end": 1.0,
+    "true_rate": -0.8,
+    "vi_init_log_scale": -2.5,
+    "vi_mc_samples": 16,
+    "vi_posterior_samples": 256,
+    "vi_steps": 350,
+    "y0": 1.0
+  },
+  "seed": 0,
+  "solver_config": {
+    "dtype": "float32",
+    "order": 0.75,
+    "weight_evaluation": "direct"
+  },
+  "tags": [
+    "phase-d",
+    "probabilistic",
+    "vi-hmc",
+    "float32"
+  ],
+  "workflow": "probabilistic_vi_hmc"
+}

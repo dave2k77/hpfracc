@@ -30,7 +30,7 @@ Current assignments:
 | API surface | Tier | Notes |
 | --- | --- | --- |
 | `import hpfracc as hp` | Stable | Canonical package import form. |
-| `hp.ops`, `hp.solvers`, `hp.config`, `hp.typing`, `hp.metrics`, `hp.experimental` namespace names | Stable | Namespace names are part of the v0.1 package shape. Individual objects may be provisional or experimental. |
+| `hp.ops`, `hp.solvers`, `hp.config`, `hp.cli`, `hp.typing`, `hp.metrics`, `hp.experimental` namespace names | Stable | Namespace names are part of the v0.1 package shape. Individual objects may be provisional or experimental. |
 | Research-use-only project policy | Stable | HPFRACC is not clinical, diagnostic, or subject-specific decision software. |
 | `hp.ops.caputo`, `hp.ops.riemann_liouville`, `hp.ops.grunwald_letnikov` | Provisional | Full-history reference implementations for v0.1 numerical validation. |
 | `hp.ops.OperatorResult`, `hp.ops.OperatorInfo`, `hp.ops.OperatorFamily`, `hp.ops.FractionalOrder` | Provisional | Structured result and metadata contracts may evolve with provenance needs. |
@@ -40,7 +40,8 @@ Current assignments:
 | `hp.solvers.AdaptivePredictorCorrector` | Provisional | Adaptive explicit PECE with bounded attempts, padded output, and JIT-accessible completion/failure diagnostics. |
 | `hp.solvers.BoundedForcing`, `hp.solvers.AdaptiveForcingQuadrature` | Experimental | Prescribed C2 forcing with a supplied global curvature bound; conditional full-history nodal interpolation envelope, excluding roundoff. |
 | `hp.solvers.SimulationResult`, `hp.solvers.SolverInfo` | Provisional | Result metadata is public but may expand during Phase 6 provenance work. |
-| `hp.config.Provenance`, `hp.config.ExperimentMetadata`, `hp.config.RuntimeTarget`, `hp.config.current_provenance` | Provisional | Intended for reproducibility metadata; fields may be refined before v0.1 alpha finalization. |
+| `hp.config.Provenance`, `hp.config.ExperimentMetadata`, `hp.config.RuntimeTarget`, `hp.config.current_provenance`, `hp.config.ExperimentConfig`, `hp.config.ExperimentManifest`, `hp.config.run_experiment`, `hp.config.verify_manifest` | Provisional | Reproducibility metadata, typed config hashing, manifest serialization, and deterministic experiment runners. |
+| `hp.cli.build_parser`, `hp.cli.main` | Provisional | Non-JAX-eager CLI entrypoint (`python -m hpfracc.cli`) for provenance, experiments, manifest checks, and validation suites. |
 | `hp.nn` | Experimental | Differentiable `NeuralFODE` / `NeuralFSDE` wrappers, Caputo PINN residual losses, `GraphCoupledDynamics`, and minimal SGD utilities. |
 | `hp.prob` | Experimental | Scalar-grid calibration, JAX-native VI/HMC with MCMC diagnostics, sample-based posterior predictive/PPC, SBC, and additive-noise FSDE helpers. |
 | `hp.train` | Experimental | Pure-JAX `Trainer`, optimizers (`sgd`, `adam`, duck-typed Optax transforms), losses, callbacks, and pickle-free `.npz` checkpoints. |
@@ -48,8 +49,7 @@ Current assignments:
 | `hp.observe` | Experimental | Synthetic `LinearLeadField` projection and deterministic/probabilistic `run` observation helper carrying non-clinical guardrails. |
 | `hp.metrics` | Experimental | Trajectory, Welch spectral (`psd_slope`), uncertainty, and criticality (`dfa_exponent`, `avalanche_metrics`, `branching_ratio`, `criticality.report`) diagnostics separating point and interval estimates. |
 | `hp.data` | Experimental | Multi-regime `RegimeSpec`, `generate_synthetic_eeg`, and pickle-free `.npz` `save_synthetic_dataset` / `load_synthetic_dataset` helpers (`SyntheticEEGDataset`). |
-| `hp.experimental` | Experimental | Staging namespace for APIs that are not ready for the main contract. |
-| Placeholder domain namespace `hpfracc.viz` | Experimental | Importable planning stub only; no biological or clinical claims. |
+| `hp.viz.PlotArtifact`, `hp.viz.plot_trajectory`, `hp.viz.plot_spectrum`, `hp.viz.plot_connectome`, `hp.viz.plot_posterior`, `hp.viz.plot_benchmark` | Experimental | Dependency-free deterministic SVG rendering and optional duck-typed Matplotlib axes delegation carrying `NON_CLINICAL_DISCLAIMER`. |
 | Underscored modules, helper functions, and implementation details | Private | Use documented namespace exports instead. |
 
 ## Provenance Metadata
@@ -541,3 +541,24 @@ summary diagnostics and dataset generation without clinical claims:
   `hp.data.save_synthetic_dataset`, and `hp.data.load_synthetic_dataset`
   produce and serialize pickle-free `.npz` `hp.data.SyntheticEEGDataset` archives
   preserving `float32` arrays, `disclaimer`, and `Provenance`.
+
+## Experiment Infrastructure, CLI, and Visualization
+
+- **Typed configs and manifests**: `hp.config.ExperimentConfig` serializes
+  deterministic canonical JSON (`config_sha256()`), validates finite JSON-safe
+  parameters/solver settings without pickle, and pairs with
+  `hp.config.run_experiment` across `hp.config.SUPPORTED_WORKFLOWS`
+  (`"fode_recovery"`, `"probabilistic_vi_hmc"`, `"phantom_criticality"`).
+  `hp.config.ExperimentManifest` and `hp.config.verify_manifest` record and
+  verify config hashes, SHA-256 digests of generated JSON/SVG/`.npz` artifacts,
+  runtime `Provenance`, and non-clinical disclaimers.
+- **Command-line interface**: `hp.cli.build_parser` and `hp.cli.main` (also
+  invokable via `python -m hpfracc.cli`) provide `info`, `run-experiment`,
+  `verify-manifest`, and `validate` subcommands without importing JAX until
+  numerical execution or `info` is requested.
+- **Dependency-free SVG visualization**: `hp.viz.plot_trajectory`,
+  `hp.viz.plot_spectrum`, `hp.viz.plot_connectome`, `hp.viz.plot_posterior`,
+  and `hp.viz.plot_benchmark` render deterministic pure-Python SVG
+  `hp.viz.PlotArtifact` containers with optional caller-supplied Matplotlib `ax`
+  delegation, `Provenance`, and `hp.brain.NON_CLINICAL_DISCLAIMER`.
+- `hp.experimental`: staging namespace for APIs not yet promoted to provisional.

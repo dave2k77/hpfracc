@@ -17,6 +17,8 @@ The [Phase A completion programme](phase-a-completion.md) tracks the open gates
 and verified increments without changing the milestone's exit criteria.
 The [bug-resolution tracker](bug-resolution-tracker.md) records issue impact,
 root causes, fixes, verification and prevention lessons for ongoing work.
+Forward-compatible multi-device sharding conventions are recorded in
+[ADR 0003](adr-0003-multi-device-sharding.md).
 
 ## Locked check workflow
 

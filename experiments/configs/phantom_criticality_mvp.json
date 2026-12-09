@@ -1,0 +1,33 @@
+{
+  "description": "End-to-end synthetic phantom-brain to linear lead-field EEG to multi-regime criticality diagnostic report.",
+  "name": "phantom_criticality_mvp",
+  "parameters": {
+    "min_avalanches": 5,
+    "n_channels": 6,
+    "n_modules": 3,
+    "n_nodes": 12,
+    "n_steps": 401,
+    "observation_noise_scale": 0.02,
+    "p_inter": 0.1,
+    "p_intra": 0.65,
+    "save_dataset": false,
+    "sigma": 0.03,
+    "stochastic": true,
+    "t_end": 20.0,
+    "trials_per_regime": 1
+  },
+  "seed": 2026,
+  "solver_config": {
+    "dtype": "float32",
+    "order": 0.8,
+    "weight_evaluation": "direct"
+  },
+  "tags": [
+    "phase-d",
+    "phantom-brain",
+    "criticality",
+    "non-clinical",
+    "float32"
+  ],
+  "workflow": "phantom_criticality"
+}

@@ -53,6 +53,23 @@
     `tests/unit/test_phase_c_metrics_data.py`,
     `tests/integration/test_phase_c_phantom_roundtrip.py`, and
     `docs/theory/criticality_metrics.md`.
+- Add Phase D Increment D1 experiment infrastructure, CLI, SVG visualization, and
+  multi-device architecture design (`hp.config`, `hp.cli`, `hp.viz`,
+  `experiments/`, `ADR 0003`):
+  - Implement typed, JSON-hashable `hp.config.ExperimentConfig`,
+    `ExperimentManifest`, `verify_manifest`, and deterministic `run_experiment`
+    workflows (`"fode_recovery"`, `"probabilistic_vi_hmc"`,
+    `"phantom_criticality"`) preserving `float32` under `JAX_ENABLE_X64=1`.
+  - Implement `hp.cli` (`python -m hpfracc.cli`: `info`, `run-experiment`,
+    `verify-manifest`, `validate`) without eager JAX loading.
+  - Implement dependency-free deterministic SVG helpers in `hp.viz`
+    (`PlotArtifact`, `plot_trajectory`, `plot_spectrum`, `plot_connectome`,
+    `plot_posterior`, `plot_benchmark`) with optional duck-typed Matplotlib
+    `ax` hooks, `NON_CLINICAL_DISCLAIMER`, and `Provenance`.
+  - Populate `experiments/{configs,scripts,reports,manifests}` with verified
+    MVP bundles (`fode_vi_hmc_mvp`, `phantom_criticality_mvp`), add
+    `docs/developer/adr-0003-multi-device-sharding.md`, and add
+    `tests/unit/test_phase_d_infra_viz.py`.
 
 ## 0.1.0a2
 

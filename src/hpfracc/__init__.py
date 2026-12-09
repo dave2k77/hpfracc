@@ -2,6 +2,7 @@
 
 from hpfracc import (
     brain,
+    cli,
     config,
     data,
     experimental,
@@ -13,12 +14,14 @@ from hpfracc import (
     solvers,
     train,
     typing,
+    viz,
 )
 from hpfracc._version import __version__
 
 __all__ = [
     "__version__",
     "brain",
+    "cli",
     "config",
     "data",
     "experimental",
@@ -30,4 +33,5 @@ __all__ = [
     "solvers",
     "train",
     "typing",
+    "viz",
 ]

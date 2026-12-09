@@ -31,6 +31,13 @@ def test_public_namespaces_are_exported() -> None:
     assert hp.prob.simulation_based_calibration is not None
     assert hp.prob.SBCResult is not None
     assert hp.config is not None
+    assert hp.config.ExperimentConfig is not None
+    assert hp.config.ExperimentManifest is not None
+    assert hp.config.run_experiment is not None
+    assert hp.config.verify_manifest is not None
+    assert hp.cli is not None
+    assert hp.cli.build_parser is not None
+    assert hp.cli.main is not None
     assert hp.metrics is not None
     assert hp.metrics.criticality is not None
     assert hp.metrics.criticality.report is not None
@@ -72,10 +79,18 @@ def test_public_namespaces_are_exported() -> None:
     assert hp.observe.LinearLeadField is not None
     assert hp.observe.ObservationResult is not None
     assert hp.observe.run is not None
+    assert hp.viz is not None
+    assert hp.viz.PlotArtifact is not None
+    assert hp.viz.plot_trajectory is not None
+    assert hp.viz.plot_spectrum is not None
+    assert hp.viz.plot_connectome is not None
+    assert hp.viz.plot_posterior is not None
+    assert hp.viz.plot_benchmark is not None
 
 
 def test_placeholder_namespaces_are_importable() -> None:
     import hpfracc.brain
+    import hpfracc.cli
     import hpfracc.data
     import hpfracc.metrics
     import hpfracc.nn
@@ -131,4 +146,14 @@ def test_placeholder_namespaces_are_importable() -> None:
         "load_synthetic_dataset",
     ):
         assert name in hpfracc.data.__all__
-    assert hpfracc.viz.__all__ == []
+    for name in (
+        "PlotArtifact",
+        "plot_benchmark",
+        "plot_connectome",
+        "plot_posterior",
+        "plot_spectrum",
+        "plot_trajectory",
+    ):
+        assert name in hpfracc.viz.__all__
+    for name in ("build_parser", "main"):
+        assert name in hpfracc.cli.__all__

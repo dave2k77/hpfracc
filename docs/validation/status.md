@@ -293,7 +293,16 @@ research infrastructure yet:
   design-matrix cost and documented poor regimes; scaled-tail fitting is an
   explicit opt-in. Solver histories remain uncompressed.
 - Biological, neural, EEG, clinical, diagnostic, or subject-specific realism.
-- Placeholder domain namespace `hpfracc.viz`.
+- Phase D Increment D1 experiment/CLI/visualization infrastructure (`hp.config.ExperimentConfig`,
+  `ExperimentManifest`, `run_experiment`, `verify_manifest`, `hp.cli`,
+  dependency-free SVG `hp.viz`, `experiments/{configs,scripts,reports,manifests}`,
+  and forward-compatible multi-device `ADR 0003`) on `main` (unreleased),
+  verified in `tests/unit/test_phase_d_infra_viz.py` including lazy-JAX guards
+  and checked-in manifest SHA-256 verification.
+- Experimental pure-Python SVG visualization helpers (`hpfracc.viz`:
+  `PlotArtifact`, `plot_trajectory`, `plot_spectrum`, `plot_connectome`,
+  `plot_posterior`, `plot_benchmark`), strictly non-clinical and requiring no
+  external plotting runtime dependency.
 - Phase C C1/C2 experimental prototypes (`hp.brain` `random_modular`,
   `FractionalWilsonCowan`, `PhantomBrain`; `hp.observe` `LinearLeadField`,
   `run`; `hp.metrics` trajectory/PSD/uncertainty/`criticality.report`; and

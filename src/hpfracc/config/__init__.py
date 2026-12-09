@@ -6,10 +6,22 @@ from hpfracc.config.base import (
     RuntimeTarget,
     current_provenance,
 )
+from hpfracc.config.experiment import (
+    SUPPORTED_WORKFLOWS,
+    ExperimentConfig,
+    ExperimentManifest,
+    run_experiment,
+    verify_manifest,
+)
 
 __all__ = [
+    "ExperimentConfig",
+    "ExperimentManifest",
     "ExperimentMetadata",
     "Provenance",
     "RuntimeTarget",
+    "SUPPORTED_WORKFLOWS",
     "current_provenance",
+    "run_experiment",
+    "verify_manifest",
 ]

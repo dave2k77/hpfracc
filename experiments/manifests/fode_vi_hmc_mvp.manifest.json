@@ -1,0 +1,86 @@
+{
+  "artifact_sha256": {
+    "posterior_plot": "3b4b61c41272235845b1a27b8c512d5666a3e1b52ae51acab858490bc6789d2f",
+    "report": "e9a7ae2d17a1e982993f2abc84cffd77a53e39ce1783e1988103a6bd1f044444",
+    "trajectory_plot": "966f2d8c965e58793ef9e051d6b0dcc3629e19f4cd3ebe6ca602985f54d79240"
+  },
+  "artifacts": {
+    "posterior_plot": "../reports/fode_vi_hmc_mvp/posterior.svg",
+    "report": "../reports/fode_vi_hmc_mvp/report.json",
+    "trajectory_plot": "../reports/fode_vi_hmc_mvp/trajectory.svg"
+  },
+  "config": {
+    "description": "Calibrated linear Caputo NeuralFODE parameter recovery with VI initialization, dual-averaged HMC, and posterior predictive check.",
+    "name": "fode_vi_hmc_mvp",
+    "parameters": {
+      "hmc_chains": 2,
+      "hmc_samples": 200,
+      "hmc_warmup": 100,
+      "init_rate": -0.5,
+      "interval_mass": 0.9,
+      "n_leapfrog": 3,
+      "n_steps": 21,
+      "noise_scale": 0.03,
+      "prior_scale": 2.0,
+      "step_size": 0.008,
+      "t_end": 1.0,
+      "true_rate": -0.8,
+      "vi_init_log_scale": -2.5,
+      "vi_mc_samples": 16,
+      "vi_posterior_samples": 256,
+      "vi_steps": 350,
+      "y0": 1.0
+    },
+    "seed": 0,
+    "solver_config": {
+      "dtype": "float32",
+      "order": 0.75,
+      "weight_evaluation": "direct"
+    },
+    "tags": [
+      "phase-d",
+      "probabilistic",
+      "vi-hmc",
+      "float32"
+    ],
+    "workflow": "probabilistic_vi_hmc"
+  },
+  "config_sha256": "f0a54eec673e3a8b656f534439434a24ffaa23c1d3021295dee3cca92e997ef6",
+  "disclaimer": "Experimental research-software model output only. Not biological, clinical, diagnostic, or subject-specific evidence; ground truth and criticality signatures are strictly model- and measurement-relative.",
+  "provenance": {
+    "backend": "jax",
+    "commit_hash": "12f9c589b89a6ceadb9cbd2dcc3fe84db8358c92",
+    "config": {
+      "config_sha256": "f0a54eec673e3a8b656f534439434a24ffaa23c1d3021295dee3cca92e997ef6",
+      "experiment_name": "fode_vi_hmc_mvp",
+      "jax_backend": "cpu",
+      "jax_devices": [
+        "cpu:0"
+      ],
+      "jax_enable_x64": false,
+      "jax_version": "0.10.1",
+      "platform": "Linux-7.3.0-11-generic-x86_64-with-glibc2.44",
+      "python_version": "3.13.13",
+      "seed": 0,
+      "workflow": "probabilistic_vi_hmc"
+    },
+    "package_version": "0.1.0a2",
+    "runtime_target": "cpu",
+    "timestamp_utc": "2026-12-09T11:06:54.136931+00:00"
+  },
+  "status": "completed",
+  "summary": {
+    "dtype": "float32",
+    "hmc_ess": 400.0,
+    "hmc_mean": -0.8045548796653748,
+    "hmc_rhat": 0.9951670169830322,
+    "hmc_std": 0.01987888291478157,
+    "ppc_coverage": 0.9047619104385376,
+    "ppc_rmse": 0.030652619898319244,
+    "requested_dtype": "float32",
+    "true_rate": -0.8,
+    "vi_mean": -0.8046026229858398,
+    "vi_std": 0.02201266959309578,
+    "workflow": "probabilistic_vi_hmc"
+  }
+}

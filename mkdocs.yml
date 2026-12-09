@@ -48,3 +48,4 @@ nav:
       - v0.1 Alpha Release Checklist: developer/release-checklist.md
       - ADR 0001 JAX Backend: developer/adr-0001-jax-only-v0.1.md
       - ADR 0002 Full History: developer/adr-0002-full-history-first.md
+      - ADR 0003 Multi-Device Sharding: developer/adr-0003-multi-device-sharding.md

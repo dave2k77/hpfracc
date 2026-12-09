@@ -1,0 +1,39 @@
+{
+  "config_sha256": "f0a54eec673e3a8b656f534439434a24ffaa23c1d3021295dee3cca92e997ef6",
+  "disclaimer": "Experimental research-software model output only. Not biological, clinical, diagnostic, or subject-specific evidence; ground truth and criticality signatures are strictly model- and measurement-relative.",
+  "provenance": {
+    "backend": "jax",
+    "commit_hash": "12f9c589b89a6ceadb9cbd2dcc3fe84db8358c92",
+    "config": {
+      "config_sha256": "f0a54eec673e3a8b656f534439434a24ffaa23c1d3021295dee3cca92e997ef6",
+      "experiment_name": "fode_vi_hmc_mvp",
+      "jax_backend": "cpu",
+      "jax_devices": [
+        "cpu:0"
+      ],
+      "jax_enable_x64": false,
+      "jax_version": "0.10.1",
+      "platform": "Linux-7.3.0-11-generic-x86_64-with-glibc2.44",
+      "python_version": "3.13.13",
+      "seed": 0,
+      "workflow": "probabilistic_vi_hmc"
+    },
+    "package_version": "0.1.0a2",
+    "runtime_target": "cpu",
+    "timestamp_utc": "2026-12-09T11:06:54.136931+00:00"
+  },
+  "summary": {
+    "dtype": "float32",
+    "hmc_ess": 400.0,
+    "hmc_mean": -0.8045548796653748,
+    "hmc_rhat": 0.9951670169830322,
+    "hmc_std": 0.01987888291478157,
+    "ppc_coverage": 0.9047619104385376,
+    "ppc_rmse": 0.030652619898319244,
+    "requested_dtype": "float32",
+    "true_rate": -0.8,
+    "vi_mean": -0.8046026229858398,
+    "vi_std": 0.02201266959309578,
+    "workflow": "probabilistic_vi_hmc"
+  }
+}

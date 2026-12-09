@@ -1,0 +1,166 @@
+{
+  "artifact_sha256": {
+    "connectome_plot": "e77e8c93565f35e597f5e54581cc8be48572efc15e78a6d400769b812cf3ff15",
+    "report": "0f5dcbcab313ae868ebced42e327195efcd4abe478e2f668ead634652cec7eda",
+    "spectrum_plot": "b4515c12caabb0c5c3a9f29133a5b1a9ef248eae233d4f03914c6bac167651ed",
+    "trajectory_plot": "ea91ae24b5f274552a102b8ce7598c0c9f1cdf863313f98405e8af7a5a5405d4"
+  },
+  "artifacts": {
+    "connectome_plot": "../reports/phantom_criticality_mvp/connectome.svg",
+    "report": "../reports/phantom_criticality_mvp/report.json",
+    "spectrum_plot": "../reports/phantom_criticality_mvp/spectrum.svg",
+    "trajectory_plot": "../reports/phantom_criticality_mvp/trajectory.svg"
+  },
+  "config": {
+    "description": "End-to-end synthetic phantom-brain to linear lead-field EEG to multi-regime criticality diagnostic report.",
+    "name": "phantom_criticality_mvp",
+    "parameters": {
+      "min_avalanches": 5,
+      "n_channels": 6,
+      "n_modules": 3,
+      "n_nodes": 12,
+      "n_steps": 401,
+      "observation_noise_scale": 0.02,
+      "p_inter": 0.1,
+      "p_intra": 0.65,
+      "save_dataset": false,
+      "sigma": 0.03,
+      "stochastic": true,
+      "t_end": 20.0,
+      "trials_per_regime": 1
+    },
+    "seed": 2026,
+    "solver_config": {
+      "dtype": "float32",
+      "order": 0.8,
+      "weight_evaluation": "direct"
+    },
+    "tags": [
+      "phase-d",
+      "phantom-brain",
+      "criticality",
+      "non-clinical",
+      "float32"
+    ],
+    "workflow": "phantom_criticality"
+  },
+  "config_sha256": "dd2ae1718d3f9dbca9a35e55b3cf68bc35c8114a3e9da4970880a02516cda2b7",
+  "disclaimer": "Experimental research-software model output only. Not biological, clinical, diagnostic, or subject-specific evidence; ground truth and criticality signatures are strictly model- and measurement-relative.",
+  "provenance": {
+    "backend": "jax",
+    "commit_hash": "12f9c589b89a6ceadb9cbd2dcc3fe84db8358c92",
+    "config": {
+      "config_sha256": "dd2ae1718d3f9dbca9a35e55b3cf68bc35c8114a3e9da4970880a02516cda2b7",
+      "experiment_name": "phantom_criticality_mvp",
+      "jax_backend": "cpu",
+      "jax_devices": [
+        "cpu:0"
+      ],
+      "jax_enable_x64": false,
+      "jax_version": "0.10.1",
+      "platform": "Linux-7.3.0-11-generic-x86_64-with-glibc2.44",
+      "python_version": "3.13.13",
+      "seed": 2026,
+      "workflow": "phantom_criticality"
+    },
+    "package_version": "0.1.0a2",
+    "runtime_target": "cpu",
+    "timestamp_utc": "2026-12-09T11:07:04.874282+00:00"
+  },
+  "status": "completed",
+  "summary": {
+    "dt": 0.04999999701976776,
+    "dtype": "float32",
+    "n_channels": 6,
+    "n_nodes": 12,
+    "n_steps": 401,
+    "regimes": {
+      "near_critical": {
+        "eeg_rms": 0.12559369206428528,
+        "interval_estimates": {
+          "avalanche": [
+            1.4342305660247803,
+            1.758162498474121
+          ],
+          "branching_ratio": [
+            0.8845470547676086,
+            0.9781343340873718
+          ],
+          "dfa": [
+            1.2902697324752808,
+            1.4829750061035156
+          ],
+          "psd_slope": [
+            -0.9508659839630127,
+            -0.7598351836204529
+          ]
+        },
+        "mean_latent_e": 0.21761761605739594,
+        "point_estimates": {
+          "avalanche": 1.56046164283987,
+          "branching_ratio": 0.9425669712242799,
+          "dfa": 1.4029730637578945,
+          "psd_slope": -0.85261786667676
+        }
+      },
+      "subcritical": {
+        "eeg_rms": 0.03115314617753029,
+        "interval_estimates": {
+          "avalanche": [
+            1.535317301750183,
+            1.6818504333496094
+          ],
+          "branching_ratio": [
+            0.3334408700466156,
+            0.42323699593544006
+          ],
+          "dfa": [
+            0.7696536183357239,
+            0.8660938739776611
+          ],
+          "psd_slope": [
+            -0.5830376148223877,
+            -0.4699854552745819
+          ]
+        },
+        "mean_latent_e": 0.042267248034477234,
+        "point_estimates": {
+          "avalanche": 1.5946934335248417,
+          "branching_ratio": 0.3810521206292481,
+          "dfa": 0.8174003587283974,
+          "psd_slope": -0.5264079663274053
+        }
+      },
+      "supercritical": {
+        "eeg_rms": 0.0633622258901596,
+        "interval_estimates": {
+          "avalanche": [
+            1.7293366193771362,
+            2.1977806091308594
+          ],
+          "branching_ratio": [
+            0.6678624153137207,
+            0.8768141269683838
+          ],
+          "dfa": [
+            1.1091023683547974,
+            1.3033168315887451
+          ],
+          "psd_slope": [
+            -0.6494804620742798,
+            -0.4903722405433655
+          ]
+        },
+        "mean_latent_e": 0.840407133102417,
+        "point_estimates": {
+          "avalanche": 1.9586260675807492,
+          "branching_ratio": 0.7826673159429545,
+          "dfa": 1.2062102269462727,
+          "psd_slope": -0.5610853007389692
+        }
+      }
+    },
+    "requested_dtype": "float32",
+    "workflow": "phantom_criticality"
+  }
+}

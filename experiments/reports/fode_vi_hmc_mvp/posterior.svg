@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400" role="img" aria-label="fode_vi_hmc_mvp posterior">
+<rect x="0" y="0" width="720" height="400" fill="#FFFFFF" />
+<text x="360.0" y="24" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#0F172A">fode_vi_hmc_mvp posterior</text>
+<rect x="68.00" y="42.00" width="517.00" height="300.00" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1" />
+<line x1="68.00" y1="342.00" x2="585.00" y2="342.00" stroke="#E2E8F0" stroke-width="1" />
+<text x="60.00" y="345.50" text-anchor="end" font-family="sans-serif" font-size="10" fill="#475569">0</text>
+<line x1="68.00" y1="267.00" x2="585.00" y2="267.00" stroke="#E2E8F0" stroke-width="1" />
+<text x="60.00" y="270.50" text-anchor="end" font-family="sans-serif" font-size="10" fill="#475569">6.05</text>
+<line x1="68.00" y1="192.00" x2="585.00" y2="192.00" stroke="#E2E8F0" stroke-width="1" />
+<text x="60.00" y="195.50" text-anchor="end" font-family="sans-serif" font-size="10" fill="#475569">12.1</text>
+<line x1="68.00" y1="117.00" x2="585.00" y2="117.00" stroke="#E2E8F0" stroke-width="1" />
+<text x="60.00" y="120.50" text-anchor="end" font-family="sans-serif" font-size="10" fill="#475569">18.1</text>
+<line x1="68.00" y1="42.00" x2="585.00" y2="42.00" stroke="#E2E8F0" stroke-width="1" />
+<text x="60.00" y="45.50" text-anchor="end" font-family="sans-serif" font-size="10" fill="#475569">24.2</text>
+<line x1="68.00" y1="42.00" x2="68.00" y2="342.00" stroke="#E2E8F0" stroke-width="1" />
+<text x="68.00" y="357.00" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">-0.872</text>
+<line x1="197.25" y1="42.00" x2="197.25" y2="342.00" stroke="#E2E8F0" stroke-width="1" />
+<text x="197.25" y="357.00" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">-0.839</text>
+<line x1="326.50" y1="42.00" x2="326.50" y2="342.00" stroke="#E2E8F0" stroke-width="1" />
+<text x="326.50" y="357.00" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">-0.805</text>
+<line x1="455.75" y1="42.00" x2="455.75" y2="342.00" stroke="#E2E8F0" stroke-width="1" />
+<text x="455.75" y="357.00" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">-0.771</text>
+<line x1="585.00" y1="42.00" x2="585.00" y2="342.00" stroke="#E2E8F0" stroke-width="1" />
+<text x="585.00" y="357.00" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">-0.737</text>
+<line x1="68.00" y1="342.00" x2="585.00" y2="342.00" stroke="#334155" stroke-width="1.2" />
+<line x1="68.00" y1="42.00" x2="68.00" y2="342.00" stroke="#334155" stroke-width="1.2" />
+<text x="326.50" y="375.00" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#0F172A">rate</text>
+<text x="24.00" y="192.00" text-anchor="middle" transform="rotate(-90 24.00 192.00)" font-family="sans-serif" font-size="11" fill="#0F172A">Density</text>
+<rect x="209.66" y="42.00" width="239.17" height="300.00" fill="#009E73" fill-opacity="0.14" />
+<rect x="87.15" y="336.05" width="19.35" height="5.95" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="107.09" y="324.14" width="19.35" height="17.86" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="127.04" y="330.10" width="19.35" height="11.90" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="146.99" y="336.05" width="19.35" height="5.95" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="166.93" y="318.19" width="19.35" height="23.81" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="186.88" y="300.33" width="19.35" height="41.67" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="206.82" y="252.71" width="19.35" height="89.29" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="226.77" y="211.05" width="19.35" height="130.95" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="246.72" y="181.29" width="19.35" height="160.71" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="266.66" y="74.14" width="19.35" height="267.86" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="286.61" y="151.52" width="19.35" height="190.48" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="306.55" y="109.86" width="19.35" height="232.14" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="326.50" y="86.05" width="19.35" height="255.95" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="346.45" y="127.71" width="19.35" height="214.29" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="366.39" y="127.71" width="19.35" height="214.29" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="386.34" y="199.14" width="19.35" height="142.86" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="406.28" y="222.95" width="19.35" height="119.05" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="426.23" y="211.05" width="19.35" height="130.95" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="446.18" y="288.43" width="19.35" height="53.57" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="466.12" y="306.29" width="19.35" height="35.71" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="486.07" y="324.14" width="19.35" height="17.86" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="506.01" y="342.00" width="19.35" height="0.00" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="525.96" y="336.05" width="19.35" height="5.95" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<rect x="545.91" y="330.10" width="19.35" height="11.90" fill="#0072B2" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.6" />
+<line x1="327.63" y1="42.00" x2="327.63" y2="342.00" stroke="#0F172A" stroke-width="2" />
+<line x1="345.07" y1="42.00" x2="345.07" y2="342.00" stroke="#D55E00" stroke-width="2" stroke-dasharray="5,4" />
+<rect x="597.00" y="49.00" width="12" height="4" rx="1" fill="#0072B2" />
+<text x="614.00" y="54.00" font-family="sans-serif" font-size="10" fill="#0F172A">posterior</text>
+<rect x="597.00" y="65.00" width="12" height="4" rx="1" fill="#009E73" />
+<text x="614.00" y="70.00" font-family="sans-serif" font-size="10" fill="#0F172A">90% CI</text>
+<rect x="597.00" y="81.00" width="12" height="4" rx="1" fill="#0F172A" />
+<text x="614.00" y="86.00" font-family="sans-serif" font-size="10" fill="#0F172A">mean</text>
+<rect x="597.00" y="97.00" width="12" height="4" rx="1" fill="#D55E00" />
+<text x="614.00" y="102.00" font-family="sans-serif" font-size="10" fill="#0F172A">reference</text>
+<text x="708" y="392" text-anchor="end" font-family="sans-serif" font-size="9" fill="#475569">Research software model output only; non-clinical.</text>
+</svg>

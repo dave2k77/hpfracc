@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400" role="img" aria-label="fode_vi_hmc_mvp posterior predictive">
+<rect x="0" y="0" width="720" height="400" fill="#FFFFFF" />
+<text x="360.0" y="24" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#0F172A">fode_vi_hmc_mvp posterior predictive</text>
+<rect x="68.00" y="42.00" width="517.00" height="300.00" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1" />
+<line x1="68.00" y1="342.00" x2="585.00" y2="342.00" stroke="#E2E8F0" stroke-width="1" />
+<text x="60.00" y="345.50" text-anchor="end" font-family="sans-serif" font-size="10" fill="#475569">0.384</text>
+<line x1="68.00" y1="267.00" x2="585.00" y2="267.00" stroke="#E2E8F0" stroke-width="1" />
+<text x="60.00" y="270.50" text-anchor="end" font-family="sans-serif" font-size="10" fill="#475569">0.557</text>
+<line x1="68.00" y1="192.00" x2="585.00" y2="192.00" stroke="#E2E8F0" stroke-width="1" />
+<text x="60.00" y="195.50" text-anchor="end" font-family="sans-serif" font-size="10" fill="#475569">0.73</text>
+<line x1="68.00" y1="117.00" x2="585.00" y2="117.00" stroke="#E2E8F0" stroke-width="1" />
+<text x="60.00" y="120.50" text-anchor="end" font-family="sans-serif" font-size="10" fill="#475569">0.902</text>
+<line x1="68.00" y1="42.00" x2="585.00" y2="42.00" stroke="#E2E8F0" stroke-width="1" />
+<text x="60.00" y="45.50" text-anchor="end" font-family="sans-serif" font-size="10" fill="#475569">1.08</text>
+<line x1="68.00" y1="42.00" x2="68.00" y2="342.00" stroke="#E2E8F0" stroke-width="1" />
+<text x="68.00" y="357.00" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">-0.04</text>
+<line x1="197.25" y1="42.00" x2="197.25" y2="342.00" stroke="#E2E8F0" stroke-width="1" />
+<text x="197.25" y="357.00" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">0.23</text>
+<line x1="326.50" y1="42.00" x2="326.50" y2="342.00" stroke="#E2E8F0" stroke-width="1" />
+<text x="326.50" y="357.00" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">0.5</text>
+<line x1="455.75" y1="42.00" x2="455.75" y2="342.00" stroke="#E2E8F0" stroke-width="1" />
+<text x="455.75" y="357.00" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">0.77</text>
+<line x1="585.00" y1="42.00" x2="585.00" y2="342.00" stroke="#E2E8F0" stroke-width="1" />
+<text x="585.00" y="357.00" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">1.04</text>
+<line x1="68.00" y1="342.00" x2="585.00" y2="342.00" stroke="#334155" stroke-width="1.2" />
+<line x1="68.00" y1="42.00" x2="68.00" y2="342.00" stroke="#334155" stroke-width="1.2" />
+<text x="326.50" y="375.00" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#0F172A">Time</text>
+<text x="24.00" y="192.00" text-anchor="middle" transform="rotate(-90 24.00 192.00)" font-family="sans-serif" font-size="11" fill="#0F172A">x(t)</text>
+<polygon points="87.15,53.11 111.08,91.66 135.02,115.99 158.95,134.16 182.89,150.90 206.82,164.31 230.76,179.08 254.69,186.46 278.63,197.73 302.56,210.27 326.50,218.65 350.44,227.85 374.37,234.02 398.31,244.37 422.24,251.77 446.18,255.29 470.11,261.76 494.05,269.12 517.98,277.12 541.92,283.29 565.85,285.06 565.85,330.89 541.92,325.03 517.98,320.46 494.05,313.92 470.11,307.16 446.18,301.63 422.24,296.98 398.31,288.81 374.37,278.43 350.44,272.72 326.50,262.82 302.56,254.10 278.63,243.59 254.69,230.69 230.76,220.57 206.82,205.95 182.89,194.02 158.95,177.34 135.02,156.38 111.08,133.03 87.15,95.83" fill="#0072B2" fill-opacity="0.16" stroke="none" />
+<polyline fill="none" stroke="#0072B2" stroke-width="2" points="87.15,61.57 111.08,124.33 135.02,145.56 158.95,170.07 182.89,182.51 206.82,177.95 230.76,189.20 254.69,223.83 278.63,199.68 302.56,255.99 326.50,257.46 350.44,247.60 374.37,272.49 398.31,261.97 422.24,249.53 446.18,272.46 470.11,277.68 494.05,297.66 517.98,285.33 541.92,298.02 565.85,316.20" />
+<polyline fill="none" stroke="#D55E00" stroke-width="2" points="87.15,75.14 111.08,112.72 135.02,135.55 158.95,155.70 182.89,172.13 206.82,186.61 230.76,200.12 254.69,210.51 278.63,222.04 302.56,231.66 326.50,241.33 350.44,249.93 374.37,257.37 398.31,266.78 422.24,274.10 446.18,279.58 470.11,286.23 494.05,291.40 517.98,297.88 541.92,303.89 565.85,309.17" />
+<rect x="597.00" y="49.00" width="12" height="4" rx="1" fill="#0072B2" />
+<text x="614.00" y="54.00" font-family="sans-serif" font-size="10" fill="#0F172A">observed</text>
+<rect x="597.00" y="65.00" width="12" height="4" rx="1" fill="#D55E00" />
+<text x="614.00" y="70.00" font-family="sans-serif" font-size="10" fill="#0F172A">predictive_mean</text>
+<text x="708" y="392" text-anchor="end" font-family="sans-serif" font-size="9" fill="#475569">Research software model output only; non-clinical.</text>
+</svg>
