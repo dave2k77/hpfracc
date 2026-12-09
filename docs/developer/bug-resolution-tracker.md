@@ -54,6 +54,11 @@ and historical evidence instead of rewriting them after a fix.
 | VAL-011 | Private validation defect | Local interpolation and active basis arithmetic erase representable contributions | Scoped source review and 1,017-case CPU/CUDA suites pass; separate artifact review passed, SCI-003 remains open |
 | VAL-012 | Delivery evidence integrity | Stale historical source label and incomplete completion-readback binding | Corrected; 125 integrity/portability controls and independent artifact re-review pass |
 | ENV-004 | Environment / delivery | GitHub write authentication was unavailable | Resolved; authenticated push verified |
+| OP-F01 | Numerical precision defect | Uniform Caputo L1 weight cancellation and gamma normalization | Fixed; CPU regressions and verification probes pass under x64=0 and x64=1 |
+| OP-F02 | Numerical dtype defect | Float32 signal/order promotion under JAX_ENABLE_X64=1 | Fixed; CPU regressions and probes pass across all history modes |
+| OP-F03 / SOL-02 | Input validation defect | Complex/empty orders, non-finite dt, and complex time nodes accepted | Fixed; CPU regressions and probes pass without warnings |
+| OP-F04 | Operator compatibility defect | Complex inputs rejected in uniform FFT history convolution | Fixed; CPU regressions and probes pass for complex64/complex128 |
+| SOL-01 | Contract enforcement defect | Deterministic solvers accepted non-scalar orders with shape corruption | Fixed; CPU regressions and probes pass across all deterministic solvers |
 
 ## ENV-001 — Local development environment and CI context
 
@@ -1060,3 +1065,250 @@ Discovery: 2026-11-10, additional metadata inspection during precision tests.
   audits and synthetic-control labels; record integrity, scientific acceptance
   and numerical source approval remain separate gates. SCI-003 and all negative
   certification/A1 flags remain unchanged.
+
+## OP-F01 — Uniform Caputo L1 weight cancellation and reciprocal gamma stability
+
+Discovery: 2026-12-08, numerical-core audit across `hp.ops` and `hp.solvers`.
+
+- Affected files: `src/hpfracc/ops/fractional.py`, `src/hpfracc/ops/kernels.py`,
+  `tests/unit/test_ops_defect_fixes.py`.
+- Pre-fix symptoms and impact: in `float32`, uniform Caputo `_l1_weights`
+  suffered catastrophic subtractive cancellation at large lag $k$ and as
+  $\alpha \to 1^-$; against 60-digit `mpmath` at $N=4096, k=4095$, relative
+  errors were `2.920464e-4` ($\alpha=0.05$) and `1.465146e-3` ($\alpha=0.95$).
+  Additionally, uniform `caputo` and nonuniform `_caputo_nonuniform_op`
+  evaluated `1.0 / jax.scipy.special.gamma(2.0 - alpha)` (relative error
+  `7.703413e-7` in `float32` at $\alpha=0.05$) instead of the repository's
+  cancellation-safe `_rgamma1p(1.0 - alpha)`.
+- Evidence-backed root cause: `_l1_weights` in `fractional.py` and `kernels.py`
+  evaluated `(ks + 1.0) ** (1.0 - alpha) - ks ** (1.0 - alpha)` directly,
+  losing significant digits as $k$ grew, while `caputo` and
+  `_caputo_nonuniform_op` bypassed `_rgamma1p` in `hpfracc.ops._special`.
+- Applied fix:
+  - Rewrote `_l1_weights(alpha, n)` in both `src/hpfracc/ops/fractional.py` and
+    `src/hpfracc/ops/kernels.py` to return exact `1.0` at $k=0$ and
+    `k**(1 - alpha) * expm1((1 - alpha) * log1p(1 / k))` for $k \ge 1$ in the
+    working weight dtype, avoiding both subtractive cancellation and `0 ** exp`
+    NaN cotangents while preserving the 2-positional-argument signature.
+  - Updated uniform `caputo` and nonuniform `_caputo_nonuniform_op` in
+    `src/hpfracc/ops/fractional.py` to normalize via `_rgamma1p(1.0 - alpha)`
+    in `weight_dtype`.
+- Verification (CPU, local locked environment):
+  - `JAX_ENABLE_X64=0` and `JAX_ENABLE_X64=1` runs of
+    `uv run --frozen python -m pytest tests/unit/test_ops_defect_fixes.py tests/unit/test_solver_defect_fixes.py -q`
+    both passed (`167 passed` in each mode), covering `_l1_weights` vs
+    60-digit `mpmath`, `_rgamma1p` normalization for scalar, per-state vector,
+    and nonuniform `caputo`, and `jit`/`grad`/`jvp`/`vjp` finite-difference
+    checks at `n=1` and `n>=2`.
+  - Independent probe script `verify_followup_probes.py` (`JAX_ENABLE_X64=0`,
+    `float32`): at $N=4096, k=4095$, `_l1_weights` relative error fell to
+    `9.495462e-8` ($\alpha=0.05$, worst sampled `2.054671e-7` at $k=1000$) and
+    `1.076326e-7` ($\alpha=0.95$, worst sampled `1.617451e-7` at $k=1000$);
+    `1.0 / _rgamma1p(1.0 - alpha)` relative error was `2.042885e-8`
+    ($\alpha=0.05$) and `1.489878e-8` ($\alpha=0.95$).
+  - `verify_followup_probes.py` (`JAX_ENABLE_X64=1`, `float64`): at $k=4095$,
+    `_l1_weights` relative error was `2.311056e-16` ($\alpha=0.05$) and
+    `1.477214e-15` ($\alpha=0.95$); `1.0 / _rgamma1p(1.0 - alpha)` relative
+    error was `1.392265e-17` ($\alpha=0.05$) and `4.437820e-17` ($\alpha=0.95$).
+  - `verify_ops.py` (`JAX_ENABLE_X64=0` and `JAX_ENABLE_X64=1`): `grad_alpha`
+    and `grad_vector_order` remained finite and consistent with finite
+    differences across `full`, `fft`, `short_memory`, `soe`, and nonuniform
+    `caputo`, with `caputo_singleton_n1_grad_alpha == 0.0`.
+- Remaining limits: working-precision (`float32` vs `float64`) still limits
+  final accuracy when `1.0 - alpha` rounds in `float32` near $\alpha \to 1^-$;
+  legacy SOE fitting (`soe_fit="legacy"`) retains documented poor conditioning
+  on long horizons (e.g., `N=4096` `legacy_cond_AtA ~ 4.92e4` and
+  `legacy_signal_rel_l2_err ~ 0.970` in `verify_followup_probes.py`); remote CI
+  and CUDA verification are separate from these local CPU runs.
+- Prevention: prefer cancellation-free `expm1`/`log1p` formulations for adjacent
+  fractional powers and reuse `_rgamma1p` consistently across all operator and
+  solver normalizations rather than calling `gamma(2 - alpha)`.
+
+## OP-F02 — Dtype promotion of float32 inputs under `JAX_ENABLE_X64=1`
+
+Discovery: 2026-12-08, numerical-core audit across `hp.ops`.
+
+- Affected files: `src/hpfracc/ops/fractional.py`, `src/hpfracc/ops/kernels.py`,
+  `tests/unit/test_ops_defect_fixes.py`.
+- Pre-fix symptoms and impact: when `JAX_ENABLE_X64=1` was active, `float32`
+  signals with `float32` (or Python `float`) orders silently promoted to
+  `float64` in `caputo` at `n=8` and in `grunwald_letnikov` /
+  `riemann_liouville` at both `n=1` and `n=8` across `full`, `fft`,
+  `short_memory`, and `soe` with `soe_fit="legacy"`, while `caputo` at `n=1`
+  and `soe_fit="scaled_tail"` stayed `float32`. This caused inconsistent output
+  dtypes across operator length and history policies.
+- Evidence-backed root cause: untyped `jnp.arange`, `jnp.ones`, `jnp.zeros`,
+  `jnp.linspace`, `jnp.eye`, and `jnp.where(..., 0.0)` calls defaulted to
+  `jnp.result_type(float)` (`float64` when x64 is enabled), and weak/scalar
+  orders were not cast to `weight_dtype = jnp.result_type(values.real.dtype,
+  alpha, float)` before constructing weights, FFT padding, or SOE bases.
+- Applied fix:
+  - Derived `weight_dtype = jnp.result_type(values.real.dtype, alpha_w, float)`
+    in `grunwald_letnikov` and `caputo` (and consistent `out_dtype` at
+    `n_time == 1`) in `src/hpfracc/ops/fractional.py`, passing typed orders and
+    `dt_typed` through weight construction, SOE fitting, and scaling.
+  - Typed `_gl_weights`, `_l1_weights`, `_lower_triangular_history_matrix`,
+    `_fft_history_convolution` zero-padding, `_soe_components`, `_soe_weights`,
+    and `_least_squares_solve` in `src/hpfracc/ops/fractional.py` and
+    `src/hpfracc/ops/kernels.py` against `weight_dtype` / operand dtypes.
+- Verification (CPU, local locked environment):
+  - `test_op_f02_float32_and_complex64_dtype_preservation` and
+    `test_op_f02_float64_preserved_under_x64` in
+    `tests/unit/test_ops_defect_fixes.py` pass under both `JAX_ENABLE_X64=0`
+    and `JAX_ENABLE_X64=1` (`167 passed` combined with solver defect tests),
+    verifying eager and `jax.jit` outputs across `n=1` and `n=8`, `float32`,
+    `complex64`, and `float64` signals, nonuniform `caputo`, and all five
+    history configurations.
+  - `verify_followup_probes.py` (`JAX_ENABLE_X64=0` and `JAX_ENABLE_X64=1`):
+    all 30 `(operator, n in {1, 8}, history)` probes for `float32` signal and
+    order return exact `float32`.
+- Remaining limits: integer signals paired with weak Python `float` orders
+  still follow JAX's default floating dtype (`float64` when x64 is enabled,
+  `float32` when disabled); experimental `hp.prob` dtype behavior (e.g.,
+  `C-FND-04_fsde_f32_y0` promoting under `x64=1` in `verify_followup_probes.py`)
+  is outside this core-operator fix.
+- Prevention: compute explicit working dtypes from array operands before
+  allocating index ranges, padding, or identity matrices, and test all `n=1`
+  and `n>=2` paths under `JAX_ENABLE_X64=1`.
+
+## OP-F03 / SOL-02 — Order, step-size, and time-node validation
+
+Discovery: 2026-12-08, numerical-core audit across `hp.ops` and `hp.solvers`.
+
+- Affected files: `src/hpfracc/ops/orders.py`, `src/hpfracc/ops/fractional.py`,
+  `tests/unit/test_ops_defect_fixes.py`, `tests/unit/test_solver_defect_fixes.py`.
+- Pre-fix symptoms and impact:
+  - `as_order` accepted Python `complex` (raising `TypeError` inside NumPy 2.x
+    `np.asarray(..., dtype=float)` and falling into the JAX tracer deferral
+    branch), coerced complex NumPy/JAX arrays with `ComplexWarning` while
+    discarding imaginary parts, and accepted empty arrays (`[]`,
+    `jnp.array([])`), booleans, and numeric strings. Calling
+    `PredictorCorrector(dt=0.1, order=0.5 + 0.1j)` silently ran with
+    `ComplexWarning` and scatter truncation `FutureWarning`, returning a
+    complex trajectory (`SOL-02`).
+  - `_validate_dt` omitted `isfinite`, allowing `dt=float("inf")` to pass
+    `caputo(..., dt=float("inf"))`.
+  - `_validate_time_nodes` omitted real-dtype checks, allowing complex time
+    nodes `t = jnp.array([0.0, 1.0]) + 0.1j` to pass lexicographic NumPy
+    comparisons.
+- Evidence-backed root cause: `as_order` attempted `np.asarray(alpha,
+  dtype=float)` inside a broad `except (TypeError, ValueError)` tracer fallback
+  without checking Python scalar types, `.dtype`/`.shape` metadata, or empty
+  `size == 0`, while `_validate_dt` and `_validate_time_nodes` checked ordering
+  or positivity without finiteness/real-numeric dtype guards.
+- Applied fix:
+  - Hardened `as_order` and `validate_order` in `src/hpfracc/ops/orders.py` to
+    reject `None`, `bool`, `complex`, `str`, `bytes`, complex/boolean/non-numeric
+    dtypes (including on JAX tracers via `.dtype`), and zero-size shapes/arrays
+    with `ValueError` and zero warnings, checking `_is_tracer_conversion_error`
+    via `sys.modules.get("jax")` so JAX is still never imported eagerly.
+  - Hardened `_validate_dt` (`isfinite` plus type/dtype rejection) and
+    `_validate_time_nodes` (static real-numeric dtype check and narrowed
+    tracer conversion catch) in `src/hpfracc/ops/fractional.py`.
+- Verification (CPU, local locked environment):
+  - `tests/unit/test_ops_defect_fixes.py` and
+    `tests/unit/test_solver_defect_fixes.py` (`167 passed` under both
+    `JAX_ENABLE_X64=0` and `JAX_ENABLE_X64=1`) verify `ValueError` rejection
+    with zero `ComplexWarning` and zero scatter `FutureWarning` across eager
+    and JIT-traced invalid orders, invalid `dt`, complex/bool `t`, solver
+    construction with complex/empty orders (`SOL-02`), and lazy-JAX import
+    preservation via a `NoJax` subprocess check.
+  - `verify_followup_probes.py` (`JAX_ENABLE_X64=0` and `JAX_ENABLE_X64=1`):
+    `as_order(0.5 + 0.1j)`, `as_order(jnp.array([]))`, `_validate_dt(inf)`,
+    `caputo(..., dt=inf)`, `caputo(..., t=complex)`, and
+    `PredictorCorrector(dt=0.1, order=0.5+0.1j)` all fail cleanly with
+    `ValueError`.
+- Remaining limits: value-range checks on traced real scalar/vector orders
+  (`0 < alpha < 1`), traced `dt`, and traced real time nodes inside `jax.jit`
+  remain deferred at trace time (`verify_ops.py` continues to record
+  `jit_invalid_order_1.5.accepted_silently = true`), matching the documented
+  JIT boundary in `docs/validation/capabilities.md`; non-causal dense/FFT
+  `0 * NaN` propagation (`caputo_nan_before_idx5_finite = false`) remains
+  standard IEEE-754 arithmetic.
+- Prevention: inspect static type, `.dtype`, and `.shape` before array coercion,
+  avoid `np.asarray(..., dtype=float)` in validation helpers, and restrict
+  tracer deferral strictly to `TracerArrayConversionError`.
+
+## OP-F04 — Complex signal support in uniform FFT history convolution
+
+Discovery: 2026-12-08, numerical-core audit across `hp.ops`.
+
+- Affected files: `src/hpfracc/ops/kernels.py`, `docs/api/contract.md`,
+  `docs/validation/capabilities.md`, `tests/unit/test_ops_defect_fixes.py`.
+- Pre-fix symptoms and impact: `hp.ops.caputo`, `grunwald_letnikov`, and
+  `riemann_liouville` with `history="fft"` crashed on `complex64` and
+  `complex128` inputs with `ValueError: only real valued inputs supported for
+  rfft`, while `full`, `short_memory`, `soe`, and nonuniform `caputo` all
+  supported complex signals.
+- Evidence-backed root cause: `_fft_history_convolution` in
+  `src/hpfracc/ops/kernels.py` unconditionally called `jnp.fft.rfft` and
+  `jnp.fft.irfft` without checking `jnp.iscomplexobj`.
+- Applied fix: updated `_fft_history_convolution` in `src/hpfracc/ops/kernels.py`
+  to dispatch to `jnp.fft.fft` / `jnp.fft.ifft` when either `values_2d` or
+  `weights` is complex while keeping the `rfft` / `irfft` fast path for real
+  operands, with typed zero-padding matching operand dtypes. Updated
+  `docs/api/contract.md` and `docs/validation/capabilities.md` to reflect real
+  and complex uniform-grid FFT support.
+- Verification (CPU, local locked environment):
+  - `test_op_f04_fft_complex_signals_and_gradients` in
+    `tests/unit/test_ops_defect_fixes.py` (`167 passed` under both
+    `JAX_ENABLE_X64=0` and `JAX_ENABLE_X64=1`) passes for `caputo`,
+    `grunwald_letnikov`, and `riemann_liouville` across `complex64`/`complex128`,
+    1-D and multi-feature signals, `n in {1, 16, 17}`, scalar and per-state
+    orders, matching `history="full"` and `op(Re(x)) + 1j * op(Im(x))`, and
+    matching `jax.jit(jax.grad(...))` w.r.t. order and input.
+  - `verify_ops.py` (`JAX_ENABLE_X64=0`): `complex_signal_caputo.fft` returns
+    `complex64` with `vs_real_imag_parts_err = 3.9984013255889295e-07`
+    (comparable to `full` at `4.339283634635649e-07`).
+  - `verify_ops.py` (`JAX_ENABLE_X64=1`): `complex_signal_caputo.fft` returns
+    `complex128` with `vs_real_imag_parts_err = 6.280369834735101e-16`
+    (comparable to `full` at `9.155133597044475e-16`).
+- Remaining limits: complex FFT execution uses full complex transforms rather
+  than half-spectrum `rfft`/`irfft` (roughly 2x FFT buffer/work), assumes real
+  fractional orders in `(0, 1)`, and checked cases do not establish arbitrary-
+  shape or long-horizon coverage beyond the tested matrices.
+- Prevention: test all declared history policies (`full`, `fft`,
+  `short_memory`, `soe`) against the same real and complex input dtype matrix.
+
+## SOL-01 — Scalar-order guard in deterministic solvers
+
+Discovery: 2026-12-08, numerical-core audit across `hp.solvers`.
+
+- Affected files: `src/hpfracc/solvers/predictor_corrector.py`,
+  `tests/unit/test_solver_defect_fixes.py`.
+- Pre-fix symptoms and impact: `v0.1_engineering_contract.md` §5.2 restricts
+  deterministic solvers to scalar fractional orders (`alpha.ndim == 0`), yet
+  `PredictorCorrector`, `ImplicitPredictorCorrector`,
+  `NonUniformPredictorCorrector`, and `AdaptivePredictorCorrector` accepted
+  non-scalar array/list orders (e.g., `jnp.array([0.4, 0.6])`). On mismatched
+  shapes they failed late inside JAX broadcasting (`ValueError` / `TypeError`),
+  and when `len(order) == n_time == len(y0)` they executed with silent
+  time/state broadcasting corruption before failing `SolverInfo.to_dict()`.
+- Evidence-backed root cause: `_stable_pece_weights` and
+  `AdaptiveForcingQuadrature` enforced `ndim == 0`, but
+  `src/hpfracc/solvers/predictor_corrector.py` called bare `as_order` in
+  dataclass `__post_init__` and execution entry points without checking
+  `ndim == 0`, and `_pece_weights` lacked a scalar guard.
+- Applied fix: added `_validate_scalar_order(order)` (validating via `as_order`
+  and raising `NotImplementedError` when `ndim != 0` without eagerly importing
+  JAX for Python scalars) and enforced it in `__post_init__` of all four
+  deterministic solver classes, in `_setup`, `_simulate_nonuniform`,
+  `_simulate_adaptive`, and inside `_pece_weights`.
+- Verification (CPU, local locked environment):
+  - `tests/unit/test_solver_defect_fixes.py` (`167 passed` combined with ops
+    defect tests under both `JAX_ENABLE_X64=0` and `JAX_ENABLE_X64=1`) confirms
+    `NotImplementedError` before model evaluation across all four solvers
+    (including `direct`/`stable`, `step_doubling`/`subdivision`, the
+    `len(order) == n_time == len(y0) == 2` silent-corruption edge case,
+    `jax.jit`-traced vector orders, and `_pece_weights`), while preserving
+    no-JAX import on scalar solver construction.
+  - `verify_followup_probes.py` (`JAX_ENABLE_X64=0` and `JAX_ENABLE_X64=1`):
+    all four deterministic solvers raise `NotImplementedError: Deterministic
+    solvers support only a scalar fractional order in v0.1; got order with
+    ndim=1.` on `order=jnp.array([0.4, 0.6])`.
+- Remaining limits: per-state vector orders remain unimplemented in v0.1
+  deterministic solvers; value checks on traced scalar orders under `jax.jit`
+  remain deferred until execution/eager inspection.
+- Prevention: enforce structural contract preconditions (`ndim == 0`) at both
+  configuration `__post_init__` and execution entry points, matching sibling
+  guards across the solver module.

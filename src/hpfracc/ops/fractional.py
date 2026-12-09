@@ -7,10 +7,12 @@ large-scale kernels.
 
 from __future__ import annotations
 
+from math import isfinite
 from typing import Any
 
 from hpfracc.ops._quadrature import _power_interval_moments, _time_difference
 from hpfracc.ops._soe import _apply_soe, _fit_soe, _soe_info, _validate_soe_config
+from hpfracc.ops._special import _rgamma1p
 from hpfracc.ops.base import HistoryMethod, OperatorFamily, OperatorInfo, OperatorResult
 from hpfracc.ops.kernels import _history_convolution
 from hpfracc.ops.orders import as_order
@@ -116,27 +118,37 @@ def grunwald_letnikov(
 
     n_time = values.shape[0]
     alpha_w, alpha_s, is_vector = _prepare_order(alpha, values.shape[1:])
+    weight_dtype = jnp.result_type(values.real.dtype, alpha_w, float)
+    alpha_w_typed = jnp.asarray(alpha_w, dtype=weight_dtype)
+    alpha_s_typed = jnp.asarray(alpha_s, dtype=weight_dtype)
     soe_details = {}
     if HistoryMethod(history) is HistoryMethod.SOE:
         if is_vector:
             raise NotImplementedError(_SOE_VECTOR_MSG)
         t_max = (n_time * dt) if soe_t_max is None else float(soe_t_max)
+        alpha_fit = jnp.asarray(alpha, dtype=weight_dtype)
         fit = _fit_soe(
-            alpha, n_time, n_poles=soe_poles, t_max=t_max, kernel="gl", method=soe_fit,
+            alpha_fit,
+            n_time,
+            n_poles=soe_poles,
+            t_max=t_max,
+            kernel="gl",
+            method=soe_fit,
         )
         conv = _apply_soe(values, fit)
         if return_info:
-            soe_details = _soe_info(fit, alpha)
+            soe_details = _soe_info(fit, alpha_fit)
     else:
         n_weights = (
             max(1, min(int(window_steps), n_time))
             if HistoryMethod(history) is HistoryMethod.SHORT_MEMORY else n_time
         )
-        weights = _gl_weights(alpha_w, n_weights)
+        weights = _gl_weights(alpha_w_typed, n_weights)
         conv = _history_convolution(
             values, weights, history=history, window_steps=window_steps
         )
-    result = conv / (dt**alpha_s)
+    dt_typed = jnp.asarray(dt, dtype=weight_dtype)
+    result = conv / (dt_typed**alpha_s_typed)
     if return_info:
         return OperatorResult(
             values=result,
@@ -329,7 +341,12 @@ def caputo(
             )
             if jnp.asarray(alpha).ndim != 0:
                 raise NotImplementedError(_SOE_VECTOR_MSG)
-        result = jnp.zeros_like(values)
+        if jnp.issubdtype(values.dtype, jnp.inexact):
+            weight_dtype = jnp.result_type(values.real.dtype, alpha, float)
+            out_dtype = jnp.result_type(values.dtype, weight_dtype)
+        else:
+            out_dtype = values.dtype
+        result = jnp.zeros(values.shape, dtype=out_dtype)
         if return_info:
             return OperatorResult(
                 values=result,
@@ -356,6 +373,9 @@ def caputo(
         return result
 
     alpha_w, alpha_s, is_vector = _prepare_order(alpha, values.shape[1:])
+    weight_dtype = jnp.result_type(values.real.dtype, alpha_w, float)
+    alpha_w_typed = jnp.asarray(alpha_w, dtype=weight_dtype)
+    alpha_s_typed = jnp.asarray(alpha_s, dtype=weight_dtype)
     increments = values[1:] - values[:-1]
     soe_details = {}
     if HistoryMethod(history) is HistoryMethod.SOE:
@@ -363,24 +383,31 @@ def caputo(
             raise NotImplementedError(_SOE_VECTOR_MSG)
         t_max = (n_time * dt) if soe_t_max is None else float(soe_t_max)
         n_inc = n_time - 1
+        alpha_fit = jnp.asarray(alpha, dtype=weight_dtype)
         fit = _fit_soe(
-            alpha, n_inc, n_poles=soe_poles, t_max=t_max, kernel="l1", method=soe_fit,
+            alpha_fit,
+            n_inc,
+            n_poles=soe_poles,
+            t_max=t_max,
+            kernel="l1",
+            method=soe_fit,
         )
         tail = _apply_soe(increments, fit)
         if return_info:
-            soe_details = _soe_info(fit, alpha)
+            soe_details = _soe_info(fit, alpha_fit)
     else:
         n_weights = (
             max(1, min(int(window_steps), n_time - 1))
             if HistoryMethod(history) is HistoryMethod.SHORT_MEMORY else n_time - 1
         )
-        weights = _l1_weights(alpha_w, n_weights)
+        weights = _l1_weights(alpha_w_typed, n_weights)
         tail = _history_convolution(
             increments, weights, history=history, window_steps=window_steps
         )
-    scale = 1.0 / (_gamma()(2.0 - alpha_s) * (dt**alpha_s))
+    dt_typed = jnp.asarray(dt, dtype=weight_dtype)
+    scale = _rgamma1p(1.0 - alpha_s_typed) / (dt_typed**alpha_s_typed)
     tail = tail * scale
-    result = jnp.concatenate([jnp.zeros_like(values[:1]), tail], axis=0)
+    result = jnp.concatenate([jnp.zeros_like(tail[:1]), tail], axis=0)
     if return_info:
         return OperatorResult(
             values=result,
@@ -491,8 +518,28 @@ def _safe_pow(base: Any, exp: Any) -> Any:
 def _validate_dt(dt: float | None) -> None:
     if dt is None:
         raise ValueError(_DT_XOR_T_MSG)
-    if not float(dt) > 0.0:
-        msg = f"Expected positive uniform timestep dt, got {dt}."
+    if isinstance(dt, (bool, complex, str, bytes)):
+        msg = f"Expected finite positive uniform timestep dt, got {dt}."
+        raise ValueError(msg)
+    dtype = getattr(dt, "dtype", None)
+    if dtype is not None:
+        import numpy as np
+
+        np_dtype = np.dtype(dtype)
+        if (
+            np.issubdtype(np_dtype, np.complexfloating)
+            or np.issubdtype(np_dtype, np.bool_)
+            or not np.issubdtype(np_dtype, np.number)
+        ):
+            msg = f"Expected finite positive uniform timestep dt, got {dt}."
+            raise ValueError(msg)
+    try:
+        dt_val = float(dt)
+    except (TypeError, ValueError) as exc:
+        msg = f"Expected finite positive uniform timestep dt, got {dt}."
+        raise ValueError(msg) from exc
+    if not isfinite(dt_val) or not dt_val > 0.0:
+        msg = f"Expected finite positive uniform timestep dt, got {dt}."
         raise ValueError(msg)
 
 
@@ -514,11 +561,20 @@ def _validate_time_nodes(t: Any, n_expected: int) -> None:
         )
         raise ValueError(msg)
 
-    try:
-        import numpy as np
+    import numpy as np
 
+    t_dtype = np.dtype(t.dtype)
+    if (
+        np.issubdtype(t_dtype, np.complexfloating)
+        or np.issubdtype(t_dtype, np.bool_)
+        or not np.issubdtype(t_dtype, np.number)
+    ):
+        msg = "Expected real numeric time nodes t."
+        raise ValueError(msg)
+
+    try:
         concrete = np.asarray(t)
-    except Exception:
+    except (TypeError, ValueError):
         return
     if not np.all(np.isfinite(concrete)):
         msg = "Expected finite time nodes t."
@@ -589,11 +645,18 @@ def _caputo_nonuniform_op(
         raise NotImplementedError(_NONUNIFORM_VECTOR_MSG)
 
     if n_time == 1:
-        result = jnp.zeros_like(values)
+        if jnp.issubdtype(values.dtype, jnp.inexact):
+            weight_dtype = jnp.result_type(values.real.dtype, t_arr.dtype, alpha, float)
+            out_dtype = jnp.result_type(values.dtype, weight_dtype)
+        else:
+            out_dtype = values.dtype
+        result = jnp.zeros(values.shape, dtype=out_dtype)
     else:
         increments = values[1:] - values[:-1]
         history_sum = _caputo_nonuniform(increments, t_arr, alpha)
-        result = history_sum / _gamma()(2.0 - jnp.asarray(alpha))
+        weight_dtype = jnp.result_type(history_sum.real.dtype, alpha, float)
+        alpha_typed = jnp.asarray(alpha, dtype=weight_dtype)
+        result = history_sum * _rgamma1p(1.0 - alpha_typed)
 
     if not return_info:
         return result
@@ -634,15 +697,17 @@ def _gl_weights(alpha: Any, n: int) -> Any:
     """
 
     jnp = _jnp()
-    alpha = jnp.asarray(alpha)
+    alpha_arr = jnp.asarray(alpha)
+    weight_dtype = jnp.result_type(alpha_arr, float)
+    alpha_typed = jnp.asarray(alpha_arr, dtype=weight_dtype)
+    ones = jnp.ones((1, *alpha_typed.shape), dtype=weight_dtype)
     if n == 1:
-        return jnp.ones((1, *alpha.shape))
+        return ones
     # Reshape the lag axis to broadcast against the trailing order axis.
-    ks = jnp.arange(1, n, dtype=jnp.result_type(float)).reshape(
-        (-1, *(1,) * alpha.ndim)
+    ks = jnp.arange(1, n, dtype=weight_dtype).reshape(
+        (-1, *(1,) * alpha_typed.ndim)
     )
-    factors = (ks - 1.0 - alpha) / ks
-    ones = jnp.ones((1, *alpha.shape), dtype=factors.dtype)
+    factors = (ks - 1.0 - alpha_typed) / ks
     return jnp.concatenate([ones, jnp.cumprod(factors, axis=0)], axis=0)
 
 
@@ -650,11 +715,18 @@ def _l1_weights(alpha: Any, n: int) -> Any:
     """L1 Caputo weights along a leading lag axis (scalar or per-state ``alpha``)."""
 
     jnp = _jnp()
-    alpha = jnp.asarray(alpha)
-    ks = jnp.arange(n, dtype=jnp.result_type(float)).reshape((-1, *(1,) * alpha.ndim))
-    # ks**(1 - alpha) is zero at k=0 but has a NaN d/dalpha there; use _safe_pow
-    # so gradients with respect to the fractional order stay finite.
-    return _safe_pow(ks + 1.0, 1.0 - alpha) - _safe_pow(ks, 1.0 - alpha)
+    alpha_arr = jnp.asarray(alpha)
+    weight_dtype = jnp.result_type(alpha_arr, float)
+    alpha_typed = jnp.asarray(alpha_arr, dtype=weight_dtype)
+    ones = jnp.ones((1, *alpha_typed.shape), dtype=weight_dtype)
+    if n == 1:
+        return ones
+    ks = jnp.arange(1, n, dtype=weight_dtype).reshape(
+        (-1, *(1,) * alpha_typed.ndim)
+    )
+    exponent = jnp.asarray(1.0, dtype=weight_dtype) - alpha_typed
+    tail = (ks ** exponent) * jnp.expm1(exponent * jnp.log1p(1.0 / ks))
+    return jnp.concatenate([ones, tail], axis=0)
 
 
 def _lower_triangular_history_matrix(weights: Any) -> Any:
@@ -663,7 +735,11 @@ def _lower_triangular_history_matrix(weights: Any) -> Any:
     rows = jnp.arange(n)[:, None]
     cols = jnp.arange(n)[None, :]
     lag = rows - cols
-    return jnp.where(lag >= 0, weights[jnp.clip(lag, 0, n - 1)], 0.0)
+    return jnp.where(
+        lag >= 0,
+        weights[jnp.clip(lag, 0, n - 1)],
+        jnp.asarray(0.0, dtype=weights.dtype),
+    )
 
 
 def _operator_info(

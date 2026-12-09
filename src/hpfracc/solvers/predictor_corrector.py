@@ -39,10 +39,10 @@ class PredictorCorrector:
     def __post_init__(self) -> None:
         _validate_dt(self.dt)
         _validate_weight_evaluation(self.weight_evaluation)
-        # as_order (not validate_order) so a PredictorCorrector can be built with
-        # a traced order inside jax.grad/jax.jit; concrete orders are still
-        # validated against the open interval.
-        as_order(self.order)
+        # _validate_scalar_order uses as_order (not validate_order) so a
+        # PredictorCorrector can be built with a traced scalar order inside
+        # jax.grad/jax.jit; concrete orders are validated against (0, 1).
+        _validate_scalar_order(self.order)
 
 
 @dataclass(frozen=True, slots=True)
@@ -81,7 +81,7 @@ class ImplicitPredictorCorrector:
     def __post_init__(self) -> None:
         _validate_dt(self.dt)
         _validate_weight_evaluation(self.weight_evaluation)
-        as_order(self.order)
+        _validate_scalar_order(self.order)
         if int(self.newton_iterations) < 1:
             msg = (
                 "Expected newton_iterations >= 1 for the implicit solver, "
@@ -115,7 +115,7 @@ class NonUniformPredictorCorrector:
     order: float
 
     def __post_init__(self) -> None:
-        as_order(self.order)
+        _validate_scalar_order(self.order)
 
 
 @dataclass(frozen=True, slots=True)
@@ -171,7 +171,7 @@ class AdaptivePredictorCorrector:
     error_estimator: str = "step_doubling"
 
     def __post_init__(self) -> None:
-        as_order(self.order)
+        _validate_scalar_order(self.order)
         if self.error_estimator not in ("step_doubling", "subdivision"):
             msg = f"Unknown error_estimator: {self.error_estimator!r}."
             raise ValueError(msg)
@@ -300,7 +300,7 @@ def _setup(
     """Shared predictor-corrector setup: scales, indices, and seeded history."""
 
     jnp = _jnp()
-    alpha = as_order(solver.order)
+    alpha = _validate_scalar_order(solver.order)
     n_time = int(times.shape[0])
     dt_alpha = float(solver.dt) ** alpha
     predictor_scale = dt_alpha * _rgamma1p(alpha)
@@ -335,8 +335,11 @@ def _pece_weights(
     """
 
     jnp = _jnp()
-    weight_dtype = jnp.result_type(jnp.zeros((), dtype=dtype).real, alpha, float)
-    a = jnp.asarray(alpha, dtype=weight_dtype)
+    alpha_arr = jnp.asarray(alpha)
+    if alpha_arr.ndim != 0:
+        raise NotImplementedError("Uniform direct weights require a scalar order.")
+    weight_dtype = jnp.result_type(jnp.zeros((), dtype=dtype).real, alpha_arr, float)
+    a = jnp.asarray(alpha_arr, dtype=weight_dtype)
     wide = jnp.finfo(weight_dtype).bits > 32
     valid = indices < step
     lag = jnp.where(valid, (step - indices).astype(weight_dtype), 1.)
@@ -681,7 +684,7 @@ def _simulate_nonuniform(
     times = jnp.asarray(ts)
     _validate_increasing_grid(times)
     y0 = jnp.asarray(initial_state)
-    alpha = as_order(solver.order)
+    alpha = _validate_scalar_order(solver.order)
     n_time = int(times.shape[0])
     indices = jnp.arange(n_time)
 
@@ -804,7 +807,7 @@ def _simulate_adaptive(
             maximum = jnp.asarray(integer_info.max, dtype=times_in.dtype)
             bounds_exact = bounds_exact & jnp.all(original_bounds != maximum)
     times_in = times_in.astype(time_dtype)
-    alpha = as_order(solver.order)
+    alpha = _validate_scalar_order(solver.order)
     t0 = times_in[0]
     t_end = times_in[-1]
     span = t_end - t0
@@ -1105,6 +1108,25 @@ def _inputs_at(inputs: PyTree | None, index: int, n_time: int) -> PyTree | None:
         return leaf
 
     return jax.tree_util.tree_map(maybe_index, inputs)
+
+
+def _validate_scalar_order(order: Any) -> Any:
+    alpha = as_order(order)
+    ndim = getattr(alpha, "ndim", None)
+    if ndim is None:
+        import numpy as np
+
+        try:
+            ndim = np.ndim(alpha)
+        except Exception:
+            ndim = _jnp().asarray(alpha).ndim
+    if ndim != 0:
+        msg = (
+            "Deterministic solvers support only a scalar fractional order in "
+            f"v0.1; got order with ndim={ndim}."
+        )
+        raise NotImplementedError(msg)
+    return alpha
 
 
 def _validate_dt(dt: float) -> None:

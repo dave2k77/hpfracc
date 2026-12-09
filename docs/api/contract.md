@@ -90,10 +90,13 @@ dx = hp.ops.caputo(x, dt=0.01, order=0.5)
 ```
 
 The optional ``history`` argument selects the history convolution strategy while
-keeping the same output contract.  ``history="full"`` is the default and uses the
+keeping the same output contract; real and complex signals are supported
+uniformly across ``full``, ``fft``, ``short_memory``, and ``soe``.
+``history="full"`` is the default and uses the
 explicit dense lower-triangular reference.  ``history="fft"`` uses an
-FFT-accelerated causal convolution that is mathematically equivalent on uniform
-grids but ``O(n log n)`` instead of ``O(n^2)``.  ``history="short_memory"``
+FFT-accelerated causal convolution (real FFTs for real operands and complex
+FFTs when complex operands are supplied) that is mathematically equivalent on
+uniform grids but ``O(n log n)`` instead of ``O(n^2)``.  ``history="short_memory"``
 truncates the kernel to the most recent ``window_steps`` lags and, in the current
 development tree, applies direct windowed convolution without a dense history
 matrix. See the [approximation contract](../validation/windowed-history.md).

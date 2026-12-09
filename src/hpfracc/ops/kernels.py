@@ -17,23 +17,35 @@ from typing import Any
 from hpfracc.ops.base import HistoryMethod
 
 
-def _gl_weights(alpha: float, n: int) -> Any:
+def _gl_weights(alpha: Any, n: int) -> Any:
     """Grunwald-Letnikov binomial weights of length ``n``."""
 
     jnp = _jnp()
+    alpha_arr = jnp.asarray(alpha)
+    weight_dtype = jnp.result_type(alpha_arr, float)
+    alpha_typed = jnp.asarray(alpha_arr, dtype=weight_dtype)
+    ones = jnp.ones((1,), dtype=weight_dtype)
     if n == 1:
-        return jnp.ones((1,))
-    ks = jnp.arange(1, n, dtype=jnp.result_type(float))
-    factors = (ks - 1.0 - alpha) / ks
-    return jnp.concatenate([jnp.ones((1,), dtype=factors.dtype), jnp.cumprod(factors)])
+        return ones
+    ks = jnp.arange(1, n, dtype=weight_dtype)
+    factors = (ks - 1.0 - alpha_typed) / ks
+    return jnp.concatenate([ones, jnp.cumprod(factors)])
 
 
-def _l1_weights(alpha: float, n: int) -> Any:
-    """L1 Caputo weights ``b_k = (k+1)^{1-alpha} - k^{1-alpha}`` of length ``n``."""
+def _l1_weights(alpha: Any, n: int) -> Any:
+    """L1 Caputo weights of length ``n`` without subtractive cancellation."""
 
     jnp = _jnp()
-    ks = jnp.arange(n, dtype=jnp.result_type(float))
-    return (ks + 1.0) ** (1.0 - alpha) - ks ** (1.0 - alpha)
+    alpha_arr = jnp.asarray(alpha)
+    weight_dtype = jnp.result_type(alpha_arr, float)
+    alpha_typed = jnp.asarray(alpha_arr, dtype=weight_dtype)
+    ones = jnp.ones((1,), dtype=weight_dtype)
+    if n == 1:
+        return ones
+    ks = jnp.arange(1, n, dtype=weight_dtype)
+    exponent = jnp.asarray(1.0, dtype=weight_dtype) - alpha_typed
+    tail = (ks ** exponent) * jnp.expm1(exponent * jnp.log1p(1.0 / ks))
+    return jnp.concatenate([ones, tail], axis=0)
 
 
 def _lower_triangular_history_matrix(weights: Any) -> Any:
@@ -44,7 +56,11 @@ def _lower_triangular_history_matrix(weights: Any) -> Any:
     rows = jnp.arange(n)[:, None]
     cols = jnp.arange(n)[None, :]
     lag = rows - cols
-    return jnp.where(lag >= 0, weights[jnp.clip(lag, 0, n - 1)], 0.0)
+    return jnp.where(
+        lag >= 0,
+        weights[jnp.clip(lag, 0, n - 1)],
+        jnp.asarray(0.0, dtype=weights.dtype),
+    )
 
 
 def _full_history_convolution(values: Any, weights: Any) -> Any:
@@ -87,10 +103,11 @@ def _fft_history_convolution(values: Any, weights: Any) -> Any:
     """FFT-accelerated causal history convolution for uniform grids.
 
     This computes the same linear causal convolution as
-    ``_full_history_convolution`` but via real FFTs on a padded power-of-two
-    length.  It is ``O(n log n)`` in time and ``O(n)`` in working memory for the
-    padded FFT (plus the input/output arrays), instead of the ``O(n^2)`` dense
-    matrix materialisation used by the full-history reference.
+    ``_full_history_convolution`` but via FFTs on a padded power-of-two length
+    (using ``rfft``/``irfft`` for real signals and ``fft``/``ifft`` when either
+    operand is complex).  It is ``O(n log n)`` in time and ``O(n)`` in working
+    memory for the padded FFT (plus the input/output arrays), instead of the
+    ``O(n^2)`` dense matrix materialisation used by the full-history reference.
 
     The output is mathematically the same operation; differences are at the
     floating-point accumulation level, so equivalence tests use a tight tolerance
@@ -112,23 +129,32 @@ def _fft_history_convolution(values: Any, weights: Any) -> Any:
         [values_2d, jnp.zeros((fft_len - n, m), dtype=values_2d.dtype)],
         axis=0,
     )
-    fx = jnp.fft.rfft(value_pad, axis=0)
-
     if weights.ndim == 1:
         # Shared weights broadcast across every feature column.
-        weight_pad = jnp.concatenate([weights, jnp.zeros((fft_len - n,))])
-        fw = jnp.fft.rfft(weight_pad, axis=0)[:, None]
-    else:
-        # Per-feature weights ``(n, m)``: pad and transform each column, then
-        # multiply elementwise so column j convolves feature j independently.
         weight_pad = jnp.concatenate(
-            [weights, jnp.zeros((fft_len - n, weights.shape[1]))], axis=0
+            [weights, jnp.zeros((fft_len - n,), dtype=weights.dtype)],
+            axis=0,
         )
-        fw = jnp.fft.rfft(weight_pad, axis=0)
+    else:
+        # Per-feature weights ``(n, m)``: pad each column independently.
+        weight_pad = jnp.concatenate(
+            [weights, jnp.zeros((fft_len - n, weights.shape[1]), dtype=weights.dtype)],
+            axis=0,
+        )
 
-    # Real FFT along the leading (time) axis.  The product gives the linear
-    # convolution because both operands are zero-padded to fft_len >= 2*n - 1.
-    conv_2d = jnp.fft.irfft(fw * fx, fft_len, axis=0)[:n]
+    is_complex = jnp.iscomplexobj(values_2d) or jnp.iscomplexobj(weights)
+    if is_complex:
+        fx = jnp.fft.fft(value_pad, axis=0)
+        fw = jnp.fft.fft(weight_pad, axis=0)
+        if weights.ndim == 1:
+            fw = fw[:, None]
+        conv_2d = jnp.fft.ifft(fw * fx, axis=0)[:n]
+    else:
+        fx = jnp.fft.rfft(value_pad, axis=0)
+        fw = jnp.fft.rfft(weight_pad, axis=0)
+        if weights.ndim == 1:
+            fw = fw[:, None]
+        conv_2d = jnp.fft.irfft(fw * fx, fft_len, axis=0)[:n]
 
     return jnp.reshape(conv_2d, original_shape)
 
@@ -198,7 +224,7 @@ def _soe_weights(
         alpha, n, n_poles=n_poles, t_max=t_max, kernel=kernel,
     )
     jnp = _jnp()
-    ks = jnp.arange(n, dtype=jnp.result_type(float))
+    ks = jnp.arange(n, dtype=rhos.dtype)
     return (rhos[None, :] ** ks[:, None]) @ coefficients
 
 
@@ -241,11 +267,13 @@ def _soe_components(
         msg = "t_max must be positive for SOE history."
         raise ValueError(msg)
 
+    dtype = jnp.result_type(jnp.asarray(alpha), float)
+    alpha_typed = jnp.asarray(alpha, dtype=dtype)
     dtau = t_max / float(n)
     if kernel == "l1":
-        target = _l1_weights(alpha, n)
+        target = _l1_weights(alpha_typed, n)
     elif kernel == "gl":
-        target = _gl_weights(alpha, n)
+        target = _gl_weights(alpha_typed, n)
     else:
         msg = f"Unknown SOE kernel: {kernel!r}"
         raise ValueError(msg)
@@ -253,14 +281,15 @@ def _soe_components(
     # Log-spaced decay exponents.  We want lambda_j * dtau to range from ~1/n
     # (slow decay / long memory) to ~1 (fast decay / short memory), so that
     # rho_j = exp(-lambda_j * dtau) covers the meaningful interval.
-    log_min = jnp.log(1.0 / float(n))
-    log_max = jnp.log(1.0)
-    log_lambdas = jnp.linspace(log_min, log_max, n_poles)
-    lambdas = jnp.exp(log_lambdas) / dtau
-    rhos = jnp.exp(-lambdas * dtau)
+    log_min = jnp.log(jnp.asarray(1.0 / float(n), dtype=dtype))
+    log_max = jnp.log(jnp.asarray(1.0, dtype=dtype))
+    log_lambdas = jnp.linspace(log_min, log_max, n_poles, dtype=dtype)
+    dtau_typed = jnp.asarray(dtau, dtype=dtype)
+    lambdas = jnp.exp(log_lambdas) / dtau_typed
+    rhos = jnp.exp(-lambdas * dtau_typed)
 
     # Design matrix A[k, j] = rho_j ** k.
-    ks = jnp.arange(n, dtype=jnp.result_type(float))
+    ks = jnp.arange(n, dtype=dtype)
     A = rhos[None, :] ** ks[:, None]
     # GL has a positive first weight and negative tail, so use signed least-squares
     # solve.  L1 weights are non-negative, so keep the projected NNLS solve.
@@ -278,7 +307,9 @@ def _least_squares_solve(A: Any, b: Any) -> Any:
     jnp = _jnp()
     AtA = jnp.matmul(A.T, A, precision="highest")
     Atb = jnp.matmul(A.T, b, precision="highest")
-    return jnp.linalg.solve(AtA + 1e-8 * jnp.eye(AtA.shape[0]), Atb)
+    return jnp.linalg.solve(
+        AtA + 1e-8 * jnp.eye(AtA.shape[0], dtype=AtA.dtype), Atb
+    )
 
 
 def _nnls_projected(
