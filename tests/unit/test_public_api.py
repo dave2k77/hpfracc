@@ -16,6 +16,20 @@ def test_public_namespaces_are_exported() -> None:
     assert hp.solvers.simulate is not None
     assert hp.nn.NeuralFODE is not None
     assert hp.prob.grid_calibrate_scalar is not None
+    assert hp.prob.fit_vi is not None
+    assert hp.prob.sample_vi is not None
+    assert hp.prob.VIResult is not None
+    assert hp.prob.HMCSampler is not None
+    assert hp.prob.sample_hmc is not None
+    assert hp.prob.MCMCResult is not None
+    assert hp.prob.flatten_chains is not None
+    assert hp.prob.split_rhat is not None
+    assert hp.prob.effective_sample_size is not None
+    assert hp.prob.posterior_predictive_samples is not None
+    assert hp.prob.posterior_predictive_check is not None
+    assert hp.prob.PPCResult is not None
+    assert hp.prob.simulation_based_calibration is not None
+    assert hp.prob.SBCResult is not None
     assert hp.config is not None
     assert hp.metrics is not None
     assert hp.nn is not None
@@ -48,6 +62,17 @@ def test_placeholder_namespaces_are_importable() -> None:
     assert "caputo_pinn_loss" in hpfracc.nn.__all__
     assert "Trainer" in hpfracc.train.__all__
     assert "grid_calibrate_scalar" in hpfracc.prob.__all__
+    for name in (
+        "fit_vi",
+        "sample_hmc",
+        "HMCSampler",
+        "posterior_predictive_samples",
+        "posterior_predictive_check",
+        "simulation_based_calibration",
+        "split_rhat",
+        "effective_sample_size",
+    ):
+        assert name in hpfracc.prob.__all__
     assert hpfracc.brain.__all__ == []
     assert hpfracc.observe.__all__ == []
     assert hpfracc.data.__all__ == []

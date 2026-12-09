@@ -296,10 +296,12 @@ research infrastructure yet:
 - Placeholder domain namespaces such as `hpfracc.brain`, `hpfracc.observe`,
   `hpfracc.data`, and `hpfracc.viz`.
 - Phase B experimental additions (`hp.nn` `NeuralFSDE`, Caputo PINN residuals,
-  `GraphCoupledDynamics`, and `hp.train` `Trainer`/optimizers/checkpoints) in
-  `tests/unit/test_phase_b_models.py` and `tests/unit/test_phase_b_train.py`
-  remain labeled `experimental` and cover their tested linear/synthetic cases
-  only.
+  `GraphCoupledDynamics`, `hp.train` `Trainer`/optimizers/checkpoints, and
+  `hp.prob` VI/HMC/diagnostics/sample PPC/SBC) in
+  `tests/unit/test_phase_b_models.py`, `tests/unit/test_phase_b_train.py`,
+  `tests/unit/test_phase_b_prob.py`, and
+  `tests/integration/test_phase_b_roundtrip.py` remain labeled `experimental`
+  and cover their tested closed-form and synthetic FODE/FSDE cases only.
 
 ## Aggregate Report Coverage
 

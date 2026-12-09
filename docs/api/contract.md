@@ -42,7 +42,7 @@ Current assignments:
 | `hp.solvers.SimulationResult`, `hp.solvers.SolverInfo` | Provisional | Result metadata is public but may expand during Phase 6 provenance work. |
 | `hp.config.Provenance`, `hp.config.ExperimentMetadata`, `hp.config.RuntimeTarget`, `hp.config.current_provenance` | Provisional | Intended for reproducibility metadata; fields may be refined before v0.1 alpha finalization. |
 | `hp.nn` | Experimental | Differentiable `NeuralFODE` / `NeuralFSDE` wrappers, Caputo PINN residual losses, `GraphCoupledDynamics`, and minimal SGD utilities. |
-| `hp.prob` | Experimental | Scalar-grid calibration, posterior-predictive utilities, and additive-noise FSDE helpers. |
+| `hp.prob` | Experimental | Scalar-grid calibration, JAX-native VI/HMC with MCMC diagnostics, sample-based posterior predictive/PPC, SBC, and additive-noise FSDE helpers. |
 | `hp.train` | Experimental | Pure-JAX `Trainer`, optimizers (`sgd`, `adam`, duck-typed Optax transforms), losses, callbacks, and pickle-free `.npz` checkpoints. |
 | `hp.experimental` | Experimental | Staging namespace for APIs that are not ready for the main contract. |
 | Placeholder domain namespaces such as `hpfracc.brain`, `hpfracc.observe`, `hpfracc.data`, and `hpfracc.viz` | Experimental | Importable planning stubs only; no biological or clinical claims. |
@@ -466,3 +466,29 @@ require an `hp.solvers.PredictorCorrector` instance (`TypeError` for other
 solver types) with `weight_evaluation="direct"` (stable evaluation raises
 `NotImplementedError`), preserve `float32` inputs even when `JAX_ENABLE_X64=1`,
 and support tracer-safe gradients with respect to `alpha > 0.5`.
+
+For JAX-native Bayesian inference without external MCMC/VI packages:
+
+- **Variational inference**: `hp.prob.fit_vi` fits a mean-field Gaussian
+  posterior over real numeric pytrees (using `hp.train.Trainer`, exact analytic
+  Gaussian entropy, and antithetic MC gradients when `n_mc_samples` is even)
+  and returns `hp.prob.VIResult`; `hp.prob.sample_vi` draws additional posterior
+  samples from a fitted result.
+- **HMC & chain diagnostics**: `hp.prob.HMCSampler` and `hp.prob.sample_hmc`
+  run multi-chain velocity-Verlet leapfrog HMC with Nesterov dual-averaging
+  warmup step-size adaptation (frozen before sampling), divergence guards,
+  instance-local compiled kernel caching (`has_context=True` for reusable SBC),
+  and `hp.prob.MCMCResult` outputs. `hp.prob.flatten_chains`,
+  `hp.prob.split_rhat`, and `hp.prob.effective_sample_size` inspect leading
+  `(n_chains, n_samples, ...)` pytrees.
+- **Sample-based predictive & SBC validation**:
+  `hp.prob.posterior_predictive_samples` evaluates deterministic or stochastic
+  parameter sample rollouts with optional Gaussian observation noise;
+  `hp.prob.posterior_predictive_check` returns `hp.prob.PPCResult` (empirical
+  coverage, RMSE, MAE, mean interval width); and
+  `hp.prob.simulation_based_calibration` runs Talts et al. rank tests over
+  prior simulations and returns `hp.prob.SBCResult` with pure-JAX chi-squared
+  p-values (`jax.scipy.special.gammaincc`), ECDF deviations, and rank-mean
+  z-scores. Each result dataclass attaches `Provenance` metadata and
+  JSON-compatible `to_dict()` exports while preserving `float32` parameter
+  dtypes under `JAX_ENABLE_X64=1`.

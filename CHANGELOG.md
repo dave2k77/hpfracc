@@ -16,6 +16,16 @@
     and no new runtime dependencies.
   - Add `tests/unit/test_phase_b_models.py`, `tests/unit/test_phase_b_train.py`,
     and runnable `examples/sciml/` synthetic recovery scripts.
+  - Extend `hp.prob` with pure-JAX mean-field Gaussian VI (`fit_vi`,
+    `sample_vi`, `VIResult`), multi-chain HMC (`HMCSampler`, `sample_hmc`,
+    `MCMCResult`) with dual-averaging warmup adaptation and convergence
+    diagnostics (`flatten_chains`, `split_rhat`, `effective_sample_size`),
+    sample-based posterior predictive checks (`posterior_predictive_samples`,
+    `posterior_predictive_check`, `PPCResult`), and simulation-based calibration
+    (`simulation_based_calibration`, `SBCResult`), covered by
+    `tests/unit/test_phase_b_prob.py`,
+    `tests/integration/test_phase_b_roundtrip.py`, and
+    `examples/sciml/probabilistic_vi_hmc.py`.
 
 ## 0.1.0a2
 

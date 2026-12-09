@@ -95,5 +95,47 @@ the band onto the dominant trajectory.
   non-finite weights.
 - Both `CalibrationResult` and `PosteriorPredictiveResult` attach `Provenance`
   metadata and provide JSON-compatible `to_dict()` exports.
-- The post-alpha roadmap keeps inference JAX-native and NumPyro-free. Broader
-  variational/MCMC workflows remain planned, not part of this scalar-grid API.
+- The post-alpha roadmap keeps probabilistic inference JAX-native and
+  NumPyro-free.
+
+## Variational Inference, HMC, and Validation
+
+`hp.prob` also provides experimental JAX-native inference and calibration
+validation tools over real numeric parameter pytrees (preserving `float32`
+parameter dtypes under `JAX_ENABLE_X64=1` and returning frozen result objects
+with `Provenance` and JSON `to_dict()` exports):
+
+- **Mean-field Gaussian VI (`hp.prob.fit_vi`, `hp.prob.sample_vi`)**: optimizes
+  diagonal variational parameters `(loc, log_scale)` using `hp.train.Trainer`
+  with exact analytic entropy and antithetic Monte Carlo normal variates when
+  `n_mc_samples` is even. Because the variational family is factorized across
+  parameters, posterior means track Gaussian modes while posterior standard
+  deviations recover `1 / sqrt(diag(Lambda_post))` rather than correlated
+  marginal variances.
+- **Hamiltonian Monte Carlo (`hp.prob.HMCSampler`, `hp.prob.sample_hmc`)**:
+  uses velocity-Verlet leapfrog integration in `jax.lax.scan`, optional
+  Nesterov dual-averaging step-size adaptation during warmup (frozen before
+  post-warmup sampling to preserve detailed balance), divergence rejection on
+  non-finite proposals or extreme energy errors, `jax.vmap` multi-chain execution,
+  and instance-local compiled kernel caching (`has_context=True`). Chain
+  convergence is summarized via `hp.prob.split_rhat`, FFT + Geyer monotone
+  initial-positive-sequence `hp.prob.effective_sample_size`, and
+  `hp.prob.flatten_chains`.
+- **Posterior predictive checks and SBC (`hp.prob.posterior_predictive_samples`,
+  `hp.prob.posterior_predictive_check`,
+  `hp.prob.simulation_based_calibration`)**: evaluates predictive trajectories
+  from posterior parameter samples (with optional stochastic rollout and
+  observation noise), summarizes empirical interval coverage and RMSE, and
+  checks rank uniformity against exact discrete-uniform bin counts with
+  pure-JAX chi-squared p-values, ECDF deviation, and rank-mean z-scores.
+
+### Current Inference Limitations
+
+- Mean-field VI assumes independent Gaussian marginals and underestimates
+  marginal variance under strong posterior correlations.
+- Fixed-step-size HMC assumes smooth, unconstrained (or explicitly
+  reparameterized) real parameter spaces; constrained parameters or strongly
+  multiscale geometries should be unconstrained via smooth bijections in the
+  user's log-posterior.
+- All Phase B probabilistic and calibration validation remains experimental and
+  scoped to the tested conjugate Normal-Normal and synthetic FODE/FSDE cases.
