@@ -51,8 +51,19 @@ class OperatorInfo:
         payload["family"] = self.family.value
         payload["history"] = self.history.value
         payload["warnings"] = list(self.warnings)
-        if isinstance(self.fractional_order, tuple):
-            payload["fractional_order"] = list(self.fractional_order)
+        if isinstance(self.fractional_order, (tuple, list)):
+            payload["fractional_order"] = [
+                float(item) for item in self.fractional_order
+            ]
+        elif self.fractional_order is not None:
+            order_ndim = getattr(self.fractional_order, "ndim", 0)
+            if order_ndim:
+                payload["fractional_order"] = [
+                    float(item) for item in self.fractional_order.reshape(-1)
+                ]
+            else:
+                payload["fractional_order"] = float(self.fractional_order)
+        payload["dt"] = float(self.dt)
         return payload
 
 

@@ -5,8 +5,19 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from hpfracc.solvers import PredictorCorrector, SimulationResult, simulate
+from hpfracc._backend import get_jax, get_jnp
+from hpfracc.solvers import (
+    AdaptiveForcingQuadrature,
+    AdaptivePredictorCorrector,
+    ImplicitPredictorCorrector,
+    NonUniformPredictorCorrector,
+    PredictorCorrector,
+    SimulationResult,
+    simulate,
+)
 from hpfracc.typing import DynamicsFn, PRNGKey, PyTree, StateTransform
+
+_NN_CTX = "hpfracc.nn differentiable models"
 
 
 @dataclass(frozen=True, slots=True)
@@ -19,7 +30,13 @@ class NeuralFODE:
     """
 
     dynamics: DynamicsFn
-    solver: PredictorCorrector
+    solver: (
+        PredictorCorrector
+        | ImplicitPredictorCorrector
+        | NonUniformPredictorCorrector
+        | AdaptivePredictorCorrector
+        | AdaptiveForcingQuadrature
+    )
     observe: StateTransform | None = None
 
     def __call__(
@@ -54,10 +71,18 @@ class NeuralFODE:
 
 
 def mse_loss(predicted: Any, target: Any) -> Any:
-    """Mean-squared error for JAX arrays or array-like values."""
+    """Mean-squared error for JAX arrays or array-like values of matching shape."""
 
-    jnp = _jnp()
-    residual = jnp.asarray(predicted) - jnp.asarray(target)
+    jnp = get_jnp(_NN_CTX)
+    pred_arr = jnp.asarray(predicted)
+    target_arr = jnp.asarray(target)
+    if pred_arr.shape != target_arr.shape:
+        msg = (
+            "Expected predicted and target arrays to have matching shapes; "
+            f"got {pred_arr.shape} and {target_arr.shape}."
+        )
+        raise ValueError(msg)
+    residual = pred_arr - target_arr
     return jnp.mean(residual**2)
 
 
@@ -71,7 +96,7 @@ def trajectory_mse(
     rng_key: PRNGKey | None = None,
     inputs: PyTree | None = None,
 ) -> Any:
-    """Compute MSE between a model trajectory and a target trajectory."""
+    """Compute MSE between a fixed-grid model trajectory and a target trajectory."""
 
     result = model(
         ts=ts,
@@ -80,6 +105,15 @@ def trajectory_mse(
         rng_key=rng_key,
         inputs=inputs,
     )
+    if (
+        result.solver_info is not None
+        and result.solver_info.diagnostics.get("grid") == "adaptive"
+    ):
+        raise ValueError(
+            "trajectory_mse does not support padded adaptive-solver outputs "
+            "directly; mask with solver_info.diagnostics['valid_mask'] or "
+            "interpolate onto the target grid before calling mse_loss."
+        )
     predicted = result.observed if result.observed is not None else result.latent_state
     return mse_loss(predicted, target)
 
@@ -87,33 +121,9 @@ def trajectory_mse(
 def sgd_step(params: PyTree, grads: PyTree, *, learning_rate: float) -> PyTree:
     """Apply one SGD step to a pytree of parameters."""
 
-    jax = _jax()
+    jax = get_jax(_NN_CTX)
     return jax.tree_util.tree_map(
         lambda param, grad: param - learning_rate * grad,
         params,
         grads,
     )
-
-
-def _jax() -> Any:
-    try:
-        import jax
-    except ModuleNotFoundError as exc:
-        msg = (
-            "JAX is required for hpfracc.nn differentiable models. Install the "
-            "package with its runtime dependencies before calling this function."
-        )
-        raise ModuleNotFoundError(msg) from exc
-    return jax
-
-
-def _jnp() -> Any:
-    try:
-        import jax.numpy as jnp
-    except ModuleNotFoundError as exc:
-        msg = (
-            "JAX is required for hpfracc.nn differentiable models. Install the "
-            "package with its runtime dependencies before calling this function."
-        )
-        raise ModuleNotFoundError(msg) from exc
-    return jnp

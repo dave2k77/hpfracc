@@ -59,6 +59,13 @@ and historical evidence instead of rewriting them after a fix.
 | OP-F03 / SOL-02 | Input validation defect | Complex/empty orders, non-finite dt, and complex time nodes accepted | Fixed; CPU regressions and probes pass without warnings |
 | OP-F04 | Operator compatibility defect | Complex inputs rejected in uniform FFT history convolution | Fixed; CPU regressions and probes pass for complex64/complex128 |
 | SOL-01 | Contract enforcement defect | Deterministic solvers accepted non-scalar orders with shape corruption | Fixed; CPU regressions and probes pass across all deterministic solvers |
+| OP-F05/07/08 | Operator minor defects | Stale history labels/aliases, `power>=171` overflow, `n=1` dtype/NaN, `window_steps` type guard, `_rgamma1p` constant, IEEE-754 `0 * NaN` doc | Fixed/documented; `window_steps <= 0` integer clamp retained per compatibility contract |
+| SOL-03..07 | Solver minor defects & split | Static `inputs` slicing, `BoundedForcing` contraction, nonuniform `_rgamma1p`, integer/bool/empty guards, `history0` promotion, module split | Fixed; monkeypatch-preserving facade dispatch verified on CPU |
+| C-FND-01..10 | Experimental & benchmark fixes | `weighted_quantile` `f32`/`q=1`, `posterior_predictive` weights, `simulate_stochastic` stability/`f32`/`alpha` AD/type guard, `NeuralFODE` shapes, `Provenance`, `lgamma`/x64 checks | Fixed & covered in `test_experimental_and_minor_fixes.py` |
+| A2/A3 | Phase A closure coverage | Tolerance-driven SOE selection (`select_soe_poles` / `soe_tol`), isolated CPU/GPU `memory_scaling`, JVP/VJP & gradient parity | Implemented & verified on CPU and RTX 5070 CUDA 13; `alpha=0.3` 400-iter floor (`~1.7e-3`) recorded |
+| NUM-006 | Numerical precision defect (GPU) | Remaining bare `@` SOE contractions vulnerable to TF32 drift on NVIDIA GPUs | Fixed (`precision="highest"`); verified on RTX 5070 wide-feature `float32` matrix vs `float64` reference |
+| GPU-001 | Accelerator parallelization & VRAM | Sequential GPU SOE scan bottleneck, unvectorized calibration loops, missing VRAM stats | Fixed (`soe_scan` chunked `associative_scan`, compile-time static SOE folding, `jax.vmap` calibration/ensembles, `device.memory_stats()` & `--suite crossover`) |
+| GPU-002 | Accelerator AD / fusion defect | SOE PGD reverse-mode AD corrupted under default XLA:GPU autotuning on RTX 5070 | Fixed (threshold mask `<= zeros` in `ops/_soe.py` and `ops/kernels.py`); verified on CPU and RTX 5070 CUDA 13 |
 
 ## ENV-001 — Local development environment and CI context
 
@@ -1312,3 +1319,264 @@ Discovery: 2026-12-08, numerical-core audit across `hp.solvers`.
 - Prevention: enforce structural contract preconditions (`ndim == 0`) at both
   configuration `__post_init__` and execution entry points, matching sibling
   guards across the solver module.
+
+## OP-F05 / OP-F07 / OP-F08 — Operator diagnostics, cleanup, and edge fixes
+
+Discovery: 2026-12-08 audit; resolved cleanly in post-`24f548f` hardening.
+
+- Affected files: `src/hpfracc/ops/__init__.py`, `src/hpfracc/ops/analytic.py`,
+  `src/hpfracc/ops/_special.py`, `src/hpfracc/ops/kernels.py`,
+  `src/hpfracc/ops/fractional.py`, `src/hpfracc/ops/base.py`.
+- Root causes and fixes:
+  - `OP-F05`: `OperatorInfo.method` reported `"l1_full_history"` /
+    `"full_history_convolution"` for `short_memory` and `soe` and leaked unused
+    diagnostic keys. Added `_history_method_label` and method-scoped
+    diagnostics.
+  - `OP-F07`: Removed duplicated weight/matrix definitions in `kernels.py`,
+    removed dead dense `_soe_convolution`, and removed private aliases from
+    `hp.ops`.
+  - `OP-F08a`: `analytic.py` used `math.gamma(power + 1.0)`, overflowing for
+    `power >= 171.0`; replaced with `exp(lgamma(...) - lgamma(...))`.
+  - `OP-F08b`: `caputo` at `n_time == 1` returned integer zero arrays and masked
+    `NaN`; replaced with floating/promoted `0.0 * values` preserving `NaN`.
+  - `OP-F08c`: `window_steps` accepted `bool`/floats silently; now rejects
+    `bool` and non-`Integral` inputs with `ValueError` while intentionally
+    preserving `max(1, int(window_steps))` clamping for integers `<= 0` per the
+    documented `docs/validation/windowed-history.md` compatibility contract and
+    `tests/unit/test_windowed_history.py`.
+  - `OP-F08d`: Updated the `1 - gamma` constant in `_special._rgamma1p` to the
+    nearest float64 value `0.42278433509846714`.
+  - `OP-F08e` (documented behavior): Dense `full` and `fft` convolution retain
+    IEEE-754 `0.0 * NaN = NaN` non-causal propagation across earlier indices.
+- Verification (CPU): `tests/unit/test_experimental_and_minor_fixes.py`,
+  `tests/unit/test_windowed_history.py` (`0, 1, 5, 100`), `JAX_ENABLE_X64=0` and
+  `JAX_ENABLE_X64=1` targeted sweeps pass.
+
+## SOL-03 / SOL-04 / SOL-05 / SOL-06 / SOL-07 — Solver validation, parity, and split
+
+Discovery: 2026-12-08 audit; resolved in `src/hpfracc/solvers/`.
+
+- Affected files: `src/hpfracc/_backend.py`,
+  `src/hpfracc/solvers/_{validation,uniform,nonuniform,adaptive}.py`,
+  `src/hpfracc/solvers/predictor_corrector.py`,
+  `src/hpfracc/solvers/bounded_forcing.py`, `src/hpfracc/solvers/base.py`.
+- Root causes and fixes:
+  - `SOL-03`: `_inputs_at` only slices leading time axis when
+    `n_time > 1 and value.ndim > 0 and value.shape[0] == n_time`, and
+    `_adaptive.py` passes static `inputs` directly.
+  - `SOL-04`: `BoundedForcing` switched from `jnp.tensordot` to `_history_dot`.
+  - `SOL-05`: `NonUniformPredictorCorrector` / adaptive weights replaced
+    `1.0 / gamma(alpha)` with `alpha * _rgamma1p(alpha)`.
+  - `SOL-06`: Rejected `bool`/non-integral `newton_iterations` & `max_steps`,
+    added `initial=0.0` in `jnp.max` for empty `y0` in
+    `ImplicitPredictorCorrector`, rejected `bool` time grids, and promoted
+    `history_dtype = jnp.result_type(y0.dtype, f0.dtype, float)` in `_setup` /
+    `_simulate_nonuniform`.
+  - `SOL-07` & Priority 2 decomposition: Decomposed monolithic
+    `predictor_corrector.py` into internal `_validation`, `_uniform`,
+    `_nonuniform`, and `_adaptive` modules while keeping `predictor_corrector`
+    as a compatible facade with dynamic dispatchers honoring legacy monkeypatches
+    on `pc._pece_weights` / `pc._nonuniform_pece_weights`.
+- Remaining note on `JAX_ENABLE_X64=1`: In pre-existing
+  `tests/unit/test_uniform_weights.py::test_float32_residuals_against_frozen_legacy_arithmetic`,
+  the test creates untyped `initial_state=jnp.ones(1)` which becomes `float64`
+  under global `JAX_ENABLE_X64=1` and erases the `float32` legacy cancellation
+  it checks (`512/513` pass with `X64=1`; `513/513` pass under standard
+  `JAX_ENABLE_X64=0`).
+
+## C-FND-01..10 — Experimental (`hp.prob`, `hp.nn`) and benchmark hardening
+
+Discovery: 2026-12-08 audit; resolved in `src/hpfracc/{prob,nn}/` and
+`benchmarks/numerical/`.
+
+- `C-FND-01`: `weighted_quantile` uses working-dtype tolerance, normalized
+  `cumulative / last_cum`, and `.at[-1].set(True)` so `q=0/1` in `float32` and
+  trailing zero weights never overflow or select zero-weight tail entries.
+- `C-FND-02`: `posterior_predictive` normalizes positive weights directly and
+  rejects negative, all-zero, or non-finite weights.
+- `C-FND-03 / 04 / 05 / 08`: `simulate_stochastic` enforces
+  `isinstance(solver, PredictorCorrector)` (`TypeError`), computes kernels
+  via `_rgamma1p` / `_pece_weights` / `_history_dot` / `expm1`/`log1p`, passes
+  `dtype=real_dtype` to `jax.random.normal` (`float32` preserved even with x64),
+  checks `alpha > 0.5` tracer-safely for `alpha` gradients, and records
+  `diagnostics["weight_evaluation"] = "direct"` plus shared-increment
+  `O(h^(2*alpha-1))` variance-bias warnings.
+- `C-FND-06 / 07 / 09`: `NeuralFODE.solver` widens to all five deterministic
+  solvers; `mse_loss` enforces matching shapes; `trajectory_mse` rejects adaptive
+  grids; `gaussian_log_likelihood` enforces shapes and differentiates through
+  `noise_scale`; `CalibrationResult`, `PosteriorPredictiveResult`,
+  `OperatorInfo.to_dict()`, and `SolverInfo.to_dict()` export `Provenance` and
+  JSON-clean Python floats.
+- `C-FND-10`: `solver_validation/report.py` replaces `/ gamma(...)` with
+  `* exp(-lgamma(...))`, and `gradient_checks.py` enforces x64 for float64
+  finite-difference gradient checks.
+
+## Phase A2 / A3 — SOE selection, memory scaling, and coverage gates
+
+- Added `hp.ops.select_soe_poles`, `SOECandidateResult`, `SOESelectionResult`,
+  and `soe_tol` / `soe_pole_candidates` (`ops/_soe.py`, `ops/fractional.py`)
+  running candidate evaluation under `jax.ensure_compile_time_eval()` without
+  monotonicity assumptions or silent dense fallback.
+- Observed empirical accuracy floor: on `scaled_tail` with fixed 400
+  projected-gradient iterations at `alpha=0.3, n_samples=256`, candidate error
+  is non-monotonic and reaches a `~1.66e-3` (`l1`) / `~1.82e-3` (`gl`) floor at
+  8 poles, preventing `5e-4` from succeeding at `alpha=0.3` until optimizer
+  iteration/pole scheduling is improved in future work.
+- Added isolated-worker `benchmarks/numerical/memory_scaling.py --check` (`full`,
+  `fft`, `short_memory`, `scaled_tail` SOE across `n=256..2048` forward/reverse
+  on CPU) and `tests/unit/test_phase_a_coverage.py` (A1/A2/A3 gates). CUDA
+  hardware measurements remain deferred to a CUDA environment.
+
+## NUM-006 — Remaining bare `@` SOE contractions (`precision="highest"`)
+
+Discovery: 2026-12-09, GPU contraction audit on NVIDIA GeForce RTX 5070 Laptop
+GPU (CUDA 13, `jax 0.10.1`).
+
+- Symptom and benchmark measurement: on RTX 5070 with default JAX matmul
+  precision (`None`, allowing TF32), a `32x32 @ 32x256` `float32` matrix
+  product showed `7.880e-3` max error vs `float64` host reference compared to
+  `4.822e-6` with `precision="highest"`. Five contractions in `ops/_soe.py`
+  (`_fit_scaled_tail`, `_apply_soe`, `_kernel_errors`) and `ops/kernels.py`
+  (`_soe_weights`) still used bare `@` rather than `precision="highest"`.
+- Applied fix: converted all five contractions to explicit
+  `jnp.matmul(..., precision="highest")` (and verified zero `ast.MatMult` nodes
+  remain across `src/hpfracc/`).
+- Verification: `tests/unit/test_gpu_and_parallel_features.py` verifies `float32`
+  `_soe_weights`, `_fit_soe`, `_apply_soe`, and `_kernel_errors` against host
+  `float64` references within `2e-5` on both CPU and RTX 5070.
+
+## GPU-001 — Accelerator SOE parallel scan, `vmap` workflows, and VRAM scaling
+
+Discovery: 2026-12-09, RTX 5070 CUDA 13 profiling on the Phase A tree.
+
+- Symptoms & causes:
+  1. Sequential length-`N` `jax.lax.scan` in `_apply_soe` ran **16–60x slower**
+     on RTX 5070 (`10.400 ms` at `n=2048, f=4`, `40.754 ms` at `n=8192, f=256`)
+     than CPU (`0.172 ms`, `4.111 ms`).
+  2. Converting `alpha_fit = jnp.asarray(alpha, ...)` before entering
+     `_fit_scaled_tail`'s `jax.ensure_compile_time_eval()` block prevented
+     compile-time loop folding for static concrete `order`, emitting runtime
+     `stablehlo.while` loops into GPU HLO.
+  3. `grid_calibrate_scalar` and `posterior_predictive` iterated in Python
+     loops instead of `jax.vmap`, and no batched FSDE ensemble helper existed.
+  4. `memory_scaling.py` tracked only host `ru_maxrss` and XLA temp bytes.
+- Applied fixes:
+  - Added checkpointed chunked `jax.lax.associative_scan` (`_apply_soe_parallel`,
+    exposed via `soe_scan="auto"|"sequential"|"parallel"`, keeping `"auto"`
+    parallel on GPU/TPU for `n >= 64` and sequential on CPU) with 32 MiB
+    auto-chunk sizing (`max 256`) and real-dtype decay broadcasting.
+  - Moved `a = jnp.asarray(alpha, dtype=fit_dtype)` inside
+    `with jax.ensure_compile_time_eval():` in `_fit_scaled_tail` and forwarded
+    raw `alpha` + `dtype` from `fractional.py`, eliminating runtime `while`
+    loops for static `order` while keeping traced-order graphs `n`-independent.
+  - Replaced Python grid loops in `grid_calibrate_scalar` and
+    `posterior_predictive` with `jax.vmap`, added
+    `hp.prob.simulate_stochastic_ensemble` (`(time, n_trajectories, ...)`),
+    and extended `memory_scaling.py` with `device.memory_stats()` VRAM tracking
+    plus `--suite crossover`.
+- Observed RTX 5070 vs CPU results (`memory_scaling --suite crossover`):
+  - `caputo_soe_parallel` cuts GPU latency vs `caputo_soe_sequential` from
+    `10.177 ms -> 0.191 ms` (`n=2048, f=4`), `11.327 ms -> 0.760 ms`
+    (`n=2048, f=256`), and `40.271 ms -> 2.815 ms` (`n=8192, f=256`).
+  - `caputo_fft` (`8192x256`): `0.342 ms` GPU vs `17.400 ms` CPU (`50.82x`);
+    `solver_vmap_b256_d16`: `2.179 ms` GPU vs `66.613 ms` CPU (`30.57x`);
+    `simulate_stochastic_ensemble` (`256` traj): `0.874 ms` vs `2.747 ms` (`3.14x`).
+  - Remaining limits: single tiny problems (`solver_single_d1`: `1.701 ms` GPU
+    vs `1.156 ms` CPU) and un-jitted host-orchestrated `grid_calibrate_scalar` /
+    `posterior_predictive` (`332.365 / 340.626 ms` GPU vs `263.775 / 255.370 ms`
+    CPU due to per-call inner `jax.vmap` tracing) favor CPU/compiled calls;
+    cuBLAS-backed `full`/`soe` allocate ~`128–136 MiB` CUDA workspace pools while
+    `fft`/`short_memory` peak below `0.30 MiB` at `2048x4`.
+- Dual-backend verification (`JAX_ENABLE_X64=0` / `memory_scaling`):
+  targeted `test_gpu_and_parallel_features.py` + `test_soe_recursive.py` +
+  `test_gpu_history_precision.py` passed `114/114` on both CPU and RTX 5070
+  CUDA 13; `memory_scaling --suite operators --check` and
+  `--suite crossover --check` exited `0` (`32/32` and `25/25` rows) on both CPU
+  and RTX 5070 CUDA 13; full CPU (`1047.64s`) and RTX 5070 CUDA 13
+  (`1891.81s`) `pytest` suites passed `1,300/1,300` (1 performance test
+  deselected, passing separately in `1.19s` CPU / `1.47s` GPU).
+
+## GPU-002 — SOE projected-gradient reverse-mode AD corruption under XLA:GPU autotuning
+
+Discovery: 2026-12-09, full RTX 5070 Laptop GPU (`sm_120`, CUDA 13.0, driver
+`580.196.07`, `jax 0.10.1`) verification on
+`tests/unit/test_gpu_and_parallel_features.py::test_parallel_soe_empty_features_vmap_and_grad`.
+
+- Symptoms & impact:
+  With default `XLA_FLAGS` unset on RTX 5070, `jit(grad(..., argnums=(0, 1)))`
+  and `jit(grad(..., argnums=1))` on SOE `order` returned corrupted
+  non-deterministic derivatives (`4.80301507` / `8.61128612` vs finite-difference
+  and eager reference `1.57997973` in `float64`, and `O(0.1–3.0)` errors in
+  both `float64` and `float32`, including eager `float32` `jax.grad` because
+  `jax.lax.fori_loop` compiles its `while` body). The defect affected
+  `scaled_tail` (`l1` and `gl`), `legacy` (`l1`), and both `sequential` and
+  `parallel` SOE scans identically, while forward SOE evaluation and
+  forward-mode `jax.jvp` on `_fit_scaled_tail` were unaffected.
+- Evidence & root cause (HLO and `XLA_FLAGS` bisect):
+  - Across 7 `XLA_FLAGS` configurations x 3 fresh subprocesses each,
+    `--xla_gpu_autotune_level=0` and `--xla_gpu_deterministic_ops=true` restored
+    exact `1.57997973` on 3/3 runs, whereas disabling command buffers,
+    `--xla_gpu_enable_triton_gemm=false`, and
+    `--xla_gpu_enable_while_loop_double_buffering=false` still failed
+    intermittently.
+  - Inspection of compiled GPU HLO (`~164 KB`) showed that JAX differentiates
+    `jnp.maximum(v, 0.0)` and `jnp.clip(v, 0.0, None)` inside the 400-step PGD
+    `jax.lax.fori_loop` bodies (`src/hpfracc/ops/_soe.py:_fit_scaled_tail` and
+    `src/hpfracc/ops/kernels.py:_nnls_projected`) via exact equality
+    `compare(v, max(v, 0.0), EQ)`. XLA:GPU compiles the primal projection into
+    a `kCustom` `__triton` block-level fusion (`%loop_maximum_fusion`) while
+    rematerializing `v = c - (G @ c - rhs) * step` in a separate `kLoop` fusion
+    for the VJP tape `dynamic-update-slice`. Under default autotuning, differing
+    contraction reduction orders yield a `~1`-ULP discrepancy between the two
+    fusions, flipping `v_2 == max(v_1, 0.0)` from `True` to `False` on strictly
+    positive active poles and silently zeroing their gradients.
+  - An audit of all `fori_loop`/`while_loop`/`lax.scan` and
+    `maximum`/`minimum`/`clip`/`relu` sites across `src/hpfracc/` confirmed no
+    other differentiable `maximum`/`clip` on floating-point matrix-vector
+    reductions; 4 fresh GPU runs across `short_memory`, `_apply_soe`
+    (`sequential`/`parallel`), `PredictorCorrector`, and
+    `ImplicitPredictorCorrector` reverse-mode gradients had `0` mismatches.
+- Applied fix:
+  Replaced `jnp.maximum(..., 0.0)` in `_fit_scaled_tail` (`src/hpfracc/ops/_soe.py`)
+  and `jnp.clip(..., 0.0, None)` in `_nnls_projected` (`src/hpfracc/ops/kernels.py`)
+  with a threshold mask:
+  `zeros = jnp.zeros_like(candidate); jnp.where(candidate <= zeros, zeros, candidate)`.
+  This preserves primal values bitwise, preserves `NaN` propagation
+  (`NaN <= 0.0` is `False`), keeps native `jvp`/`vjp`/`grad`/`vmap`/`jit`
+  composability and `n`-independent traced graph size without `custom_vjp`, and
+  avoids equality comparison across separate GPU fusions.
+- Verification (targeted + full dual-backend):
+  - Pre-patch standalone matrix across 8 fresh RTX 5070 subprocesses x 26
+    configs (`float64`/`float32`, `l1`/`gl`, `n_poles` 4–20, `legacy` `l1`):
+    `208/208` checks passed (`0` mismatches vs forward-mode `jvp` and
+    `autotune_level=0`).
+  - Targeted unit suites (`test_gpu_and_parallel_features.py`,
+    `test_soe_recursive.py`, `test_gpu_history_precision.py`): `114 passed` on
+    CPU (`79.48s`) and `114 passed` on RTX 5070 CUDA 13 (`175.96s`) with
+    `XLA_FLAGS` unset; `5/5` fresh RTX 5070 subprocesses running
+    `test_parallel_soe_empty_features_vmap_and_grad` and
+    `test_soe_pgd_reverse_grad_matches_jvp_*` passed (`7 passed` each).
+  - Full dual-backend verification: CPU (`validation_summary --check` `28/28`,
+    `core_hardening --check` `12/12`, `history_validation --check` `8/8`,
+    `memory_scaling` `operators`/`crossover`, 4x `scientific_acceptance --check`,
+    operator/solver reports, 4 examples, `pytest -q` `1300 passed, 1 deselected`
+    in `1047.64s`, `-m performance` `1 passed` in `1.19s`) and RTX 5070 CUDA 13
+    with `XLA_FLAGS` unset (all matching benchmarks/reports/examples,
+    `pytest -q` `1300 passed, 1 deselected` in `1891.81s`, `-m performance`
+    `1 passed` in `1.47s`).
+- Remaining limits:
+  - Threshold masking assigns the canonical ReLU subgradient `0.0` (rather than
+    `0.5`) at an exact `candidate == 0.0` tie.
+  - Upstream XLA:GPU autotuning sensitivity remains for arbitrary external user
+    code that applies `jnp.maximum`/`jnp.clip` to floating-point reductions
+    inside compiled loops.
+  - `legacy` `gl` SOE fitting solves ill-conditioned normal equations
+    (`AtA + 1e-8 * I`, condition number `~1e10`) via `_least_squares_solve` and
+    still exhibits up to `~1.5e-7` `float64` JVP sensitivity across autotuned
+    reduction orders; tight reverse-vs-JVP determinism tests exclude `legacy` `gl`.
+- Prevention lesson:
+  Inside compiled GPU loops, avoid differentiating piecewise-linear projections
+  via exact floating-point equality (`v == clip(v)`); formulate projections
+  with an inequality predicate (`candidate <= zeros`) and verify reverse-mode
+  `jax.jit(jax.grad(...))` against forward-mode `jax.jvp` under default
+  `XLA_FLAGS` across multiple fresh GPU subprocesses.

@@ -68,12 +68,15 @@ def operator_input_row(*, step: float = 1e-3) -> GradientCheckRow:
 
     dt = 0.1
 
-    def objective(sample: object) -> object:
-        x = jnp.linspace(0.0, 1.0, 8).at[3].set(sample)
-        return jnp.sum(caputo(x, dt=dt, order=0.5) ** 2)
+    with _enabled_x64():
+        x_base = jnp.linspace(0.0, 1.0, 8, dtype=jnp.float64)
 
-    autodiff = float(jax.grad(objective)(jnp.asarray(0.3)))
-    finite_difference = central_difference(objective, 0.3, step)
+        def objective(sample: object) -> object:
+            x = x_base.at[3].set(sample)
+            return jnp.sum(caputo(x, dt=dt, order=0.5) ** 2)
+
+        autodiff = float(jax.grad(objective)(jnp.asarray(0.3, dtype=jnp.float64)))
+        finite_difference = central_difference(objective, 0.3, step)
     return _row(
         target="caputo_operator",
         parameter="input_sample",
@@ -86,21 +89,22 @@ def operator_input_row(*, step: float = 1e-3) -> GradientCheckRow:
 def solver_initial_state_row(*, step: float = 1e-3) -> GradientCheckRow:
     """Check a solver gradient with respect to the initial state."""
 
-    ts = jnp.linspace(0.0, 0.5, 11)
-    solver = PredictorCorrector(dt=float(ts[1] - ts[0]), order=0.6)
+    with _enabled_x64():
+        ts = jnp.linspace(0.0, 0.5, 11, dtype=jnp.float64)
+        solver = PredictorCorrector(dt=float(ts[1] - ts[0]), order=0.6)
 
-    def objective(initial_state: object) -> object:
-        result = simulate(
-            model=linear_model,
-            ts=ts,
-            solver=solver,
-            initial_state=jnp.asarray(initial_state),
-            params=jnp.asarray(-0.25),
-        )
-        return result.latent_state[-1]
+        def objective(initial_state: object) -> object:
+            result = simulate(
+                model=linear_model,
+                ts=ts,
+                solver=solver,
+                initial_state=jnp.asarray(initial_state, dtype=jnp.float64),
+                params=jnp.asarray(-0.25, dtype=jnp.float64),
+            )
+            return result.latent_state[-1]
 
-    autodiff = float(jax.grad(objective)(jnp.asarray(1.0)))
-    finite_difference = central_difference(objective, 1.0, step)
+        autodiff = float(jax.grad(objective)(jnp.asarray(1.0, dtype=jnp.float64)))
+        finite_difference = central_difference(objective, 1.0, step)
     return _row(
         target="caputo_solver",
         parameter="initial_state",
@@ -113,21 +117,22 @@ def solver_initial_state_row(*, step: float = 1e-3) -> GradientCheckRow:
 def solver_parameter_row(*, step: float = 1e-3) -> GradientCheckRow:
     """Check a solver gradient with respect to a scalar model parameter."""
 
-    ts = jnp.linspace(0.0, 0.5, 11)
-    solver = PredictorCorrector(dt=float(ts[1] - ts[0]), order=0.6)
+    with _enabled_x64():
+        ts = jnp.linspace(0.0, 0.5, 11, dtype=jnp.float64)
+        solver = PredictorCorrector(dt=float(ts[1] - ts[0]), order=0.6)
 
-    def objective(rate: object) -> object:
-        result = simulate(
-            model=linear_model,
-            ts=ts,
-            solver=solver,
-            initial_state=jnp.asarray(1.0),
-            params=jnp.asarray(rate),
-        )
-        return result.latent_state[-1]
+        def objective(rate: object) -> object:
+            result = simulate(
+                model=linear_model,
+                ts=ts,
+                solver=solver,
+                initial_state=jnp.asarray(1.0, dtype=jnp.float64),
+                params=jnp.asarray(rate, dtype=jnp.float64),
+            )
+            return result.latent_state[-1]
 
-    autodiff = float(jax.grad(objective)(jnp.asarray(-0.25)))
-    finite_difference = central_difference(objective, -0.25, step)
+        autodiff = float(jax.grad(objective)(jnp.asarray(-0.25, dtype=jnp.float64)))
+        finite_difference = central_difference(objective, -0.25, step)
     return _row(
         target="caputo_solver",
         parameter="rate",

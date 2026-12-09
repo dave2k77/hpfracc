@@ -9,7 +9,7 @@ from hpfracc.prob.calibration import (
     posterior_predictive,
     weighted_quantile,
 )
-from hpfracc.prob.fsde import simulate_stochastic
+from hpfracc.prob.fsde import simulate_stochastic, simulate_stochastic_ensemble
 
 __all__ = [
     "CalibrationResult",
@@ -20,4 +20,5 @@ __all__ = [
     "posterior_predictive",
     "weighted_quantile",
     "simulate_stochastic",
+    "simulate_stochastic_ensemble",
 ]

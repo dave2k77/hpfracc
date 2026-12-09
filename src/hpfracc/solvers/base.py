@@ -31,6 +31,8 @@ class SolverInfo:
         payload = asdict(self)
         if self.fractional_order is not None:
             payload["fractional_order"] = float(self.fractional_order)
+        if self.step_size is not None:
+            payload["step_size"] = float(self.step_size)
         payload["warnings"] = list(self.warnings)
         return payload
 

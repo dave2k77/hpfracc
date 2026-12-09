@@ -7,15 +7,39 @@ large-scale kernels.
 
 from __future__ import annotations
 
-from math import isfinite
+from collections.abc import Sequence
+from numbers import Integral
 from typing import Any
 
+from hpfracc._backend import (
+    get_jnp,
+    is_tracer_conversion_error,
+    validate_positive_dt,
+    validate_real_numeric_dtype,
+)
 from hpfracc.ops._quadrature import _power_interval_moments, _time_difference
-from hpfracc.ops._soe import _apply_soe, _fit_soe, _soe_info, _validate_soe_config
+from hpfracc.ops._soe import (
+    _apply_soe,
+    _fit_soe,
+    _soe_info,
+    _soe_scan_details,
+    _validate_soe_config,
+    _validate_soe_scan,
+    select_soe_poles,
+)
 from hpfracc.ops._special import _rgamma1p
 from hpfracc.ops.base import HistoryMethod, OperatorFamily, OperatorInfo, OperatorResult
-from hpfracc.ops.kernels import _history_convolution
+from hpfracc.ops.kernels import (
+    _gl_weights,
+    _history_convolution,
+    _l1_weights,
+)
+from hpfracc.ops.kernels import (
+    _lower_triangular_history_matrix as _lower_triangular_history_matrix,
+)
 from hpfracc.ops.orders import as_order
+
+_OPS_CTX = "hpfracc.ops numerical operators"
 
 _SOE_VECTOR_MSG = (
     "history='soe' does not support vector / per-state fractional orders in v0.1; "
@@ -48,6 +72,9 @@ def grunwald_letnikov(
     soe_poles: int = 8,
     soe_t_max: float | None = None,
     soe_fit: str = "legacy",
+    soe_tol: float | None = None,
+    soe_pole_candidates: Sequence[int] = (4, 8, 12, 16, 24, 32),
+    soe_scan: str = "auto",
     return_info: bool = False,
 ) -> Any:
     """Approximate a Grunwald-Letnikov fractional derivative.
@@ -111,8 +138,12 @@ def grunwald_letnikov(
         raise NotImplementedError(_NONUNIFORM_NON_CAPUTO_MSG)
     alpha = as_order(order)
     _validate_dt(dt)
+    history_method = HistoryMethod(history)
+    _validate_soe_scan(soe_scan)
+    if history_method is HistoryMethod.SHORT_MEMORY:
+        window_steps = _normalize_window_steps(window_steps)
 
-    jnp = _jnp()
+    jnp = get_jnp(_OPS_CTX)
     values = jnp.asarray(x)
     _validate_time_axis(values)
 
@@ -121,29 +152,65 @@ def grunwald_letnikov(
     weight_dtype = jnp.result_type(values.real.dtype, alpha_w, float)
     alpha_w_typed = jnp.asarray(alpha_w, dtype=weight_dtype)
     alpha_s_typed = jnp.asarray(alpha_s, dtype=weight_dtype)
-    soe_details = {}
-    if HistoryMethod(history) is HistoryMethod.SOE:
+    extra_diagnostics: dict[str, Any] = {}
+    if history_method is not HistoryMethod.SOE and soe_tol is not None:
+        raise ValueError("soe_tol is only valid when history='soe'.")
+    if history_method is HistoryMethod.SOE:
         if is_vector:
             raise NotImplementedError(_SOE_VECTOR_MSG)
         t_max = (n_time * dt) if soe_t_max is None else float(soe_t_max)
-        alpha_fit = jnp.asarray(alpha, dtype=weight_dtype)
-        fit = _fit_soe(
-            alpha_fit,
+        active_poles, selection_info = _resolve_soe_poles(
+            alpha,
             n_time,
-            n_poles=soe_poles,
+            kernel="gl",
+            soe_poles=soe_poles,
+            soe_t_max=t_max,
+            soe_fit=soe_fit,
+            soe_tol=soe_tol,
+            soe_pole_candidates=soe_pole_candidates,
+            dtype=weight_dtype,
+        )
+        fit = _fit_soe(
+            alpha,
+            n_time,
+            n_poles=active_poles,
             t_max=t_max,
             kernel="gl",
             method=soe_fit,
+            dtype=weight_dtype,
         )
-        conv = _apply_soe(values, fit)
+        conv = _apply_soe(values, fit, scan=soe_scan)
         if return_info:
-            soe_details = _soe_info(fit, alpha_fit)
-    else:
-        n_weights = (
-            max(1, min(int(window_steps), n_time))
-            if HistoryMethod(history) is HistoryMethod.SHORT_MEMORY else n_time
-        )
+            alpha_fit = jnp.asarray(alpha, dtype=weight_dtype)
+            resolved_scan, chunk_used = _soe_scan_details(
+                values, fit, scan=soe_scan
+            )
+            extra_diagnostics = {
+                **_soe_info(fit, alpha_fit),
+                "soe_poles": active_poles,
+                "soe_t_max": t_max,
+                "soe_scan": resolved_scan,
+                **(
+                    {"soe_chunk_size": chunk_used}
+                    if chunk_used is not None
+                    else {}
+                ),
+                **(
+                    {"soe_selection": selection_info}
+                    if selection_info is not None
+                    else {}
+                ),
+            }
+    elif history_method is HistoryMethod.SHORT_MEMORY:
+        n_weights = min(int(window_steps), n_time)
         weights = _gl_weights(alpha_w_typed, n_weights)
+        conv = _history_convolution(
+            values, weights, history=history, window_steps=window_steps
+        )
+        if return_info:
+            extra_diagnostics = {"window_steps": int(window_steps)}
+    else:
+        weights = _gl_weights(alpha_w_typed, n_time)
         conv = _history_convolution(
             values, weights, history=history, window_steps=window_steps
         )
@@ -154,20 +221,14 @@ def grunwald_letnikov(
             values=result,
             operator_info=_operator_info(
                 family=OperatorFamily.GRUNWALD_LETNIKOV,
-                method="full_history_convolution",
+                method=_history_method_label(
+                    OperatorFamily.GRUNWALD_LETNIKOV, history_method
+                ),
                 alpha=alpha,
                 dt=dt,
                 n_steps=n_time,
-                history=history,
-                diagnostics={
-                    **soe_details,
-                    "history": str(history),
-                    "window_steps": window_steps,
-                    "soe_poles": soe_poles,
-                    "soe_t_max": (
-                        (n_time * dt) if soe_t_max is None else float(soe_t_max)
-                    ),
-                },
+                history=history_method,
+                diagnostics=extra_diagnostics,
             ),
         )
     return result
@@ -184,6 +245,9 @@ def riemann_liouville(
     soe_poles: int = 8,
     soe_t_max: float | None = None,
     soe_fit: str = "legacy",
+    soe_tol: float | None = None,
+    soe_pole_candidates: Sequence[int] = (4, 8, 12, 16, 24, 32),
+    soe_scan: str = "auto",
     return_info: bool = False,
 ) -> Any:
     """Approximate a Riemann-Liouville fractional derivative.
@@ -219,20 +283,26 @@ def riemann_liouville(
         soe_poles=soe_poles,
         soe_t_max=soe_t_max,
         soe_fit=soe_fit,
+        soe_tol=soe_tol,
+        soe_pole_candidates=soe_pole_candidates,
+        soe_scan=soe_scan,
         return_info=return_info,
     )
     if return_info:
-        diagnostics = result.operator_info.diagnostics
+        diagnostics = dict(result.operator_info.diagnostics)
+        history_method = HistoryMethod(history)
         result = result.values
         return OperatorResult(
             values=result,
             operator_info=_operator_info(
                 family=OperatorFamily.RIEMANN_LIOUVILLE,
-                method="grunwald_letnikov_discretisation",
+                method=_history_method_label(
+                    OperatorFamily.RIEMANN_LIOUVILLE, history_method
+                ),
                 alpha=as_order(order),
                 dt=dt,
                 n_steps=result.shape[0],
-                history=history,
+                history=history_method,
                 warnings=(
                     "v0.1 Riemann-Liouville is computed through the first-order "
                     "GL full-history uniform-grid discretisation.",
@@ -254,6 +324,9 @@ def caputo(
     soe_poles: int = 8,
     soe_t_max: float | None = None,
     soe_fit: str = "legacy",
+    soe_tol: float | None = None,
+    soe_pole_candidates: Sequence[int] = (4, 8, 12, 16, 24, 32),
+    soe_scan: str = "auto",
     return_info: bool = False,
 ) -> Any:
     """Approximate a Caputo fractional derivative with the L1 scheme.
@@ -317,7 +390,7 @@ def caputo(
 
     alpha = as_order(order)
 
-    jnp = _jnp()
+    jnp = get_jnp(_OPS_CTX)
     values = jnp.asarray(x)
     _validate_time_axis(values)
     n_time = values.shape[0]
@@ -325,49 +398,76 @@ def caputo(
     if (dt is None) == (t is None):
         raise ValueError(_DT_XOR_T_MSG)
     if t is not None:
+        _validate_soe_scan(soe_scan)
         return _caputo_nonuniform_op(
             values,
             t,
             alpha,
             history=history,
+            soe_tol=soe_tol,
             return_info=return_info,
         )
 
     _validate_dt(dt)
+    history_method = HistoryMethod(history)
+    _validate_soe_scan(soe_scan)
+    if history_method is HistoryMethod.SHORT_MEMORY:
+        window_steps = _normalize_window_steps(window_steps)
+    if history_method is not HistoryMethod.SOE and soe_tol is not None:
+        raise ValueError("soe_tol is only valid when history='soe'.")
     if n_time == 1:
-        if HistoryMethod(history) is HistoryMethod.SOE:
-            _validate_soe_config(
-                soe_poles, n_time * dt if soe_t_max is None else soe_t_max, soe_fit,
-            )
+        extra_diagnostics: dict[str, Any] = {"grid": "uniform"}
+        weight_dtype = jnp.result_type(values.real.dtype, alpha, float)
+        if history_method is HistoryMethod.SOE:
+            t_max = n_time * dt if soe_t_max is None else float(soe_t_max)
             if jnp.asarray(alpha).ndim != 0:
                 raise NotImplementedError(_SOE_VECTOR_MSG)
-        if jnp.issubdtype(values.dtype, jnp.inexact):
-            weight_dtype = jnp.result_type(values.real.dtype, alpha, float)
-            out_dtype = jnp.result_type(values.dtype, weight_dtype)
-        else:
-            out_dtype = values.dtype
-        result = jnp.zeros(values.shape, dtype=out_dtype)
+            active_poles, selection_info = _resolve_soe_poles(
+                alpha,
+                1,
+                kernel="l1",
+                soe_poles=soe_poles,
+                soe_t_max=t_max,
+                soe_fit=soe_fit,
+                soe_tol=soe_tol,
+                soe_pole_candidates=soe_pole_candidates,
+                dtype=weight_dtype,
+            )
+            extra_diagnostics.update(
+                {
+                    "soe_fit": soe_fit,
+                    "soe_application": "empty_history",
+                    "soe_poles": active_poles,
+                    "soe_t_max": t_max,
+                    "soe_scan": "sequential",
+                    **(
+                        {"soe_selection": selection_info}
+                        if selection_info is not None
+                        else {}
+                    ),
+                }
+            )
+        elif history_method is HistoryMethod.SHORT_MEMORY:
+            extra_diagnostics["window_steps"] = int(window_steps)
+        out_dtype = (
+            jnp.result_type(values.dtype, weight_dtype)
+            if jnp.issubdtype(values.dtype, jnp.inexact)
+            else weight_dtype
+        )
+        result = jnp.asarray(0.0, dtype=out_dtype) * values.astype(out_dtype)
         if return_info:
             return OperatorResult(
                 values=result,
                 operator_info=_operator_info(
                     family=OperatorFamily.CAPUTO,
-                    method="l1_full_history",
+                    method=_history_method_label(
+                        OperatorFamily.CAPUTO, history_method
+                    ),
                     alpha=alpha,
                     dt=dt,
                     n_steps=n_time,
-                    history=history,
-                    diagnostics={
-                        **({"soe_fit": soe_fit, "soe_application": "empty_history"}
-                           if HistoryMethod(history) is HistoryMethod.SOE else {}),
-                        "grid": "uniform",
-                        "history": str(history),
-                        "window_steps": window_steps,
-                        "soe_poles": soe_poles,
-                        "soe_t_max": (
-                            (n_time * dt) if soe_t_max is None else float(soe_t_max)
-                        ),
-                    },
+                    history=history_method,
+                    diagnostics=extra_diagnostics,
                 ),
             )
         return result
@@ -377,30 +477,66 @@ def caputo(
     alpha_w_typed = jnp.asarray(alpha_w, dtype=weight_dtype)
     alpha_s_typed = jnp.asarray(alpha_s, dtype=weight_dtype)
     increments = values[1:] - values[:-1]
-    soe_details = {}
-    if HistoryMethod(history) is HistoryMethod.SOE:
+    extra_diagnostics = {"grid": "uniform"}
+    if history_method is HistoryMethod.SOE:
         if is_vector:
             raise NotImplementedError(_SOE_VECTOR_MSG)
         t_max = (n_time * dt) if soe_t_max is None else float(soe_t_max)
         n_inc = n_time - 1
-        alpha_fit = jnp.asarray(alpha, dtype=weight_dtype)
-        fit = _fit_soe(
-            alpha_fit,
+        active_poles, selection_info = _resolve_soe_poles(
+            alpha,
             n_inc,
-            n_poles=soe_poles,
+            kernel="l1",
+            soe_poles=soe_poles,
+            soe_t_max=t_max,
+            soe_fit=soe_fit,
+            soe_tol=soe_tol,
+            soe_pole_candidates=soe_pole_candidates,
+            dtype=weight_dtype,
+        )
+        fit = _fit_soe(
+            alpha,
+            n_inc,
+            n_poles=active_poles,
             t_max=t_max,
             kernel="l1",
             method=soe_fit,
+            dtype=weight_dtype,
         )
-        tail = _apply_soe(increments, fit)
+        tail = _apply_soe(increments, fit, scan=soe_scan)
         if return_info:
-            soe_details = _soe_info(fit, alpha_fit)
-    else:
-        n_weights = (
-            max(1, min(int(window_steps), n_time - 1))
-            if HistoryMethod(history) is HistoryMethod.SHORT_MEMORY else n_time - 1
-        )
+            alpha_fit = jnp.asarray(alpha, dtype=weight_dtype)
+            resolved_scan, chunk_used = _soe_scan_details(
+                increments, fit, scan=soe_scan
+            )
+            extra_diagnostics.update(
+                {
+                    **_soe_info(fit, alpha_fit),
+                    "soe_poles": active_poles,
+                    "soe_t_max": t_max,
+                    "soe_scan": resolved_scan,
+                    **(
+                        {"soe_chunk_size": chunk_used}
+                        if chunk_used is not None
+                        else {}
+                    ),
+                    **(
+                        {"soe_selection": selection_info}
+                        if selection_info is not None
+                        else {}
+                    ),
+                }
+            )
+    elif history_method is HistoryMethod.SHORT_MEMORY:
+        n_weights = min(int(window_steps), n_time - 1)
         weights = _l1_weights(alpha_w_typed, n_weights)
+        tail = _history_convolution(
+            increments, weights, history=history, window_steps=window_steps
+        )
+        if return_info:
+            extra_diagnostics["window_steps"] = int(window_steps)
+    else:
+        weights = _l1_weights(alpha_w_typed, n_time - 1)
         tail = _history_convolution(
             increments, weights, history=history, window_steps=window_steps
         )
@@ -413,54 +549,17 @@ def caputo(
             values=result,
             operator_info=_operator_info(
                 family=OperatorFamily.CAPUTO,
-                method="l1_full_history",
+                method=_history_method_label(
+                    OperatorFamily.CAPUTO, history_method
+                ),
                 alpha=alpha,
                 dt=dt,
                 n_steps=n_time,
-                history=history,
-                diagnostics={
-                    **soe_details,
-                    "grid": "uniform",
-                    "history": str(history),
-                    "window_steps": window_steps,
-                    "soe_poles": soe_poles,
-                    "soe_t_max": (
-                        (n_time * dt) if soe_t_max is None else float(soe_t_max)
-                    ),
-                },
+                history=history_method,
+                diagnostics=extra_diagnostics,
             ),
         )
     return result
-
-
-def _jnp() -> Any:
-    try:
-        import jax.numpy as jnp
-    except ModuleNotFoundError as exc:
-        msg = (
-            "JAX is required for hpfracc.ops numerical operators. Install the "
-            "package with its runtime dependencies before calling this function."
-        )
-        raise ModuleNotFoundError(msg) from exc
-    return jnp
-
-
-def _gamma() -> Any:
-    """Return the JAX gamma function.
-
-    Used instead of ``math.gamma`` so the Caputo L1 normalisation stays
-    differentiable with respect to the fractional order ``alpha``.
-    """
-
-    try:
-        from jax.scipy.special import gamma
-    except ModuleNotFoundError as exc:
-        msg = (
-            "JAX is required for hpfracc.ops numerical operators. Install the "
-            "package with its runtime dependencies before calling this function."
-        )
-        raise ModuleNotFoundError(msg) from exc
-    return gamma
 
 
 def _prepare_order(alpha: Any, trail_shape: tuple[int, ...]) -> tuple[Any, Any, bool]:
@@ -474,7 +573,7 @@ def _prepare_order(alpha: Any, trail_shape: tuple[int, ...]) -> tuple[Any, Any, 
     Gamma normalisation broadcast against ``(time, *trail_shape)`` arrays.
     """
 
-    jnp = _jnp()
+    jnp = get_jnp(_OPS_CTX)
     a = jnp.asarray(alpha)
     if a.ndim == 0:
         return a, a, False
@@ -501,55 +600,59 @@ def _normalize_order_field(alpha: Any) -> Any:
     return tuple(float(a) for a in concrete.reshape(-1))
 
 
-def _safe_pow(base: Any, exp: Any) -> Any:
-    """``base ** exp`` with a finite gradient where ``base == 0``.
+def _resolve_soe_poles(
+    alpha: Any,
+    n_fit_samples: int,
+    *,
+    kernel: str,
+    soe_poles: int,
+    soe_t_max: float,
+    soe_fit: str,
+    soe_tol: float | None,
+    soe_pole_candidates: Sequence[int],
+    dtype: Any,
+) -> tuple[int, dict[str, Any] | None]:
+    _validate_soe_config(soe_poles, soe_t_max, soe_fit)
+    if soe_tol is None:
+        return int(soe_poles), None
+    if soe_fit != "scaled_tail":
+        raise ValueError("soe_tol requires soe_fit='scaled_tail'.")
+    selection = select_soe_poles(
+        alpha,
+        n_fit_samples,
+        kernel=kernel,
+        tol=soe_tol,
+        candidates=soe_pole_candidates,
+        dtype=dtype,
+    )
+    if not selection.converged or selection.selected_poles is None:
+        summary = ", ".join(
+            f"poles={c.poles}:max_err={c.max_abs_error}"
+            for c in selection.candidates
+        )
+        msg = (
+            f"Requested soe_tol={selection.tolerance} for kernel={kernel!r} "
+            f"was not met by candidates ({summary}); full-history fallback is "
+            "disabled."
+        )
+        raise ValueError(msg)
+    return int(selection.selected_poles), selection.to_dict()
 
-    For a positive exponent the value is ``0`` at ``base == 0``, but plain
-    ``base ** exp`` differentiates through ``exp * log(base)`` and yields a NaN
-    cotangent there. The double-``where`` keeps the masked branch from poisoning
-    the gradient. Assumes ``exp > 0`` (as for the ``1 - alpha`` L1 exponent).
-    """
 
-    jnp = _jnp()
-    safe_base = jnp.where(base > 0, base, 1.0)
-    return jnp.where(base > 0, safe_base**exp, 0.0)
+def _normalize_window_steps(window_steps: int) -> int:
+    if isinstance(window_steps, bool) or not isinstance(window_steps, Integral):
+        raise ValueError("window_steps must be an integer.")
+    return max(1, int(window_steps))
 
 
 def _validate_dt(dt: float | None) -> None:
     if dt is None:
         raise ValueError(_DT_XOR_T_MSG)
-    if isinstance(dt, (bool, complex, str, bytes)):
-        msg = f"Expected finite positive uniform timestep dt, got {dt}."
-        raise ValueError(msg)
-    dtype = getattr(dt, "dtype", None)
-    if dtype is not None:
-        import numpy as np
-
-        np_dtype = np.dtype(dtype)
-        if (
-            np.issubdtype(np_dtype, np.complexfloating)
-            or np.issubdtype(np_dtype, np.bool_)
-            or not np.issubdtype(np_dtype, np.number)
-        ):
-            msg = f"Expected finite positive uniform timestep dt, got {dt}."
-            raise ValueError(msg)
-    try:
-        dt_val = float(dt)
-    except (TypeError, ValueError) as exc:
-        msg = f"Expected finite positive uniform timestep dt, got {dt}."
-        raise ValueError(msg) from exc
-    if not isfinite(dt_val) or not dt_val > 0.0:
-        msg = f"Expected finite positive uniform timestep dt, got {dt}."
-        raise ValueError(msg)
+    validate_positive_dt(dt)
 
 
 def _validate_time_nodes(t: Any, n_expected: int) -> None:
-    """Validate a non-uniform time-node array ``t`` of shape ``(n_expected,)``.
-
-    Shape checks are static; the strictly-increasing / finite checks run on a
-    concrete ``numpy`` view and are skipped under tracing (deferred to the eager
-    call site), mirroring ``predictor_corrector._validate_time_grid``.
-    """
+    """Validate a non-uniform time-node array ``t`` of shape ``(n_expected,)``."""
 
     if t.ndim != 1:
         msg = "Expected a one-dimensional time-node array t."
@@ -561,21 +664,22 @@ def _validate_time_nodes(t: Any, n_expected: int) -> None:
         )
         raise ValueError(msg)
 
-    import numpy as np
+    validate_real_numeric_dtype(
+        t.dtype, message="Expected real numeric time nodes t."
+    )
 
-    t_dtype = np.dtype(t.dtype)
-    if (
-        np.issubdtype(t_dtype, np.complexfloating)
-        or np.issubdtype(t_dtype, np.bool_)
-        or not np.issubdtype(t_dtype, np.number)
-    ):
-        msg = "Expected real numeric time nodes t."
-        raise ValueError(msg)
+    import numpy as np
 
     try:
         concrete = np.asarray(t)
-    except (TypeError, ValueError):
-        return
+    except (TypeError, ValueError) as exc:
+        if is_tracer_conversion_error(exc):
+            return
+        msg = "Expected real numeric time nodes t."
+        raise ValueError(msg) from exc
+    validate_real_numeric_dtype(
+        concrete.dtype, message="Expected real numeric time nodes t."
+    )
     if not np.all(np.isfinite(concrete)):
         msg = "Expected finite time nodes t."
         raise ValueError(msg)
@@ -587,7 +691,7 @@ def _validate_time_nodes(t: Any, n_expected: int) -> None:
 def _mean_spacing(t: Any) -> float:
     """Best-effort mean node spacing for the ``OperatorInfo.dt`` summary field."""
 
-    jnp = _jnp()
+    jnp = get_jnp(_OPS_CTX)
     spacing = (
         jnp.mean(_time_difference(t[1:], t[:-1]))
         if t.shape[0] >= 2 else jnp.asarray(0.0)
@@ -599,15 +703,9 @@ def _mean_spacing(t: Any) -> float:
 
 
 def _caputo_nonuniform(increments: Any, t: Any, alpha: Any) -> Any:
-    """Unscaled non-uniform Caputo L1 history sum ``W @ increments``.
+    """Unscaled non-uniform Caputo L1 history sum ``W @ increments``."""
 
-    ``W[n, k] = ((t_n - t_k)^(1-alpha) - (t_n - t_{k+1})^(1-alpha)) / (t_{k+1} - t_k)``
-    for ``k < n`` and ``0`` otherwise. Returned shape is ``(n, *trail)`` with the
-    ``n = 0`` row zero (empty history). Stable interval moments retain narrow
-    historical intervals and finite order gradients at the zero lower lag.
-    """
-
-    jnp = _jnp()
+    jnp = get_jnp(_OPS_CTX)
     a = jnp.asarray(alpha)
     n = t.shape[0]
     a_minus = _time_difference(t[:, None], t[None, :-1])  # t_n - t_k
@@ -631,26 +729,30 @@ def _caputo_nonuniform_op(
     alpha: Any,
     *,
     history: HistoryMethod | str,
+    soe_tol: float | None = None,
     return_info: bool,
 ) -> Any:
     """Non-uniform Caputo L1 operator path (scalar order, full history only)."""
 
-    jnp = _jnp()
+    jnp = get_jnp(_OPS_CTX)
     t_arr = jnp.asarray(t)
     n_time = values.shape[0]
     _validate_time_nodes(t_arr, n_time)
     if HistoryMethod(history) is not HistoryMethod.FULL:
         raise NotImplementedError(_NONUNIFORM_HISTORY_MSG)
+    if soe_tol is not None:
+        raise ValueError("soe_tol is only valid when history='soe'.")
     if jnp.asarray(alpha).ndim > 0:
         raise NotImplementedError(_NONUNIFORM_VECTOR_MSG)
 
     if n_time == 1:
-        if jnp.issubdtype(values.dtype, jnp.inexact):
-            weight_dtype = jnp.result_type(values.real.dtype, t_arr.dtype, alpha, float)
-            out_dtype = jnp.result_type(values.dtype, weight_dtype)
-        else:
-            out_dtype = values.dtype
-        result = jnp.zeros(values.shape, dtype=out_dtype)
+        weight_dtype = jnp.result_type(values.real.dtype, t_arr.dtype, alpha, float)
+        out_dtype = (
+            jnp.result_type(values.dtype, weight_dtype)
+            if jnp.issubdtype(values.dtype, jnp.inexact)
+            else weight_dtype
+        )
+        result = jnp.asarray(0.0, dtype=out_dtype) * values.astype(out_dtype)
     else:
         increments = values[1:] - values[:-1]
         history_sum = _caputo_nonuniform(increments, t_arr, alpha)
@@ -687,59 +789,27 @@ def _validate_time_axis(values: Any) -> None:
         raise ValueError(msg)
 
 
-def _gl_weights(alpha: Any, n: int) -> Any:
-    """Grunwald-Letnikov binomial weights along a leading lag axis.
-
-    ``alpha`` may be a scalar (shape ``()``) giving weights of shape ``(n,)`` or a
-    1-D array of per-state orders (shape ``(m,)``) giving weights of shape
-    ``(n, m)``: a trailing order axis is carried through the recurrence so each
-    state component gets its own weight column.
-    """
-
-    jnp = _jnp()
-    alpha_arr = jnp.asarray(alpha)
-    weight_dtype = jnp.result_type(alpha_arr, float)
-    alpha_typed = jnp.asarray(alpha_arr, dtype=weight_dtype)
-    ones = jnp.ones((1, *alpha_typed.shape), dtype=weight_dtype)
-    if n == 1:
-        return ones
-    # Reshape the lag axis to broadcast against the trailing order axis.
-    ks = jnp.arange(1, n, dtype=weight_dtype).reshape(
-        (-1, *(1,) * alpha_typed.ndim)
-    )
-    factors = (ks - 1.0 - alpha_typed) / ks
-    return jnp.concatenate([ones, jnp.cumprod(factors, axis=0)], axis=0)
-
-
-def _l1_weights(alpha: Any, n: int) -> Any:
-    """L1 Caputo weights along a leading lag axis (scalar or per-state ``alpha``)."""
-
-    jnp = _jnp()
-    alpha_arr = jnp.asarray(alpha)
-    weight_dtype = jnp.result_type(alpha_arr, float)
-    alpha_typed = jnp.asarray(alpha_arr, dtype=weight_dtype)
-    ones = jnp.ones((1, *alpha_typed.shape), dtype=weight_dtype)
-    if n == 1:
-        return ones
-    ks = jnp.arange(1, n, dtype=weight_dtype).reshape(
-        (-1, *(1,) * alpha_typed.ndim)
-    )
-    exponent = jnp.asarray(1.0, dtype=weight_dtype) - alpha_typed
-    tail = (ks ** exponent) * jnp.expm1(exponent * jnp.log1p(1.0 / ks))
-    return jnp.concatenate([ones, tail], axis=0)
-
-
-def _lower_triangular_history_matrix(weights: Any) -> Any:
-    jnp = _jnp()
-    n = weights.shape[0]
-    rows = jnp.arange(n)[:, None]
-    cols = jnp.arange(n)[None, :]
-    lag = rows - cols
-    return jnp.where(
-        lag >= 0,
-        weights[jnp.clip(lag, 0, n - 1)],
-        jnp.asarray(0.0, dtype=weights.dtype),
-    )
+def _history_method_label(family: OperatorFamily, history: HistoryMethod) -> str:
+    if family is OperatorFamily.CAPUTO:
+        return {
+            HistoryMethod.FULL: "l1_full_history",
+            HistoryMethod.FFT: "l1_fft",
+            HistoryMethod.SHORT_MEMORY: "l1_short_memory",
+            HistoryMethod.SOE: "l1_soe",
+        }[history]
+    if family is OperatorFamily.GRUNWALD_LETNIKOV:
+        return {
+            HistoryMethod.FULL: "full_history_convolution",
+            HistoryMethod.FFT: "fft_convolution",
+            HistoryMethod.SHORT_MEMORY: "short_memory_convolution",
+            HistoryMethod.SOE: "soe_convolution",
+        }[history]
+    return {
+        HistoryMethod.FULL: "grunwald_letnikov_discretisation",
+        HistoryMethod.FFT: "grunwald_letnikov_discretisation_fft",
+        HistoryMethod.SHORT_MEMORY: "grunwald_letnikov_discretisation_short_memory",
+        HistoryMethod.SOE: "grunwald_letnikov_discretisation_soe",
+    }[history]
 
 
 def _operator_info(
@@ -753,16 +823,14 @@ def _operator_info(
     warnings: tuple[str, ...] = (),
     diagnostics: dict[str, Any] | None = None,
 ) -> OperatorInfo:
-    method_label = method
-    if HistoryMethod(history) is HistoryMethod.FFT and "fft" not in method_label:
-        method_label = f"{method_label}_fft"
+    history_method = HistoryMethod(history)
     return OperatorInfo(
         family=family,
-        method=method_label,
+        method=method,
         fractional_order=_normalize_order_field(alpha),
         dt=float(dt),
         n_steps=int(n_steps),
-        history=HistoryMethod(history),
-        diagnostics={**(diagnostics or {}), "history": str(history)},
+        history=history_method,
+        diagnostics={**(diagnostics or {}), "history": str(history_method.value)},
         warnings=warnings,
     )

@@ -117,8 +117,47 @@ dx = hp.ops.caputo(
     soe_poles=12,
     soe_t_max=1.0,
     soe_fit="scaled_tail",
+    soe_scan="auto",
+)
+selection = hp.ops.select_soe_poles(0.5, 256, kernel="l1", tol=1e-3)
+dx = hp.ops.caputo(
+    x,
+    dt=0.01,
+    order=0.5,
+    history="soe",
+    soe_fit="scaled_tail",
+    soe_tol=1e-3,
+    soe_pole_candidates=(4, 8, 12, 16, 24, 32),
 )
 ```
+
+For `history="soe"`, optional `soe_scan` (`"auto"`, `"sequential"`,
+`"parallel"`, default `"auto"`) selects the recursive SOE scan execution policy:
+`"auto"` chooses the checkpointed chunked `jax.lax.associative_scan` path on
+GPU/TPU when the recursive sequence length is at least `64` and sequential
+`jax.lax.scan` on CPU or shorter lengths. For static concrete `order`,
+`soe_fit="scaled_tail"` folds candidate fitting at compile time inside
+`jax.ensure_compile_time_eval()`. All operator and SOE matrix contractions use
+`precision="highest"` to prevent TF32 drift on accelerators. Regardless of scan
+policy, `diagnostics["soe_application"]` reports `"recursive"` (or
+`"empty_history"` at `n_time == 1`), alongside `diagnostics["soe_scan"]` and,
+when parallel execution runs, `diagnostics["soe_chunk_size"]`.
+
+For `history="soe"` with `soe_fit="scaled_tail"`, `hp.ops.select_soe_poles`
+returns an `hp.ops.SOESelectionResult` containing
+`hp.ops.SOECandidateResult` kernel error records against a concrete scalar
+`tol`. Passing `soe_tol` (and optional `soe_pole_candidates`) directly to
+`caputo`, `grunwald_letnikov`, or `riemann_liouville` requires `history="soe"`,
+`soe_fit="scaled_tail"`, uniform grids, and a concrete scalar `order` (traced
+orders are rejected); it raises `ValueError` if no candidate meets `soe_tol`
+rather than silently falling back to full history.
+
+`window_steps` for `history="short_memory"` requires an integer (`bool` and
+non-integral types raise `ValueError`); integer values `<= 0` clamp to `1` per
+[the windowed-history contract](../validation/windowed-history.md). Dense
+`history="full"` and `history="fft"` convolutions follow IEEE-754 `0.0 * NaN`
+semantics, so an isolated `NaN` in the input can propagate to earlier output
+indices (unlike `short_memory` / `soe`).
 
 New history methods remain opt-in and must be validated against the
 ``"full"`` reference before they are used as defaults.
@@ -131,6 +170,10 @@ dx = result.values
 method = result.operator_info.method
 history = result.operator_info.history
 ```
+
+`OperatorInfo.method` distinguishes the active history policy (`full`, `fft`,
+`short_memory`, `soe`), and `diagnostics` contains only keys relevant to that
+policy with Python-float serialization in `to_dict()`.
 
 ## Solver Results
 
@@ -355,9 +398,28 @@ predictive = hp.prob.posterior_predictive(
 )
 ```
 
-`hp.prob.simulate_stochastic` returns `SimulationResult` with an experimental
-warning in `solver_info`.
+`hp.prob.CalibrationResult` and `hp.prob.PosteriorPredictiveResult` both attach
+a `Provenance` record (`metadata`) and expose a JSON-compatible `to_dict()`
+export. `hp.prob.grid_calibrate_scalar` and `hp.prob.posterior_predictive`
+require a non-empty 1-D `parameter_grid` and vectorize trajectory evaluation via
+`jax.vmap` (though host-orchestrated calls still trace per call rather than
+acting as a cached JIT inference engine). `hp.prob.posterior_predictive`
+normalizes positive weights directly in linear space and rejects negative,
+all-zero, or non-finite weights; `hp.prob.gaussian_log_likelihood` enforces
+shape equality and supports differentiation with respect to `noise_scale`.
 
-Its `PredictorCorrector` configuration must use `weight_evaluation="direct"`;
-requesting stable evaluation raises `NotImplementedError` pending separate
-validation of the stochastic drift/noise kernels.
+`hp.prob.simulate_stochastic` returns `SimulationResult` with an experimental
+warning in `solver_info` noting the shared per-interval normal-increment
+discretisation (`O(h^(2*alpha-1))` drift-coupled variance bias) and records
+`"weight_evaluation": "direct"` in `diagnostics`.
+
+`hp.prob.simulate_stochastic_ensemble` vectorizes stochastic runs over
+`n_trajectories` split PRNG keys via `jax.vmap`, returning `SimulationResult`
+with leading time axis `(time, n_trajectories, *initial_state.shape)` and
+recording `n_trajectories` and `"ensemble_axis": 1` in `diagnostics`.
+
+Both `hp.prob.simulate_stochastic` and `hp.prob.simulate_stochastic_ensemble`
+require an `hp.solvers.PredictorCorrector` instance (`TypeError` for other
+solver types) with `weight_evaluation="direct"` (stable evaluation raises
+`NotImplementedError`), preserve `float32` inputs even when `JAX_ENABLE_X64=1`,
+and support tracer-safe gradients with respect to `alpha > 0.5`.

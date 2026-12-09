@@ -12,46 +12,59 @@ trail shape.
 
 from __future__ import annotations
 
+from numbers import Integral
 from typing import Any
 
+from hpfracc._backend import get_jax, get_jnp
 from hpfracc.ops.base import HistoryMethod
+
+_OPS_KERNELS_CTX = "hpfracc.ops numerical kernels"
 
 
 def _gl_weights(alpha: Any, n: int) -> Any:
-    """Grunwald-Letnikov binomial weights of length ``n``."""
+    """Grunwald-Letnikov binomial weights along a leading lag axis.
 
-    jnp = _jnp()
+    ``alpha`` may be a scalar (shape ``()``) giving weights of shape ``(n,)`` or a
+    1-D array of per-state orders (shape ``(m,)``) giving weights of shape
+    ``(n, m)``.
+    """
+
+    jnp = get_jnp(_OPS_KERNELS_CTX)
     alpha_arr = jnp.asarray(alpha)
     weight_dtype = jnp.result_type(alpha_arr, float)
     alpha_typed = jnp.asarray(alpha_arr, dtype=weight_dtype)
-    ones = jnp.ones((1,), dtype=weight_dtype)
+    ones = jnp.ones((1, *alpha_typed.shape), dtype=weight_dtype)
     if n == 1:
         return ones
-    ks = jnp.arange(1, n, dtype=weight_dtype)
+    ks = jnp.arange(1, n, dtype=weight_dtype).reshape(
+        (-1, *(1,) * alpha_typed.ndim)
+    )
     factors = (ks - 1.0 - alpha_typed) / ks
-    return jnp.concatenate([ones, jnp.cumprod(factors)])
+    return jnp.concatenate([ones, jnp.cumprod(factors, axis=0)], axis=0)
 
 
 def _l1_weights(alpha: Any, n: int) -> Any:
-    """L1 Caputo weights of length ``n`` without subtractive cancellation."""
+    """L1 Caputo weights along a leading lag axis without subtractive cancellation."""
 
-    jnp = _jnp()
+    jnp = get_jnp(_OPS_KERNELS_CTX)
     alpha_arr = jnp.asarray(alpha)
     weight_dtype = jnp.result_type(alpha_arr, float)
     alpha_typed = jnp.asarray(alpha_arr, dtype=weight_dtype)
-    ones = jnp.ones((1,), dtype=weight_dtype)
+    ones = jnp.ones((1, *alpha_typed.shape), dtype=weight_dtype)
     if n == 1:
         return ones
-    ks = jnp.arange(1, n, dtype=weight_dtype)
+    ks = jnp.arange(1, n, dtype=weight_dtype).reshape(
+        (-1, *(1,) * alpha_typed.ndim)
+    )
     exponent = jnp.asarray(1.0, dtype=weight_dtype) - alpha_typed
-    tail = (ks ** exponent) * jnp.expm1(exponent * jnp.log1p(1.0 / ks))
+    tail = (ks**exponent) * jnp.expm1(exponent * jnp.log1p(1.0 / ks))
     return jnp.concatenate([ones, tail], axis=0)
 
 
 def _lower_triangular_history_matrix(weights: Any) -> Any:
     """Dense lower-triangular matrix that realizes the causal history sum."""
 
-    jnp = _jnp()
+    jnp = get_jnp(_OPS_KERNELS_CTX)
     n = weights.shape[0]
     rows = jnp.arange(n)[:, None]
     cols = jnp.arange(n)[None, :]
@@ -75,7 +88,7 @@ def _full_history_convolution(values: Any, weights: Any) -> Any:
     to feature ``j`` independently via a vmap over the feature axis.
     """
 
-    jnp = _jnp()
+    jnp = get_jnp(_OPS_KERNELS_CTX)
     n = weights.shape[0]
     original_shape = values.shape
     values_2d = jnp.reshape(values, (n, -1))
@@ -89,7 +102,7 @@ def _full_history_convolution(values: Any, weights: Any) -> Any:
         return jnp.reshape(out_2d, original_shape)
 
     # Per-feature weights: weights[:, j] convolves values_2d[:, j].
-    jax = _jax()
+    jax = get_jax(_OPS_KERNELS_CTX)
 
     def _per_feature(w_col: Any, v_col: Any) -> Any:
         history = _lower_triangular_history_matrix(w_col)
@@ -114,7 +127,7 @@ def _fft_history_convolution(values: Any, weights: Any) -> Any:
     rather than bitwise identity.
     """
 
-    jnp = _jnp()
+    jnp = get_jnp(_OPS_KERNELS_CTX)
     n = int(weights.shape[0])
     original_shape = values.shape
     values_2d = jnp.reshape(values, (n, -1))
@@ -183,8 +196,14 @@ def _short_memory_convolution(
     that want a physical horizon should convert ``t_window / dt`` and round.
     """
 
-    jax = _jax()
-    jnp = _jnp()
+    if (
+        isinstance(window_steps, bool)
+        or not isinstance(window_steps, Integral)
+    ):
+        raise ValueError("window_steps must be an integer.")
+
+    jax = get_jax(_OPS_KERNELS_CTX)
+    jnp = get_jnp(_OPS_KERNELS_CTX)
     n = values.shape[0]
     window = max(1, min(int(window_steps), n, weights.shape[0]))
     values_2d = jnp.reshape(values, (n, -1))
@@ -223,9 +242,11 @@ def _soe_weights(
     rhos, coefficients = _soe_components(
         alpha, n, n_poles=n_poles, t_max=t_max, kernel=kernel,
     )
-    jnp = _jnp()
+    jnp = get_jnp(_OPS_KERNELS_CTX)
     ks = jnp.arange(n, dtype=rhos.dtype)
-    return (rhos[None, :] ** ks[:, None]) @ coefficients
+    return jnp.matmul(
+        rhos[None, :] ** ks[:, None], coefficients, precision="highest"
+    )
 
 
 def _soe_components(
@@ -256,7 +277,7 @@ def _soe_components(
     against the full-history reference.
     """
 
-    jnp = _jnp()
+    jnp = get_jnp(_OPS_KERNELS_CTX)
     if n_poles < 1:
         msg = "n_poles must be positive for SOE history."
         raise ValueError(msg)
@@ -304,7 +325,7 @@ def _soe_components(
 def _least_squares_solve(A: Any, b: Any) -> Any:
     """Solve a small dense least-squares problem via the normal equations."""
 
-    jnp = _jnp()
+    jnp = get_jnp(_OPS_KERNELS_CTX)
     AtA = jnp.matmul(A.T, A, precision="highest")
     Atb = jnp.matmul(A.T, b, precision="highest")
     return jnp.linalg.solve(
@@ -326,7 +347,7 @@ def _nnls_projected(
     gradient method is sufficient and stays in pure JAX.
     """
 
-    jnp = _jnp()
+    jnp = get_jnp(_OPS_KERNELS_CTX)
     n_features = A.shape[1]
     x = jnp.zeros((n_features,), dtype=A.dtype)
     AtA = jnp.matmul(A.T, A, precision="highest")
@@ -334,24 +355,16 @@ def _nnls_projected(
 
     def update(_: Any, coefficients: Any) -> Any:
         grad = jnp.matmul(AtA, coefficients, precision="highest") - Atb
-        return jnp.clip(coefficients - step * grad, 0.0, None)
+        candidate = coefficients - step * grad
+        # Use a threshold mask rather than jnp.clip so reverse-mode AD avoids
+        # exact float equality across separately autotuned GPU fusions; <=
+        # preserves NaN propagation.
+        zeros = jnp.zeros_like(candidate)
+        return jnp.where(candidate <= zeros, zeros, candidate)
 
     # Preserve the legacy fixed-step iteration rule without unrolling hundreds
     # of updates and their derivatives into the compiled graph.
-    return _jax().lax.fori_loop(0, n_iter, update, x)
-
-
-def _soe_convolution(
-    values: Any,
-    weights: Any,
-) -> Any:
-    """Legacy dense reference application of a materialized SOE weight vector.
-
-    The SOE approximation is fully captured by the discrete ``weights`` array;
-    public operators now use the recursive application in ``ops._soe``.
-    """
-
-    return _full_history_convolution(values, weights)
+    return get_jax(_OPS_KERNELS_CTX).lax.fori_loop(0, n_iter, update, x)
 
 
 def _history_convolution(
@@ -371,31 +384,9 @@ def _history_convolution(
     if method is HistoryMethod.SHORT_MEMORY:
         return _short_memory_convolution(values, weights, window_steps=window_steps)
     if method is HistoryMethod.SOE:
-        return _soe_convolution(values, weights)
+        raise NotImplementedError(
+            "SOE history uses recursive application in hpfracc.ops._soe."
+        )
 
     msg = f"Unsupported history method: {history!r}"
     raise ValueError(msg)
-
-
-def _jnp() -> Any:
-    try:
-        import jax.numpy as jnp
-    except ModuleNotFoundError as exc:
-        msg = (
-            "JAX is required for hpfracc.ops numerical kernels. Install the "
-            "package with its runtime dependencies before calling this function."
-        )
-        raise ModuleNotFoundError(msg) from exc
-    return jnp
-
-
-def _jax() -> Any:
-    try:
-        import jax
-    except ModuleNotFoundError as exc:
-        msg = (
-            "JAX is required for hpfracc.ops numerical kernels. Install the "
-            "package with its runtime dependencies before calling this function."
-        )
-        raise ModuleNotFoundError(msg) from exc
-    return jax

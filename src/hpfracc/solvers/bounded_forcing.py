@@ -132,6 +132,7 @@ def _simulate_bounded_forcing(*, model, ts, solver, initial_state, params,
 
     from hpfracc.solvers.predictor_corrector import (
         _diagnostic_value,
+        _history_dot,
         _nonuniform_pece_weights,
         _validate_increasing_grid,
     )
@@ -190,7 +191,7 @@ def _simulate_bounded_forcing(*, model, ts, solver, initial_state, params,
             step, sg(trial_nodes), indices, alpha, dtype,
         )
         new_f = jnp.broadcast_to(force(target), y0.shape).astype(dtype)
-        candidate = y0 + jnp.tensordot(corr, rhs, axes=([0], [0])) + diagonal * new_f
+        candidate = y0 + _history_dot(corr, rhs) + diagonal * new_f
 
         # |q-Lq| <= M*h_j^2/8 on every panel. Positive predictor weights are
         # integral kernel masses / Gamma(alpha), including the entire old history.

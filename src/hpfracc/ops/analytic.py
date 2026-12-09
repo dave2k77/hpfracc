@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from math import gamma
+from math import exp, lgamma
 from typing import Any
 
+from hpfracc._backend import get_jnp
 from hpfracc.ops.orders import validate_order
 
 
@@ -23,13 +24,14 @@ def caputo_power_law(t: Any, *, power: float, order: float) -> Any:
         msg = f"Expected nonnegative power for validation formula, got {power}."
         raise ValueError(msg)
 
-    jnp = _jnp()
+    jnp = get_jnp("hpfracc.ops analytic validation helpers")
     values = jnp.asarray(t)
     if float(power) == 0.0:
         return jnp.zeros_like(values)
 
-    coefficient = gamma(float(power) + 1.0) / gamma(float(power) + 1.0 - alpha)
-    return coefficient * values ** (float(power) - alpha)
+    p = float(power)
+    coefficient = exp(lgamma(p + 1.0) - lgamma(p + 1.0 - alpha))
+    return coefficient * values ** (p - alpha)
 
 
 def riemann_liouville_power_law(t: Any, *, power: float, order: float) -> Any:
@@ -52,21 +54,9 @@ def riemann_liouville_power_law(t: Any, *, power: float, order: float) -> Any:
         msg = f"Expected nonnegative power for validation formula, got {power}."
         raise ValueError(msg)
 
-    jnp = _jnp()
+    jnp = get_jnp("hpfracc.ops analytic validation helpers")
     values = jnp.asarray(t)
-    coefficient = gamma(float(power) + 1.0) / gamma(float(power) + 1.0 - alpha)
-    return coefficient * values ** (float(power) - alpha)
-
-
-def _jnp() -> Any:
-    try:
-        import jax.numpy as jnp
-    except ModuleNotFoundError as exc:
-        msg = (
-            "JAX is required for hpfracc.ops analytic validation helpers. "
-            "Install the package with its runtime dependencies before calling "
-            "this function."
-        )
-        raise ModuleNotFoundError(msg) from exc
-    return jnp
+    p = float(power)
+    coefficient = exp(lgamma(p + 1.0) - lgamma(p + 1.0 - alpha))
+    return coefficient * values ** (p - alpha)
 

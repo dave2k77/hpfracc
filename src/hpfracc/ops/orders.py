@@ -3,34 +3,17 @@
 from __future__ import annotations
 
 import math
-import sys
 from dataclasses import dataclass
 from typing import Any
 
-
-def _is_tracer_conversion_error(exc: Exception) -> bool:
-    """Return True for JAX TracerArrayConversionError without importing JAX."""
-
-    jax_mod = sys.modules.get("jax")
-    if jax_mod is None:
-        return False
-    tracer_err = getattr(
-        getattr(jax_mod, "errors", None), "TracerArrayConversionError", None
-    )
-    return tracer_err is not None and isinstance(exc, tracer_err)
+from hpfracc._backend import is_tracer_conversion_error, validate_real_numeric_dtype
 
 
 def _reject_disallowed_dtype(dtype: Any, alpha: Any) -> None:
-    import numpy as np
-
-    np_dtype = np.dtype(dtype)
-    if (
-        np.issubdtype(np_dtype, np.complexfloating)
-        or np.issubdtype(np_dtype, np.bool_)
-        or not np.issubdtype(np_dtype, np.number)
-    ):
-        msg = f"Expected fractional order in the open interval (0, 1), got {alpha}."
-        raise ValueError(msg)
+    validate_real_numeric_dtype(
+        dtype,
+        message=f"Expected fractional order in the open interval (0, 1), got {alpha}.",
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -103,7 +86,7 @@ def as_order(alpha: Any) -> Any:
         # emit ComplexWarning or silently truncate imaginary parts.
         raw = np.asarray(alpha)
     except (TypeError, ValueError) as exc:
-        if _is_tracer_conversion_error(exc):
+        if is_tracer_conversion_error(exc):
             return alpha
         msg = f"Expected fractional order in the open interval (0, 1), got {alpha}."
         raise ValueError(msg) from exc

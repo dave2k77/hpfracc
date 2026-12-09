@@ -22,7 +22,7 @@ the time axis. RL uses the GL discretization with zero prehistory.
 | Uniform Caputo/GL/RL | `fft` | Scalar or per-state | Forward equivalence to the reference, selected JIT/input gradients, and dedicated scalar/per-state order-gradient finite differences in explicitly checked float32/float64 execution on CPU/CUDA. Real and complex uniform-grid FFT implementation; selected cases do not establish arbitrary-shape or long-horizon coverage. |
 | Uniform Caputo/GL/RL | `short_memory` | Scalar or per-state | Independent truncated sums, discarded-tail bounds, real/complex signals, JIT/outer batching, and Caputo/GL input/per-state-order gradients. Windowed execution; physical history shrinks if `dt` is refined at fixed window. |
 | Uniform Caputo/GL/RL | `soe`, `soe_fit="legacy"` | Scalar only | Recursive fitted-sum consistency and selected scalar input/order gradients. Original fitting policy remains default and has documented poor long-sequence/conditioning regimes. |
-| Uniform Caputo/GL/RL | `soe`, `soe_fit="scaled_tail"` | Scalar only | Streamed fitting, independent fitted-sum and analytic checks, conditional absolute bounds, real/complex application and selected scalar input/order gradients. Exact first weight; GL/RL uses a positive-prefix/increment identity. Fixed poles/iterations do not imply an error tolerance. |
+| Uniform Caputo/GL/RL | `soe`, `soe_fit="scaled_tail"` | Scalar only | Streamed fitting, independent fitted-sum and analytic checks, conditional absolute bounds, `select_soe_poles` / `soe_tol` candidate selection without dense fallback, `soe_scan` (`sequential` + GPU/TPU checkpointed chunked `associative_scan` `parallel` mode with `precision="highest"`), compile-time static-order fit folding, real/complex application and scalar JVP/VJP order gradients. Exact first weight; GL/RL uses a positive-prefix/increment identity. Note: the fixed 400-iteration projected-gradient fitter can show non-monotonic kernel error and hits an accuracy floor around `~1.7e-3` at `alpha=0.3, n=256`. Dense `full` and `fft` follow IEEE-754 `0 * NaN` propagation, unlike `short_memory` / `soe`. |
 | Nonuniform/graded Caputo L1, `t=nodes` | `full` only | Scalar only | Uniform-grid consistency, power-law/graded refinement, high-precision interval moments, selected order gradients and JIT. |
 
 Nonuniform GL/RL, nonuniform accelerated/truncated histories, vector SOE orders,
@@ -41,7 +41,10 @@ Source evidence:
 - The [FFT precision correction](audits/fft-order-gradients-2026-11-10/README.md)
   preserves the initially failing dtype assertions and corrected CPU/CUDA runs;
 - [Windowed history](windowed-history.md), [recursive SOE](soe-history.md),
-  `tests/unit/test_windowed_history.py` and `test_soe_recursive.py`.
+  `tests/unit/test_windowed_history.py`, `test_soe_recursive.py`,
+  `tests/unit/test_experimental_and_minor_fixes.py`,
+  `tests/unit/test_phase_a_coverage.py` and
+  `tests/unit/test_gpu_and_parallel_features.py`.
 
 ## Deterministic solver combinations
 
@@ -53,8 +56,8 @@ are supported where the model and documented input convention support them.
 | Configuration | Grid / evaluation | Differentiation and evidence boundary |
 | --- | --- | --- |
 | `PredictorCorrector` | Uniform, matching positive `dt`; `weight_evaluation="direct"` default or `"stable"` | Selected analytic/refinement, state/parameter/order gradients, trailing shapes and JIT. Stable evaluation changes roundoff, not the PECE method/order. |
-| `ImplicitPredictorCorrector` | Uniform, matching `dt`; direct or stable weights; fixed Newton iterations | Selected linear/stiff and nonlinear/coupled references, state/parameter/order gradients and residual diagnostics. Coarse steps can lose positivity even with a converged corrector. |
-| `NonUniformPredictorCorrector` | Supplied increasing nodes; stable interval moments | Uniform consistency, graded refinement, state/parameter gradient checks and JIT. Do not infer blanket order-gradient coverage from the uniform solver tests. |
+| `ImplicitPredictorCorrector` | Uniform, matching `dt`; direct or stable weights; fixed Newton iterations | Selected linear/stiff and nonlinear/coupled references, `E_alpha(-t^alpha)` / smooth cubic convergence, mixed-scale nonlinear decay, state/parameter/order gradients (`jax.grad` vs FD) and residual diagnostics. Coarse steps can lose positivity even with a converged corrector. |
+| `NonUniformPredictorCorrector` | Supplied increasing nodes; stable interval moments | Uniform consistency, graded refinement, mixed state-scale invariance, state/parameter/order gradients (`jax.grad` vs FD) and JIT consistency. Explicit PECE remains step-size-limited on stiff rates. |
 | `AdaptivePredictorCorrector` | Bounds supplied, mesh selected internally; default step doubling or experimental subdivision | Selected reference problems and frozen-mesh state/parameter/order sensitivities. Controller decisions and mesh topology are not differentiated. Completion is not a global-error guarantee. |
 | `AdaptiveForcingQuadrature` with `BoundedForcing` (experimental) | Real float32/float64 bounds/states, adaptive mesh; prescribed C2 forcing and concrete global curvature bound | Conditional full-history nodal interpolation envelope, excluding roundoff/RHS-evaluation error. Independent 60-case audit, nonuniform consistency, tensor states, JIT and frozen-mesh state/parameter/order gradients. No state-feedback or dense-output bound. |
 
@@ -104,7 +107,7 @@ is not supplied automatically.
 | Concern | Current boundary |
 | --- | --- |
 | Float32 / float64 | Both have case-specific CPU evidence. Float64 requires JAX x64 enabled. Input/order/default-dtype promotion can affect actual execution dtype; inspect returned arrays and record the x64 setting. Legacy SOE fitting uses JAX's default floating dtype. |
-| Accelerator execution | JAX-native code targets a single accelerator. Selected CUDA float32 dense GL/RL history checks use independent discrete sums; dense histories and legacy SOE fitting request highest matmul precision. Uniform solver normalization has independent value, order-gradient and implicit residual checks in float32/float64. CPU tolerances/timings and selected checks are not general GPU/TPU validation. |
+| Accelerator execution | JAX-native code targets CPU or a single accelerator (`ENV-002` separate CUDA 13 environment). Every operator, dense history, and SOE contraction specifies `precision="highest"` (`NUM-001`, `NUM-002`, `NUM-006`) to avoid TF32 drift on NVIDIA Ampere/Blackwell (`32x32 @ 32x256` `float32` RTX 5070 error `4.822e-6` vs `7.880e-3` TF32). `gpu` / `tpu` SOE (`n >= 64`) uses checkpointed chunked `lax.associative_scan` by default (`soe_scan="auto"`). Measured RTX 5070 CUDA 13 verification and CPU/GPU crossover timings are recorded below; multi-GPU sharding remains post-v0.1. |
 | JIT validation | Shape checks can run while tracing. Value-dependent order/grid checks generally require eager inputs; compiled callers must supply validated values. |
 | Whole results | Frozen dataclasses are not registered whole-result JAX pytrees. Return numerical array fields and numeric diagnostics from compiled wrappers. |
 | Serialization | Metadata has `to_dict()` exports where values are concrete; trajectory arrays need explicit serialization. Runtime context is captured explicitly with `current_provenance()`. |
@@ -116,8 +119,8 @@ is not supplied automatically.
 | Surface | Implemented / validated boundary |
 | --- | --- |
 | `nn.NeuralFODE` and loss/SGD helpers | Explicit parameter pytrees, solver-backed trajectories and optional observation transform. Synthetic recovery/gradient tests exercise the uniform baseline. Other solver combinations inherit their constraints; adaptive padding needs explicit loss handling. |
-| `prob.simulate_stochastic` | Additive-noise fractional simulation on a uniform grid, scalar `1/2 < alpha < 1`, direct weight evaluation only. Fixed-key reproducibility and selected linear mean/variance evidence. Multiplicative/nonlinear stochastic accuracy and broad stochastic sensitivity claims remain outside this evidence. |
-| Scalar-grid calibration / prediction | Gaussian likelihood, normalized scalar-grid posterior weights and weighted predictive summaries. Python orchestration is not a general JIT inference engine; SVI/MCMC remain future work. |
+| `prob.simulate_stochastic` & `prob.simulate_stochastic_ensemble` | Additive-noise fractional simulation on a uniform grid, scalar `1/2 < alpha < 1`, direct weight evaluation only, with `jax.vmap` ensemble batching (`(time, n_trajectories, ...)`). Fixed-key reproducibility, ensemble-vs-single parity, and selected linear mean/variance evidence. Multiplicative/nonlinear stochastic accuracy and broad stochastic sensitivity claims remain outside this evidence. |
+| Scalar-grid calibration / prediction | Gaussian likelihood, `jax.vmap` parameter-grid evaluation, normalized scalar-grid posterior weights and weighted predictive summaries. Host-orchestrated wrappers trace per call rather than providing a persistent JIT inference engine; SVI/MCMC remain future work. |
 | Brain/observation/training/data/viz namespaces | Importable placeholders beyond the small implemented helpers above. No domain-model functionality or biological validity is implied. |
 
 Evidence: `tests/unit/test_nn_fode.py`, `test_probabilistic_phase5.py` and the
@@ -130,7 +133,36 @@ After `uv sync --locked --extra dev`, the aggregate command is:
 
 ```bash
 uv run --frozen python -m benchmarks.numerical.validation_summary --check
+uv run --frozen python -m benchmarks.numerical.memory_scaling --check
+uv run --frozen python -m benchmarks.numerical.memory_scaling --suite crossover --check
 ```
+
+`memory_scaling --check` isolates each forward and reverse-mode `(mode, length)`
+run across `full`, `fft`, `short_memory`, and `scaled_tail` SOE in subprocess
+workers, recording steady-state timings, `ru_maxrss`, `tracemalloc` peak bytes,
+XLA compiled `temp_size_in_bytes`, and accelerator `device.memory_stats()`
+(`peak_bytes_in_use`, `bytes_limit`). Passing `--suite crossover` measures
+CPU-vs-GPU regime boundaries across wide-feature operators, `vmap` solvers, and
+probabilistic ensembles. On Linux (`AMD Ryzen AI 7 350` CPU vs. `NVIDIA GeForce
+RTX 5070 Laptop GPU`, `float32`):
+
+| Workload (`float32`, JIT median) | CPU (ms) | RTX 5070 (ms) | Speedup | GPU `dev_peak_B` |
+| --- | ---: | ---: | ---: | ---: |
+| `caputo_fft` (`n=8192, feat=256`) | `17.400` | `0.342` | `50.82x` | `96.00 MiB` |
+| `caputo_soe_sequential` (`n=2048, feat=4`) | `0.237` | `10.177` | `0.02x` | `128.04 MiB` |
+| `caputo_soe_parallel` (`n=2048, feat=4`) | `0.309` | `0.191` | `1.62x` | `128.04 MiB` |
+| `caputo_soe_sequential` (`n=8192, feat=256`) | `4.273` | `40.271` | `0.11x` | `136.01 MiB` |
+| `caputo_soe_parallel` (`n=8192, feat=256`) | `23.431` | `2.815` | `8.32x` | `136.01 MiB` |
+| `solver_single_d1` (`n=257, D=1`) | `1.156` | `1.701` | `0.68x` | `32.00 MiB` |
+| `solver_vmap_b256_d16` (`n=257, B=256, D=16`) | `66.613` | `2.179` | `30.57x` | `20.05 MiB` |
+| `prob_simulate_stochastic_ensemble` (`n=65, 256` traj) | `2.747` | `0.874` | `3.14x` | `96.13 MiB` |
+| `prob_grid_calibrate_scalar` (host call, `grid=128`) | `263.775` | `332.365` | `0.79x` | `160.13 MiB` |
+
+Practical backend guidance: keep small single-trajectory solvers (`n <= 257, D=1`)
+and sequential SOE scans on CPU; use GPU for `fft`/`full` wide batches, batched
+`vmap` solvers, stochastic ensembles, and chunked `soe_scan="parallel"`. Note
+cuBLAS-backed paths (`full`, `soe`) reserve a ~`128–136 MiB` workspace pool on
+CUDA, whereas `fft` and `short_memory` peak under `0.30 MiB` at `2048x4`.
 
 Its **28 fixed rows** comprise eight baseline, twelve core-hardening and eight
 history/bounded-forcing extension cases. The new rows check scaled-tail Caputo/RL analytic
@@ -145,8 +177,7 @@ accuracy audits can pass with poor but finite legacy fits, while an implicit
 measurement audit can retain correctly labeled nonfinite trajectories. Read each
 audit's definition; a successful process is not a universal accuracy certificate.
 
-Remaining Phase A work includes general state-dependent adaptive error calibration, broader
-nonlinear/stiff and mixed-scale precision evidence, tolerance-driven SOE fit
-selection, reverse-mode/accelerator peak-memory measurements, and a reviewed
-clean-source release dossier. The matrix records these gaps rather than treating
-implemented combinations as automatically validated.
+Remaining Phase A work includes general state-dependent adaptive error calibration
+(`SCI-001`), remote CI verification on the final reviewed revision, and final
+clean-source candidate sign-off. The matrix records these open boundaries rather
+than treating implemented combinations as universally validated.

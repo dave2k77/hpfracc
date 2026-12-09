@@ -2,6 +2,34 @@
 
 ## Unreleased
 
+- Harden remaining bare `@` SOE contractions with `precision="highest"` (`NUM-006`),
+  avoid XLA:GPU autotuning VJP drops in SOE projected-gradient fitting via
+  threshold masking (`GPU-002`), and add chunked checkpointed
+  `jax.lax.associative_scan` SOE execution
+  (`soe_scan="auto"|"sequential"|"parallel"`), static-order compile-time fit
+  folding, `jax.vmap` vectorization in `hp.prob.grid_calibrate_scalar` and
+  `hp.prob.posterior_predictive`, `hp.prob.simulate_stochastic_ensemble`,
+  accelerator `device.memory_stats()` VRAM tracking + `--suite crossover` in
+  `benchmarks.numerical.memory_scaling`, and `tests/unit/test_gpu_and_parallel_features.py`.
+- Decompose `hpfracc.solvers.predictor_corrector` into internal `_validation`,
+  `_uniform`, `_nonuniform`, and `_adaptive` modules plus a shared lazy-JAX
+  `_backend` helper while keeping the public surface and monkeypatch targets
+  compatible.
+- Fix minor operator, solver, experimental (`hp.prob` / `hp.nn`), and benchmark
+  findings (`OP-F05/07/08`, `SOL-03..07`, `C-FND-01..10`): distinguish
+  `OperatorInfo.method` and diagnostics per history mode, prevent power-law
+  `gamma` overflow for `power >= 171`, harden `caputo` at `n=1` (`NaN`/dtype),
+  reject `bool`/non-integral `window_steps` (retaining `<= 0` clamp to `1`),
+  protect static `inputs` slicing, enforce `BoundedForcing` `_history_dot`,
+  stabilize `NonUniform`/`Adaptive` gamma weights and `history0` promotion,
+  fix `weighted_quantile` float32 `q=0/1` and trailing-zero handling, use direct
+  weight normalization in `posterior_predictive`, stabilize `simulate_stochastic`
+  for `float32` preservation and `alpha > 0.5` gradients, and attach
+  `Provenance` / JSON `to_dict()` exports to probabilistic result containers.
+- Add `hp.ops.select_soe_poles`, `SOECandidateResult`, `SOESelectionResult`,
+  `soe_tol` / `soe_pole_candidates` operator support without silent dense
+  fallback, `benchmarks.numerical.memory_scaling --check`, and Phase A unit
+  coverage (`test_experimental_and_minor_fixes.py`, `test_phase_a_coverage.py`).
 - Add private host-only supplied-trajectory Volterra-defect diagnostics and
   independent exact-input regressions. Checked endpoint-distance interpolation,
   active-panel gaps and per-product range guards repair selected cancellation

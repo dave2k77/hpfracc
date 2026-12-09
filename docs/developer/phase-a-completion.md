@@ -199,7 +199,26 @@ copied-record CLI controls. This closes only this increment's artifact-integrity
 gate, not A1 or a broader Phase A boundary. Git delivery and remote CI remain
 separate commit-bound observations.
 
-## A2: History approximation and memory — open
+## A2: History approximation and memory — CPU & RTX 5070 CUDA 13 implemented; CI sign-off separate
+
+Implemented in this cycle (`hp.ops.select_soe_poles`, `soe_tol` /
+`soe_pole_candidates`, `soe_scan="auto"|"sequential"|"parallel"`, TF32
+`precision="highest"` hardening, static-order compile-time fit folding, and
+`benchmarks/numerical/memory_scaling.py`):
+`select_soe_poles` evaluates explicit candidate pole counts without monotonic
+assumptions or silent full-history fallback and integrates into uniform
+operators with conditional triangle-inequality bounds verified in
+`tests/unit/test_phase_a_coverage.py`. Note: the 400-iteration fixed
+projected-gradient `scaled_tail` fitter exhibits non-monotonic error and a
+`~1.7e-3` kernel floor at `alpha=0.3, n=256`.
+
+Checkpointed chunked `jax.lax.associative_scan` (`soe_scan="parallel"`) cuts
+RTX 5070 `caputo` SOE latency (`n=2048, f=4`: `10.177 ms` -> `0.191 ms`;
+`n=8192, f=256`: `40.271 ms` -> `2.815 ms`) while `"auto"` keeps CPU on the
+faster sequential scan. Isolated workers in `memory_scaling --check` and
+`--suite crossover` confirm finite positive forward/reverse runtimes, reduced
+XLA temp allocations for `short_memory` and `soe` relative to `full` at
+`n=2048`, and `device.memory_stats()` VRAM observations on both CPU and RTX 5070.
 
 Required work:
 
@@ -234,7 +253,16 @@ Use isolated workers and synchronized samples; preserve raw memory observations
 as well as compiler accounting. Treat GPU memory polling as a lower-bound
 observation unless a reliable allocator high-water mark or trace is available.
 
-## A3: Supported combinations and validation coverage — partially addressed
+## A3: Supported combinations and validation coverage — CPU & RTX 5070 gates expanded; sign-off separate
+
+`tests/unit/test_phase_a_coverage.py`,
+`tests/unit/test_experimental_and_minor_fixes.py`, and
+`tests/unit/test_gpu_and_parallel_features.py` expand executable CPU and CUDA
+13 coverage across history-path JVP/VJP parity in float32/float64,
+nonuniform/implicit order-gradient finite differences, FFT padding/broadcasting
+parity, TF32 contraction precision, chunked parallel SOE parity/gradients,
+`jax.vmap` calibration/`simulate_stochastic_ensemble`, mixed-scale/implicit
+convergence checks, and experimental `hp.prob` / `hp.nn` guards.
 
 Required work:
 
@@ -260,7 +288,7 @@ scheme-specific convergence. Fixed-window and fixed-fit approximations need
 their own truncated/approximated targets; full-history convergence cannot simply
 be assigned to them.
 
-## A4: Reviewed candidate and reproducibility — open
+## A4: Reviewed candidate and reproducibility — local CPU & wheel checks active; sign-off separate
 
 Required work:
 

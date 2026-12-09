@@ -7,7 +7,7 @@ import csv
 import sys
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from math import gamma
+from math import exp, lgamma
 
 import jax.numpy as jnp
 
@@ -46,7 +46,7 @@ def mittag_leffler(alpha: float, z: object, *, terms: int = 80) -> object:
     values = jnp.asarray(z)
     total = jnp.zeros_like(values)
     for k in range(terms):
-        total = total + (values**k) / gamma(alpha * k + 1.0)
+        total = total + (values**k) * exp(-lgamma(alpha * k + 1.0))
     return total
 
 

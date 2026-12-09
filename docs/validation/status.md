@@ -320,11 +320,25 @@ still rely on their separate tests/reports rather than these new summary cases.
 
 ## Required Validation Commands
 
-Run the aggregate validation summary:
+Run the aggregate validation summary and isolated memory-scaling gate:
 
 ```bash
 uv run --frozen python -m benchmarks.numerical.validation_summary --check
+uv run --frozen python -m benchmarks.numerical.memory_scaling --check
+uv run --frozen python -m benchmarks.numerical.memory_scaling --suite crossover --check
 ```
+
+For local CUDA 13 verification without altering the CPU `.venv`, keep the
+separate `--extra dev --extra cuda13` environment (`UV_PROJECT_ENVIRONMENT="$HOME/.local/share/hpfracc/venv-cuda13"`)
+and invoke with `JAX_PLATFORMS=cuda,cpu XLA_PYTHON_CLIENT_PREALLOCATE=false`.
+SOE non-negative projected-gradient fitting uses a threshold mask
+(`candidate <= zeros`) rather than exact `maximum`/`clip` tie comparisons so
+reverse-mode `jax.jit(jax.grad(...))` remains consistent under default XLA:GPU
+autotuning (`GPU-002`).
+Additional minor defect, Phase A gate, and GPU/parallel unit tests live in
+`tests/unit/test_experimental_and_minor_fixes.py`,
+`tests/unit/test_phase_a_coverage.py`, and
+`tests/unit/test_gpu_and_parallel_features.py`.
 
 Run detailed operator and solver reports:
 

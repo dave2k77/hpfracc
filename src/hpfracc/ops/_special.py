@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from hpfracc._backend import get_jnp
+
 # (-1)**k * (zeta(k) - 1) / k, k=2,...,56, rounded from 80-digit
 # reference values. No special-function or high-precision runtime dependency.
 _LOG_GAMMA1P_COEFFICIENTS = (
@@ -79,11 +81,11 @@ def _rgamma1p(order: Any) -> Any:
     shifted arguments. It preserves JAX tracing/gradients and never enables
     x64 or performs host evaluation of numerical inputs.
     """
-    import jax.numpy as jnp
+    jnp = get_jnp("working-precision normalization")
 
     a = jnp.asarray(order, dtype=jnp.result_type(order, float))
     degree = 56 if a.dtype.itemsize > 4 else 24
     coefficients = jnp.asarray(_LOG_GAMMA1P_COEFFICIENTS[:degree - 1], dtype=a.dtype)
     series = a * a * jnp.polyval(coefficients[::-1], a)
-    log_reciprocal = jnp.log1p(a) - 0.42278433509846713 * a - series
+    log_reciprocal = jnp.log1p(a) - 0.42278433509846714 * a - series
     return jnp.exp(log_reciprocal)
