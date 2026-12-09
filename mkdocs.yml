@@ -10,6 +10,7 @@ nav:
       - Operators: theory/operators.md
       - Solvers: theory/solvers.md
       - Models: theory/models.md
+      - Brain Models: theory/brain_models.md
       - Probabilistic Workflows: theory/probabilistic.md
   - API:
       - Contract: api/contract.md

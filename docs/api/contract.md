@@ -44,8 +44,10 @@ Current assignments:
 | `hp.nn` | Experimental | Differentiable `NeuralFODE` / `NeuralFSDE` wrappers, Caputo PINN residual losses, `GraphCoupledDynamics`, and minimal SGD utilities. |
 | `hp.prob` | Experimental | Scalar-grid calibration, JAX-native VI/HMC with MCMC diagnostics, sample-based posterior predictive/PPC, SBC, and additive-noise FSDE helpers. |
 | `hp.train` | Experimental | Pure-JAX `Trainer`, optimizers (`sgd`, `adam`, duck-typed Optax transforms), losses, callbacks, and pickle-free `.npz` checkpoints. |
+| `hp.brain` | Experimental | Synthetic modular connectomes (`random_modular`, `Connectome`), `FractionalWilsonCowan`, and `PhantomBrain` wrappers carrying non-clinical guardrails. |
+| `hp.observe` | Experimental | Synthetic `LinearLeadField` projection and deterministic/probabilistic `run` observation helper carrying non-clinical guardrails. |
 | `hp.experimental` | Experimental | Staging namespace for APIs that are not ready for the main contract. |
-| Placeholder domain namespaces such as `hpfracc.brain`, `hpfracc.observe`, `hpfracc.data`, and `hpfracc.viz` | Experimental | Importable planning stubs only; no biological or clinical claims. |
+| Placeholder domain namespaces such as `hpfracc.metrics`, `hpfracc.data`, and `hpfracc.viz` | Experimental | Importable planning stubs only; no biological or clinical claims. |
 | Underscored modules, helper functions, and implementation details | Private | Use documented namespace exports instead. |
 
 ## Provenance Metadata
@@ -492,3 +494,25 @@ For JAX-native Bayesian inference without external MCMC/VI packages:
   z-scores. Each result dataclass attaches `Provenance` metadata and
   JSON-compatible `to_dict()` exports while preserving `float32` parameter
   dtypes under `JAX_ENABLE_X64=1`.
+
+## Brain and Observation Results
+
+The experimental Phase C C1 surfaces build on the core Caputo solvers without
+implying biological or clinical realism:
+
+- `hp.brain.random_modular` constructs synthetic block-modular connectomes as
+  `hp.brain.Connectome` (supporting `"spectral_radius"`, `"row_sum"`, and
+  `"none"` normalization while preserving `float32` operands).
+- `hp.brain.FractionalWilsonCowan` evaluates excitatory-inhibitory neural-mass
+  dynamics with `precision="highest"` contractions and `jacobian(...)`
+  sensitivities.
+- `hp.observe.LinearLeadField` and `hp.observe.run` project latent node
+  trajectories through a linear synthetic sensor map in `"deterministic"` or
+  `"probabilistic"` mode, returning `hp.observe.ObservationResult`.
+- `hp.brain.PhantomBrain` composes connectome, node model, and sensor
+  observation into `dynamics(...)` (compatible with `hp.solvers.simulate`)
+  and `simulate(...)`, returning `hp.brain.PhantomSimulationResult`. Every
+  `Connectome`, `ObservationResult`, and `PhantomSimulationResult` attaches
+  `disclaimer = hp.brain.NON_CLINICAL_DISCLAIMER`, `Provenance`, and a
+  JSON-compatible `to_dict()` export. See
+  [brain and observation theory](../theory/brain_models.md).

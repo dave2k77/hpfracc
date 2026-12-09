@@ -1,4 +1,12 @@
-"""Experimental observation-model namespace."""
+"""Experimental forward observation-model namespace."""
 
-__all__: list[str] = []
+from hpfracc.observe import eeg
+from hpfracc.observe.eeg import LinearLeadField
+from hpfracc.observe.runner import ObservationResult, run
 
+__all__ = [
+    "LinearLeadField",
+    "ObservationResult",
+    "eeg",
+    "run",
+]

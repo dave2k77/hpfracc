@@ -45,11 +45,23 @@ def test_public_namespaces_are_exported() -> None:
     assert hp.train.save_checkpoint is not None
     assert hp.train.load_checkpoint is not None
     assert hp.experimental is not None
+    assert hp.brain is not None
+    assert hp.brain.Connectome is not None
+    assert hp.brain.random_modular is not None
+    assert hp.brain.FractionalWilsonCowan is not None
+    assert hp.brain.PhantomBrain is not None
+    assert hp.brain.PhantomSimulationResult is not None
+    assert hp.brain.NON_CLINICAL_DISCLAIMER is not None
+    assert hp.observe is not None
+    assert hp.observe.LinearLeadField is not None
+    assert hp.observe.ObservationResult is not None
+    assert hp.observe.run is not None
 
 
 def test_placeholder_namespaces_are_importable() -> None:
     import hpfracc.brain
     import hpfracc.data
+    import hpfracc.metrics
     import hpfracc.nn
     import hpfracc.observe
     import hpfracc.prob
@@ -73,7 +85,12 @@ def test_placeholder_namespaces_are_importable() -> None:
         "effective_sample_size",
     ):
         assert name in hpfracc.prob.__all__
-    assert hpfracc.brain.__all__ == []
-    assert hpfracc.observe.__all__ == []
+    assert hpfracc.brain.__all__ != []
+    assert "FractionalWilsonCowan" in hpfracc.brain.__all__
+    assert "PhantomBrain" in hpfracc.brain.__all__
+    assert "random_modular" in hpfracc.brain.__all__
+    assert "LinearLeadField" in hpfracc.observe.__all__
+    assert "run" in hpfracc.observe.__all__
+    assert hpfracc.metrics.__all__ == []
     assert hpfracc.data.__all__ == []
     assert hpfracc.viz.__all__ == []

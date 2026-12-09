@@ -26,6 +26,18 @@
     `tests/unit/test_phase_b_prob.py`,
     `tests/integration/test_phase_b_roundtrip.py`, and
     `examples/sciml/probabilistic_vi_hmc.py`.
+- Add Phase C Increment C1 experimental brain and observation prototypes (`hp.brain`
+  and `hp.observe`):
+  - Implement `hp.brain.random_modular` (`Connectome`),
+    `hp.brain.FractionalWilsonCowan` (`jacobian`, `precision="highest"`,
+    `float32` preservation), and `hp.brain.PhantomBrain` (`dynamics` compatible
+    with `hp.solvers.simulate` and `simulate` supporting deterministic and
+    stochastic FSDE runs).
+  - Implement `hp.observe.LinearLeadField` (`synthetic`, custom
+    `source_weights`) and `hp.observe.run` (`deterministic` and `probabilistic`
+    sensor noise modes, `ObservationResult`), with non-clinical
+    `NON_CLINICAL_DISCLAIMER`, `Provenance`, `tests/unit/test_phase_c_brain_observe.py`,
+    and `docs/theory/brain_models.md`.
 
 ## 0.1.0a2
 

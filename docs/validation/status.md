@@ -293,8 +293,12 @@ research infrastructure yet:
   design-matrix cost and documented poor regimes; scaled-tail fitting is an
   explicit opt-in. Solver histories remain uncompressed.
 - Biological, neural, EEG, clinical, diagnostic, or subject-specific realism.
-- Placeholder domain namespaces such as `hpfracc.brain`, `hpfracc.observe`,
-  `hpfracc.data`, and `hpfracc.viz`.
+- Placeholder domain namespaces such as `hpfracc.metrics`, `hpfracc.data`, and
+  `hpfracc.viz`.
+- Phase C C1 experimental prototypes (`hp.brain` `random_modular`,
+  `FractionalWilsonCowan`, `PhantomBrain`; `hp.observe` `LinearLeadField`,
+  `run`) in `tests/unit/test_phase_c_brain_observe.py`, which carry
+  model-relative analytic/sensitivity checks only and are strictly non-clinical.
 - Phase B experimental additions (`hp.nn` `NeuralFSDE`, Caputo PINN residuals,
   `GraphCoupledDynamics`, `hp.train` `Trainer`/optimizers/checkpoints, and
   `hp.prob` VI/HMC/diagnostics/sample PPC/SBC) in
