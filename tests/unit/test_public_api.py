@@ -18,6 +18,18 @@ def test_public_namespaces_are_exported() -> None:
     assert hp.prob.grid_calibrate_scalar is not None
     assert hp.config is not None
     assert hp.metrics is not None
+    assert hp.nn is not None
+    assert hp.nn.NeuralFSDE is not None
+    assert hp.nn.GraphCoupledDynamics is not None
+    assert hp.nn.caputo_residual is not None
+    assert hp.nn.caputo_pinn_loss is not None
+    assert hp.nn.ansatz_pinn_loss is not None
+    assert hp.train is not None
+    assert hp.train.Trainer is not None
+    assert hp.train.adam is not None
+    assert hp.train.sgd is not None
+    assert hp.train.save_checkpoint is not None
+    assert hp.train.load_checkpoint is not None
     assert hp.experimental is not None
 
 
@@ -31,9 +43,12 @@ def test_placeholder_namespaces_are_importable() -> None:
     import hpfracc.viz
 
     assert "NeuralFODE" in hpfracc.nn.__all__
+    assert "NeuralFSDE" in hpfracc.nn.__all__
+    assert "GraphCoupledDynamics" in hpfracc.nn.__all__
+    assert "caputo_pinn_loss" in hpfracc.nn.__all__
+    assert "Trainer" in hpfracc.train.__all__
     assert "grid_calibrate_scalar" in hpfracc.prob.__all__
     assert hpfracc.brain.__all__ == []
     assert hpfracc.observe.__all__ == []
-    assert hpfracc.train.__all__ == []
     assert hpfracc.data.__all__ == []
     assert hpfracc.viz.__all__ == []

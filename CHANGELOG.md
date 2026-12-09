@@ -2,7 +2,20 @@
 
 ## Unreleased
 
-No unreleased changes yet.
+- Add Phase B experimental SciML model and training layers (`hp.nn` and `hp.train`):
+  - Implement `hp.nn.NeuralFSDE` (single and `ensemble` trajectories),
+    Caputo PINN residuals (`caputo_residual`, `caputo_pinn_loss`,
+    `ansatz_pinn_loss` across uniform and graded `t=ts` grids), and
+    `hp.nn.GraphCoupledDynamics` (`raw`, `diffusive`, and zero-degree-safe
+    `normalized_laplacian` modes with `precision="highest"`).
+  - Populate `hp.train` (`Trainer`, `TrainResult`, pure-JAX `sgd`/`adam` with
+    Optax-style `(init, update)` duck-typing, `weighted_mse_loss`,
+    `trajectory_loss`, `ensemble_moment_loss`, `HistoryCallback`,
+    `EarlyStopping`, `NaNGuardCallback`, `CheckpointCallback`, and pickle-free
+    `.npz` + JSON `save_checkpoint` / `load_checkpoint`) with lazy JAX loading
+    and no new runtime dependencies.
+  - Add `tests/unit/test_phase_b_models.py`, `tests/unit/test_phase_b_train.py`,
+    and runnable `examples/sciml/` synthetic recovery scripts.
 
 ## 0.1.0a2
 

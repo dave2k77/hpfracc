@@ -294,7 +294,12 @@ research infrastructure yet:
   explicit opt-in. Solver histories remain uncompressed.
 - Biological, neural, EEG, clinical, diagnostic, or subject-specific realism.
 - Placeholder domain namespaces such as `hpfracc.brain`, `hpfracc.observe`,
-  `hpfracc.train`, `hpfracc.data`, and `hpfracc.viz`.
+  `hpfracc.data`, and `hpfracc.viz`.
+- Phase B experimental additions (`hp.nn` `NeuralFSDE`, Caputo PINN residuals,
+  `GraphCoupledDynamics`, and `hp.train` `Trainer`/optimizers/checkpoints) in
+  `tests/unit/test_phase_b_models.py` and `tests/unit/test_phase_b_train.py`
+  remain labeled `experimental` and cover their tested linear/synthetic cases
+  only.
 
 ## Aggregate Report Coverage
 

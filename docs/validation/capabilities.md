@@ -118,14 +118,16 @@ is not supplied automatically.
 
 | Surface | Implemented / validated boundary |
 | --- | --- |
-| `nn.NeuralFODE` and loss/SGD helpers | Explicit parameter pytrees, solver-backed trajectories and optional observation transform. Synthetic recovery/gradient tests exercise the uniform baseline. Other solver combinations inherit their constraints; adaptive padding needs explicit loss handling. |
+| `nn.NeuralFODE`, `nn.NeuralFSDE`, PINN losses, and `nn.GraphCoupledDynamics` | Explicit parameter pytrees, solver-backed FODE/FSDE trajectories (`ensemble`), Caputo residual/PINN losses (`full`/`fft`/`soe`/nonuniform `t=`), and `(n_nodes, n_nodes)` graph coupling (`raw`/`diffusive`/`normalized_laplacian`, `precision="highest"`). Selected analytic, convergence-slope, JIT/FD gradient, `float32` preservation, and synthetic recovery tests pass; adaptive trajectories still require manual `valid_mask` handling. |
+| `train.Trainer`, pure-JAX optimizers, callbacks, and checkpoints | JIT/eager optimization with pure-JAX `sgd`/`adam` and Optax-style `(init, update)` duck-typing, deterministic/stochastic `PRNGKey` training, early stopping, NaN recovery/restoration, and pickle-free `.npz` + JSON checkpoints (`Provenance`). |
 | `prob.simulate_stochastic` & `prob.simulate_stochastic_ensemble` | Additive-noise fractional simulation on a uniform grid, scalar `1/2 < alpha < 1`, direct weight evaluation only, with `jax.vmap` ensemble batching (`(time, n_trajectories, ...)`). Fixed-key reproducibility, ensemble-vs-single parity, and selected linear mean/variance evidence. Multiplicative/nonlinear stochastic accuracy and broad stochastic sensitivity claims remain outside this evidence. |
-| Scalar-grid calibration / prediction | Gaussian likelihood, `jax.vmap` parameter-grid evaluation, normalized scalar-grid posterior weights and weighted predictive summaries. Host-orchestrated wrappers trace per call rather than providing a persistent JIT inference engine; SVI/MCMC remain future work. |
-| Brain/observation/training/data/viz namespaces | Importable placeholders beyond the small implemented helpers above. No domain-model functionality or biological validity is implied. |
+| Scalar-grid calibration / prediction | Gaussian likelihood, `jax.vmap` parameter-grid evaluation, normalized scalar-grid posterior weights and weighted predictive summaries. Host-orchestrated wrappers trace per call rather than providing a persistent JIT inference engine; SVI/MCMC remain Phase B work. |
+| Brain/observation/data/viz namespaces | Importable planning stubs only beyond the implemented helpers above. No domain-model functionality or biological validity is implied. |
 
-Evidence: `tests/unit/test_nn_fode.py`, `test_probabilistic_phase5.py` and the
-versioned examples. The package remains research software with the existing
-domain-model guardrails.
+Evidence: `tests/unit/test_nn_fode.py`, `test_probabilistic_phase5.py`,
+`test_phase_b_models.py`, `test_phase_b_train.py`, and the runnable examples in
+`examples/fractional_ode/` and `examples/sciml/`. The package remains research
+software with the existing domain-model guardrails.
 
 ## Executable gates versus measurement audits
 

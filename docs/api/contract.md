@@ -41,10 +41,11 @@ Current assignments:
 | `hp.solvers.BoundedForcing`, `hp.solvers.AdaptiveForcingQuadrature` | Experimental | Prescribed C2 forcing with a supplied global curvature bound; conditional full-history nodal interpolation envelope, excluding roundoff. |
 | `hp.solvers.SimulationResult`, `hp.solvers.SolverInfo` | Provisional | Result metadata is public but may expand during Phase 6 provenance work. |
 | `hp.config.Provenance`, `hp.config.ExperimentMetadata`, `hp.config.RuntimeTarget`, `hp.config.current_provenance` | Provisional | Intended for reproducibility metadata; fields may be refined before v0.1 alpha finalization. |
-| `hp.nn` | Experimental | Differentiable Neural FODE wrapper and training utilities. |
+| `hp.nn` | Experimental | Differentiable `NeuralFODE` / `NeuralFSDE` wrappers, Caputo PINN residual losses, `GraphCoupledDynamics`, and minimal SGD utilities. |
 | `hp.prob` | Experimental | Scalar-grid calibration, posterior-predictive utilities, and additive-noise FSDE helpers. |
+| `hp.train` | Experimental | Pure-JAX `Trainer`, optimizers (`sgd`, `adam`, duck-typed Optax transforms), losses, callbacks, and pickle-free `.npz` checkpoints. |
 | `hp.experimental` | Experimental | Staging namespace for APIs that are not ready for the main contract. |
-| Placeholder domain namespaces such as `hpfracc.brain`, `hpfracc.observe`, `hpfracc.train`, `hpfracc.data`, and `hpfracc.viz` | Experimental | Importable planning stubs only; no biological or clinical claims. |
+| Placeholder domain namespaces such as `hpfracc.brain`, `hpfracc.observe`, `hpfracc.data`, and `hpfracc.viz` | Experimental | Importable planning stubs only; no biological or clinical claims. |
 | Underscored modules, helper functions, and implementation details | Private | Use documented namespace exports instead. |
 
 ## Provenance Metadata
@@ -356,7 +357,8 @@ forcing-evaluation error, dense output or general state-dependent FDEs.
 
 ## Model Results
 
-The first differentiable model wrapper is `hp.nn.NeuralFODE`:
+The differentiable model wrappers start with `hp.nn.NeuralFODE` and
+`hp.nn.NeuralFSDE`:
 
 ```python
 model = hp.nn.NeuralFODE(dynamics=f, solver=solver)
@@ -369,9 +371,50 @@ loss = hp.nn.trajectory_mse(
 )
 ```
 
-Model parameters are explicit JAX pytrees. The wrapper returns the same
-`SimulationResult` contract as `hp.solvers.simulate`, with optional observed
-trajectories when an observation transform is supplied.
+Model parameters are explicit JAX pytrees. Both `hp.nn.NeuralFODE` and
+`hp.nn.NeuralFSDE` return the shared `SimulationResult` contract, with optional
+observed trajectories when an observation transform is supplied.
+`hp.nn.NeuralFSDE` is restricted to `hp.solvers.PredictorCorrector` with
+`order > 0.5` and `weight_evaluation="direct"`, supporting both single calls
+and `ensemble(..., n_trajectories=...)`.
+
+`hp.nn.GraphCoupledDynamics` combines nodewise local dynamics with an
+`(n_nodes, n_nodes)` connectivity matrix across `"raw"`, `"diffusive"`, and
+`"normalized_laplacian"` coupling modes (preserving `float32` inputs and
+using `precision="highest"` contractions). `hp.nn.caputo_residual`,
+`hp.nn.caputo_pinn_loss`, and `hp.nn.ansatz_pinn_loss` compute differentiable
+Caputo PINN residuals and composite IC/observation objectives (defaulting to
+`exclude_initial=True` at `t_0` where Caputo L1 evaluates to zero).
+
+## Training Results
+
+The experimental `hp.train` namespace provides minimal JAX-native optimization
+without external optimizer dependencies:
+
+```python
+trainer = hp.train.Trainer(
+    loss_fn,
+    optimizer=hp.train.adam(1e-2),
+    callbacks=(hp.train.EarlyStopping(patience=20),),
+)
+result = trainer.fit(init_params, n_steps=100)
+```
+
+- **Optimizers**: `hp.train.sgd`, `hp.train.adam`, `hp.train.apply_updates`,
+  `hp.train.clip_by_global_norm`, `hp.train.SGDState`, `hp.train.AdamState`,
+  `hp.train.Optimizer`, and `hp.train.as_optimizer` (accepting either built-in
+  optimizers or Optax-compatible `(init, update)` transforms).
+- **Losses & callbacks**: `hp.train.mse_loss`, `hp.train.weighted_mse_loss`,
+  `hp.train.trajectory_loss`, `hp.train.ensemble_moment_loss`,
+  `hp.train.HistoryCallback`, `hp.train.EarlyStopping`,
+  `hp.train.NaNGuardCallback`, `hp.train.CheckpointCallback`,
+  `hp.train.Callback`, and `hp.train.TrainStepInfo`.
+- **Results & checkpoints**: `hp.train.Trainer` returns `hp.train.TrainResult`
+  with attached `Provenance` and JSON-compatible `to_dict()` exports, halting
+  cleanly and restoring the last finite parameters on non-finite objectives or
+  gradients. `hp.train.save_checkpoint` and `hp.train.load_checkpoint` read and
+  write pickle-free `.npz` + JSON archives carrying
+  `hp.train.CheckpointData` and `hp.train.CheckpointMetadata`.
 
 ## Probabilistic Results
 
