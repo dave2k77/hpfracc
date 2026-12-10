@@ -1,0 +1,32 @@
+{
+  "title": "HPFRACC: High-Performance Fractional Calculus for Differentiable Scientific Computing",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Chin, Davian Ricardo",
+      "affiliation": "University of Reading, School of Biological Sciences, Biomedical Engineering Division, Brain Embodiment Lab (BEL)",
+      "orcid": "0009-0003-9434-3919"
+    }
+  ],
+  "description": "HPFRACC is a JAX-native research-software library for fractional calculus and fractional dynamical systems on CPU and single accelerators, spanning validated Caputo, Riemann-Liouville, and Grunwald-Letnikov operators, deterministic Caputo FDE solvers, differentiable SciML models, JAX-native Bayesian inference, experimental synthetic phantom-brain and criticality diagnostics, SVG reporting, and SHA-256 manifest verification. Research software only; not clinical, diagnostic, or subject-specific decision software.",
+  "keywords": [
+    "fractional calculus",
+    "fractional differential equations",
+    "Caputo derivative",
+    "Riemann-Liouville derivative",
+    "Grunwald-Letnikov derivative",
+    "JAX",
+    "differentiable programming",
+    "Bayesian inference",
+    "scientific computing"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/dave2k77/hpfracc",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

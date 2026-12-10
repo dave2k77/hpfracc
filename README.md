@@ -12,18 +12,42 @@ brain-model workflows.
 HPFRACC is research software only. It is not clinical, diagnostic, or
 subject-specific decision software.
 
+## Installation
+
+Install the core package (`jax>=0.4.30` runtime only) from PyPI:
+
+```bash
+pip install hpfracc
+hpfracc info
+```
+
+For Linux x86-64 NVIDIA CUDA 13 environments:
+
+```bash
+pip install "hpfracc[cuda13]"
+JAX_PLATFORMS=cuda,cpu XLA_PYTHON_CLIENT_PREALLOCATE=false hpfracc info
+```
+
+The CUDA extra installs GPU libraries; it does not install an NVIDIA driver.
+
 ## Scope
 
-The current implementation targets:
+The `0.1.0` release targets:
 
-- JAX-native fractional operators.
-- Riemann-Liouville, Caputo, and Grunwald-Letnikov operator families.
-- Uniform explicit/implicit, nonuniform, and adaptive Caputo FDE solvers.
-- Experimental differentiable Neural FODE workflows.
-- Experimental scalar-grid probabilistic calibration and additive-noise
-  stochastic simulation helpers.
-- CPU and single accelerator execution.
-- Explicit state, configuration, provenance, and validation-status objects.
+- JAX-native Riemann-Liouville, Caputo, and Grunwald-Letnikov operators with
+  uniform (`full`, `fft`, `short_memory`, `soe`) and nonuniform `t=` Caputo grids.
+- Uniform explicit/implicit (`direct`/`stable` weights), nonuniform, and adaptive
+  Caputo FDE solvers, plus experimental bounded-forcing quadrature.
+- Experimental differentiable SciML models (`hp.nn`: `NeuralFODE`, `NeuralFSDE`,
+  Caputo PINN residuals, `GraphCoupledDynamics`) and pure-JAX training (`hp.train`).
+- Experimental JAX-native Bayesian inference (`hp.prob`: mean-field VI, multi-chain
+  HMC, `split_rhat`/`effective_sample_size`, PPC, SBC, scalar-grid calibration,
+  and additive-noise FSDE ensembles).
+- Experimental non-clinical domain prototypes (`hp.brain`, `hp.observe`,
+  `hp.metrics`, `hp.data`) and dependency-free SVG rendering (`hp.viz`).
+- Reproducibility infrastructure (`hp.config`: `Provenance`, `ExperimentConfig`,
+  `ExperimentManifest`) and CLI (`hp.cli` / `hpfracc`).
+- CPU and single-accelerator execution.
 
 ## Current Surface
 
@@ -32,10 +56,10 @@ Active phase: Phase D
 Latest tagged release: `0.1.0` (2026-12-09).
 
 Research release `0.1.0` graduates from pre-alpha and ships Phases A–D; see the
-[current development state](docs/developer/roadmap.md#current-development-state),
-[v0.1.0 Report Bundle](docs/validation/reports/v0.1.0/README.md),
-[v0.1.0a2 Report Bundle](docs/validation/reports/v0.1.0a2/README.md), and
-[validation boundary](docs/validation/status.md) for supported combinations
+[current development state](https://github.com/dave2k77/hpfracc/blob/main/docs/developer/roadmap.md#current-development-state),
+[v0.1.0 Report Bundle](https://github.com/dave2k77/hpfracc/blob/main/docs/validation/reports/v0.1.0/README.md),
+[v0.1.0a2 Report Bundle](https://github.com/dave2k77/hpfracc/blob/main/docs/validation/reports/v0.1.0a2/README.md), and
+[validation boundary](https://github.com/dave2k77/hpfracc/blob/main/docs/validation/status.md) for supported combinations
 and ratified post-Phase A deferrals. Per-state orders are supported by uniform operators, not
 the scalar-order solvers; nonuniform Caputo is scalar-order/full-history only.
 
@@ -88,8 +112,8 @@ loss = hp.nn.trajectory_mse(
 )
 ```
 
-The experimental probabilistic layer supports scalar-grid calibration and
-posterior predictive summaries:
+The experimental probabilistic layer supports scalar-grid calibration, VI, HMC,
+and posterior predictive summaries:
 
 ```python
 calibration = hp.prob.grid_calibrate_scalar(
@@ -105,7 +129,7 @@ calibration = hp.prob.grid_calibrate_scalar(
 
 ## Development Environment
 
-Use the project `uv` environment:
+From a source checkout, use the project `uv` environment:
 
 ```bash
 uv sync --locked --extra dev
@@ -115,8 +139,9 @@ The lockfile is committed so release-readiness checks can run from a reproducibl
 development environment.
 
 Ruff is included in the dev extra. CI uses the lockfile for its Python 3.11–3.13
-CPU checks, lint, and strict docs. See [CONTRIBUTING.md](CONTRIBUTING.md) for the
-matching local workflow.
+CPU checks, lint, and strict docs. See
+[CONTRIBUTING.md](https://github.com/dave2k77/hpfracc/blob/main/CONTRIBUTING.md) for
+the matching local workflow.
 
 For an optional NVIDIA CUDA 13 development environment on Linux x86-64, use a
 separate environment and explicitly select both extras when running commands:
@@ -128,8 +153,6 @@ uv sync --locked --extra dev --extra cuda13 --python 3.13
 JAX_PLATFORMS=cuda,cpu uv run --frozen --extra dev --extra cuda13 python -c 'import jax; print(jax.devices())'
 ```
 
-The CUDA extra installs GPU libraries; it does not install an NVIDIA driver.
-Driver/device compatibility and GPU numerical evidence must be checked separately.
 `JAX_PLATFORMS=cuda,cpu` requires CUDA and retains CPU for JAX debug callbacks.
 Unset `UV_PROJECT_ENVIRONMENT` to return to the default project environment. A sync or
 run without the CUDA extra may remove GPU packages from the selected environment.
@@ -173,10 +196,18 @@ Build the documentation:
 uv run --frozen mkdocs build --strict
 ```
 
-See `docs/validation/status.md` for the current v0.1 alpha validation boundary
-and `docs/developer/release-checklist.md` for the release candidate checklist.
-The [capability/evidence matrix](docs/validation/capabilities.md) maps supported
-grid/order/history combinations to their tests and remaining gaps.
+See [validation status](https://github.com/dave2k77/hpfracc/blob/main/docs/validation/status.md)
+for the current v0.1 validation boundary and
+[release checklist](https://github.com/dave2k77/hpfracc/blob/main/docs/developer/release-checklist.md)
+for the release candidate checklist. The
+[capability/evidence matrix](https://github.com/dave2k77/hpfracc/blob/main/docs/validation/capabilities.md)
+maps supported grid/order/history combinations to their tests and remaining gaps.
+
+## Citation
+
+If you use HPFRACC in published research, cite the software via
+[CITATION.cff](https://github.com/dave2k77/hpfracc/blob/main/CITATION.cff) or
+Concept DOI `10.5281/zenodo.20942679` (`https://doi.org/10.5281/zenodo.20942679`).
 
 ## Research Use
 
@@ -184,4 +215,5 @@ HPFRACC is research software. It is not clinical software, is not validated for
 diagnosis or treatment, and should not be used as a substitute for empirical
 biomedical assessment.
 
-See [RESEARCH_USAGE.md](RESEARCH_USAGE.md) for the project research-use policy.
+See [RESEARCH_USAGE.md](https://github.com/dave2k77/hpfracc/blob/main/RESEARCH_USAGE.md)
+for the project research-use policy.

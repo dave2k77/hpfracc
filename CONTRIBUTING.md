@@ -1,6 +1,6 @@
 # Contributing
 
-HPFRACC is currently in pre-alpha development. Contributions should preserve the
+HPFRACC is currently in v0.1 alpha research-software development. Contributions should preserve the
 v0.1 priority order:
 
 1. Numerical correctness.

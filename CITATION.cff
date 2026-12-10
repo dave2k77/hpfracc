@@ -1,11 +1,31 @@
 cff-version: 1.2.0
+type: software
 message: "If you use HPFRACC in published work, please cite the software."
 title: "HPFRACC: High-Performance Fractional Calculus for Differentiable Scientific Computing"
 version: 0.1.0
 doi: 10.5281/zenodo.20942679
 date-released: 2026-12-09
 license: MIT
+url: "https://github.com/dave2k77/hpfracc"
 repository-code: "https://github.com/dave2k77/hpfracc"
+abstract: >-
+  HPFRACC is a JAX-native research-software library for fractional calculus and
+  fractional dynamical systems on CPU and single accelerators, spanning
+  validated Caputo, Riemann-Liouville, and Grunwald-Letnikov operators,
+  deterministic Caputo FDE solvers, differentiable SciML models, JAX-native
+  Bayesian inference, experimental synthetic phantom-brain and criticality
+  diagnostics, and manifest-verified workflows. It is not clinical or diagnostic
+  software.
+keywords:
+  - fractional calculus
+  - fractional differential equations
+  - Caputo derivative
+  - Riemann-Liouville derivative
+  - Grunwald-Letnikov derivative
+  - JAX
+  - differentiable programming
+  - Bayesian inference
+  - scientific computing
 authors:
   - family-names: Chin
     given-names: Davian Ricardo

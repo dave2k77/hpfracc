@@ -9,25 +9,32 @@ description = "Research software for fractional calculus in differentiable scien
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
+license-files = ["LICENSE"]
 authors = [
+  { name = "Davian Ricardo Chin" },
   { name = "HPFRACC contributors" }
 ]
 keywords = [
   "fractional-calculus",
+  "fractional-differential-equations",
+  "caputo",
   "jax",
   "scientific-computing",
   "differentiable-programming",
+  "bayesian-inference",
   "dynamical-systems"
 ]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Science/Research",
-  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Topic :: Scientific/Engineering",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Mathematics",
   "Typing :: Typed"
 ]
 dependencies = [
@@ -58,13 +65,31 @@ dev = [
   "scipy>=1.12"
 ]
 
+[project.scripts]
+hpfracc = "hpfracc.cli.main:main"
+
 [project.urls]
 Homepage = "https://github.com/dave2k77/hpfracc"
+Repository = "https://github.com/dave2k77/hpfracc"
+Documentation = "https://github.com/dave2k77/hpfracc/tree/main/docs"
+Changelog = "https://github.com/dave2k77/hpfracc/blob/main/CHANGELOG.md"
 Issues = "https://github.com/dave2k77/hpfracc/issues"
 DOI = "https://doi.org/10.5281/zenodo.20942679"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/hpfracc"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/README.md",
+  "/LICENSE",
+  "/CITATION.cff",
+  "/CHANGELOG.md",
+  "/RESEARCH_USAGE.md",
+  "/pyproject.toml",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

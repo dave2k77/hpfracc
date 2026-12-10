@@ -82,3 +82,26 @@ jobs:
         run: uv sync --locked --extra dev
       - name: Build docs
         run: uv run --frozen mkdocs build --strict
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.11.21"
+          python-version: "3.13"
+          enable-cache: true
+      - name: Validate citation and Zenodo metadata
+        run: |
+          uvx cffconvert --validate
+          python3 -c 'import json, pathlib; json.loads(pathlib.Path(".zenodo.json").read_text(encoding="utf-8"))'
+      - name: Build sdist and wheel
+        run: uv build --out-dir dist
+      - name: Check distributions with twine
+        run: uvx twine check --strict dist/*
+      - name: Smoke-test isolated wheel CLI install
+        run: |
+          uv venv /tmp/hpfracc_ci_smoke
+          uv pip install --python /tmp/hpfracc_ci_smoke/bin/python dist/hpfracc-*.whl
+          (cd /tmp && /tmp/hpfracc_ci_smoke/bin/hpfracc info)

@@ -1,0 +1,137 @@
+name: Publish to PyPI
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: PyPI publishing target environment
+        required: true
+        default: testpypi
+        type: choice
+        options:
+          - testpypi
+          - pypi
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and verify distributions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.11.21"
+          python-version: "3.13"
+          enable-cache: true
+
+      - name: Verify release tag matches package version
+        if: github.event_name == 'release'
+        run: |
+          python3 - <<'PY'
+          import os, tomllib
+          tag = os.environ["RELEASE_TAG"]
+          version = tomllib.loads(open("pyproject.toml", encoding="utf-8").read())["project"]["version"]
+          expected = f"v{version}"
+          if tag != expected:
+              raise SystemExit(f"Release tag {tag!r} does not match pyproject.toml version {expected!r}")
+          print(f"Verified release tag matches version: {expected}")
+          PY
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+
+      - name: Validate citation and Zenodo metadata
+        run: |
+          uvx cffconvert --validate
+          python3 - <<'PY'
+          import json, pathlib
+          data = json.loads(pathlib.Path(".zenodo.json").read_text(encoding="utf-8"))
+          assert data["upload_type"] == "software"
+          assert data["license"].upper() == "MIT"
+          assert data["creators"][0]["orcid"]
+          print("Verified .zenodo.json:", data["title"])
+          PY
+
+      - name: Build sdist and wheel
+        run: uv build --out-dir dist
+
+      - name: Check distribution metadata with twine and PEP 639 guards
+        run: |
+          uvx twine check --strict dist/*
+          python3 - <<'PY'
+          import glob, zipfile
+          whl = sorted(glob.glob("dist/hpfracc-*.whl"))[0]
+          with zipfile.ZipFile(whl) as zf:
+              meta_name = [n for n in zf.namelist() if n.endswith("/METADATA")][0]
+              ep_name = [n for n in zf.namelist() if n.endswith("/entry_points.txt")][0]
+              meta = zf.read(meta_name).decode("utf-8")
+              ep = zf.read(ep_name).decode("utf-8")
+          lines = meta.splitlines()
+          assert "License-Expression: MIT" in lines, meta
+          assert not any(l.startswith("Classifier: License ::") for l in lines), meta
+          runtime_deps = [l for l in lines if l.startswith("Requires-Dist:") and "extra ==" not in l]
+          assert runtime_deps == ["Requires-Dist: jax>=0.4.30"], runtime_deps
+          assert "hpfracc = hpfracc.cli.main:main" in ep, ep
+          print("Verified wheel METADATA and entry_points.txt cleanly.")
+          PY
+
+      - name: Test isolated wheel installation and CLI entrypoint
+        run: |
+          uv venv /tmp/hpfracc_release_smoke
+          uv pip install --python /tmp/hpfracc_release_smoke/bin/python dist/hpfracc-*.whl
+          (cd /tmp && /tmp/hpfracc_release_smoke/bin/hpfracc info)
+
+      - name: Upload built distributions
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-package-distributions
+          path: dist/
+          retention-days: 7
+
+  publish-testpypi:
+    name: Publish to TestPyPI
+    if: github.event_name == 'workflow_dispatch' && inputs.target == 'testpypi'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/hpfracc
+    permissions:
+      id-token: write
+    steps:
+      - name: Download distributions
+        uses: actions/download-artifact@v4
+        with:
+          name: python-package-distributions
+          path: dist/
+
+      - name: Publish distribution to TestPyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  publish-pypi:
+    name: Publish to PyPI
+    if: >
+      github.event_name == 'release' ||
+      (github.event_name == 'workflow_dispatch' && inputs.target == 'pypi')
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/hpfracc
+    permissions:
+      id-token: write
+    steps:
+      - name: Download distributions
+        uses: actions/download-artifact@v4
+        with:
+          name: python-package-distributions
+          path: dist/
+
+      - name: Publish distribution to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1

@@ -242,3 +242,38 @@ def test_num004_current_residual_citations_match_bundled_rows(weights: str) -> N
     assert re.findall(claim, current) == [expected]
     # Unchanged stable values still need attribution to the current execution.
     assert f"audits/{NUM004_PRECISION_BUNDLE.name}/README.md" in sections[0]
+
+
+def test_pypi_and_zenodo_metadata_are_consistent() -> None:
+    pyproject = tomllib.loads(_read(ROOT / "pyproject.toml"))
+    project = pyproject["project"]
+    assert project["license"] == "MIT"
+    assert project["license-files"] == ["LICENSE"]
+    assert not any(c.startswith("License ::") for c in project["classifiers"])
+    assert project["scripts"]["hpfracc"] == "hpfracc.cli.main:main"
+    for url_key in ("Homepage", "Repository", "DOI"):
+        assert url_key in project["urls"]
+
+    zenodo_path = ROOT / ".zenodo.json"
+    assert zenodo_path.is_file()
+    zenodo = json.loads(_read(zenodo_path))
+    cff = _read(ROOT / "CITATION.cff")
+    title_match = re.search(r'^title:\s*"(.+)"$', cff, re.MULTILINE)
+    assert title_match is not None
+    orcid_match = re.search(r'orcid:\s*"https://orcid\.org/([^"]+)"', cff)
+    assert orcid_match is not None
+    assert zenodo["upload_type"] == "software"
+    assert zenodo["license"].upper() == "MIT"
+    assert zenodo["title"] == title_match.group(1)
+    assert zenodo["creators"][0]["orcid"] == orcid_match.group(1)
+
+    publish_wf = ROOT / ".github/workflows/publish.yml"
+    assert publish_wf.is_file()
+    publish_text = _read(publish_wf)
+    assert "pypa/gh-action-pypi-publish@release/v1" in publish_text
+    assert "id-token: write" in publish_text
+    assert "name: pypi" in publish_text
+
+    readme = _read(ROOT / "README.md")
+    for rel_prefix in ("](docs/", "](CONTRIBUTING.md", "](RESEARCH_USAGE.md"):
+        assert rel_prefix not in readme

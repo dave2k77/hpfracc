@@ -1,7 +1,7 @@
 # Research Usage Policy
 
 HPFRACC is a research software framework for fractional-order scientific
-computing, differentiable modelling, and future synthetic brain-dynamics
+computing, differentiable modelling, and experimental synthetic brain-dynamics
 simulation.
 
 It is intended for methodological research, simulation studies, numerical
