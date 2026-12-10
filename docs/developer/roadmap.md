@@ -7,7 +7,7 @@ evidence before later scientific or domain-specific layers depend on it.
 
 Active phase: Phase D
 
-Latest tagged release: `0.1.0` (2026-12-09).
+Latest tagged release: `0.1.0.post1` (2026-12-10).
 
 Phases 0-6 delivered the original `0.1.0a0` baseline, `0.1.0a1` added initial
 Phase A capabilities, and `0.1.0a2` closed Phase A on the reviewed core,

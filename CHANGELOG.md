@@ -4,6 +4,18 @@
 
 (No unreleased changes yet.)
 
+## 0.1.0.post1
+
+Status: research release (v0.1 packaging/citation post-release), released 2026-12-10.
+
+- Packaging-only PEP 440 post-release of `0.1.0` for initial PyPI publication
+  (PyPI permanently reserves previously deleted `hpfracc-0.1.0-*` filenames).
+  No numerical, solver, model, or API behavior changes relative to `0.1.0`.
+- Update repository Zenodo Concept DOI metadata (`README.md`, `CITATION.cff`,
+  `pyproject.toml`) to the automated GitHub-linked Concept DOI
+  `10.5281/zenodo.25028960` (first archived at `v0.1.0` as
+  `10.5281/zenodo.25028961`).
+
 ## 0.1.0
 
 Status: research release (v0.1), released 2026-12-09.

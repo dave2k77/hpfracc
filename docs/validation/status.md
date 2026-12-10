@@ -4,7 +4,7 @@ Status: Current development validation boundary.
 
 Active phase: Phase D
 
-Latest tagged release: `0.1.0` (2026-12-09).
+Latest tagged release: `0.1.0.post1` (2026-12-10).
 
 HPFRACC validation is scoped to research software claims for fractional
 operators, deterministic fractional differential equation solvers, differentiable

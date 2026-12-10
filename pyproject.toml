@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "hpfracc"
-version = "0.1.0"
+version = "0.1.0.post1"
 description = "Research software for fractional calculus in differentiable scientific computing."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -74,7 +74,7 @@ Repository = "https://github.com/dave2k77/hpfracc"
 Documentation = "https://github.com/dave2k77/hpfracc/tree/main/docs"
 Changelog = "https://github.com/dave2k77/hpfracc/blob/main/CHANGELOG.md"
 Issues = "https://github.com/dave2k77/hpfracc/issues"
-DOI = "https://doi.org/10.5281/zenodo.20942679"
+DOI = "https://doi.org/10.5281/zenodo.25028960"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/hpfracc"]

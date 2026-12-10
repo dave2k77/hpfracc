@@ -2,9 +2,9 @@ cff-version: 1.2.0
 type: software
 message: "If you use HPFRACC in published work, please cite the software."
 title: "HPFRACC: High-Performance Fractional Calculus for Differentiable Scientific Computing"
-version: 0.1.0
-doi: 10.5281/zenodo.20942679
-date-released: 2026-12-09
+version: 0.1.0.post1
+doi: 10.5281/zenodo.25028960
+date-released: 2026-12-10
 license: MIT
 url: "https://github.com/dave2k77/hpfracc"
 repository-code: "https://github.com/dave2k77/hpfracc"

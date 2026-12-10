@@ -1,6 +1,6 @@
 # HPFRACC
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20942679.svg)](https://doi.org/10.5281/zenodo.20942679)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25028960.svg)](https://doi.org/10.5281/zenodo.25028960)
 
 HPFRACC is a research-support library for fractional calculus and fractional
 dynamical systems in differentiable scientific computing.
@@ -53,7 +53,7 @@ The `0.1.0` release targets:
 
 Active phase: Phase D
 
-Latest tagged release: `0.1.0` (2026-12-09).
+Latest tagged release: `0.1.0.post1` (2026-12-10).
 
 Research release `0.1.0` graduates from pre-alpha and ships Phases A–D; see the
 [current development state](https://github.com/dave2k77/hpfracc/blob/main/docs/developer/roadmap.md#current-development-state),
@@ -207,7 +207,7 @@ maps supported grid/order/history combinations to their tests and remaining gaps
 
 If you use HPFRACC in published research, cite the software via
 [CITATION.cff](https://github.com/dave2k77/hpfracc/blob/main/CITATION.cff) or
-Concept DOI `10.5281/zenodo.20942679` (`https://doi.org/10.5281/zenodo.20942679`).
+Concept DOI `10.5281/zenodo.25028960` (`https://doi.org/10.5281/zenodo.25028960`).
 
 ## Research Use
 

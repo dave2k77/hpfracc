@@ -2,7 +2,7 @@
 
 Active phase: Phase D
 
-Latest tagged release: `0.1.0` (2026-12-09).
+Latest tagged release: `0.1.0.post1` (2026-12-10).
 
 The numerical core should remain domain-agnostic. Neural mass, neural field,
 probabilistic, and phantom-brain layers should build on top of validated core
