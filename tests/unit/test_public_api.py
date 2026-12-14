@@ -30,6 +30,20 @@ def test_public_namespaces_are_exported() -> None:
     assert hp.prob.PPCResult is not None
     assert hp.prob.simulation_based_calibration is not None
     assert hp.prob.SBCResult is not None
+    assert hp.prob.InnovationSpec is not None
+    assert hp.prob.SmoothBasisSchedule is not None
+    assert hp.prob.SOEResolvent is not None
+    assert hp.prob.SOEErrorReport is not None
+    assert hp.prob.validate_fractional_levy_admissibility is not None
+    assert hp.prob.sample_symmetric_alpha_stable is not None
+    assert hp.prob.sample_student_t is not None
+    assert hp.prob.simulate_volterra_fsde is not None
+    assert hp.prob.fit_soe_resolvent is not None
+    assert hp.prob.resolvent_kernel_reference is not None
+    assert hp.prob.soe_resolvent_lalpha_error is not None
+    assert hp.prob.simulate_soe_resolvent_fsde is not None
+    assert hp.prob.as_blackjax_logdensity is not None
+    assert hp.prob.sample_blackjax_nuts is not None
     assert hp.config is not None
     assert hp.config.ExperimentConfig is not None
     assert hp.config.ExperimentManifest is not None
@@ -77,6 +91,8 @@ def test_public_namespaces_are_exported() -> None:
     assert hp.brain.NON_CLINICAL_DISCLAIMER is not None
     assert hp.observe is not None
     assert hp.observe.LinearLeadField is not None
+    assert hp.observe.TwoStageSynapticFilter is not None
+    assert hp.observe.AffineObservationMap is not None
     assert hp.observe.ObservationResult is not None
     assert hp.observe.run is not None
     assert hp.viz is not None
