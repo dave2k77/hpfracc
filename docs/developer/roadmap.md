@@ -374,7 +374,7 @@ Exit criteria:
 
 ## Phase B: SciML Depth
 
-Status: Complete (unreleased on main; experimental SciML models, pure-JAX training, and JAX-native VI/HMC/PPC/SBC validated on closed-form and synthetic FODE/FSDE cases).
+Status: Complete (released in `0.1.0` / `0.1.0.post1`; experimental SciML models, pure-JAX training, and JAX-native VI/HMC/PPC/SBC validated on closed-form and synthetic FODE/FSDE cases).
 
 Goal: turn the single `NeuralFODE` into a real differentiable-modelling layer and
 grow inference natively (no NumPyro).
@@ -402,7 +402,7 @@ Exit criteria:
 
 ## Phase C: Brain MVP - Observation, Metrics, Phantom Brain
 
-Status: Complete (unreleased on main; experimental `hp.brain`, `hp.observe`, `hp.metrics`, `hp.data`, `benchmarks/criticality/`, and `examples/phantom_brain/` validated under domain-model guardrails).
+Status: Complete (released in `0.1.0` / `0.1.0.post1`; experimental `hp.brain`, `hp.observe`, `hp.metrics`, `hp.data`, `benchmarks/criticality/`, and `examples/phantom_brain/` validated under domain-model guardrails).
 
 Goal: deliver the blueprint headline, the end-to-end phantom-brain to EEG to
 criticality demonstration.
@@ -459,3 +459,21 @@ Exit criteria:
 - Validation and benchmark reports are complete across all blueprint layers.
 - Experiment manifests reproduce a published-style result.
 - Docs and citation metadata are ready; the release checklist is green.
+
+## Post-v0.1 Roadmap: v0.2 and v0.3
+
+Following the `0.1.0.post1` research release on PyPI and Zenodo, post-v0.1 work splits cleanly into two non-overlapping release tracks aligned with the wider biomedical time-series ecosystem (`lrdbench v2.2.0` retains stationary persistent/anti-persistent $H \in (0, 1)$ controls and classical estimator benchmarks with zero duplication).
+
+### Release v0.2.0: Controlled Stochastic, SOE-Resolvent, and Mechanistic Core (Immediate Priority)
+
+- **Three-axis controlled Caputo/Volterra FSDE engine:** Support deterministic smooth basis forcing `sigma(t)` and relaxation `lambda(t)`, Chambers–Mallows–Stuck symmetric $\alpha$-stable Lévy (`tail_index` in `(1, 2]`) and Student-$t$ (`df`) innovations, and hard runtime enforcement of the $L^\alpha$-integrability admissibility rule (`order > 1 - 1 / tail_index`).
+- **Dual numerical solver verification:** Pair an exact $O(N^2)$ full-history Grünwald–Letnikov / Caputo backward-Euler reference with an $O(NK)$ sum-of-exponentials (SOE) resolvent exponential-Euler solver verified directly in $L^\alpha$ kernel norms rather than $L^1$ alone, with reverse-mode memory/checkpointing telemetry.
+- **Observation filters and fair comparators:** Implement the held-input two-stage linear observation filter `(1 + tau_e d/dt)^2 y = A x` with affine observation controls (`m(t)`, `g(t)`, sensor noise), matched nested integer (`F0`), linear fractional (`F1`), and finite-mode Markov memory-bank (`F2`) comparators, plus a coupled excitatory–inhibitory–adaptation generator for independent cross-family validation.
+- **Notation hygiene and BlackJAX interoperability:** Use unambiguous semantic keyword arguments (`order`, `tail_index`, `df`) to separate fractional order from tail heaviness, keep `hp.prob` pure-JAX with zero new core dependencies, and add an optional lazy BlackJAX `logdensity_fn` adapter supporting finite-moment Gaussian/Student-$t$ state-space likelihoods and calibrated composite/summary discrepancy posteriors.
+- **Zero duplication with stationary controls:** Rely on `lrdbench` for stationary fGn/ARFIMA persistent and anti-persistent benchmarks; add an optional lightweight JAX-differentiable `fGn` noise driver only where GPU autodiff workflows require end-to-end sampling gradients.
+- **Four-level validation and transparent benchmarks:** Enforce separate checks across mathematical identities, numerical $L^\alpha$/refinement error, reproducible hardware/precision/baseline performance scaling (`float32`/`float64`, CPU vs. GPU), and controlled synthetic parameter recovery/ambiguity audits.
+
+### Release v0.3.0: Spatial Fractional PDEs and Experimental Variable-Order Kernels (Independent Software Track)
+
+- **Space-time fractional PDEs and non-autonomous `order(t)`:** Implement 1D and graph-coupled space-time fractional PDEs (fractional diffusion and fractional Amari neural-field models) alongside explicitly experimental non-autonomous variable-order Volterra kernels `beta(t)` with separate continuous kernel-history contracts.
+- **Scope separation:** Scheduled strictly after `v0.2.0` stabilization and verification, keeping higher-dimensional spatial inverse problems decoupled from the temporal identification core.
