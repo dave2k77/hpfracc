@@ -1,0 +1,367 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{hpfracc_manual_common}[2026/12/10 Shared style for HPFRACC User Manuals]
+
+% Core mathematics and typography
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{amsthm}
+\RequirePackage{mathtools}
+\RequirePackage{bm}
+\RequirePackage{fontspec}
+\RequirePackage{microtype}
+
+% Page geometry (A4)
+\RequirePackage[
+  a4paper,
+  top=24mm,
+  bottom=22mm,
+  left=19mm,
+  right=19mm,
+  headheight=15pt,
+  headsep=9pt,
+  footskip=11mm
+]{geometry}
+
+% Tables, lists, spacing, graphics, utilities
+\RequirePackage{xcolor}
+\RequirePackage{booktabs}
+\RequirePackage{longtable}
+\RequirePackage{tabularx}
+\RequirePackage{array}
+\RequirePackage{enumitem}
+\RequirePackage{setspace}
+\RequirePackage{graphicx}
+\RequirePackage{float}
+\RequirePackage{caption}
+\RequirePackage{etoolbox}
+\RequirePackage{xparse}
+\RequirePackage{fancyvrb}
+\RequirePackage{framed}
+\RequirePackage{tikz}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{theorems}
+
+% PDF bookmarks & hyperlinks
+\RequirePackage{hyperref}
+\RequirePackage{bookmark}
+\RequirePackage{url}
+
+% Fonts: default Latin Modern text/math with crisp DejaVu Sans Mono for code
+\setmonofont[Scale=0.79]{DejaVu Sans Mono}
+
+% Paragraph rhythm (without parskip.sty)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1.5pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setstretch{1.08}
+\setlist{topsep=3pt,itemsep=2.5pt,parsep=1pt,leftmargin=18pt}
+
+% Color palette (hpAccent can be overridden via \colorlet{hpAccent}{...})
+\definecolor{hpPrimary}{HTML}{1B4965}
+\definecolor{hpSecondary}{HTML}{0F3D5E}
+\definecolor{hpInk}{HTML}{0F172A}
+\definecolor{hpBody}{HTML}{1E293B}
+\definecolor{hpMuted}{HTML}{64748B}
+\definecolor{hpRule}{HTML}{CBD5E1}
+\definecolor{hpTint}{HTML}{F8FAFC}
+\definecolor{hpTableHead}{HTML}{EFF6FF}
+\definecolor{hpWarnBg}{HTML}{FFFBEB}
+\definecolor{hpWarnBorder}{HTML}{B45309}
+\definecolor{hpWarnText}{HTML}{451A03}
+\definecolor{hpTeal}{HTML}{0F766E}
+\definecolor{hpTealBg}{HTML}{F0FDFA}
+\definecolor{hpCrimson}{HTML}{991B1B}
+\definecolor{hpCrimsonBg}{HTML}{FEF2F2}
+\colorlet{hpAccent}{hpPrimary}
+
+\color{hpBody}
+
+% Dynamic release metadata injected by scripts/build_manual_pdfs.py
+\providecommand{\hpversion}{0.1.0.post1}
+\providecommand{\hpreleasedate}{2026-12-10}
+\IfFileExists{hpfracc_release_meta.tex}{\input{hpfracc_release_meta.tex}}{}
+\IfFileExists{pygments/pygments_style.tex}{\input{pygments/pygments_style.tex}}{}
+\makeatletter
+
+% Hyperref setup
+\hypersetup{
+  colorlinks=true,
+  linkcolor=hpAccent,
+  urlcolor=hpAccent,
+  citecolor=hpAccent,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  pdfcreator={XeLaTeX + HPFRACC Documentation Toolchain}
+}
+
+% Running header/footer without fancyhdr or lastpage packages
+\newcommand{\hp@headerlabel}{HPFRACC User Manual}
+\newcommand{\hpRunningHeader}[1]{\gdef\hp@headerlabel{#1}}
+
+\makeatletter
+\AtEndDocument{\label{LastPage}}
+
+\def\ps@hpmanual{%
+  \def\@oddhead{%
+    \vbox to \headheight{%
+      \vss
+      \hbox to \textwidth{%
+        {\sffamily\footnotesize\color{hpMuted}\hp@headerlabel}%
+        \hfill
+        {\sffamily\footnotesize\color{hpMuted}v\hpversion}%
+      }%
+      \vspace{2.5pt}%
+      {\color{hpRule}\hrule height 0.5pt}%
+    }%
+  }%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{%
+    \vbox{%
+      {\color{hpRule}\hrule height 0.5pt}%
+      \vspace{3pt}%
+      \hbox to \textwidth{%
+        {\sffamily\footnotesize\color{hpMuted}%
+          HPFRACC Research Software (Non-Clinical)\ \textbar{}\ MIT License}%
+        \hfill
+        {\sffamily\footnotesize\color{hpMuted}%
+          Page \thepage\ of \pageref*{LastPage}}%
+      }%
+    }%
+  }%
+  \let\@evenfoot\@oddfoot
+}
+
+% Ensure plain pages (chapter start, TOC) keep consistent header/footer
+\let\ps@plain\ps@hpmanual
+\pagestyle{hpmanual}
+
+% Compact, clean chapter and section headings without titlesec
+\def\@makechapterhead#1{%
+  \vspace*{2pt}%
+  {\parindent \z@ \raggedright \sffamily
+    \ifnum \c@secnumdepth >\m@ne
+      {\footnotesize\bfseries\color{hpAccent}\MakeUppercase{\@chapapp\ \thechapter}}\par\nobreak
+      \vspace{3pt}%
+    \fi
+    {\LARGE\bfseries\color{hpInk}#1}\par\nobreak
+    \vspace{6pt}%
+    {\color{hpAccent}\hrule height 1.4pt}%
+    \vspace{12pt}%
+  }%
+}
+
+\def\@makeschapterhead#1{%
+  \vspace*{2pt}%
+  {\parindent \z@ \raggedright \sffamily
+    {\LARGE\bfseries\color{hpInk}#1}\par\nobreak
+    \vspace{6pt}%
+    {\color{hpAccent}\hrule height 1.4pt}%
+    \vspace{12pt}%
+  }%
+}
+
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-14pt \@plus -3pt \@minus -2pt}%
+  {5pt \@plus 2pt}%
+  {\sffamily\Large\bfseries\color{hpAccent}}}
+
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-10pt \@plus -2pt \@minus -1pt}%
+  {3.5pt \@plus 1.5pt}%
+  {\sffamily\large\bfseries\color{hpInk}}}
+
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-8pt \@plus -2pt \@minus -1pt}%
+  {2.5pt \@plus 1pt}%
+  {\sffamily\normalsize\bfseries\color{hpBody}}}
+\makeatother
+
+% Semantic mathematical convenience macros
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\argz}{\operatorname{arg}}
+\newcommand{\Dcap}[1]{\prescript{C}{}{D}_{0,t}^{#1}}
+\newcommand{\Drl}[1]{\prescript{\mathrm{RL}}{}{D}_{0,t}^{#1}}
+\newcommand{\Dgl}[1]{\prescript{\mathrm{GL}}{}{D}_{0,t}^{#1}}
+\newcommand{\Irl}[1]{I_{0,t}^{#1}}
+\newcommand{\ML}[1]{E_{#1}}
+\newcommand{\Ord}[1]{\mathcal{O}\!\left(#1\right)}
+\newcommand{\code}[1]{\texttt{#1}}
+
+% TikZ libraries
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,angles,quotes}
+
+% Tcolorbox environments
+\newtcolorbox{hpguardrail}[1][Research Software \& Non-Clinical Notice]{
+  colback=hpWarnBg,
+  colframe=hpWarnBorder,
+  coltitle=hpWarnText,
+  colbacktitle=hpWarnBg,
+  fonttitle=\sffamily\bfseries\small,
+  title={#1},
+  boxrule=0.5pt,
+  leftrule=3.5pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=5pt,
+  bottom=6pt,
+  toptitle=5pt,
+  bottomtitle=1pt
+}
+
+\newtcolorbox{hpnote}[1][Conceptual Insight]{
+  colback=hpTealBg,
+  colframe=hpTeal,
+  coltitle=hpTeal,
+  colbacktitle=hpTealBg,
+  fonttitle=\sffamily\bfseries\small,
+  title={#1},
+  boxrule=0.5pt,
+  leftrule=3pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=4pt,
+  bottom=6pt,
+  toptitle=5pt,
+  bottomtitle=1pt
+}
+
+\newtcolorbox{hppitfall}[1][Numerical \& Methodological Caution]{
+  colback=hpCrimsonBg,
+  colframe=hpCrimson,
+  coltitle=hpCrimson,
+  colbacktitle=hpCrimsonBg,
+  fonttitle=\sffamily\bfseries\small,
+  title={#1},
+  boxrule=0.5pt,
+  leftrule=3pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=4pt,
+  bottom=6pt,
+  toptitle=5pt,
+  bottomtitle=1pt
+}
+
+\newtcbtheorem[number within=chapter]{hpdefinition}{Definition}{%
+  colback=hpTint,
+  colframe=hpAccent,
+  fonttitle=\sffamily\bfseries\small,
+  coltitle=white,
+  colbacktitle=hpAccent,
+  boxrule=0.6pt,
+  leftrule=3pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt
+}{def}
+
+\newtcbtheorem[number within=chapter]{hptheorem}{Theorem}{%
+  colback=hpTint,
+  colframe=hpTeal,
+  fonttitle=\sffamily\bfseries\small,
+  coltitle=white,
+  colbacktitle=hpTeal,
+  boxrule=0.6pt,
+  leftrule=3pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt
+}{thm}
+
+% Breakable left-bar shaded environment via framed.sty
+\newenvironment{hpcodeframe}{%
+  \def\FrameCommand{%
+    {\color{hpAccent}\vrule width 2.5pt}%
+    \hspace{0pt}%
+    \fboxsep=6pt\colorbox{hpTint}%
+  }%
+  \MakeFramed{\advance\hsize-\width\FrameRestore}%
+}{%
+  \endMakeFramed%
+}
+
+% Breakable syntax-highlighted external code listing macro:
+% Usage: \hpcodefile{Python}{Caption text}{snippet_filename}
+\newcommand{\hpcodefile}[3]{%
+  \par\addvspace{4pt}%
+  {\setlength{\fboxsep}{5pt}\noindent%
+    \colorbox{hpTableHead}{%
+      \parbox{\dimexpr\textwidth-10pt\relax}{%
+        \sffamily\bfseries\footnotesize\color{hpInk}%
+        #1\ \textemdash\ #2\ \hfill\ \texttt{\detokenize{#3}}%
+      }%
+    }%
+  }\par\nopagebreak\vspace{-6pt}%
+  \begin{hpcodeframe}%
+    \IfFileExists{pygments/#3.tex}{%
+      \input{pygments/#3.tex}%
+    }{%
+      \VerbatimInput[fontsize=\footnotesize,baselinestretch=1.12]{snippets/#3}%
+    }%
+  \end{hpcodeframe}%
+  \par\addvspace{4pt}%
+}
+
+% Cover page generator:
+% \hpmakecover{Title}{Subtitle}{Audience}{Summary}{SourceRelPath}
+\newcommand{\hpmakecover}[5]{%
+  \begin{titlepage}%
+    \thispagestyle{empty}%
+    \begin{tikzpicture}[remember picture, overlay]
+      \fill[hpAccent] (current page.north west) rectangle ([xshift=11mm]current page.south west);
+      \fill[hpTint] ([xshift=11mm]current page.north west) rectangle ([yshift=-82mm]current page.north east);
+    \end{tikzpicture}%
+    \vspace*{6mm}%
+    {\sffamily\small\bfseries\color{hpAccent} HPFRACC DOCUMENTATION SERIES}\par
+    \vspace{5mm}%
+    {\sffamily\fontsize{26}{30}\selectfont\bfseries\color{hpInk}#1\par}%
+    \vspace{3mm}%
+    {\sffamily\fontsize{15}{19}\selectfont\bfseries\color{hpAccent}#2\par}%
+    \vspace{5mm}%
+    {\color{hpAccent}\rule{52mm}{2pt}}\par
+    \vspace{6mm}%
+    {\large\raggedright\color{hpBody}#4\par}%
+    \vspace{10mm}%
+    \begin{tabularx}{\textwidth}{@{}>{\sffamily\bfseries\color{hpMuted}}l X@{}}
+      \toprule
+      Intended Audience & #3 \\
+      \midrule
+      Package Release & \texttt{hpfracc == \hpversion} (\hpreleasedate) \\
+      \midrule
+      Authors & Davian Ricardo Chin and HPFRACC contributors \\
+      \midrule
+      License & MIT License (Core runtime dependency: \texttt{jax>=0.4.30}) \\
+      \midrule
+      PyPI Installation & \texttt{pip install hpfracc} \\
+      \midrule
+      Archive Concept DOI & \href{https://doi.org/10.5281/zenodo.25028960}{\texttt{10.5281/zenodo.25028960}} \\
+      \midrule
+      Source Repository & \href{https://github.com/dave2k77/hpfracc}{\texttt{github.com/dave2k77/hpfracc}} \\
+      \bottomrule
+    \end{tabularx}\par
+    \vfill
+    \begin{hpguardrail}[Research Software \& Non-Clinical Notice]
+      HPFRACC is research software only. It is \textbf{not} a clinical device,
+      is \textbf{not} validated for diagnosis, prognosis, treatment planning, or
+      subject-specific inference, and must never replace empirical biomedical
+      assessment. Experimental layers (\texttt{hp.brain}, \texttt{hp.observe},
+      \texttt{hp.metrics}, \texttt{hp.data}, \texttt{hp.nn}, \texttt{hp.prob},
+      \texttt{hp.viz}) remain strictly model- and measurement-relative under
+      \href{https://github.com/dave2k77/hpfracc/blob/main/docs/developer/domain-model-guardrails.md}{Domain Model Guardrails}.
+    \end{hpguardrail}
+    \vspace{3mm}%
+    {\sffamily\footnotesize\color{hpMuted}%
+      Typeset directly with XeLaTeX\ from \texttt{\detokenize{#5}}.}
+  \end{titlepage}%
+  \clearpage
+}

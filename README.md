@@ -127,6 +127,26 @@ calibration = hp.prob.grid_calibrate_scalar(
 )
 ```
 
+## Documentation & User Manuals
+
+- [User Manuals Overview](https://github.com/dave2k77/hpfracc/blob/main/docs/guides/index.md) (compiled exclusively via XeLaTeX to PDF from LaTeX sources in [`docs/guides/latex/`](https://github.com/dave2k77/hpfracc/tree/main/docs/guides/latex)):
+  - [Biomedical & Bioengineering Researcher Manual (PDF)](https://github.com/dave2k77/hpfracc/blob/main/docs/guides/pdf/HPFRACC_Biomedical_Researcher_Manual.pdf)
+    ([LaTeX source](https://github.com/dave2k77/hpfracc/blob/main/docs/guides/latex/HPFRACC_Biomedical_Researcher_Manual.tex)) —
+    conceptual intuition, experimental design, synthetic Wilson-Cowan / lead-field networks, criticality/spectral interpretation, Bayesian UQ, and non-clinical guardrails.
+  - [Scientific Analyst & Computational Scientist Manual (PDF)](https://github.com/dave2k77/hpfracc/blob/main/docs/guides/pdf/HPFRACC_Computational_Scientist_Manual.pdf)
+    ([LaTeX source](https://github.com/dave2k77/hpfracc/blob/main/docs/guides/latex/HPFRACC_Computational_Scientist_Manual.tex)) —
+    continuous/stochastic mathematics, L1/GL/FFT/SOE error structure, graded-mesh cancellation & solver stability, JAX/TF32/GPU engineering, SciML/VI/HMC internals, and validation contracts.
+- [Research Tutorials](https://github.com/dave2k77/hpfracc/blob/main/docs/tutorials/index.md) and [API Reference](https://github.com/dave2k77/hpfracc/blob/main/docs/api/reference.md).
+
+### Research Project Walkthroughs (LaTeX -> PDF)
+
+- [Research Projects Overview](https://github.com/dave2k77/hpfracc/blob/main/docs/projects/index.md) (compiled via XeLaTeX to PDF with runnable reference solutions in [`docs/projects/latex/solutions/`](https://github.com/dave2k77/hpfracc/tree/main/docs/projects/latex/solutions)):
+  - [Project 01: Anomalous Subdiffusive Network Flow (PDF)](https://github.com/dave2k77/hpfracc/blob/main/docs/projects/pdf/HPFRACC_Project_01_Anomalous_Network_Flow.pdf) ([Solution](https://github.com/dave2k77/hpfracc/blob/main/docs/projects/latex/solutions/project_01_anomalous_network_flow.py))
+  - [Project 02: Lead-Field Bias in EEG Criticality (PDF)](https://github.com/dave2k77/hpfracc/blob/main/docs/projects/pdf/HPFRACC_Project_02_LeadField_Criticality_Bias.pdf) ([Solution](https://github.com/dave2k77/hpfracc/blob/main/docs/projects/latex/solutions/project_02_leadfield_criticality_bias.py))
+  - [Project 03: Graded Meshes, Stiff Solvers & History Compression (PDF)](https://github.com/dave2k77/hpfracc/blob/main/docs/projects/pdf/HPFRACC_Project_03_Graded_Mesh_History_Compression.pdf) ([Solution](https://github.com/dave2k77/hpfracc/blob/main/docs/projects/latex/solutions/project_03_graded_mesh_history_compression.py))
+  - [Project 04: Hybrid Neural FODE/FSDE vs. Caputo fPINNs (PDF)](https://github.com/dave2k77/hpfracc/blob/main/docs/projects/pdf/HPFRACC_Project_04_SciML_Neural_FODE_fPINN.pdf) ([Solution](https://github.com/dave2k77/hpfracc/blob/main/docs/projects/latex/solutions/project_04_sciml_neural_fode_fpinn.py))
+  - [Project 05: Bayesian Identifiability, Unconstrained HMC & SBC (PDF)](https://github.com/dave2k77/hpfracc/blob/main/docs/projects/pdf/HPFRACC_Project_05_Bayesian_Identifiability_HMC_SBC.pdf) ([Solution](https://github.com/dave2k77/hpfracc/blob/main/docs/projects/latex/solutions/project_05_bayesian_identifiability_hmc_sbc.py))
+
 ## Development Environment
 
 From a source checkout, use the project `uv` environment:

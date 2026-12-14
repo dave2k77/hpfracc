@@ -1,0 +1,519 @@
+\documentclass[10pt,a4paper,oneside]{report}
+\usepackage{hpfracc_manual_common}
+
+\colorlet{hpAccent}{hpSecondary}
+\hpRunningHeader{HPFRACC --- Scientific Analyst \& Computational Scientist Manual}
+
+\hypersetup{
+  pdftitle={HPFRACC User Manual II: Scientific Analyst \& Computational Scientist Guide},
+  pdfauthor={Davian Ricardo Chin and HPFRACC contributors},
+  pdfsubject={Numerical fractional operators, solvers, JAX GPU engineering, SciML, and Bayesian inference}
+}
+
+\begin{document}
+
+\hpmakecover{HPFRACC User Manual II}{Scientific Analyst \& Computational Scientist Guide}{%
+  Applied mathematicians, numerical analysts, scientific analysts, and JAX/SciML engineers%
+}{%
+  A rigorous technical reference covering continuous and stochastic fractional
+  definitions, L1/GL/FFT/SOE error structure, graded-mesh cancellation analysis,
+  JAX tracing and TF32/GPU crossover engineering, PINNs/VI/HMC/SBC mechanics, and
+  formal verification contracts.%
+}{docs/guides/latex/HPFRACC_Computational_Scientist_Manual.tex}
+
+\tableofcontents
+\clearpage
+
+% ============================================================================
+\chapter{Continuous \& Stochastic Mathematical Foundations}
+% ============================================================================
+
+\section{Integral, Riemann--Liouville, Caputo, and Gr\"unwald--Letnikov Definitions}
+
+Throughout HPFRACC v0.1, fractional orders lie in the open interval
+$\alpha \in (0, 1)$ on a causal lower terminal $t_0 = 0$.
+
+\begin{hpdefinition}{Fractional Integral and Derivative Operators}{frac-ops}
+For $0 < \alpha < 1$ and $t > 0$, the \textbf{Riemann--Liouville fractional integral}
+is the weakly singular Volterra convolution
+\begin{equation}
+  \Irl{\alpha} f(t) = \frac{1}{\Gamma(\alpha)} \int_0^t (t - s)^{\alpha - 1} f(s)\, ds.
+\end{equation}
+The three primary derivative operators in \texttt{hp.ops} are defined as:
+\begin{enumerate}
+  \item \textbf{Riemann--Liouville (\texttt{hp.ops.riemann\_liouville}):}
+        \begin{equation}
+          \Drl{\alpha} f(t) = \frac{d}{dt} \Irl{1-\alpha} f(t)
+          = \frac{1}{\Gamma(1 - \alpha)} \frac{d}{dt} \int_0^t (t - s)^{-\alpha} f(s)\, ds.
+        \end{equation}
+  \item \textbf{Caputo (\texttt{hp.ops.caputo}):}
+        \begin{equation}
+          \Dcap{\alpha} f(t) = \Irl{1-\alpha} f'(t)
+          = \frac{1}{\Gamma(1 - \alpha)} \int_0^t (t - s)^{-\alpha} f'(s)\, ds.
+        \end{equation}
+  \item \textbf{Gr\"unwald--Letnikov (\texttt{hp.ops.grunwald\_letnikov}):}
+        \begin{equation}
+          \Dgl{\alpha} f(t) = \lim_{h \to 0^+} h^{-\alpha} \sum_{k=0}^{\lfloor t/h \rfloor}
+          g_k^{(\alpha)} f(t - k h),
+          \qquad
+          g_k^{(\alpha)} = (-1)^k \binom{\alpha}{k}.
+        \end{equation}
+\end{enumerate}
+\end{hpdefinition}
+
+\section{Bridge Identity and the Decisive Constant Test}
+
+For absolutely continuous functions on $[0, T]$, the Riemann--Liouville and
+Caputo derivatives satisfy the identity:
+\begin{equation}
+  \Drl{\alpha} f(t) = \Dcap{\alpha} f(t) + \frac{f(0)}{\Gamma(1 - \alpha)}\, t^{-\alpha}.
+\end{equation}
+Evaluating fractional derivatives of monomials $f(t) = t^\beta$ ($\beta \ge 0$,
+provided analytically by \texttt{hp.ops.caputo\_power\_law} and
+\texttt{hp.ops.riemann\_liouville\_power\_law}) illustrates the decisive boundary
+distinction at $t > 0$:
+\begin{equation}
+  \Dcap{\alpha} t^\beta =
+  \begin{cases}
+    0, & \beta = 0, \\[4pt]
+    \dfrac{\Gamma(\beta + 1)}{\Gamma(\beta + 1 - \alpha)}\, t^{\beta - \alpha}, & \beta > 0,
+  \end{cases}
+  \qquad
+  \Drl{\alpha} t^\beta =
+  \dfrac{\Gamma(\beta + 1)}{\Gamma(\beta + 1 - \alpha)}\, t^{\beta - \alpha}
+  \quad (\beta \ge 0).
+\end{equation}
+In particular, $\Dcap{\alpha} 1 = 0$ whereas $\Drl{\alpha} 1 = t^{-\alpha}/\Gamma(1-\alpha)$.
+On uniform grids with zero prehistory ($f(t) = 0$ for $t < 0$), the finite GL
+difference scheme is $\Ord{\Delta t}$-consistent with $\Drl{\alpha}$; hence
+\texttt{hp.ops.riemann\_liouville} and \texttt{hp.ops.grunwald\_letnikov} share
+their discrete kernel by design and are validated independently against
+\texttt{hp.ops.riemann\_liouville\_power\_law}.
+
+\section{Linear Caputo IVPs, Singularities, and Matignon Stability}
+
+For the autonomous initial-value problem $\Dcap{\alpha} y(t) = A y(t)$ with
+$y(0) = y_0 \in \R^d$, the exact trajectory is given by the matrix Mittag--Leffler
+function $y(t) = \ML{\alpha}(t^\alpha A)\, y_0$. Two structural facts govern
+solver analysis:
+\begin{itemize}
+  \item \textbf{Weak initial singularity:} Because $\ML{\alpha}(\lambda t^\alpha) =
+        1 + \frac{\lambda}{\Gamma(\alpha + 1)} t^\alpha + \dots$, exact solutions
+        generally satisfy $y'(t) \sim t^{\alpha - 1}$ as $t \to 0^+$. Uniform
+        grids lose accuracy at early steps unless graded near $t = 0$.
+  \item \textbf{Matignon's stability theorem:} Let $\{\lambda_i\}_{i=1}^d$ denote
+        the spectrum of $A$. The equilibrium $y = 0$ is asymptotically stable if
+        and only if
+        \begin{equation}
+          |\argz(\lambda_i)| > \frac{\alpha \pi}{2} \qquad \forall\, i = 1, \dots, d,
+        \end{equation}
+        with algebraic decay $\Ord{t^{-\alpha}}$ whenever $0 < \alpha < 1$.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.05]
+    \fill[hpCrimsonBg] (0,0) -- (60:2.2cm) arc (60:-60:2.2cm) -- cycle;
+    \fill[hpTealBg, opacity=0.7] (0,0) -- (60:2.2cm) arc (60:300:2.2cm) -- cycle;
+    \draw[-{Stealth[length=2mm]}, color=hpMuted] (-2.5,0) -- (2.5,0) node[right, font=\footnotesize] {$\operatorname{Re}(\lambda)$};
+    \draw[-{Stealth[length=2mm]}, color=hpMuted] (0,-2.1) -- (0,2.1) node[above, font=\footnotesize] {$\operatorname{Im}(\lambda)$};
+    \draw[dashed, hpMuted] (0,-2.0) -- (0,2.0);
+    \draw[very thick, hpCrimson] (0,0) -- (60:2.25cm);
+    \draw[very thick, hpCrimson] (0,0) -- (-60:2.25cm);
+    \draw[thick, hpInk] (0.7,0) arc (0:60:0.7cm);
+    \node[font=\footnotesize] at (30:1.05cm) {$\frac{\alpha\pi}{2}$};
+    \node[font=\sffamily\footnotesize\bfseries, color=hpTeal] at (-1.4,1.35) {Stable: $|\argz(\lambda)| > \frac{\alpha\pi}{2}$};
+    \node[font=\sffamily\footnotesize\bfseries, color=hpCrimson] at (1.55,0.4) {Unstable};
+  \end{tikzpicture}
+  \caption{Complex eigenvalue stability sector in the $\lambda$-plane for $\Dcap{\alpha} y = A y$.}
+\end{figure}
+
+\section{\texorpdfstring{Additive-Noise Caputo FSDEs ($\alpha > 1/2$)}{Additive-Noise Caputo FSDEs (alpha > 1/2)}}
+
+In equivalent Volterra form, the additive-noise fractional SDE
+$\Dcap{\alpha} y(t) = f(t, y(t)) + g(t, y(t))\,\xi(t)$ contributes a stochastic
+fractional integral
+\begin{equation}
+  y_{\mathrm{stoch}}(t) = \frac{1}{\Gamma(\alpha)} \int_0^t (t - s)^{\alpha - 1} g(s, y(s))\, dW(s).
+\end{equation}
+Finite second moments require square-integrability of the singular kernel:
+\begin{equation}
+  \int_0^t (t - s)^{2(\alpha - 1)}\, ds < \infty
+  \quad\Longleftrightarrow\quad
+  2\alpha - 2 > -1
+  \quad\Longleftrightarrow\quad
+  \alpha > \frac{1}{2}.
+\end{equation}
+For $\alpha \le 1/2$, the Ito variance diverges and
+\texttt{hp.prob.simulate\_stochastic} rejects execution with \texttt{ValueError}.
+Over discrete intervals $[t_j, t_{j+1}]$, HPFRACC weights each Gaussian increment
+by its exact per-interval kernel variance integral:
+\begin{equation}
+  w_{j,n} = \int_{t_j}^{t_{j+1}} (t_n - s)^{2\alpha - 2}\, ds
+  = \frac{(t_n - t_j)^{2\alpha - 1} - (t_n - t_{j+1})^{2\alpha - 1}}{2\alpha - 1},
+\end{equation}
+matching the analytic linear additive variance
+\begin{equation}
+  \Var\!\bigl(y(t)\bigr) = \sigma^2 \int_0^t \Bigl[\tau^{\alpha - 1}\, \ML{\alpha,\alpha}(\lambda \tau^\alpha)\Bigr]^2 d\tau,
+\end{equation}
+subject to an $\Ord{h^{2\alpha - 1}}$ drift-coupled variance bias recorded in
+\texttt{solver\_info.warnings} because drift and diffusion share increments.
+
+% ============================================================================
+\chapter{Operator Discretizations, History Policies \& Error Structure}
+% ============================================================================
+
+All operators in \texttt{hp.ops} act along axis \texttt{0} on arrays shaped
+$(T, \dots)$, enforce \texttt{precision="highest"} in contractions, and keep
+full history as the unapproximated reference.
+
+\section{Discrete Schemes}
+
+\begin{itemize}
+  \item \textbf{Uniform Caputo L1 (\texttt{hp.ops.caputo}):} Approximating $f'(s)$
+        by piecewise-linear slopes on $[t_j, t_{j+1}]$ yields L1 weights achieving
+        $\Ord{\Delta t^{2 - \alpha}}$ accuracy on $C^2$ trajectories; index $0$
+        evaluates to zero ($t = t_0$, zero elapsed history).
+  \item \textbf{Uniform GL / RL (\texttt{hp.ops.grunwald\_letnikov}, \texttt{hp.ops.riemann\_liouville}):}
+        Evaluates binomial weights $g_0 = 1$, $g_k = g_{k-1}(k - 1 - \alpha)/k$
+        scaled by $\Delta t^{-\alpha}$ ($\Ord{\Delta t}$ convergence on $C^1$
+        signals under zero prehistory).
+  \item \textbf{Nonuniform Caputo L1 (\texttt{hp.ops.caputo(..., t=nodes)}):}
+        Supports arbitrary strictly increasing grids $t_0 < t_1 < \dots < t_N$
+        with scalar order and \texttt{history="full"}, routing interval moments
+        through cancellation-safe series / \texttt{expm1} kernels (Chapter~3).
+\end{itemize}
+
+\section{History Policies Comparison}
+
+\begin{table}[H]
+  \centering
+  \caption{Complexity, order support, and error semantics across \texttt{hp.ops} history modes.}
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{History Policy} & \textbf{Complexity (Time / Space)} & \textbf{Order Shape} & \textbf{Mathematical Equivalence \& Limits} \\
+    \midrule
+    \texttt{"full"} (default) &
+    $\Ord{n^2}$ / $\Ord{n^2}$ matrix &
+    Scalar or per-state &
+    Exact discrete reference; IEEE-754 $0 \cdot \mathrm{NaN}$ propagation. \\
+    \texttt{"fft"} &
+    $\Ord{n \log n}$ / $\Ord{n}$ padded &
+    Scalar or per-state &
+    Algebraically identical discrete convolution to \texttt{"full"}; verified scalar/per-state order gradients on CPU/CUDA. \\
+    \texttt{"short\_memory"} &
+    $\Ord{n W}$ / windowed buffer &
+    Scalar or per-state &
+    Truncates lags beyond \texttt{window\_steps} ($W$); physical memory horizon shrinks if $\Delta t$ is refined at fixed $W$. \\
+    \texttt{"soe"} (\texttt{soe\_fit="legacy"}) &
+    $\Ord{n P}$ / $\Ord{P}$ state &
+    Scalar only &
+    Original legacy pole fitter; retains documented conditioning limits for small $\alpha$ and large $n$. \\
+    \texttt{"soe"} (\texttt{soe\_fit="scaled\_tail"}) &
+    $\Ord{n P}$ sequential or $\Ord{\log n}$ parallel depth &
+    Scalar only &
+    Exact $j=0$ step separation, GL positive-prefix transform, static-order folding, \texttt{select\_soe\_poles}; 400-iter fitter hits $\approx 1.7\times 10^{-3}$ floor at $\alpha=0.3, n=256$. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Inside \texttt{scaled\_tail} SOE and Parallel Associative Scan}
+
+The opt-in \texttt{soe\_fit="scaled\_tail"} pipeline approximates the lagging
+kernel tail by a geometric-pole exponential sum $\sum_{m=1}^P \omega_m e^{-p_m \tau}$:
+\begin{enumerate}
+  \item \textbf{Exact $j = 0$ weight \& GL positive-prefix identity:} Keeping
+        step $j=0$ exact avoids fitting the $s=0$ singularity with bounded
+        exponentials. For GL/RL, raw oscillating binomial weights are rewritten
+        using $(-1)^{k+1} g_k^{(\alpha)} > 0$ into monotone non-negative sums
+        acting on backward increments.
+  \item \textbf{Compile-time vs.\ traced order:} Concrete scalar \texttt{order}
+        values fold pole fitting at JIT compile time; traced orders inside
+        \texttt{jax.grad} retain end-to-end JVP/VJP order sensitivities.
+  \item \textbf{Parallel scan on GPU/TPU (\texttt{soe\_scan="auto"}):} Because
+        exponential states follow the linear affine recurrence
+        $s_k = a\, s_{k-1} + b_k$ with associative operator
+        $(a_2, b_2) \circ (a_1, b_1) = (a_2 a_1,\, a_2 b_1 + b_2)$, GPU/TPU
+        backends ($n \ge 64$) dispatch checkpointed chunked
+        \texttt{jax.lax.associative\_scan} (\texttt{"parallel"}) while CPU runs
+        \texttt{jax.lax.scan} (\texttt{"sequential"}).
+\end{enumerate}
+
+\hpcodefile{Python}{Operator accuracy across history modes and AD vs. FD order gradient check}{comp_ch2_operators.py}
+
+% ============================================================================
+\chapter{Fractional Solvers, Graded-Mesh Moments \& Boundaries}
+% ============================================================================
+
+\section{Diethelm PECE Inside \texttt{jax.lax.scan}}
+
+\texttt{hp.solvers.PredictorCorrector} executes Diethelm's full-history
+Adams--Bashforth--Moulton PECE scheme inside a \textbf{single} \texttt{jax.lax.scan}
+over a preallocated history buffer. XLA graph size stays $\Ord{1}$ in $n$,
+keeping reverse-mode \texttt{jax.grad} memory and compilation time bounded even
+though arithmetic remains $\Ord{n^2}$.
+
+\section{Catastrophic Cancellation \& Stable Interval Moments}
+
+On strongly graded meshes $t_j = T (j / N)^r$ ($r > 1$), early intervals can be
+orders of magnitude smaller than their lag from $t_n$: $h = t_{j+1} - t_j \ll A = t_n - t_j$.
+Subtracting $A^\beta - B^\beta$ directly ($B = t_n - t_{j+1}$) loses digits and
+can flip corrector weights negative even in \texttt{float64}.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.0]
+    \draw[thick, hpMuted] (0, 0.9) -- (11, 0.9);
+    \node[left, font=\sffamily\footnotesize] at (-0.2, 0.9) {Uniform};
+    \foreach \x in {0,1.375,2.75,4.125,5.5,6.875,8.25,9.625,11} {
+      \fill[hpMuted] (\x, 0.9) circle (2pt);
+    }
+    \draw[thick, hpAccent] (0, 0) -- (11, 0);
+    \node[left, font=\sffamily\footnotesize\bfseries, color=hpAccent] at (-0.2, 0) {Graded ($r=2.5$)};
+    \foreach \u in {0,0.125,0.25,0.375,0.5,0.625,0.75,0.875,1.0} {
+      \pgfmathsetmacro{\gx}{11 * (\u^2.5)}
+      \fill[hpAccent] (\gx, 0) circle (2.1pt);
+    }
+    \draw[<->, thin, color=hpTeal] (0, -0.45) -- (0.61, -0.45) node[midway, below, font=\scriptsize] {$h \ll A$};
+    \draw[<->, thin, color=hpInk] (0, -0.95) -- (11, -0.95) node[midway, below, font=\scriptsize] {Long lag $A = t_n - t_j$};
+  \end{tikzpicture}
+  \caption{Graded meshes resolve the $t^{\alpha-1}$ origin singularity while creating $h/A \ll 1$ cancellation hazards handled by HPFRACC's stable series moments.}
+\end{figure}
+
+HPFRACC computes interval width $h = t_{j+1} - t_j$ directly from adjacent nodes
+(never $A - B$) and, letting $r = h / A$ and $c_0 = 1$,
+$c_k = c_{k-1}(k - \beta)/k$, evaluates nodal moments for $r \le 1/4$:
+\begin{equation}
+  L = h A^{\beta - 1} \sum_{k=0}^{25} \frac{c_k r^k}{(k + 1)(k + 2)},
+  \qquad
+  R = h A^{\beta - 1} \sum_{k=0}^{25} \frac{c_k r^k}{k + 2},
+\end{equation}
+with truncation remainder strictly bounded since $0 < c_k \le 1$ by:
+\begin{equation}
+  \left|\text{rel.\ remainder}\right|
+  \le \frac{2\, r^{26}}{28 (1 - r)}
+  \le 2.12 \times 10^{-17}
+  \qquad (r \le 1/4).
+\end{equation}
+Intervals with $r > 1/4$ switch to exact \texttt{expm1} forms using $B / A$.
+Uniform solvers expose this unit-lag moment evaluation via
+\texttt{weight\_evaluation="stable"}, complementing the cancellation-repaired
+\texttt{"direct"} default (\texttt{NUM-004}, \texttt{NUM-005}).
+
+\section{\texttt{ImplicitPredictorCorrector} Residuals \& Positivity Limit}
+
+After \texttt{newton\_iterations} fixed Newton updates solving
+$y = C + \mathrm{scale}\cdot f(t_n, y)$, \texttt{ImplicitPredictorCorrector}
+records componentwise worst-case scaled algebraic residuals without averaging away
+individual failing components:
+\begin{equation}
+  q = \max_i \frac{|y_i - C_i - \mathrm{scale}\cdot f_i(t_n, y)|}{\mathrm{atol} + \mathrm{rtol}\cdot \max(|y_i|, |C_i|)},
+\end{equation}
+reporting \texttt{newton\_converged} ($q \le 1$ and finite),
+\texttt{newton\_scaled\_residuals}, and \texttt{newton\_nonfinite\_count}.
+
+\begin{hppitfall}[Coarse-Grid Positivity Loss Despite Newton Convergence]
+  For the linear decay equation $\Dcap{\alpha} y = -k y$ with $y(0) = 1$,
+  step~1 of the implicit corrector produces
+  $y_1 = \frac{1 - \alpha \mu}{1 + \mu}$ where
+  $\mu = k\,\Delta t^\alpha / \Gamma(\alpha + 2)$.
+  Whenever $\alpha \mu > 1$, $y_1 < 0$ even though the Newton solver converges
+  to machine precision ($q \ll 1$). Algebraic convergence is \emph{not} a
+  discretization accuracy certificate.
+\end{hppitfall}
+
+\section{Adaptive PECE \& Conditional Prescribed-Forcing Quadrature}
+
+\begin{itemize}
+  \item \textbf{Adaptive PECE Solver:} \texttt{hp.solvers.AdaptivePredictorCorrector}
+        supports default RMS \texttt{step\_doubling} and experimental
+        \texttt{subdivision} indicators. Trajectories are zero-padded to \texttt{max\_steps + 2};
+        extract accepted points via \texttt{diagnostics["valid\_mask"]}.
+        Gradients hold the realized mesh fixed (controller logic is
+        non-differentiable), and open gap \texttt{SCI-001} documents that
+        step-doubling underestimates shared older-history error on nonlinear
+        forced problems.
+  \item \textbf{\texttt{hp.solvers.AdaptiveForcingQuadrature} + \texttt{BoundedForcing} (\emph{Experimental}):}
+        For purely time-dependent forcing $\Dcap{\alpha} y = q(t, \theta)$ with a
+        caller-supplied global bound $M \ge \max_t |q''(t, \theta)|$,
+        integrating linear interpolation error $M h_j^2 / 8$ over all accepted
+        panels against the positive kernel certifies a conditional nodal
+        interpolation envelope (excluding roundoff error).
+\end{itemize}
+
+\hpcodefile{Python}{Graded vs. uniform PECE endpoint comparison and JIT adaptive mask}{comp_ch3_solvers.py}
+
+% ============================================================================
+\chapter{JAX Programmatic Architecture, Autodiff \& GPU Engineering}
+% ============================================================================
+
+\section{Lazy Imports, Frozen Containers \& Dtype Hygiene}
+
+\begin{enumerate}
+  \item \textbf{Lazy JAX import pattern:} Numerical modules use internal lazy
+        loaders so metadata dataclasses, \texttt{ExperimentConfig}, \texttt{hp.cli},
+        and \texttt{hp.viz} execute without eagerly touching JAX/XLA devices.
+  \item \textbf{Frozen dataclasses vs.\ JIT pytrees:} \texttt{SimulationResult}
+        and \texttt{OperatorResult} are frozen slotted Python dataclasses, not
+        registered JAX pytrees. Inside \texttt{@jax.jit} or \texttt{@jax.grad},
+        return array leaves (e.g.\ \texttt{res.latent\_state}) rather than the
+        result wrapper or string-valued diagnostic fields.
+  \item \textbf{Eager vs.\ traced grid checks:} Shape invariants check at trace
+        time; monotonicity and sign checks require concrete arrays before \texttt{jit}.
+  \item \textbf{Preventing silent \texttt{float64} promotion:} Wrap scalar orders
+        and constants with \texttt{jnp.asarray(..., dtype=jnp.float32)} whenever
+        \texttt{JAX\_ENABLE\_X64=1} is active.
+\end{enumerate}
+
+\section{TF32 Hardware Precision Hazard (\texttt{precision="highest"})}
+
+On NVIDIA Ampere and Blackwell GPUs, default \texttt{float32} matrix
+multiplies silently invoke TensorFloat-32 (10-bit significand), degrading dense
+history contractions by three orders of magnitude (\texttt{NUM-001},
+\texttt{NUM-002}, \texttt{NUM-006}). On an RTX~5070 Laptop GPU (\texttt{float32}), a $32\times 32$ by
+$32\times 256$ test matmul exhibits $7.880 \times 10^{-3}$ error under TF32 vs.\
+$4.822 \times 10^{-6}$ under IEEE-754 single precision. HPFRACC explicitly sets
+\texttt{precision=jax.lax.Precision.HIGHEST} on all dense, SOE, Wilson--Cowan,
+and graph-coupled matmuls.
+
+\section{Empirical CPU vs.\ GPU Crossover \& VRAM Footprint}
+
+Measured \texttt{float32} JIT steady-state median latencies (Ryzen AI~7~350 CPU
+vs.\ RTX~5070 Laptop GPU, CUDA~13):
+
+\begin{table}[H]
+  \centering
+  \caption{Empirical CPU vs.\ RTX 5070 crossover measurements (\texttt{float32}).}
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r r r r@{}}
+    \toprule
+    \textbf{Workload (\texttt{float32}, JIT median)} & \textbf{CPU (ms)} & \textbf{RTX 5070 (ms)} & \textbf{Speedup} & \textbf{GPU VRAM Peak} \\
+    \midrule
+    \texttt{caputo\_fft} ($n=8192,\ \mathrm{feat}=256$) & $17.400$ & $0.342$ & $50.82\times$ & $96.00\ \mathrm{MiB}$ \\
+    \texttt{caputo\_soe\_sequential} ($n=2048,\ \mathrm{feat}=4$) & $0.237$ & $10.177$ & $0.02\times$ & $128.04\ \mathrm{MiB}$ \\
+    \texttt{caputo\_soe\_parallel} ($n=2048,\ \mathrm{feat}=4$) & $0.309$ & $0.191$ & $1.62\times$ & $128.04\ \mathrm{MiB}$ \\
+    \texttt{caputo\_soe\_sequential} ($n=8192,\ \mathrm{feat}=256$) & $4.273$ & $40.271$ & $0.11\times$ & $136.01\ \mathrm{MiB}$ \\
+    \texttt{caputo\_soe\_parallel} ($n=8192,\ \mathrm{feat}=256$) & $23.431$ & $2.815$ & $8.32\times$ & $136.01\ \mathrm{MiB}$ \\
+    \texttt{solver\_single\_d1} ($n=257,\ D=1$) & $1.156$ & $1.701$ & $0.68\times$ & $32.00\ \mathrm{MiB}$ \\
+    \texttt{solver\_vmap\_b256\_d16} ($n=257,\ B=256,\ D=16$) & $66.613$ & $2.179$ & $30.57\times$ & $20.05\ \mathrm{MiB}$ \\
+    \texttt{prob\_simulate\_stochastic\_ensemble} ($n=65,\ 256$ traj) & $2.747$ & $0.874$ & $3.14\times$ & $96.13\ \mathrm{MiB}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{hpnote}[Actionable Execution Rules]
+  Keep tiny single-trajectory solves ($D=1$, $n \le 257$) and sequential scans
+  on CPU. Route wide \texttt{fft} batches, \texttt{soe\_scan="parallel"},
+  \texttt{jax.vmap} trajectory sweeps ($64.1\times$ per-trajectory speedup at
+  batch $64$), and stochastic ensembles to GPU. Notice cuBLAS-backed \texttt{full}
+  and \texttt{soe} paths reserve $\approx 128\text{--}136\ \mathrm{MiB}$
+  workspace pools on CUDA, whereas \texttt{fft} and \texttt{short\_memory} peak
+  below $0.30\ \mathrm{MiB}$ at $2048\times 4$. Post-v0.1 multi-device SPMD
+  sharding (\texttt{jax.sharding}) is specified in
+  \href{https://github.com/dave2k77/hpfracc/blob/main/docs/developer/adr-0003-multi-device-sharding.md}{ADR 0003}.
+\end{hpnote}
+
+% ============================================================================
+\chapter{Differentiable SciML \& Pure-JAX Bayesian Inference}
+% ============================================================================
+
+\section{Neural Models, Graph Coupling, Caputo PINNs \& \texttt{Trainer}}
+
+\begin{itemize}
+  \item \textbf{\texttt{hp.nn.NeuralFODE} and \texttt{hp.nn.NeuralFSDE}:}
+        Pytree-explicit wrappers around deterministic
+        (\texttt{hp.solvers.simulate}) and stochastic
+        (\texttt{hp.prob.simulate\_stochastic},
+        \texttt{hp.prob.simulate\_stochastic\_ensemble}) trajectory integrators.
+  \item \textbf{\texttt{hp.nn.GraphCoupledDynamics}:} Implements
+        $f_{\mathrm{local}}(t, y, \theta) + g\, \mathcal{C}(y)$ using
+        \texttt{"raw"} ($W h$), \texttt{"diffusive"} ($(W - D) h$), or
+        zero-degree-safe \texttt{"normalized\_laplacian"}
+        ($(D^{-1/2} W D^{-1/2} - I) h$) operators with \texttt{precision="highest"}.
+  \item \textbf{Caputo PINNs (\texttt{hp.nn.caputo\_residual}, \texttt{hp.nn.caputo\_pinn\_loss}, \texttt{hp.nn.ansatz\_pinn\_loss}):}
+        Evaluates $r_k = \Dcap{\alpha} y_\theta(t_k) - f(t_k, y_\theta(t_k), \theta)$
+        across \texttt{full}/\texttt{fft}/\texttt{short\_memory}/\texttt{soe} and
+        nonuniform \texttt{t=ts} grids. Because discrete Caputo L1 vanishes identically
+        at $t_0$, \texttt{exclude\_initial=True} defaults to drop $r_0$ while
+        enforcing $y_\theta(t_0) \approx y_0$ separately via \texttt{ic\_weight}.
+  \item \textbf{\texttt{hp.train.Trainer}:} JIT-compiled loop accepting pure-JAX
+        \texttt{hp.train.sgd} / \texttt{hp.train.adam} or any Optax
+        \texttt{(init, update)} pair via \texttt{hp.train.as\_optimizer}, with
+        \texttt{NaNGuardCallback}, \texttt{EarlyStopping}, and pickle-free
+        \texttt{.npz} + JSON checkpoints (\texttt{hp.train.save\_checkpoint} /
+        \texttt{hp.train.load\_checkpoint}).
+\end{itemize}
+
+\section{Mean-Field VI, HMC \& Constrained Reparameterization}
+
+\begin{itemize}
+  \item \textbf{Mean-field VI (\texttt{hp.prob.fit\_vi}):} Maximizes the ELBO over
+        diagonal Gaussian parameters $(\mu, \log \sigma)$ using exact analytic
+        entropy $\sum_d \log \sigma_d$ and antithetic normal variates for even
+        \texttt{n\_mc\_samples}. Note that factorized VI matches conditional
+        precision standard deviations $(\Lambda_{\mathrm{post}})_{dd}^{-1/2}$ rather
+        than correlated marginal spreads $(\Sigma_{\mathrm{post}})_{dd}^{1/2}$;
+        treat \texttt{vi\_res.loc} as a warm-start for HMC.
+  \item \textbf{Hamiltonian Monte Carlo (\texttt{hp.prob.HMCSampler}, \texttt{hp.prob.sample\_hmc}):}
+        Integrates Hamiltonian dynamics via velocity-Verlet leapfrog inside
+        \texttt{jax.lax.scan}, tunes \texttt{step\_size} via Nesterov dual
+        averaging during warmup (frozen pre-sampling to preserve detailed balance),
+        vectorizes chains via \texttt{jax.vmap}, guards non-finite energy jumps,
+        and caches compiled kernels when \texttt{has\_context=True}. Diagnostics
+        compute split-$\hat{R}$ (\texttt{hp.prob.split\_rhat}) and FFT plus Geyer
+        initial-positive-sequence ESS via
+        \texttt{hp.prob.effective\_sample\_size}.
+  \item \textbf{Exact Bijective Transform for $\alpha \in (0, 1)$:}
+        To sample $\alpha \in (0, 1)$ in unconstrained coordinates $\eta \in \R$
+        via $\alpha = \sigma(\eta) = (1 + e^{-\eta})^{-1}$, include the change-of-variables
+        log-Jacobian:
+        \begin{equation}
+          \log\left|\frac{d\alpha}{d\eta}\right|
+          = \log \alpha + \log(1 - \alpha)
+          = \log\sigma(\eta) + \log\sigma(-\eta).
+        \end{equation}
+  \item \textbf{PPC \& SBC (\texttt{hp.prob.posterior\_predictive\_check}, \texttt{hp.prob.simulation\_based\_calibration}):}
+        SBC verifies Bayesian computation against exact discrete rank-histogram
+        uniformity using pure-JAX $\chi^2$ $p$-values, ECDF deviation, and rank
+        $z$-scores.
+\end{itemize}
+
+\hpcodefile{Python}{Caputo ansatz PINN recovery and unconstrained logit HMC for alpha}{comp_ch5_pinn_hmc.py}
+
+% ============================================================================
+\chapter{Verification Gates, Manifests \& Extending HPFRACC}
+% ============================================================================
+
+\section{Executable Benchmark \& Validation Suites}
+
+Run the full umbrella gate (\texttt{hpfracc.cli validate --suite all}) or any
+domain-specific benchmark suite directly:
+
+\hpcodefile{Bash}{Executable validation and benchmark suite commands}{comp_ch6_validation.sh}
+
+\section{Programmatic Experiment Manifests}
+
+\hpcodefile{Python}{Config hashing, deterministic workflow execution, and manifest verification}{comp_ch6_manifest.py}
+
+\section{Contributor Scientific Contract Checklist}
+
+Every new operator, history mode, solver, or model layer must satisfy six rules:
+\begin{enumerate}
+  \item Preserve lazy JAX imports inside numerical helper paths.
+  \item Specify \texttt{precision=jax.lax.Precision.HIGHEST} on all matrix,
+        history, and SOE contractions.
+  \item Keep full history as the default baseline; opt-in approximations must
+        expose documented truncation/error limits.
+  \item Return frozen result dataclasses with \texttt{Provenance} and
+        \texttt{.to\_dict()} exports; keep diagnostics outside autodiff.
+  \item Add analytic/limiting tests, central FD checks on \texttt{grad} wrt
+        state/parameters/\texttt{order}, \texttt{jit}+\texttt{vmap} parity, and
+        CPU/CUDA \texttt{float32}/\texttt{float64} checks, logging any known limits
+        in \texttt{docs/developer/bug-resolution-tracker.md}.
+  \item Label all newly introduced public APIs as \texttt{Experimental} or
+        \texttt{Provisional} in \texttt{docs/api/contract.md} and
+        \texttt{docs/api/reference.md}.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,304 @@
+\documentclass[10pt,a4paper,oneside]{report}
+\usepackage{hpfracc_project_common}
+
+\colorlet{hpAccent}{hpTeal}
+\hpRunningHeader{HPFRACC Project 02 --- Lead-Field Criticality Bias}
+
+\hypersetup{
+  pdftitle={HPFRACC Project 02: Disentangling Fractional Memory from Lead-Field Volume Conduction},
+  pdfauthor={Davian Ricardo Chin and HPFRACC contributors},
+  pdfsubject={Synthetic EEG forward observation bias in spectral and criticality metrics}
+}
+
+\begin{document}
+
+\hpprojectcover{PROJECT 02 OF 05}{%
+  Disentangling Intrinsic Fractional Memory from Lead-Field Volume Conduction in Synthetic EEG Criticality Metrics%
+}{Biomedical Signal Physics \& Criticality}{%
+  Directly addresses a major methodological confound in M/EEG criticality literature: quantifying how linear sensor mixing and zero-mean referencing distort $1/f$ slopes, DFA exponents, avalanche statistics, and branching ratios.%
+}{%
+  Welch PSD analysis, linear algebra (SVD / condition numbers), and stochastic differential modeling.%
+}{%
+  \texttt{hp.brain.PhantomBrain}, \texttt{hp.observe.LinearLeadField}, \texttt{hp.data.RegimeSpec}, \texttt{hp.data.generate\_synthetic\_eeg}, \texttt{hp.data.save\_synthetic\_dataset}, \texttt{hp.metrics.criticality.report}, \texttt{hp.viz}%
+}{%
+  Biomedical studies routinely interpret scalp EEG power-law spectral slopes ($\beta$), Detrended Fluctuation Analysis exponents ($\alpha_{\mathrm{DFA}}$), neuronal avalanche size exponents ($\hat{\tau}$), and branching ratios ($\hat{m}$) as signatures of underlying neural criticality. However, sensor measurements observe latent cortical activity through an ill-conditioned linear lead-field matrix $L \in \R^{C \times n}$ combined with zero-mean referencing and sensor noise. Using identical underlying fractional dynamics across subcritical, near-critical, and supercritical synthetic regimes, you quantify how localized vs.\ broad volume-conduction lead fields systematically warp every metric---establishing a rigorous in-silico bias audit.%
+}{docs/projects/latex/HPFRACC_Project_02_LeadField_Criticality_Bias.tex}
+
+\tableofcontents
+\clearpage
+
+% ============================================================================
+\chapter{Research Motivation, Thesis Positioning \& Scope}
+% ============================================================================
+
+\section{The Volume-Conduction Confound in Electrophysiology}
+
+Scalp electrodes do not measure isolated cortical regions: each sensor channel
+records a spatially weighted linear superposition of latent sources distorted by
+zero-mean average referencing and additive measurement noise. When broad spatial
+mixing cancels correlated slow dipolar fluctuations or amplifies uncorrelated
+channel noise, empirical metrics shift markedly even though cortical dynamics
+remain completely unchanged.
+
+Controlling both the true fractional order $\alpha$ and the exact lead-field
+operator $L$ inside HPFRACC enables an end-to-end controlled ablation impossible
+in empirical clinical recordings alone.
+
+\section{PhD Thesis \& Paper Positioning}
+
+\begin{itemize}
+  \item \textbf{Sensor-vs-Source Confound Audit:} Demonstrates up to $\Delta|\beta| \approx 1.08$
+        flattening and $\Delta\alpha_{\mathrm{DFA}} \approx -0.43$ downward bias
+        between source space and broad average-referenced sensor channels at fixed
+        fractional order $\alpha = 0.80$.
+  \item \textbf{Statistical Integrity Practices:} Enforces separation of point
+        and interval estimates, explicit rejection of degenerate short/constant
+        signals via \texttt{valid=False}, and pickle-free \texttt{.npz} + JSON
+        dataset provenance.
+  \item \textbf{Methodological Guardrails:} Implements sensitivity sweeps over
+        both fractional order $\alpha$ and integration step $\Delta t$ before
+        reporting metric trends.
+\end{itemize}
+
+\begin{hpcontractbox}[Strict Non-Clinical Simulation Boundary]
+  \texttt{hp.brain.PhantomBrain}, \texttt{hp.observe.LinearLeadField},
+  \texttt{hp.data}, and \texttt{hp.metrics.criticality} are all
+  \emph{Experimental} APIs built atop the \emph{Provisional} numerical core.
+  Lead fields here use ring-distance proxy kernels rather than anatomical BEM/FEM
+  head models; outputs are strictly model- and measurement-relative under
+  \href{https://github.com/dave2k77/hpfracc/blob/main/docs/developer/domain-model-guardrails.md}{Domain Model Guardrails}.
+\end{hpcontractbox}
+
+% ============================================================================
+\chapter{Mathematical Formulation \& Observation Physics}
+% ============================================================================
+
+\section{Latent Stochastic Fractional Brain \& Referenced Observation}
+
+For a $n$-node modular connectome $W$, latent excitatory-inhibitory trajectories
+$X_t = (E_t, I_t) \in \R^{n \times 2}$ evolve under additive fractional noise:
+\begin{equation}
+  \Dcap{\alpha} X_t = F_{\mathrm{WC}}(X_t; W, \theta) + \sigma\,\xi_t,
+  \qquad
+  Y_t = L\,E_t + \varepsilon_t, \quad \varepsilon_t \sim \mathcal{N}(0, \sigma_{\mathrm{obs}}^2 I_C),
+\end{equation}
+where $L \in \R^{C \times n}$ is constructed by \texttt{hp.observe.LinearLeadField.synthetic}
+on unit-circle source/channel angles with Gaussian kernel width $\ell_{\mathrm{spat}}$:
+\begin{equation}
+  K_{cj} = \exp\!\left(-\frac{\|p_c - q_j\|_2^2}{2 \ell_{\mathrm{spat}}^2}\right),
+  \qquad
+  L_{cj} = \frac{K_{cj}}{\sum_m K_{cm}} - \frac{1}{C} \sum_{c'=1}^{C} \frac{K_{c'j}}{\sum_m K_{c'm}}.
+\end{equation}
+
+\begin{hpdefinition}{Average-Reference Subspace Condition Number}{kapparef}
+Because subtracting the channel mean forces $\mathbf{1}_C^\top L = \mathbf{0}^\top$,
+$L$ has rank at most $C - 1$ ($\sigma_C = 0$). Spatial ill-conditioning across
+measurable referenced modes is therefore characterized by the non-nullspace ratio
+\begin{equation}
+  \kappa_{\mathrm{ref}}(L) = \frac{\sigma_1(L)}{\sigma_{C-1}(L)}.
+\end{equation}
+\end{hpdefinition}
+
+\section{Criticality Metric Estimators \& Guardrails}
+
+For post-transient trajectories $Y_{t_0:T}$,
+\texttt{hp.metrics.criticality.report} computes four distinct estimators:
+\begin{enumerate}
+  \item \textbf{Aperiodic Welch Slope ($\beta$):} Uses
+        \texttt{hp.metrics.power\_spectral\_density} for Parseval-normalized
+        Welch spectra and \texttt{hp.metrics.psd\_slope} for log-log regression
+        $\log_{10} P(f) = c + \beta \log_{10} f$.
+  \item \textbf{DFA-1 ($\alpha_{\mathrm{DFA}}$):} Integrates zero-mean series,
+        detrends local linear segments across log-spaced windows $s$, and regresses
+        $\log F(s) \propto \alpha_{\mathrm{DFA}} \log s$ via \texttt{hp.metrics.dfa\_exponent}.
+  \item \textbf{Avalanche Exponent ($\hat{\tau}$):} Z-scores each channel, marks
+        bins above $\theta_{\mathrm{sd}} = 1.5$, groups active cascades $\{S_k\}$,
+        and applies the discrete Clauset-Shalizi-Newman MLE via
+        \texttt{hp.metrics.avalanche\_metrics}.
+  \item \textbf{Branching Ratio ($\hat{m}$):} Estimates centered lag-1 OLS slope
+        via \texttt{hp.metrics.branching\_ratio}.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=hpAccent, fill=hpTint, rounded corners=2pt, thick,
+              minimum height=9mm, align=center, font=\sffamily\footnotesize, inner sep=5pt},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, color=hpAccent}
+]
+  \node[box, fill=hpTableHead] (src) {Latent $E_t$ ($12$ nodes)\\3 Regimes ($\alpha=0.80$)};
+  \node[box, above right=4mm and 14mm of src] (loc) {Localized $L_{\mathrm{loc}}$\\$\ell=0.16, \kappa_{\mathrm{ref}}=1.40$};
+  \node[box, below right=4mm and 14mm of src] (brd) {Broad $L_{\mathrm{brd}}$\\$\ell=0.95, \kappa_{\mathrm{ref}}=38.48$};
+  \node[box, right=14mm of loc] (mloc) {Mild Shift\\$\beta \approx -1.35$};
+  \node[box, right=14mm of brd] (mbrd) {Severe Bias\\$\beta \approx -0.68$};
+  \draw[arr] (src) |- (loc);
+  \draw[arr] (src) |- (brd);
+  \draw[arr] (loc) -- (mloc);
+  \draw[arr] (brd) -- (mbrd);
+\end{tikzpicture}
+\caption{Dual forward-observation experimental design isolating spatial volume conduction from identical latent fractional dynamics.}
+\end{figure}
+
+% ============================================================================
+\chapter{Guided Implementation Roadmap}
+% ============================================================================
+
+\begin{hptask}{Contrast Lead-Field Geometries}{p2t1}
+Build a $12$-node, $3$-module connectome (\texttt{hp.brain.random\_modular},
+$\rho(W) = 1.0$). Construct two $8$-channel operators via
+\texttt{hp.observe.LinearLeadField.synthetic} with \texttt{zero\_mean\_reference=True}:
+a localized array (\texttt{spatial\_scale=0.16}) and a broad array
+(\texttt{spatial\_scale=0.95}). Compute and print $\kappa_{\mathrm{ref}}(L)$ from SVD.
+\end{hptask}
+
+\begin{hptask}{Multi-Regime Synthesis \& Persistence Roundtrip}{p2t2}
+Define \texttt{hp.data.RegimeSpec} presets for \texttt{subcritical} ($g=0.20, p_{\mathrm{ext}}=-0.20$),
+\texttt{near\_critical} ($g=0.45, p_{\mathrm{ext}}=0.30$), and \texttt{supercritical}
+($g=1.35, p_{\mathrm{ext}}=0.30$) with $\alpha = 0.80$, additive noise $\sigma = 0.045$,
+and \texttt{hp.brain.PhantomBrain}. Generate $3$ stochastic trials per regime over
+$T = 24.0$, $\Delta t = 0.06$ ($401$ steps) with \texttt{hp.data.generate\_synthetic\_eeg}
+($\sigma_{\mathrm{obs}} = 0.015$). Save and reload the broad dataset via
+\texttt{hp.data.save\_synthetic\_dataset} and \texttt{hp.data.load\_synthetic\_dataset},
+verifying zero roundtrip array drift.
+\end{hptask}
+
+\begin{hptask}{Per-Trial Criticality Audit \& Negative Control}{p2t3}
+Trim the initial $40$-step startup transient so estimates probe stationary
+fluctuations. Evaluate \texttt{hp.metrics.criticality.report} independently per trial
+(\texttt{avalanche\_threshold=1.50}, \texttt{min\_avalanches=3}) on source excitatory nodes
+(\texttt{latent\_states[..., 0]}), localized sensors, and broad sensors. Verify that
+all $36$ regime-metric cells return \texttt{valid=True}, while a $10$-step constant
+control returns \texttt{valid=False} for all four metrics.
+\end{hptask}
+
+\begin{hptask}{Guardrail Sensitivity Sweep \& Spectral SVGs}{p2t4}
+Sweep $\alpha \in \{0.65, 0.80, 0.92\}$ (updating \texttt{RegimeSpec.order} cleanly!)
+and $\Delta t \in \{0.06, 0.12\}$ on the near-critical broad-lead condition. Save
+channel-averaged Welch spectrum and near-critical shift SVG artifacts with
+\texttt{hp.viz.plot\_spectrum} and \texttt{hp.viz.plot\_benchmark}.
+\end{hptask}
+
+\begin{hppitfall}[Three Experimental Pitfalls Caught by Audit]
+\begin{enumerate}
+  \item \textbf{Horizontal Trial Concatenation Masks Cascades:} Concatenating
+        multiple trials across columns ($8 \to 24$ columns) reduces quiet-bin
+        probability so distinct excursions merge into one giant cascade.
+        Always extract avalanches per independent realization or adjust thresholds explicitly.
+  \item \textbf{Zero-Mean Nullspace Singular Value:} With \texttt{zero\_mean\_reference=True},
+        $\sigma_C(L) = 0$ analytically; naive $\sigma_{\max}/\sigma_{\min}$ measures
+        float32 roundoff ($\sim 10^7$) rather than spatial blurring ($\kappa_{\mathrm{ref}}$).
+  \item \textbf{\texttt{RegimeSpec.order} Overrides Solver Order:} During sensitivity
+        sweeps, set \texttt{order} explicitly on \texttt{RegimeSpec}, otherwise
+        \texttt{generate\_synthetic\_eeg} overrides your solver's $\alpha$.
+\end{enumerate}
+\end{hppitfall}
+
+% ============================================================================
+\chapter{Self-Evaluation Rubric \& Verified Targets}
+% ============================================================================
+
+\section{Self-Assessment Grading Matrix}
+
+\begin{table}[H]
+\centering
+\caption{Project 02 self-evaluation rubric.}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l X X X@{}}
+\toprule
+Criterion & Pass Baseline & Strong Execution & Thesis / Paper Ready \\
+\midrule
+Lead-Field Contrast & Two valid lead fields with $\kappa_{\mathrm{brd}} > \kappa_{\mathrm{loc}}$. & Subspace $\kappa_{\mathrm{ref}}$ distinguishes nullspace from spatial blur ($1.40$ vs.\ $38.48$). & Quantifies $\Delta\beta$, $\Delta\alpha_{\mathrm{DFA}}$, $\Delta\hat{\tau}$, $\Delta\hat{m}$ across all 3 regimes. \\
+Cascade Validity & Primary metrics finite across regimes. & Burn-in trimmed; all $36/36$ metric cells \texttt{valid=True} plus negative control \texttt{False}. & Documents point vs.\ bootstrap interval widths honestly. \\
+Sensitivity Rigor & Runs $\alpha$ or $\Delta t$ variation cleanly. & Full $3\times 2$ $(\alpha,\Delta t)$ grid modifies \texttt{RegimeSpec.order} properly. & Ties trends directly to guardrail limits and dataset SHA provenance. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Measured Reference Benchmark Targets}
+
+With \texttt{float32} on CPU (\texttt{uv run --frozen python project\_02\_leadfield\_criticality\_bias.py}):
+
+\begin{table}[H]
+\centering
+\caption{Measured criticality metrics across source and sensor spaces ($\alpha = 0.80$).}
+\begin{tabularx}{\textwidth}{@{}l l r r r r@{}}
+\toprule
+Regime & Space ($\kappa_{\mathrm{ref}}$) & PSD Slope $\beta$ & DFA $\alpha_{\mathrm{DFA}}$ & Avalanche $\hat{\tau}$ & Branching $\hat{m}$ \\
+\midrule
+\texttt{subcritical} & Source ($n=12$) & $-1.330$ & $1.228$ & $1.416$ & $0.861$ \\
+\texttt{subcritical} & Localized ($1.40$) & $-1.032$ & $1.151$ & $1.544$ & $0.778$ \\
+\texttt{subcritical} & Broad ($38.48$) & $-0.474$ & $0.837$ & $1.611$ & $0.374$ \\
+\midrule
+\texttt{near\_critical} & Source ($n=12$) & $-1.757$ & $1.707$ & $1.353$ & $0.995$ \\
+\texttt{near\_critical} & Localized ($1.40$) & $-1.348$ & $1.613$ & $1.471$ & $0.986$ \\
+\texttt{near\_critical} & Broad ($38.48$) & $-0.682$ & $1.279$ & $1.594$ & $0.870$ \\
+\midrule
+\texttt{supercritical} & Source ($n=12$) & $-1.612$ & $1.572$ & $1.474$ & $0.965$ \\
+\texttt{supercritical} & Localized ($1.40$) & $-1.294$ & $1.484$ & $1.500$ & $0.969$ \\
+\texttt{supercritical} & Broad ($38.48$) & $-0.671$ & $1.217$ & $1.558$ & $0.879$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Broad lead-field sensitivity on \texttt{near\_critical} at $\Delta t = 0.06$:
+$(\alpha=0.65 \to \mathrm{DFA}=1.185)$, $(\alpha=0.80 \to \mathrm{DFA}=1.295)$,
+$(\alpha=0.92 \to \mathrm{DFA}=1.359)$. All $4$ estimators return \texttt{valid=False}
+on the $10$-step constant control, and \texttt{.npz} roundtrip error is $0.00 \times 10^0$.
+
+% ============================================================================
+\chapter{PhD Thesis \& Publication Extensions}
+% ============================================================================
+
+\begin{hpextension}[From Synthetic Audit to Empirical EEG Pipelines]
+\begin{enumerate}
+  \item \textbf{Sensor-to-Source Inversion Test:} Apply Tikhonov / eLORETA-style
+        regularized inverse projection $\hat{E}_t = L^\dagger_\lambda Y_t$ to the
+        broad dataset and measure how much of $\Delta\beta$ and $\Delta\alpha_{\mathrm{DFA}}$
+        source reconstruction can recover under noise.
+  \item \textbf{Anatomical Forward Matrices:} Replace \texttt{LinearLeadField.synthetic}
+        with an explicit exported lead-field matrix $L$ from MNE/FieldTrip via
+        \texttt{hp.observe.LinearLeadField(matrix=L\_np)} to test realistic sulcus/gyrus cancellation.
+  \item \textbf{GPU Ensemble Power:} Use CUDA batching over $50+$ stochastic
+        realizations per $(\alpha, \ell_{\mathrm{spat}})$ cell to derive tight
+        bootstrap empirical null distributions for criticality shifts.
+\end{enumerate}
+\end{hpextension}
+
+% ============================================================================
+\chapter{Annotated Reference Solution}
+% ============================================================================
+
+\section{Design Walkthrough (\texttt{[Part 1]}--\texttt{[Part 4]})}
+
+\begin{itemize}
+  \item \textbf{\texttt{[Part 1]} Rank-Aware Conditioning:} \texttt{condition\_number}
+        takes \texttt{svals[0] / svals[-2]} to evaluate conditioning orthogonal to
+        the zero-mean reference null vector.
+  \item \textbf{\texttt{[Part 2]} Pickle-Free Storage:} \texttt{save\_synthetic\_dataset(path, ds)}
+        writes pure array + JSON manifest archives without Python \texttt{pickle}.
+  \item \textbf{\texttt{[Part 3]} Per-Trial Criticality:} Evaluating trials individually
+        preserves within-trial avalanche separation and averages valid point
+        estimates across realizations.
+  \item \textbf{\texttt{[Part 4]} Guardrail Sensitivity \& Plots:} Channel-averaged
+        Welch PSD arrays reshape cleanly into $(n_{\mathrm{freq}}, 2)$ matrices for
+        \texttt{hp.viz.plot\_spectrum}.
+\end{itemize}
+
+\section{Complete Source Code}
+
+\hpprojectcode{Project 02 Complete Annotated Reference Solution}{project_02_leadfield_criticality_bias.py}
+
+\section{Verified Console Output Summary}
+
+\begin{Verbatim}[fontsize=\footnotesize]
+[Part 1] Lead-field condition numbers (8x12): localized kappa=1.40, broad kappa=38.48
+[Part 2] Dataset shape=(9, 401, 8) | .npz roundtrip max_err=0.00e+00
+[Part 3] near_critical (alpha=0.80):
+    source   : psd=-1.757 | dfa=1.707 | aval=1.353 | br=0.995 (all valid=True)
+    localized: psd=-1.348 | dfa=1.613 | aval=1.471 | br=0.986 (all valid=True)
+    broad    : psd=-0.682 | dfa=1.279 | aval=1.594 | br=0.870 (all valid=True)
+  Negative control (10-step constant): all valid=False
+[Part 4] Sensitivity (near_critical broad, dt=0.06):
+  alpha=0.65 -> dfa=1.185 | alpha=0.80 -> dfa=1.295 | alpha=0.92 -> dfa=1.359
+\end{Verbatim}
+
+\end{document}

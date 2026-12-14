@@ -6,6 +6,10 @@ nav:
   - Home: index.md
   - Quickstart:
       - Overview: quickstart/index.md
+  - User Manuals:
+      - Overview: guides/index.md
+  - Research Projects:
+      - Overview: projects/index.md
   - Tutorials:
       - Overview: tutorials/index.md
       - Operators and Solvers: tutorials/fractional_operators_and_solvers.md

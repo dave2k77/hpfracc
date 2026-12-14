@@ -1,0 +1,274 @@
+\documentclass[10pt,a4paper,oneside]{report}
+\usepackage{hpfracc_project_common}
+
+\colorlet{hpAccent}{hpIndigo}
+\hpRunningHeader{HPFRACC Project 04 --- Neural FODE, FSDE \& Caputo fPINN}
+
+\hypersetup{
+  pdftitle={HPFRACC Project 04: Hybrid Neural FODE/FSDE vs. Caputo fPINNs},
+  pdfauthor={Davian Ricardo Chin and HPFRACC contributors},
+  pdfsubject={Scientific machine learning with differentiable fractional solvers and PINNs}
+}
+
+\begin{document}
+
+\hpprojectcover{PROJECT 04 OF 05}{%
+  Hybrid Neural FDEs (\texttt{NeuralFODE} / \texttt{NeuralFSDE}) vs.\ Caputo Physics-Informed Neural Networks (\texttt{fPINN})%
+}{Scientific Machine Learning (SciML)}{%
+  Directly contrasts solver-in-the-loop grey-box fractional dynamics against solver-free fractional collocation residuals across extrapolation, stochastic moment matching, and FFT acceleration---forming a complete SciML methods benchmark.%
+}{%
+  Automatic differentiation (\texttt{jax.value\_and\_grad}), neural networks / MLPs, stochastic differential equations, and optimization callbacks.%
+}{%
+  \texttt{hp.nn.GraphCoupledDynamics}, \texttt{hp.nn.NeuralFODE}, \texttt{hp.nn.NeuralFSDE}, \newline
+  \texttt{hp.nn.ansatz\_pinn\_loss}, \texttt{hp.train.Trainer}, \texttt{hp.train.adam}, \newline
+  \texttt{hp.train.trajectory\_loss}, \texttt{hp.train.ensemble\_moment\_loss}, \newline
+  \texttt{hp.train.save\_checkpoint}, \texttt{hp.viz}%
+}{%
+  Scientific Machine Learning for memory-bearing systems spans two architectural paradigms: (1) differentiating through a fractional solver around a hybrid mechanistic-neural vector field (\texttt{NeuralFODE} / \texttt{NeuralFSDE}), and (2) training a parametric ansatz directly against solver-free Caputo operator residuals (\texttt{hp.nn.ansatz\_pinn\_loss}). In this project you implement both paradigms in pure JAX---discovering an unknown graph coupling constant plus residual MLP dynamics, matching stochastic moments on an ensemble fractional SDE, and diagnosing why polynomial-ansatz fPINNs extrapolate poorly outside training windows relative to solver-in-the-loop \texttt{NeuralFODE}s.%
+}{docs/projects/latex/HPFRACC_Project_04_SciML_Neural_FODE_fPINN.tex}
+
+\tableofcontents
+\clearpage
+
+% ============================================================================
+\chapter{Research Motivation, Thesis Positioning \& Scope}
+% ============================================================================
+
+\section{Solver-in-the-Loop SciML vs.\ Solver-Free fPINNs}
+
+Practitioners modeling partially known fractional systems face an immediate
+architectural choice:
+\begin{itemize}
+  \item \textbf{Grey-Box Neural FDEs:} Embed known structural priors (linear
+        relaxation and graph Laplacian coupling $g \mathcal{L}_{\mathrm{norm}}$)
+        alongside a neural residual $f_{\mathrm{MLP}}(y; \phi)$, integrating via
+        \texttt{hp.nn.NeuralFODE} and differentiating end-to-end through history weights.
+  \item \textbf{Stochastic Moment Matching:} Learn latent fractional diffusion
+        intensities $\sigma$ and drift rates across parallel trajectory ensembles
+        via \texttt{hp.nn.NeuralFSDE} and \texttt{hp.train.ensemble\_moment\_loss}.
+  \item \textbf{Caputo fPINNs:} Avoid solver loops during training by feeding a
+        cusp-aware ansatz $y_\phi(t)$ directly into discrete \texttt{hp.ops.caputo}
+        residuals inside \texttt{hp.nn.ansatz\_pinn\_loss}.
+\end{itemize}
+
+This project puts all three on an identical fractional benchmark so you observe
+their parameter recovery accuracy, FFT residual acceleration, and out-of-window
+extrapolation behavior directly.
+
+\begin{hpcontractbox}[SciML Experimental Boundary]
+  \texttt{hp.nn} (\texttt{NeuralFODE}, \texttt{NeuralFSDE},
+  \texttt{GraphCoupledDynamics}, PINN losses) and \texttt{hp.train} are
+  \emph{Experimental} research APIs built atop \emph{Provisional} solvers.
+  \texttt{hp.nn.NeuralFSDE} is evidence-scoped to scalar $1/2 < \alpha < 1$
+  additive-noise uniform grids. All synthetic models remain model- and
+  measurement-relative under
+  \href{https://github.com/dave2k77/hpfracc/blob/main/docs/developer/domain-model-guardrails.md}{Domain Model Guardrails}.
+\end{hpcontractbox}
+
+% ============================================================================
+\chapter{Mathematical Formulation \& Architecture}
+% ============================================================================
+
+\section{Track A: Grey-Box Graph Neural FODE}
+
+Consider a $4$-node symmetric ring graph $W$ governed on $t \in [0, 3.2]$ by
+\begin{equation}
+  \Dcap{0.75} y = -0.8\,y + \underbrace{f_{\mathrm{MLP}}(y; \phi)}_{\approx -0.6\tanh(1.5 y)}
+  + g\,\mathcal{L}_{\mathrm{norm}}(W)\,y + u,
+  \qquad g_{\mathrm{true}} = 0.65.
+\end{equation}
+Observing only noisy snapshots over $t \in [0, 2.0]$, \texttt{hp.train.Trainer}
+jointly optimizes scalar coupling $g$ and MLP parameters $\phi = (W_1, b_1, W_2, b_2)$
+under L2 weight regularization and gradient-norm clipping.
+
+\section{Track B: Fractional Ornstein-Uhlenbeck Moment Matching}
+
+With fractional order $\alpha = 0.75 > 1/2$, additive noise $\sigma$, and
+unconstrained parameters $(\eta_\lambda, \eta_\sigma) = (\log\lambda, \log\sigma)$,
+\begin{equation}
+  \Dcap{\alpha} X_t = -\lambda X_t + \sigma\,\xi_t,
+  \qquad
+  \mathcal{L}_{\mathrm{mom}} = \|\hat{\mu}_t - \mu_t^*\|_2^2 + w_{\mathrm{var}} \|\hat{v}_t - v_t^*\|_2^2,
+\end{equation}
+matches empirical ensemble mean and variance curves across $n_{\mathrm{traj}}$
+parallel JAX realizations simulated by \texttt{hp.nn.NeuralFSDE}.
+
+\section{Track C: Weak-Singularity Caputo Ansatz fPINN}
+
+Discrete Caputo L1 vanishes at $t_0 = 0$. Therefore
+\texttt{hp.nn.ansatz\_pinn\_loss} uses \texttt{exclude\_initial=True} by
+default for the residual while enforcing $y_\phi(t_0) \approx y_0$ via \texttt{ic\_weight}:
+\begin{equation}
+  y_\phi(t) = y_0 + \left(\frac{t}{T_{\mathrm{tr}}}\right)^{\alpha}
+  \sum_{k=0}^{3} c_k \left(\frac{t}{T_{\mathrm{tr}}}\right)^k,
+  \qquad
+  r_k = \left(\Dcap{\alpha} y_\phi\right)(t_k) - f(t_k, y_\phi(t_k)),
+  \quad k \ge 1.
+\end{equation}
+Note that the $(t / T_{\mathrm{tr}})^\alpha$ factor explicitly builds the
+fractional boundary cusp into the neural basis at $t = 0$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=hpAccent, fill=hpTint, rounded corners=2pt, thick,
+              minimum height=9mm, align=center, font=\sffamily\footnotesize, inner sep=5pt},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, color=hpAccent}
+]
+  \node[box, fill=hpTableHead] (obs) {Noisy Trajectories\\$t \in [0, 2.0]$ ($41$ pts)};
+  \node[box, above right=5mm and 14mm of obs] (ta) {Track A: \texttt{NeuralFODE}\\Solver-in-the-loop ($\mathrm{RMSE}=0.0044$ ex.)};
+  \node[box, right=14mm of obs] (tb) {Track B: \texttt{NeuralFSDE}\\Mean + Var Moment Matching};
+  \node[box, below right=5mm and 14mm of obs] (tc) {Track C: \texttt{ansatz\_pinn\_loss}\\Solver-free Collocation ($\mathrm{RMSE}=0.3814$ ex.)};
+  \draw[arr] (obs) |- (ta);
+  \draw[arr] (obs) -- (tb);
+  \draw[arr] (obs) |- (tc);
+\end{tikzpicture}
+\caption{Three SciML paradigms compared in Project 04: solver-coupled grey-box ODEs generalize beyond $t = 2.0$, whereas global polynomial fPINNs diverge rapidly in extrapolation ($t \in (2.0, 3.2]$).}
+\end{figure}
+
+% ============================================================================
+\chapter{Guided Implementation Roadmap}
+% ============================================================================
+
+\begin{hptask}{Grey-Box Graph Neural FODE \& Checkpoint Persistence}{p4t1}
+Build a $4$-node symmetric cyclic adjacency matrix and assemble both true and
+grey-box \texttt{hp.nn.GraphCoupledDynamics} instances (\texttt{mode="normalized\_laplacian"},
+\texttt{coupling\_param="g"}). Train $(g, W_1, b_1, W_2, b_2)$ with \texttt{hp.nn.NeuralFODE},
+\texttt{hp.train.trajectory\_loss}, \texttt{hp.train.adam(0.03, grad\_clip\_norm=1.0)},
+and callbacks (\texttt{HistoryCallback}, \texttt{NaNGuardCallback}, \texttt{EarlyStopping})
+for $160$ steps on $t \in [0, 2.0]$. Save and reload via \texttt{hp.train.save\_checkpoint}
+and \texttt{hp.train.load\_checkpoint}, then evaluate extrapolation over $t \in (2.0, 3.2]$.
+\end{hptask}
+
+\begin{hptask}{Stochastic \texttt{NeuralFSDE} Ensemble Calibration}{p4t2}
+Generate $64$ ground-truth trajectories ($\alpha = 0.75, \lambda = 1.1, \sigma = 0.22$)
+with \texttt{hp.nn.NeuralFSDE.ensemble}. Optimize unconstrained $(\log\lambda, \log\sigma)$
+for $90$ steps using \texttt{hp.train.ensemble\_moment\_loss} (\texttt{var\_weight=2.0},
+\texttt{n\_trajectories=32}) inside \texttt{hp.train.Trainer(..., stochastic=True)}.
+\end{hptask}
+
+\begin{hptask}{Solver-Free Caputo fPINN (\texttt{fft} vs.\ \texttt{full}) \& Extrapolation}{p4t3}
+Construct the fractional power-law cusp ansatz $y_\phi(t)$ and train coefficients
+$(c_0, c_1, c_2, c_3)$ on sparse $5$-point observations with
+\texttt{hp.nn.ansatz\_pinn\_loss} (\texttt{exclude\_initial=True}). Run both
+\texttt{history="fft"} and \texttt{history="full"}, verify identical accuracy,
+and measure out-of-window extrapolation error on $t \in (2.0, 3.2]$.
+\end{hptask}
+
+\begin{hptask}{Comparison Trajectory SVG Export}{p4t4}
+Export an SVG overlay of true vs.\ grey-box \texttt{NeuralFODE} node-0 trajectories
+across both training and extrapolation horizons via \texttt{hp.viz.plot\_trajectory}.
+\end{hptask}
+
+\begin{hppitfall}[Two SciML Engineering Traps]
+\begin{enumerate}
+  \item \textbf{Stochastic Trainer Positional PRNG Signature:} When
+        \texttt{stochastic=True}, \texttt{hp.train.Trainer} calls
+        \texttt{loss\_fn(params, step\_key)} positionally. Writing
+        \texttt{def loss(params, *, rng\_key):} raises \texttt{TypeError}.
+  \item \textbf{fPINN Extrapolation Collapse Outside $T_{\mathrm{tr}}$:} Because
+        polynomial powers $(t / T_{\mathrm{tr}})^k$ grow rapidly once $t > T_{\mathrm{tr}}$
+        without evaluating the vector field outside $[0, T_{\mathrm{tr}}]$,
+        solver-free fPINNs cannot reliably forecast unseen future intervals
+        unless collocation points span the forecast domain.
+\end{enumerate}
+\end{hppitfall}
+
+% ============================================================================
+\chapter{Self-Evaluation Rubric \& Verified Targets}
+% ============================================================================
+
+\section{Self-Assessment Grading Matrix}
+
+\begin{table}[H]
+\centering
+\caption{Project 04 self-evaluation rubric.}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l X X X@{}}
+\toprule
+Criterion & Pass Baseline & Strong Execution & Thesis / Paper Ready \\
+\midrule
+Grey-Box Recovery & Coupling $g$ moves toward $0.65$; \texttt{NaN} guard false. & Train RMSE $< 0.01$; extrapolation RMSE $< 0.01$; checkpoint diff $0.0$. & Separates mechanistic graph generalization from residual MLP fit. \\
+FSDE Moment Fit & Both $\lambda$ and $\sigma$ recovered within $\sim 20\%$. & $\lambda \approx 1.05$, $\sigma \approx 0.185$; moment loss $\sim 5 \times 10^{-4}$. & Tunes trajectory count vs.\ gradient variance rigorously. \\
+fPINN Comparison & \texttt{fft} and \texttt{full} match closely. & In-window RMSE $\sim 0.04$; explicitly measures $10\times$ larger extrapolation error. & Contrasts structural inductive bias of solvers vs.\ collocation bases. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Measured Reference Benchmark Targets}
+
+With \texttt{float32} on CPU (\texttt{uv run --frozen python project\_04\_sciml\_neural\_fode\_fpinn.py}):
+
+\begin{table}[H]
+\centering
+\caption{Measured Part 1--3 SciML benchmark results.}
+\begin{tabularx}{\textwidth}{@{}>{\small}l >{\small}l >{\small}r >{\small}r >{\small\raggedright\arraybackslash}X@{}}
+\toprule
+Track / Model & Quantity & Measured Value & Reference / Target & Key Takeaway \\
+\midrule
+Track A \texttt{NeuralFODE} & Coupling $g$ & $0.7080$ & True $0.6500$ & Recovers structure from noisy $y$ \\
+Track A \texttt{NeuralFODE} & Train RMSE ($t \le 2.0$) & $0.0051$ & $< 0.015$ (noise $\sigma$) & Does not overfit noise \\
+Track A \texttt{NeuralFODE} & Extrap.\ RMSE ($t > 2.0$) & $0.0044$ & $< 0.015$ & Strong structural extrapolation \\
+Track A Checkpoint & Param max diff & $0.0\times 10^0$ & Exact $0.0$ & Pickle-free roundtrip verified \\
+\midrule
+Track B \texttt{NeuralFSDE} & Drift $\lambda$ & $1.0489$ & True $1.1000$ & Unconstrained $\log\lambda$ fit \\
+Track B \texttt{NeuralFSDE} & Diffusion $\sigma$ & $0.1847$ & True $0.2200$ & Matches variance envelope \\
+Track B \texttt{NeuralFSDE} & Moment loss & $5.121 \times 10^{-4}$ & $< 10^{-3}$ & $n_{\mathrm{traj}}=32$ Monte Carlo \\
+\midrule
+Track C Caputo fPINN & \texttt{fft} / \texttt{full} in-window & $0.0401$ / $0.0401$ & Exact FFT parity & \texttt{exclude\_initial=True} \\
+Track C Caputo fPINN & \texttt{fft} / \texttt{full} extrap. & $0.3814$ / $0.3814$ & $\approx 87\times$ Track A & Polynomial basis fails outside $[0,2]$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\chapter{PhD Thesis \& Publication Extensions}
+% ============================================================================
+
+\begin{hpextension}[From Benchmark Comparison to Research Papers]
+\begin{enumerate}
+  \item \textbf{Learnable Order Inside Grey-Box FODEs:} Turn $\alpha$ itself into
+        a constrained parameter $\alpha = \sigma(\eta_\alpha)$ inside Track~A to
+        investigate structural vs.\ memory identifiability during joint training.
+  \item \textbf{Variance-Reduced Moment Gradients:} Apply common random numbers
+        (fixed PRNG keys per batch window) vs.\ resampling inside
+        \texttt{NeuralFSDE} to tighten $\sigma$ recovery from $0.185$ toward $0.220$.
+  \item \textbf{SOE Acceleration for Long-Horizon SciML:} Replace dense uniform
+        PECE / \texttt{full} residuals with \texttt{soe\_fit="scaled\_tail"} when
+        sequence length exceeds $N \ge 2048$ on GPU (\texttt{soe\_scan="parallel"}).
+\end{enumerate}
+\end{hpextension}
+
+% ============================================================================
+\chapter{Annotated Reference Solution}
+% ============================================================================
+
+\section{Design Walkthrough (\texttt{[Part 1]}--\texttt{[Part 4]})}
+
+\begin{itemize}
+  \item \textbf{\texttt{[Part 1]} Grey-Box Composition:} Wrapping \texttt{learned\_local}
+        inside \texttt{hp.nn.GraphCoupledDynamics} shares a single parameter
+        dictionary across local MLP weights and graph coupling \texttt{g}.
+  \item \textbf{\texttt{[Part 2]} Unconstrained SDE Positivity:} Modeling
+        \texttt{log\_lam} and \texttt{log\_sig} guarantees strictly positive
+        damping and noise scale at every gradient step.
+  \item \textbf{\texttt{[Part 3]} Fair fPINN Baseline:} \texttt{power\_ansatz}
+        explicitly encodes the exact $t^\alpha$ regularity at $t = 0$ so its
+        weak extrapolation reflects global polynomial generalization limits, not
+        an initial singularity mismatch.
+\end{itemize}
+
+\section{Complete Source Code}
+
+\hpprojectcode{Project 04 Complete Annotated Reference Solution}{project_04_sciml_neural_fode_fpinn.py}
+
+\section{Verified Console Output Summary}
+
+\begin{Verbatim}[fontsize=\footnotesize]
+[Part 1] Track A NeuralFODE: g=0.7080 (true 0.6500) | train_rmse=0.0051 | extrap_rmse=0.0044 | ckpt_diff=0.0e+00
+[Part 2] Track B NeuralFSDE: lam=1.0489 (true 1.1000) | sig=0.1847 (true 0.2200) | best_loss=5.121e-04
+[Part 3] Track C Solver-Free Caputo Ansatz fPINN (fft vs. full):
+  history=fft  | in_window_rmse=0.0401 | extrap_rmse=0.3814
+  history=full | in_window_rmse=0.0401 | extrap_rmse=0.3814
+\end{Verbatim}
+
+\end{document}

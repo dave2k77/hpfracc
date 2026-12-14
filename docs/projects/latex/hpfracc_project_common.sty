@@ -1,0 +1,170 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{hpfracc_project_common}[2026/12/10 Shared style for HPFRACC Research Projects]
+
+% Reuse core typography, math macros, Pygments integration, and guardrails
+\RequirePackage{hpfracc_manual_common}
+
+% Project-track accent palette (no undefined packages)
+\definecolor{hpViolet}{HTML}{5B21B6}
+\definecolor{hpVioletBg}{HTML}{F5F3FF}
+\definecolor{hpIndigo}{HTML}{3730A3}
+\definecolor{hpIndigoBg}{HTML}{EEF2FF}
+\definecolor{hpEmerald}{HTML}{047857}
+\definecolor{hpEmeraldBg}{HTML}{ECFDF5}
+\definecolor{hpAmber}{HTML}{92400E}
+
+% Numbered implementation task box (concise single-page cards)
+\newtcbtheorem[number within=chapter]{hptask}{Implementation Task}{%
+  colback=hpTint,
+  colframe=hpAccent,
+  fonttitle=\sffamily\bfseries\small,
+  coltitle=white,
+  colbacktitle=hpAccent,
+  boxrule=0.6pt,
+  leftrule=3pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=5pt,
+  bottom=6pt
+}{task}
+
+% Self-assessment rubric callout box
+\newtcolorbox{hprubric}[1][Self-Evaluation Target]{
+  colback=hpEmeraldBg,
+  colframe=hpEmerald,
+  coltitle=hpEmerald,
+  colbacktitle=hpEmeraldBg,
+  fonttitle=\sffamily\bfseries\small,
+  title={#1},
+  boxrule=0.5pt,
+  leftrule=3pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=4pt,
+  bottom=6pt,
+  toptitle=5pt,
+  bottomtitle=1pt
+}
+
+% PhD thesis and publication extension box
+\newtcolorbox{hpextension}[1][PhD Thesis \& Paper Extension]{
+  colback=hpVioletBg,
+  colframe=hpViolet,
+  coltitle=hpViolet,
+  colbacktitle=hpVioletBg,
+  fonttitle=\sffamily\bfseries\small,
+  title={#1},
+  boxrule=0.5pt,
+  leftrule=3pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=4pt,
+  bottom=6pt,
+  toptitle=5pt,
+  bottomtitle=1pt
+}
+
+% API & stability-tier contract reminder box
+\newtcolorbox{hpcontractbox}[1][API Contract \& Stability Boundaries]{
+  colback=hpIndigoBg,
+  colframe=hpIndigo,
+  coltitle=hpIndigo,
+  colbacktitle=hpIndigoBg,
+  fonttitle=\sffamily\bfseries\small,
+  title={#1},
+  boxrule=0.5pt,
+  leftrule=3pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=4pt,
+  bottom=6pt,
+  toptitle=5pt,
+  bottomtitle=1pt
+}
+
+% Breakable Pygments-highlighted solution listing wrapper
+\newcommand{\hpprojectcode}[2]{%
+  \par\addvspace{4pt}%
+  {\setlength{\fboxsep}{5pt}\noindent%
+    \colorbox{hpTableHead}{%
+      \parbox{\dimexpr\textwidth-10pt\relax}{%
+        \sffamily\bfseries\footnotesize\color{hpInk}%
+        Python\ \textemdash\ #1\ \hfill\ \texttt{\detokenize{#2}}%
+      }%
+    }%
+  }\par\nopagebreak\vspace{-6pt}%
+  \begin{hpcodeframe}%
+    \IfFileExists{pygments/#2.tex}{%
+      \input{pygments/#2.tex}%
+    }{%
+      \VerbatimInput[fontsize=\footnotesize,baselinestretch=1.10]{solutions/#2}%
+    }%
+  \end{hpcodeframe}%
+  \par\addvspace{4pt}%
+}
+
+% Project cover page macro (8 arguments:
+%   1: Badge (e.g. PROJECT 01 OF 05)
+%   2: Project Title
+%   3: Research Track
+%   4: PhD / Paper Alignment
+%   5: Prerequisites
+%   6: Key HPFRACC Stack
+%   7: Executive Summary
+%   8: Relative LaTeX Source Path)
+\newcommand{\hpprojectcover}[8]{%
+  \begin{titlepage}%
+    \thispagestyle{empty}%
+    \begin{tikzpicture}[remember picture, overlay]
+      \fill[hpAccent]
+        (current page.north west) rectangle ([xshift=11mm]current page.south west);
+      \fill[hpTint]
+        ([xshift=11mm]current page.north west) rectangle ([yshift=-86mm]current page.north east);
+    \end{tikzpicture}%
+    \vspace*{4mm}%
+    {\sffamily\small\bfseries\color{hpAccent} HPFRACC RESEARCH PROJECT PORTFOLIO \textbullet\ #1}\par
+    \vspace{4mm}%
+    {\sffamily\fontsize{21}{26}\selectfont\bfseries\color{hpInk}#2\par}%
+    \vspace{3mm}%
+    {\sffamily\fontsize{13}{17}\selectfont\bfseries\color{hpAccent}Track: #3\par}%
+    \vspace{4mm}%
+    {\color{hpAccent}\rule{52mm}{2pt}}\par
+    \vspace{5mm}%
+    {\normalsize\raggedright\color{hpBody}#7\par}%
+    \vspace{7mm}%
+    \begin{tabularx}{\textwidth}{@{}>{\sffamily\bfseries\color{hpMuted}}l >{\raggedright\arraybackslash}X@{}}
+      \toprule
+      Thesis / Paper Fit & #4 \\
+      \midrule
+      Prerequisites & #5 \\
+      \midrule
+      HPFRACC Stack & #6 \\
+      \midrule
+      Package Release & \texttt{hpfracc == \hpversion} (\hpreleasedate), MIT License \\
+      \midrule
+      Authors & Davian Ricardo Chin and HPFRACC contributors \\
+      \midrule
+      Archive Concept DOI & \href{https://doi.org/10.5281/zenodo.25028960}{\texttt{10.5281/zenodo.25028960}} \\
+      \bottomrule
+    \end{tabularx}\par
+    \vfill
+    \begin{hpguardrail}[Research Software \& Non-Clinical Notice]
+      HPFRACC is research software only. It is \textbf{not} a clinical device,
+      is \textbf{not} validated for diagnosis, prognosis, or patient-specific
+      inference, and must never replace empirical biomedical assessment.
+      Core operator/solver APIs are \emph{Provisional}; neural, probabilistic,
+      connectome, observation, dataset, criticality, and visualization layers
+      remain \emph{Experimental} and strictly model- and measurement-relative
+      under
+      \href{https://github.com/dave2k77/hpfracc/blob/main/docs/developer/domain-model-guardrails.md}{Domain Model Guardrails}.
+    \end{hpguardrail}
+    \vspace{2.5mm}%
+    {\sffamily\footnotesize\color{hpMuted}%
+      Typeset directly with XeLaTeX from \texttt{\detokenize{#8}}.}
+  \end{titlepage}%
+  \clearpage
+}

@@ -29,6 +29,18 @@ visualization, and experimental modeling layers documented in the
 - The [API contract](api/contract.md) and [API reference](api/reference.md)
   record supported interfaces and stability tiers. Numerical validation does
   not make the experimental layers stable.
+- Persona-driven handbooks are compiled via XeLaTeX as downloadable PDFs on the
+  [user manuals overview](guides/index.md)
+  ([Biomedical Researcher Manual (PDF)](guides/pdf/HPFRACC_Biomedical_Researcher_Manual.pdf)
+  and
+  [Computational Scientist Manual (PDF)](guides/pdf/HPFRACC_Computational_Scientist_Manual.pdf)).
+- Five portfolio- and thesis-grade [research project walkthroughs](projects/index.md)
+  with annotated reference solutions are built via XeLaTeX to PDF
+  ([Project 01](projects/pdf/HPFRACC_Project_01_Anomalous_Network_Flow.pdf),
+  [Project 02](projects/pdf/HPFRACC_Project_02_LeadField_Criticality_Bias.pdf),
+  [Project 03](projects/pdf/HPFRACC_Project_03_Graded_Mesh_History_Compression.pdf),
+  [Project 04](projects/pdf/HPFRACC_Project_04_SciML_Neural_FODE_fPINN.pdf),
+  [Project 05](projects/pdf/HPFRACC_Project_05_Bayesian_Identifiability_HMC_SBC.pdf)).
 - Step-by-step workflows are in the [research tutorials](tutorials/index.md).
 - The [release checklist](developer/release-checklist.md) is a candidate template,
   not an executed release record. Runtime provenance can be captured with

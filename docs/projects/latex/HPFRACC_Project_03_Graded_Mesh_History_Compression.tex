@@ -1,0 +1,283 @@
+\documentclass[10pt,a4paper,oneside]{report}
+\usepackage{hpfracc_project_common}
+
+\colorlet{hpAccent}{hpViolet}
+\hpRunningHeader{HPFRACC Project 03 --- Graded Meshes, Stiffness \& History Compression}
+
+\hypersetup{
+  pdftitle={HPFRACC Project 03: Graded-Mesh Boundary Layers, Stiff Solvers & History Compression},
+  pdfauthor={Davian Ricardo Chin and HPFRACC contributors},
+  pdfsubject={Numerical analysis of fractional operators and solvers in HPFRACC}
+}
+
+\begin{document}
+
+\hpprojectcover{PROJECT 03 OF 05}{%
+  Graded-Mesh Boundary Layers, Implicit Stiff Solvers \& Long-Horizon History Compression ($\Ord{N^2} \to \Ord{N}$)%
+}{Scientific Computing \& Numerical Analysis}{%
+  Core numerical-analysis benchmark suite isolating three decisive failure modes in fractional FDE software: nonsmooth $t^\alpha$ convergence stall, explicit stiff blowup, and quadratic memory bottlenecks.%
+}{%
+  Numerical ODE/FDE convergence analysis, Newton iteration, FFT convolution, and JAX \texttt{grad}/\texttt{jit}.%
+}{%
+  \texttt{hp.ops.caputo}, \texttt{hp.ops.select\_soe\_poles}, \texttt{hp.solvers.PredictorCorrector}, \texttt{hp.solvers.ImplicitPredictorCorrector}, \texttt{hp.solvers.NonUniformPredictorCorrector}, \texttt{hp.solvers.AdaptivePredictorCorrector}, \texttt{hp.viz.plot\_benchmark}%
+}{%
+  Fractional differential equations differ fundamentally from classical ODEs along three computational axes: initial weak singularities ($y'(t) \sim t^{\alpha-1}$ at $t \to 0^+$), non-local historical stiffness, and $\Ord{N^2}$ dense memory complexity. Naive uniform-grid explicit discretizations either lose asymptotic convergence order, blow up catastrophically under moderate stiffness, or become memory-bound at long horizons. In this project you measure all three pathologies quantitatively inside HPFRACC, verify Stynes graded-mesh restoration to $\Ord{N^{-(2-\alpha)}}$, compare explicit vs.\ Newton-implicit AD sensitivity, and benchmark FFT and \texttt{scaled\_tail} Sum-of-Exponentials (SOE) compression against exact full history.%
+}{docs/projects/latex/HPFRACC_Project_03_Graded_Mesh_History_Compression.tex}
+
+\tableofcontents
+\clearpage
+
+% ============================================================================
+\chapter{Research Motivation, Thesis Positioning \& Scope}
+% ============================================================================
+
+\section{The Three Computational Pillars of Fractional Numerical Analysis}
+
+Researchers transitioning from integer ODEs (\texttt{SciPy}, \texttt{Diffrax})
+to fractional models routinely encounter three unexpected numerical pitfalls:
+\begin{enumerate}
+  \item \textbf{Singular Initial Layer:} Even for the smooth linear FDE
+        $\Dcap{\alpha} y = -\lambda y$, the analytical solution $E_\alpha(-\lambda t^\alpha)$
+        has unbounded first derivative at $t=0$. Uniform meshes stall far short
+        of $O(\Delta t^{2-\alpha})$.
+  \item \textbf{Explicit Stiffness Instability:} Explicit Adams-Bashforth PECE
+        amplifies stiff steps $\lambda\,\Delta t^\alpha > c_\alpha$ exponentially,
+        whereas fixed-iteration Newton implicit solvers preserve boundedness and
+        differentiability.
+  \item \textbf{Non-Local History Cost:} Exact discrete convolution scales as
+        $\Ord{N^2}$ in time. Blindly truncating memory (\texttt{short\_memory})
+        or using poorly conditioned SOE fits (\texttt{legacy}) corrupts long-horizon
+        physics and reverse-mode order gradients $\partial/\partial \alpha$.
+\end{enumerate}
+
+\begin{hpcontractbox}[Core Validation Boundary]
+  \texttt{hp.ops.caputo}, \texttt{hp.solvers.PredictorCorrector},
+  \texttt{hp.solvers.ImplicitPredictorCorrector}, and
+  \texttt{hp.solvers.NonUniformPredictorCorrector} carry \emph{Provisional}
+  contract status. Uniform operators with \texttt{history="full"}, \texttt{"fft"},
+  \texttt{"short\_memory"}, and \texttt{"soe"} (\texttt{soe\_fit="scaled\_tail"})
+  support scalar \texttt{jit} and \texttt{grad}; \texttt{AdaptivePredictorCorrector}
+  freezes its realized mesh during differentiation (open tracking gap \texttt{SCI-001}).
+\end{hpcontractbox}
+
+% ============================================================================
+\chapter{Mathematical Formulation \& Complexity Analysis}
+% ============================================================================
+
+\section{Weakly Singular Convergence \& Graded Meshes}
+
+Consider the test problem $\Dcap{\alpha} y = -\lambda y$, $y(0) = 1$, whose exact
+solution $y(t) = E_\alpha(-\lambda t^\alpha) = 1 - \frac{\lambda t^\alpha}{\Gamma(1+\alpha)} + \cdots$
+places $f(t, y(t)) \in C^{0,\alpha}([0, T])$.
+On a graded mesh $t_k = T(k/N)^r$, quadrature error across the initial layer
+scales as $\Ord{N^{-r\alpha}}$ while interior smooth error scales as $\Ord{N^{-(2-\alpha)}}$.
+Balancing exponents gives the optimal grading parameter
+\begin{equation}
+  r_{\mathrm{opt}}(\alpha) = \frac{2 - \alpha}{\alpha}
+  \quad\Longrightarrow\quad
+  \|y - y_N\|_{\infty} = \Ord{N^{-(2 - \alpha)}}.
+\end{equation}
+
+\section{Operator Kernel Approximations}
+
+For uniform-grid sequences $x \in \R^{N \times d}$ with step $\Delta t$,
+HPFRACC evaluates Caputo L1 via four distinct algorithms:
+\begin{itemize}
+  \item \textbf{Full Reference (\texttt{full}):} Dense Toeplitz triangular sum,
+        $\Ord{N^2}$ ops, exact roundoff baseline.
+  \item \textbf{FFT Convolution (\texttt{fft}):} Zero-padded radix-2 FFT
+        evaluating the identical discrete convolution in $\Ord{N \log N}$ time.
+  \item \textbf{Windowed (\texttt{short\_memory}):} Truncates tail lags beyond
+        \texttt{window\_steps} ($W$); drops algebraic decay $k^{-\alpha}$.
+  \item \textbf{Recursive SOE (\texttt{soe}, \texttt{scaled\_tail}):} Approximates
+        history kernel weights via $M$ decaying exponentials
+        $\sum_{m=1}^M \omega_m e^{-s_m k}$, achieving $\Ord{N M}$ recurrence
+        (with chunked \texttt{lax.associative\_scan} in parallel mode on GPU).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=hpAccent, fill=hpTint, rounded corners=2pt, thick,
+              align=center, font=\sffamily\footnotesize, inner sep=4pt}
+]
+  % Left: Uniform vs Graded nodes
+  \node[font=\sffamily\bfseries\footnotesize, color=hpInk] at (2.8, 2.0) {Mesh Grading Near $t=0$ Singular Layer};
+  \draw[->] (0, 1.2) -- (5.6, 1.2) node[right, font=\footnotesize] {$t$};
+  \node[left, font=\sffamily\footnotesize] at (0, 1.2) {Uniform $r=1$};
+  \foreach \x in {0, 0.65, 1.3, 1.95, 2.6, 3.25, 3.9, 4.55, 5.2} {
+    \fill[hpCrimson] (\x, 1.2) circle (1.6pt);
+  }
+  \draw[->] (0, 0.4) -- (5.6, 0.4) node[right, font=\footnotesize] {$t$};
+  \node[left, font=\sffamily\footnotesize] at (0, 0.4) {Graded $r=3.44$};
+  \foreach \k in {0,1,2,3,4,5,6,7,8} {
+    \pgfmathsetmacro{\xg}{5.2*((\k/8.0)^3.444)}
+    \fill[hpAccent] (\xg, 0.4) circle (1.6pt);
+  }
+
+  % Right: Complexity comparison box
+  \node[box, minimum width=56mm] at (10.8, 1.0) {
+    \textbf{History Compression at $N=1024$}\\[3pt]
+    \texttt{full}: $\Ord{N^2}$, exact ($3.49$ ms)\\
+    \texttt{fft}: $\Ord{N\log N}$, $10^{-15}$ err ($0.05$ ms)\\
+    \texttt{soe} (\texttt{scaled\_tail}): $\Ord{NM}$, $2.4\times 10^{-3}$ err ($0.14$ ms)
+  };
+\end{tikzpicture}
+\caption{Project 03 dual numerical themes: clustered Stynes nodes resolving $t^\alpha$ curvature near $t=0$ (left) and asymptotic reduction of history complexity from $\Ord{N^2}$ to $\Ord{N \log N}$ and $\Ord{N M}$ (right).}
+\end{figure}
+
+% ============================================================================
+\chapter{Guided Implementation Roadmap}
+% ============================================================================
+
+Enable \texttt{jax\_enable\_x64=True} cleanly at startup so double precision
+exposes algorithmic convergence rather than \texttt{float32} noise floors.
+
+\begin{hptask}{Uniform vs.\ Graded Mesh Convergence on $E_{0.45}(-1.5 t^{0.45})$}{p3t1}
+Implement the $90$-term float64 Mittag-Leffler series reference for
+$\Dcap{0.45} y = -1.5 y$ on $t \in [0, 1.0]$. Sweep $N \in \{32, 64, 128, 256\}$
+with \texttt{hp.solvers.NonUniformPredictorCorrector} for both uniform ($r=1$) and
+Stynes graded ($r = (2-\alpha)/\alpha \approx 3.444$) grids. Print $\max |y - y_N|$
+and empirical order of convergence $\mathrm{EOC} = \log_2(e_N / e_{2N})$.
+\end{hptask}
+
+\begin{hptask}{Stiff Decay: Explicit Explosion vs.\ Implicit AD}{p3t2}
+Simulate $\Dcap{0.70} y = -15 y$ on $T = 1.6$ with coarse step $\Delta t = 0.08$.
+Compare \texttt{hp.solvers.PredictorCorrector} against
+\texttt{hp.solvers.ImplicitPredictorCorrector} (\texttt{newton\_iterations=4},
+\texttt{weight\_evaluation="stable"}). Inspect \texttt{solver\_info.diagnostics}
+for \texttt{newton\_converged} and \texttt{newton\_max\_scaled\_residual}, and
+check reverse-mode \texttt{jax.grad} for $\partial \mathcal{L}/\partial \lambda$
+and $\partial \mathcal{L}/\partial \alpha$ against central finite differences.
+\end{hptask}
+
+\begin{hptask}{Long-Horizon Operator Compression Audit}{p3t3}
+Call \texttt{hp.ops.select\_soe\_poles(order=0.65, n\_samples=1024, kernel="l1", tol=5e-3)}.
+Benchmark \texttt{hp.ops.caputo} at $n \in \{256, 512, 1024\}$ across
+\texttt{history="full"}, \texttt{"fft"}, \texttt{"short\_memory"} (\texttt{window\_steps=64}),
+\texttt{"soe"} (\texttt{legacy}), and \texttt{"soe"} (\texttt{scaled\_tail}) using
+compiled \texttt{@jax.jit} forward and $\partial/\partial\alpha$ gradient wrappers.
+\end{hptask}
+
+\begin{hptask}{Safe Extraction from Adaptive Meshes \& Benchmark Plot}{p3t4}
+Solve a smooth decay with \texttt{hp.solvers.AdaptivePredictorCorrector} on
+$t \in [0, 2.0]$. Read \texttt{solver\_info.diagnostics["valid\_mask"]} (a Python
+list of booleans) to slice the accepted prefix out of the $4098$-step buffer,
+and export a runtime comparison SVG using \texttt{hp.viz.plot\_benchmark}.
+\end{hptask}
+
+\begin{hppitfall}[Two Subtle Numerical Traps]
+\begin{enumerate}
+  \item \textbf{Smooth Constant Forcing Hides Graded Benefit:} Picking a benchmark
+        whose exact RHS reduces to a constant ($\Dcap{\alpha} y = c$) gives exact
+        machine-zero error on any grid. Always test against a genuinely non-constant
+        singular solution such as $E_\alpha(-\lambda t^\alpha)$.
+  \item \textbf{Do Not Mix Adaptive Padded Zeroes Into Metrics:} Reading
+        \texttt{latent\_state[-1]} directly on an adaptive result returns a padded
+        zero! Slice \texttt{n\_valid = sum(bool(v) for v in mask)} and take
+        index \texttt{n\_valid - 1}.
+\end{enumerate}
+\end{hppitfall}
+
+% ============================================================================
+\chapter{Self-Evaluation Rubric \& Verified Targets}
+% ============================================================================
+
+\section{Self-Assessment Grading Matrix}
+
+\begin{table}[H]
+\centering
+\caption{Project 03 self-evaluation rubric.}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l X X X@{}}
+\toprule
+Criterion & Pass Baseline & Strong Execution & Thesis / Paper Ready \\
+\midrule
+Graded Convergence & Graded beats uniform at $N=256$. & Uniform stalls around $10^{-3}$; graded reaches $1.3\times 10^{-4}$ with $\mathrm{EOC} \approx 1.58$. & Connects EOC cleanly to Stynes balancing $r=(2-\alpha)/\alpha$. \\
+Stiffness & Implicit stays bounded while explicit blows up. & Newton residual $< 10^{-9}$ and AD vs.\ FD gradient parity $< 10^{-6}$. & Notes coarse-step mild negativity ($-0.0603$) vs.\ positivity caveat. \\
+History Scaling & Runs all $5$ operator histories at $n=1024$. & \texttt{fft} $10^{-15}$ parity at $70\times$ speedup; \texttt{scaled\_tail} beats \texttt{legacy}. & Quantifies \texttt{grad} error wrt $\alpha$ across all approximations. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Measured Reference Benchmark Targets}
+
+\begin{table}[H]
+\centering
+\caption{Measured Part 1--3 numerical targets (\texttt{float64}, CPU, \texttt{jax==0.10.1}).}
+\begin{tabularx}{\textwidth}{@{}>{\small}l >{\small}l >{\small}r >{\small}r >{\small\raggedright\arraybackslash}X@{}}
+\toprule
+Benchmark Section & Configuration & Measured Metric & Ref.\ / EOC / Speedup & Notes \\
+\midrule
+Graded Mesh $N=128$ & Uniform $r=1$ & $1.0106\times 10^{-3}$ & EOC $=-1.314$ & Error rebounds \\
+Graded Mesh $N=256$ & Uniform $r=1$ & $1.0123\times 10^{-3}$ & EOC $=-0.002$ & Boundary stall \\
+Graded Mesh $N=128$ & Stynes $r=3.444$ & $3.9253\times 10^{-4}$ & EOC $=1.645$ & Monotonic decay \\
+Graded Mesh $N=256$ & Stynes $r=3.444$ & $1.3094\times 10^{-4}$ & EOC $=1.584$ & Theory $2-\alpha=1.55$ \\
+\midrule
+Stiff Explicit PECE & $\lambda=15, \Delta t=0.08$ & $y(T)=+8.6502\times 10^9$ & Blowup & Unstable step \\
+Stiff Implicit PECE & \texttt{stable}, $4$ iters & $y(T)=+0.0164$ & Res $=1.48\times 10^{-10}$ & Min $y=-0.0603$ \\
+Implicit AD vs.\ FD & $\partial\mathcal{L}/\partial\lambda,\ \partial\mathcal{L}/\partial\alpha$ & Rel $1.06\times 10^{-7}$ & Rel $1.28\times 10^{-9}$ & Exact AD sensitivities \\
+\midrule
+Op.\ $n=1024$ (\texttt{full}) & Dense reference & $3.485$ ms & Baseline & Exact $\Ord{N^2}$ \\
+Op.\ $n=1024$ (\texttt{fft}) & Exact FFT & $0.048$ ms & Fwd $1.22\times 10^{-15}$ & Grad rel $0.00$ ($72\times$) \\
+Op.\ $n=1024$ (\texttt{short\_mem}) & $W=64$ & $0.094$ ms & Fwd $6.19\times 10^{-1}$ & Grad rel $0.216$ \\
+Op.\ $n=1024$ (\texttt{soe\_legacy}) & $12$ poles & $0.147$ ms & Fwd $1.03\times 10^{0}$ & Unscaled tail fail \\
+Op.\ $n=1024$ (\texttt{soe\_scaled}) & $8$ auto poles & $0.139$ ms & Fwd $2.44\times 10^{-3}$ & Grad rel $3.35\times 10^{-3}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\chapter{PhD Thesis \& Publication Extensions}
+% ============================================================================
+
+\begin{hpextension}[High-Performance Numerical Analysis Extensions]
+\begin{enumerate}
+  \item \textbf{GPU Associative-Scan Benchmark:} On CUDA, sweep $N \in [256, 32768]$
+        comparing \texttt{soe\_scan="sequential"} vs.\ \texttt{soe\_scan="parallel"}
+        to verify the documented crossover (\texttt{docs/validation/capabilities.md}
+        records $8.32\times$ GPU speedup at $8192 \times 256$ over CPU).
+  \item \textbf{Nonlinear Stiff Implicit Limits:} Replicate HPFRACC's nonlinear
+        implicit audit ($\Dcap{\alpha} y = -\lambda y^3$) to characterize Newton
+        damping requirements near stiff turning points.
+  \item \textbf{Adaptive Error Calibration (\texttt{SCI-001}):} Compare
+        \texttt{error\_estimator="step\_doubling"} vs.\ \texttt{"subdivision"}
+        to help formalize history-aware adaptive error bounds.
+\end{enumerate}
+\end{hpextension}
+
+% ============================================================================
+\chapter{Annotated Reference Solution}
+% ============================================================================
+
+\section{Design Walkthrough (\texttt{[Part 1]}--\texttt{[Part 4]})}
+
+\begin{itemize}
+  \item \textbf{\texttt{[Part 1]} Spectral Singularity Test:} \texttt{exact\_ml}
+        uses a $90$-term float64 Mittag-Leffler series bounded over $t \in [0, 1]$.
+  \item \textbf{\texttt{[Part 2]} Diagnostics \& Gradient Parity:} Evaluates
+        explicit vs.\ implicit states and verifies both $\lambda$ and $\alpha$ AD
+        gradients inside \texttt{ImplicitPredictorCorrector}.
+  \item \textbf{\texttt{[Part 3]} Compiled Operator Timing:} Uses
+        \texttt{.block\_until\_ready()} across 5 repeated calls after JIT warmup.
+  \item \textbf{\texttt{[Part 4]} Padded Prefix Slicing:} Sums boolean elements
+        of \texttt{solver\_info.diagnostics["valid\_mask"]} explicitly as Python ints.
+\end{itemize}
+
+\section{Complete Source Code}
+
+\hpprojectcode{Project 03 Complete Annotated Reference Solution}{project_03_graded_mesh_history_compression.py}
+
+\section{Verified Console Output Summary}
+
+\begin{Verbatim}[fontsize=\footnotesize]
+[Part 1] uniform N=256: max_err=1.0123e-03 | eoc=-0.002
+         graded  N=256: max_err=1.3094e-04 | eoc= 1.584 (theory 2-alpha = 1.55)
+[Part 2] Explicit: min=+1.0000e+00, max=+8.6502e+09, y(T)=+8.6502e+09
+         Implicit: min=-0.0603, y(T)=+0.0164 | newton_conv=True | max_res=1.48e-10
+         Grad dL/dlam rel=1.06e-07 | Grad dL/da rel=1.28e-09
+[Part 3] selected_poles=8 (tol=5e-3, max_kernel_err=2.002e-03)
+         n=1024 full: 3.485ms | fft: 0.048ms (err 1.22e-15) | soe_scaled: 0.139ms (err 2.44e-03)
+[Part 4] Adaptive PECE buffer=4098 | valid=230 | final (t=2.000, y=0.2000)
+\end{Verbatim}
+
+\end{document}

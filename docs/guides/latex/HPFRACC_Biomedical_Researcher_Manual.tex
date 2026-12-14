@@ -1,0 +1,591 @@
+\documentclass[10pt,a4paper,oneside]{report}
+\usepackage{hpfracc_manual_common}
+
+\colorlet{hpAccent}{hpPrimary}
+\hpRunningHeader{HPFRACC --- Biomedical \& Bioengineering Researcher Manual}
+
+\hypersetup{
+  pdftitle={HPFRACC User Manual I: Biomedical \& Bioengineering Researcher Guide},
+  pdfauthor={Davian Ricardo Chin and HPFRACC contributors},
+  pdfsubject={Fractional calculus and synthetic brain modeling in HPFRACC}
+}
+
+\begin{document}
+
+\hpmakecover{HPFRACC User Manual I}{Biomedical \& Bioengineering Researcher Guide}{%
+  Biomedical engineers, bioengineers, and computational neuroscience researchers%
+}{%
+  A conceptual and use-case-driven handbook for designing, simulating, calibrating,
+  and interpreting fractional-order bioengineering and synthetic brain-dynamics
+  models in HPFRACC while respecting strict non-clinical research boundaries.%
+}{docs/guides/latex/HPFRACC_Biomedical_Researcher_Manual.tex}
+
+\tableofcontents
+\clearpage
+
+% ============================================================================
+\chapter{Why Fractional Dynamics in Bioengineering \& Computational Neuroscience?}
+% ============================================================================
+
+\section{Exponential Memory vs.\ Power-Law History}
+
+Classical compartmental bioengineering models and neural-mass equations rely on
+integer-order ordinary differential equations (ODEs). Consider linear first-order
+relaxation toward equilibrium with a single characteristic time constant $\tau > 0$:
+\begin{equation}
+  \frac{dy(t)}{dt} = -\frac{y(t)}{\tau}, \qquad y(0) = y_0
+  \quad\Longrightarrow\quad
+  y(t) = y_0 \exp\!\left(-\frac{t}{\tau}\right).
+\end{equation}
+An integer-order ODE is \textbf{Markovian}: the instantaneous rate of change
+depends solely on the current state $y(t)$, and perturbations decay exponentially
+on a single fixed timescale $\tau$.
+
+Real biological tissues and multi-scale neural circuits rarely relax on a single
+timescale. Viscoelastic extracellular matrices, heterogeneous microvascular
+perfusion, sub-diffusive intracellular transport, and cortical spike-frequency
+adaptation across interacting ion channels often display \emph{power-law
+memory} spanning decades of time and frequency. Replacing the classical time
+derivative with the \textbf{Caputo fractional derivative} of order $0 < \alpha < 1$,
+\begin{equation}
+  \Dcap{\alpha} y(t)
+  = \frac{1}{\Gamma(1 - \alpha)} \int_0^t (t - s)^{-\alpha}\, y'(s)\, ds,
+\end{equation}
+transforms model dynamics in two essential ways:
+\begin{enumerate}
+  \item \textbf{Non-local temporal memory:} Every historical state velocity
+        $y'(s)$ from $s = 0$ to $t$ contributes via the weakly singular power-law
+        kernel $(t - s)^{-\alpha}$. Smaller values of $\alpha$ weight the distant
+        past more heavily.
+  \item \textbf{Mittag--Leffler relaxation:} Solving $\Dcap{\alpha} y(t) = -y(t)/\tau$
+        with $y(0) = y_0$ yields the one-parameter Mittag--Leffler trajectory
+        \begin{equation}
+          y(t) = y_0 \, \ML{\alpha}\!\left(-\frac{t^\alpha}{\tau}\right),
+          \qquad
+          \ML{\alpha}(z) = \sum_{k=0}^{\infty} \frac{z^k}{\Gamma(\alpha k + 1)}.
+        \end{equation}
+\end{enumerate}
+
+Unlike an exponential curve, $\ML{\alpha}(-t^\alpha / \tau)$ exhibits both a
+\textbf{fast initial drop} near $t = 0^+$ (with vertical initial tangent
+$y'(t) \sim t^{\alpha - 1}$) and a \textbf{heavy algebraic tail}:
+\begin{equation}
+  \ML{\alpha}\!\left(-\frac{t^\alpha}{\tau}\right)
+  \sim \frac{\tau}{\Gamma(1 - \alpha)}\, t^{-\alpha}
+  \qquad (t \to \infty).
+\end{equation}
+One single scalar parameter $\alpha \in (0, 1)$ smoothly interpolates across a
+continuum of relaxation timescales without adding dozens of hidden exponential
+compartments.
+
+\section{\texorpdfstring{Phenomenological Meaning of $\alpha \in (0, 1)$}{Phenomenological Meaning of alpha}}
+
+\begin{table}[H]
+  \centering
+  \caption{Phenomenological interpretation of fractional order $\alpha$ across modeling regimes.}
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Order Regime} & \textbf{Memory Weighting} & \textbf{Relaxation \& Spectral Signature} & \textbf{Typical Bioengineering Hypothesis} \\
+    \midrule
+    $\alpha \to 1^-$ &
+    Short-lived memory; recovers integer $dy/dt$ &
+    Exponential-like relaxation; classical Markovian spectrum &
+    Baseline control reproducing standard integer-order compartmental or Wilson--Cowan dynamics \\
+    $0.7 \le \alpha \le 0.9$ &
+    Moderate power-law tail &
+    Sharp onset plus sustained adaptation tail; broadband $1/f^\gamma$ aperiodic decay &
+    Multi-timescale neural adaptation proxy; fractional viscoelastic or vascular compliance proxy \\
+    $0.5 < \alpha < 0.7$ &
+    Strong long-range memory &
+    Stretched startup and heavy tail; square-integrable white-noise FSDE regime &
+    Strong viscoelastic hysteresis or anomalous sub-diffusion studies \\
+    $0 < \alpha \le 0.5$ &
+    Extreme history persistence &
+    Steep origin singularity $t^{\alpha-1}$; white-noise FSDE variance integral diverges &
+    Strictly deterministic sub-diffusive models; \textbf{out of bounds for additive FSDEs} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Epistemic Boundaries \& API Stability Tiers}
+
+Numerical validation in HPFRACC establishes that discrete operators and solvers
+integrate given mathematical equations within documented bounds; it does
+\textbf{not} certify physiological realism or clinical safety. Every public
+namespace carries a stability tier declared in the API contract:
+
+\begin{table}[H]
+  \centering
+  \caption{HPFRACC v0.1 stability tiers and epistemic boundaries.}
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\textwidth}{@{}>{\sffamily\bfseries}p{1.8cm} >{\raggedright\arraybackslash}p{6.5cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Tier} & \textbf{Public Surface} & \textbf{Validated Scope} & \textbf{Disallowed Claims} \\
+    \midrule
+    Stable &
+    \texttt{hp.\_\_version\_\_}, \texttt{hp.ops}, \texttt{hp.solvers}, \texttt{hp.config}, \texttt{hp.metrics} (namespace names) &
+    Top-level module layout and structured provenance export &
+    Biological realism or stability of member experimental functions \\
+    Provisional &
+    \texttt{hp.ops.*}, \texttt{hp.solvers.simulate},
+    \texttt{hp.solvers.PredictorCorrector},
+    \texttt{hp.solvers.ImplicitPredictorCorrector},
+    \texttt{hp.solvers.NonUniformPredictorCorrector},
+    \texttt{hp.solvers.AdaptivePredictorCorrector},
+    \texttt{hp.cli} &
+    Audited discretizations ($0 < \alpha < 1$), convergence orders, \texttt{jit}/\texttt{grad} parity, GPU TF32 protection &
+    Arbitrary nonlinear stiff accuracy outside explicitly checked tolerances \\
+    Experimental &
+    \texttt{hp.nn}, \texttt{hp.train}, \texttt{hp.prob}, \texttt{hp.brain}, \texttt{hp.observe}, \texttt{hp.metrics.*}, \texttt{hp.data}, \texttt{hp.viz}, \texttt{hp.solvers.BoundedForcing}, \texttt{hp.solvers.AdaptiveForcingQuadrature} &
+    Differentiable SciML, VI/HMC/SBC, Wilson--Cowan proxies, linear lead fields, criticality metrics, SVG plots &
+    Clinical validity, diagnostic biomarker claims, or subject-specific clinical predictions \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{hpguardrail}
+  Before reporting any synthetic network or criticality finding, review
+  \href{https://github.com/dave2k77/hpfracc/blob/main/docs/developer/domain-model-guardrails.md}{Domain Model Guardrails}
+  and
+  \href{https://github.com/dave2k77/hpfracc/blob/main/RESEARCH_USAGE.md}{RESEARCH\_USAGE.md}.
+  HPFRACC outputs are strictly model- and measurement-relative.
+\end{hpguardrail}
+
+% ============================================================================
+\chapter{Setup, Provenance, and the Modeling Workflow}
+% ============================================================================
+
+\section{Installing and Inspecting Runtime Provenance}
+
+Install HPFRACC directly from PyPI (single runtime dependency:
+\texttt{jax>=0.4.30}). On Linux x86-64 NVIDIA CUDA 13 systems, install the
+optional GPU extra \texttt{hpfracc[cuda13]}. Package import stays lazy so
+CLI/metadata inspection never triggers unnecessary accelerator setup; calling
+\texttt{hp.config.current\_provenance()} records active device, JAX version,
+and 64-bit precision flags (\texttt{jax\_enable\_x64}).
+
+\hpcodefile{Python}{Verify environment, runtime backend, and research notice}{biomed_ch2_provenance.py}
+
+\section{End-to-End Study Pipeline}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    node distance=6mm and 8mm,
+    box/.style={
+      rectangle, rounded corners=3pt, draw=hpAccent, thick, fill=hpTint,
+      text width=4.8cm, minimum height=1.05cm, align=center, font=\sffamily\small
+    },
+    branch/.style={
+      rectangle, rounded corners=3pt, draw=hpTeal, thick, fill=hpTealBg,
+      text width=4.3cm, minimum height=1.15cm, align=center, font=\sffamily\small
+    },
+    arr/.style={-{Stealth[length=2.4mm]}, thick, color=hpAccent}
+  ]
+    \node[box] (eq) {\textbf{1. Hypothesis \& Equations}\\$f(t, y, \theta),\ \alpha \in (0, 1)$};
+    \node[box, below=of eq] (sol) {\textbf{2. Time Grid \& Solver}\\PECE / Implicit / Graded / Adaptive};
+    \node[box, below=of sol] (lat) {\textbf{3. Latent Simulation}\\ \texttt{SimulationResult} $(T, \dots)$};
+    \node[branch, below left=8mm and -8mm of lat] (obs) {\textbf{4a. Forward Observation}\\ \texttt{LinearLeadField} + Noise};
+    \node[branch, below right=8mm and -8mm of lat] (inf) {\textbf{4b. SciML / Bayesian UQ}\\ \texttt{NeuralFODE} $\to$ VI $\to$ HMC};
+    \node[box, below=of obs] (met) {\textbf{5a. Criticality Metrics}\\PSD Slope, DFA, Avalanches, $\sigma$};
+    \node[box, below=of inf] (ppc) {\textbf{5b. Validation Checks}\\$\hat{R}$, ESS, PPC Coverage, SBC};
+    \node[box, below=22mm of lat, text width=8.5cm] (man) {\textbf{6. Provenance, SHA-256 Manifest \& SVG Artifacts}\\ \texttt{ExperimentConfig} / \texttt{ExperimentManifest} / \texttt{PlotArtifact}};
+
+    \draw[arr] (eq) -- (sol);
+    \draw[arr] (sol) -- (lat);
+    \draw[arr] (lat) -- (obs);
+    \draw[arr] (lat) -- (inf);
+    \draw[arr] (obs) -- (met);
+    \draw[arr] (inf) -- (ppc);
+    \draw[arr] (met) |- (man);
+    \draw[arr] (ppc) |- (man);
+  \end{tikzpicture}
+  \caption{Standard bioengineering and computational modeling workflow in HPFRACC.}
+\end{figure}
+
+\section{Four Non-Negotiable Coding Conventions}
+
+\begin{enumerate}
+  \item \textbf{Leading time axis (\texttt{axis=0}):} Operator inputs
+        $(T, \dots)$ and solver trajectories always place time first. Never
+        pass channel-first arrays \texttt{(channels, time)} expecting automatic
+        transposition.
+  \item \textbf{Fixed dynamics signature:} Every drift or diffusion callable
+        follows \texttt{f(t, state, params, *, rng\_key=None, inputs=None)},
+        even when deterministic.
+  \item \textbf{Explicit JAX PRNG keys:} All stochastic routines
+        (\texttt{hp.brain.random\_modular}, \texttt{hp.prob.simulate\_stochastic},
+        \texttt{hp.prob.sample\_hmc}, bootstrap intervals in
+        \texttt{hp.metrics.criticality.report}) accept explicit \texttt{PRNGKey}
+        handles rather than mutating hidden global random state.
+  \item \textbf{Explicit dtype typing:} When \texttt{JAX\_ENABLE\_X64=1} is
+        enabled globally, type \texttt{order = jnp.asarray(alpha, dtype=ts.dtype)}
+        so \texttt{float32} pipelines stay \texttt{float32}.
+\end{enumerate}
+
+% ============================================================================
+\chapter{Use-Case 1 --- Single-Compartment Fractional Relaxation}
+% ============================================================================
+
+\section{Formulating a Driven Fractional Compartment}
+
+A canonical bioengineering compartment model (for normalized tissue creep strain,
+viscoelastic stress relaxation, or neural spike-frequency adaptation $y(t)$ driven
+by input $u(t)$) satisfies:
+\begin{equation}
+  \Dcap{\alpha} y(t) = \frac{u(t) - y(t)}{\tau},
+  \qquad y(0) = y_0, \qquad 0 < \alpha < 1, \quad \tau > 0.
+\end{equation}
+For constant step excitation $u(t) = u_\infty$ and $y_0 = 0$, the exact response
+is $y(t) = u_\infty \bigl(1 - \ML{\alpha}(-t^\alpha/\tau)\bigr)$. Smaller
+$\alpha$ amplifies early responsiveness ($t \ll \tau$) while producing markedly
+slower algebraic equilibration at long times ($t \gg \tau$).
+
+\section{Plain-Language Solver Selection Guide}
+
+\begin{table}[H]
+  \centering
+  \caption{Matching physical problem structure to HPFRACC solvers.}
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{6.5cm} >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Problem Scenario} & \textbf{Recommended Solver} & \textbf{Practical Settings \& Checks} \\
+    \midrule
+    Smooth non-stiff uniform exploration &
+    \texttt{hp.solvers.PredictorCorrector} &
+    Select \texttt{weight\_evaluation="stable"} for minimal \texttt{float32} roundoff; \texttt{"direct"} is also cancellation-repaired. \\
+    Stiff decay, fast inhibition, or larger $\Delta t$ &
+    \texttt{hp.solvers.ImplicitPredictorCorrector} &
+    Verify \texttt{newton\_converged} is all \texttt{True}; refine $\Delta t$ to guard against coarse-step positivity loss. \\
+    Sharp initial $t^\alpha$ boundary layer &
+    \texttt{hp.solvers.NonUniformPredictorCorrector} &
+    Supply graded grid $t_j = T (j/N)^r$ ($r > 1$, e.g.\ $r = 2$) clustering points near $t = 0$. \\
+    Variable step sizing on unknown stiffness &
+    \texttt{hp.solvers.AdaptivePredictorCorrector} &
+    Mask padded trajectories via \texttt{valid\_mask} and inspect \texttt{diagnostics["success"]}. \\
+    Prescribed $C^2$ time forcing (\emph{Experimental}) &
+    \texttt{hp.solvers.AdaptiveForcingQuadrature} + \texttt{hp.solvers.BoundedForcing} &
+    Requires global curvature bound $M \ge \max_t |q''(t)|$; no state feedback. \\
+    Additive Gaussian noise excitation (\emph{Experimental}) &
+    \texttt{hp.prob.simulate\_stochastic} / \texttt{hp.prob.simulate\_stochastic\_ensemble} &
+    Requires $0.5 < \alpha < 1$ and \texttt{PredictorCorrector(..., weight\_evaluation="direct")}. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Runnable Example: Comparing Memory Orders \& SVG Export}
+
+The script below integrates step responses across $\alpha \in \{0.55, 0.75, 0.95\}$,
+checks Newton convergence on a stiff rate, and saves a self-contained vector
+SVG chart via \texttt{hp.viz.plot\_trajectory}.
+
+\hpcodefile{Python}{Single-compartment relaxation sweep and implicit check}{biomed_ch3_relaxation.py}
+
+\begin{hpnote}[Interpreting the Relaxation Tradeoff]
+  Observed outputs highlight the algebraic tail of fractional memory: while
+  lower $\alpha$ accelerates very early startup near $t \ll 1$, already by
+  $t = 1.0$ the heavier memory tail slows approach to equilibrium
+  ($y(1.0) = 0.4654$ at $\alpha=0.55$ vs.\ $0.4869$ at $\alpha=0.95$), widening
+  to $0.8070$ vs.\ $0.9891$ at $t = 12.0$. Algebraic Newton convergence
+  (\texttt{newton\_converged = True}) verifies solving the nonlinear discrete
+  step; always halve $\Delta t$ to confirm discretization accuracy.
+\end{hpnote}
+
+% ============================================================================
+\chapter{Use-Case 2 --- Synthetic Multi-Region Brain Network Models}
+% ============================================================================
+
+\begin{hpguardrail}
+  \texttt{hp.brain} and \texttt{hp.observe} implement \textbf{experimental}
+  mathematical network proxies. They are \emph{not} biophysical cortical columns
+  or anatomical Maxwell/BEM head models and carry no clinical or diagnostic claims.
+\end{hpguardrail}
+
+\section{Connectome, Node Equations, and Matignon Stability}
+
+\subsection{Modular Structural Connectivity (\texttt{hp.brain.random\_modular})}
+
+\texttt{hp.brain.random\_modular} generates an $(N \times N)$ structural
+connectivity matrix $W$ partitioned into $M$ balanced modules with intra-module
+connection probability $p_{\mathrm{intra}}$, inter-module probability
+$p_{\mathrm{inter}}$, zero diagonal self-links, and row-target / column-source
+multiplication $(W \mathbf{E})_i = \sum_{j=1}^N W_{ij} E_j$. Choosing
+\texttt{normalize="spectral\_radius"} rescales $W$ so its spectral radius
+$\rho(W)$ equals \texttt{target\_spectral\_radius} (default $1.0$), anchoring
+global coupling gain $g$ comparably across graphs.
+
+\subsection{Fractional Wilson--Cowan Nodes (\texttt{hp.brain.FractionalWilsonCowan})}
+
+At each region $i = 1, \dots, N$, state $(E_i(t), I_i(t)) \in \R^2$ obeys coupled
+Caputo population equations:
+\begin{align}
+  \Dcap{\alpha} E_i &= \frac{1}{\tau_e}
+  \Bigl[-E_i + (1 - r_e E_i)\, S_e\!\bigl(c_{ee} E_i - c_{ei} I_i + g (W \mathbf{E})_i + p_{\mathrm{ext}} + p_{\mathrm{in}} - \theta_e\bigr)\Bigr], \\
+  \Dcap{\alpha} I_i &= \frac{1}{\tau_i}
+  \Bigl[-I_i + (1 - r_i I_i)\, S_i\!\bigl(c_{ie} E_i - c_{ii} I_i + q_{\mathrm{ext}} + q_{\mathrm{in}} - \theta_i\bigr)\Bigr],
+\end{align}
+where $S_k(u) = \bigl(1 + \exp(-a_k u)\bigr)^{-1}$ is the logistic transfer
+function.
+
+\begin{table}[H]
+  \centering
+  \caption{Default parameters for \texttt{hp.brain.FractionalWilsonCowan}.}
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm} r >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Parameter} & \textbf{Default} & \textbf{Model Role} \\
+    \midrule
+    \texttt{tau\_e}, \texttt{tau\_i} & $1.0,\ 2.0$ & Excitatory / inhibitory relaxation constants ($> 0$) \\
+    \texttt{c\_ee}, \texttt{c\_ei} & $12.0,\ 4.0$ & Local $E \to E$ excitation and $I \to E$ inhibition gains \\
+    \texttt{c\_ie}, \texttt{c\_ii} & $13.0,\ 11.0$ & Local $E \to I$ drive and $I \to I$ self-inhibition \\
+    \texttt{a\_e}, \texttt{a\_i} & $1.2,\ 1.0$ & Sigmoid transfer slopes ($> 0$) \\
+    \texttt{theta\_e}, \texttt{theta\_i} & $2.8,\ 4.0$ & Sigmoid threshold offsets \\
+    \texttt{r\_e}, \texttt{r\_i} & $0.0,\ 0.0$ & Refractory saturation constants ($\ge 0$) \\
+    \texttt{coupling\_strength} ($g$) & $1.0$ & Global long-range excitatory coupling scalar \\
+    \texttt{p\_ext}, \texttt{q\_ext} & $1.25,\ 0.0$ & Constant external drives ($p_{\mathrm{in}}, q_{\mathrm{in}}$ via \texttt{inputs}) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Linearized Regime Analysis via \texttt{node\_model.jacobian}}
+
+Because \texttt{FractionalWilsonCowan.jacobian(state, params)} computes exact
+forward-mode autodiff Jacobians $J \in \R^{2N \times 2N}$, you can analyze
+linear stability of an operating point using \textbf{Matignon's fractional
+stability criterion} (1996): an equilibrium is asymptotically stable for
+$0 < \alpha < 1$ if and only if every eigenvalue $\lambda_k$ of $J$ satisfies
+\begin{equation}
+  \bigl|\argz(\lambda_k)\bigr| > \frac{\alpha \pi}{2}.
+\end{equation}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.15]
+    % Unstable sector for alpha = 0.7 (+/- 63 deg)
+    \fill[hpCrimsonBg] (0,0) -- (63:2.4cm) arc (63:-63:2.4cm) -- cycle;
+    \fill[hpTealBg, opacity=0.7] (0,0) -- (63:2.4cm) arc (63:297:2.4cm) -- cycle;
+    % Axes
+    \draw[-{Stealth[length=2mm]}, color=hpMuted] (-2.7,0) -- (2.7,0) node[right, font=\footnotesize] {$\operatorname{Re}(\lambda)$};
+    \draw[-{Stealth[length=2mm]}, color=hpMuted] (0,-2.3) -- (0,2.3) node[above, font=\footnotesize] {$\operatorname{Im}(\lambda)$};
+    % Integer stability boundary (Im axis)
+    \draw[dashed, thick, hpMuted] (0,-2.1) -- (0,2.1);
+    % Fractional rays (+/- alpha*pi/2)
+    \draw[very thick, hpCrimson] (0,0) -- (63:2.45cm);
+    \draw[very thick, hpCrimson] (0,0) -- (-63:2.45cm);
+    % Angle arc
+    \draw[thick, hpInk] (0.65,0) arc (0:63:0.65cm);
+    \node[font=\scriptsize\sffamily] at (32:0.96cm) {$\frac{\alpha\pi}{2}$};
+    % Annotations
+    \node[font=\sffamily\footnotesize\bfseries, color=hpTeal, align=center] at (-1.55,1.45) {Stable Sector\\$|\argz(\lambda)| > \frac{\alpha\pi}{2}$};
+    \node[font=\sffamily\footnotesize\bfseries, color=hpCrimson, align=center] at (1.85,0.32) {Unstable\\Sector};
+    \node[font=\footnotesize, color=hpAccent, align=left] at (-1.55,-1.45) {Includes $\operatorname{Re}(\lambda)>0$ when\\$|\argz(\lambda)| \in (\frac{\alpha\pi}{2}, \frac{\pi}{2}]$};
+    % Sample eigenvalue
+    \fill[hpInk] (74:1.65cm) circle (1.8pt) node[above right, font=\footnotesize] {$\lambda$};
+  \end{tikzpicture}
+  \caption{Matignon stability wedge for fractional-order systems ($0 < \alpha < 1$). Decreasing $\alpha$ widens the stable region beyond the integer left half-plane.}
+\end{figure}
+
+\section{Forward Sensor Model (\texttt{hp.observe}) \& Runnable Network}
+
+\texttt{hp.observe.LinearLeadField} projects latent trajectories
+$\mathbf{S}(t) \in \R^{N}$ (defaulting to excitatory states $E_i$ when state
+dimension is $2$) to $C$ sensor channels via
+\begin{equation}
+  \mathbf{Y}(t) = \mathbf{S}(t) M^\top + \boldsymbol{\varepsilon}(t),
+  \qquad M \in \R^{C \times N},
+\end{equation}
+where \texttt{LinearLeadField.synthetic} builds a smooth spatial proximity
+kernel on the unit circle with optional average-reference subtraction
+(\texttt{zero\_mean\_reference=True}). Always distinguish \emph{latent} space
+from \emph{observed} space: spatial mixing in $M$ injects inter-channel
+correlations even across weakly coupled nodes.
+
+\hpcodefile{Python}{Stochastic PhantomBrain simulation, Jacobian probe, and SVG export}{biomed_ch4_phantom.py}
+
+% ============================================================================
+\chapter{Use-Case 3 --- Regime Sweeps, Spectral \& Criticality Analysis}
+% ============================================================================
+
+\section{Multi-Regime Synthetic Benchmarks (\texttt{hp.data})}
+
+Before applying spectral or criticality estimators to empirical recordings,
+verify estimator behavior on controlled synthetic regimes generated with
+\texttt{hp.data.generate\_synthetic\_eeg} and persisted cleanly without Python
+\texttt{pickle} via \texttt{hp.data.save\_synthetic\_dataset} /
+\texttt{hp.data.load\_synthetic\_dataset}.
+
+\begin{table}[H]
+  \centering
+  \caption{Built-in synthetic regimes in \texttt{hp.data.default\_regime\_specs()}.}
+  \renewcommand{\arraystretch}{1.18}
+  \begin{tabularx}{\textwidth}{@{}l r r r r >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Regime Label} & \textbf{$g$} & \textbf{$p_{\mathrm{ext}}$} & \textbf{$c_{ei}$} & \textbf{$\alpha$} & \textbf{Structural Design Role} \\
+    \midrule
+    \texttt{subcritical} & $0.20$ & $-0.20$ & $12.0$ & $0.65$ & Damped, low-coupling regime \\
+    \texttt{near\_critical} & $0.45$ & $0.30$ & $12.0$ & $0.80$ & Intermediate coupling and memory persistence \\
+    \texttt{supercritical} & $2.50$ & $0.30$ & $12.0$ & $0.90$ & High-coupling, slow-decay regime \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Metric Definitions, Interpretation \& Pitfalls (\texttt{hp.metrics})}
+
+\begin{enumerate}
+  \item \textbf{Welch PSD \& Aperiodic Slope (\texttt{hp.metrics.power\_spectral\_density}, \texttt{hp.metrics.psd\_slope}):}
+        Computes one-sided Parseval-normalized Welch PSD estimates (scaling
+        $\Delta t / \sum_m w_m^2$ with doubled interior frequency bins) and
+        fits
+        \begin{equation}
+          \log_{10} P(f) = c + \beta \log_{10} f, \qquad f \in [f_{\min}, f_{\max}].
+        \end{equation}
+        By convention, \texttt{point} equals signed $\beta$ ($\beta \approx 0$
+        white noise; $\beta \approx -2$ Brownian walk; $\beta \approx -2\alpha$
+        for additive fractional noise $\Dcap{\alpha} y = \xi$), whereas
+        \texttt{diagnostics["aperiodic\_exponent"]} stores $-\beta > 0$.
+        Beware spectral knees and Nyquist proximity near $1/(2\Delta t)$.
+  \item \textbf{Detrended Fluctuation Analysis (\texttt{hp.metrics.dfa\_exponent}):}
+        Integrates zero-meaned series $X_t = \sum_{k=1}^t (x_k - \bar{x})$,
+        detrends local linear trends in log-spaced boxes of size $s$, and fits
+        $F(s) \propto s^{\alpha_{\mathrm{DFA}}}$ ($\approx 0.5$ white noise,
+        $\approx 1.0$ pink $1/f$ correlations, $\approx 1.5$ Brownian).
+        Requires $n_{\mathrm{time}} \ge 16$; shorter series return
+        \texttt{valid=False}.
+  \item \textbf{Avalanche Size Exponent (\texttt{hp.metrics.avalanche\_metrics}):}
+        Z-scores each channel, thresholds excursions (\texttt{threshold\_sd}),
+        groups contiguous active time bins into cascades $\{S_k\}_{k=1}^N$, and
+        computes the discrete Clauset--Shalizi--Newman maximum-likelihood estimator
+        \begin{equation}
+          \hat{\tau} = 1 + \frac{N}{\sum_{k=1}^{N} \ln\!\left(S_k / 0.5\right)}.
+        \end{equation}
+        If fewer than \texttt{min\_avalanches} cascades occur or variance vanishes,
+        HPFRACC sets \texttt{valid=False} and \texttt{point=None} rather than
+        returning a spurious number. Lead-field mixing artificially synchronizes
+        channels and alters $\hat{\tau}$ and cascade counts.
+  \item \textbf{Branching Ratio (\texttt{hp.metrics.branching\_ratio}):}
+        Default \texttt{mode="ols"} estimates centered lag-1 slope $m$ in
+        $x_{t+1} \approx a + m x_t$ ($< 1$ damped, $\approx 1$ persistent,
+        $> 1$ locally expanding within finite windows); \texttt{mode="ratio"}
+        computes active-bin ratio $A_{t+1}/A_t$. Note that heavy fractional
+        memory ($\alpha < 1$) naturally raises lag-1 autocorrelation even
+        without critical branching.
+  \item \textbf{Point vs.\ Interval Separation:}
+        Always examine \texttt{CriticalityReport.interval\_estimates} alongside
+        \texttt{point\_estimates} returned by
+        \texttt{hp.metrics.criticality.report}. Supplying \texttt{rng\_key} uses
+        JAX percentile bootstrapping; omitting \texttt{rng\_key} produces
+        deterministic analytic or channel-SE intervals.
+\end{enumerate}
+
+\section{Runnable Example: Regime Dataset, Criticality Report \& Plots}
+
+\hpcodefile{Python}{Multi-regime synthetic EEG, dataset persistence, and criticality report}{biomed_ch5_criticality.py}
+
+% ============================================================================
+\chapter{Use-Case 4 --- Parameter Estimation, Identifiability \& UQ}
+% ============================================================================
+
+\section{Why Point Fitting Misleads in Fractional Systems}
+
+In fractional dynamical systems, relaxation timescales $\tau$, network gain $g$,
+and memory order $\alpha$ commonly exhibit strong posterior tradeoffs along curved
+ridges of the log-likelihood: slightly lower $\alpha$ paired with smaller $\tau$
+can fit finite noisy horizons nearly equally well. Reporting a single optimizer
+solution hides severe parameter uncertainty.
+
+HPFRACC pairs fast deterministic recovery with calibrated pure-JAX Bayesian
+inference:
+\begin{enumerate}
+  \item \textbf{Point check (\texttt{hp.nn.NeuralFODE} + \texttt{hp.train.Trainer}):}
+        Verify smooth gradient flow and locate an initial basin.
+  \item \textbf{Warm-start approximation (\texttt{hp.prob.fit\_vi} or \texttt{hp.prob.grid\_calibrate\_scalar}):}
+        Fit a diagonal mean-field Gaussian posterior $\mathcal{N}(\mu, \mathrm{diag}(\sigma^2))$
+        via ELBO optimization.
+  \item \textbf{Multi-chain HMC (\texttt{hp.prob.sample\_hmc}):}
+        Initialize chains at \texttt{vi\_res.loc}, then inspect split
+        $\hat{R}$ (\texttt{rhat} $< 1.05$), effective sample size (\texttt{ess}),
+        and \texttt{n\_divergences} ($0$ desired).
+  \item \textbf{Model checks (\texttt{hp.prob.posterior\_predictive\_check}, \texttt{hp.prob.simulation\_based\_calibration}):}
+        Verify empirical credible coverage tracks \texttt{nominal\_coverage},
+        and run SBC rank-uniformity tests when proposing new priors/models.
+\end{enumerate}
+
+\section{\texorpdfstring{Runnable Example: Recovery $\to$ VI Warm-Start $\to$ HMC $\to$ PPC}{Runnable Example: Recovery -> VI Warm-Start -> HMC -> PPC}}
+
+\hpcodefile{Python}{Differentiable fitting, VI initialization, multi-chain HMC, and PPC}{biomed_ch6_inference.py}
+
+\begin{hppitfall}[Inferring Constrained Parameters in HMC]
+  \texttt{hp.prob.sample\_hmc} operates on unconstrained real spaces $\R^d$.
+  When inferring $\alpha \in (0, 1)$, transform an unconstrained variable
+  $\eta \in \R$ via $\alpha = \sigma(\eta)$ and add the log-Jacobian
+  $\log\sigma(\eta) + \log\sigma(-\eta)$ to \texttt{log\_post}. A worked
+  implementation appears in Chapter~5 of the
+  \href{https://github.com/dave2k77/hpfracc/blob/main/docs/guides/pdf/HPFRACC_Computational_Scientist_Manual.pdf}{Computational Scientist Manual}.
+\end{hppitfall}
+
+% ============================================================================
+\chapter{Experimental Rigor, Sensitivity Protocols \& Reporting}
+% ============================================================================
+
+\section{Mandatory 5-Axis Sensitivity Protocol}
+
+Before interpreting any synthetic model finding, test sensitivity across five
+mandatory axes:
+\begin{enumerate}
+  \item \textbf{Timestep refinement ($\Delta t$):} Compare $\Delta t$ against
+        $\Delta t / 2$ (and \texttt{weight\_evaluation="stable"}).
+  \item \textbf{Fractional order ($\alpha$):} Sweep across Markovian-like
+        ($0.95$), intermediate ($0.75$), and strong-memory ($0.55$) settings.
+  \item \textbf{Structural parameter perturbations:} Perturb $g$, $p_{\mathrm{ext}}$,
+        and $c_{ei}$ around nominal points to detect fragile bifurcations.
+  \item \textbf{Random seed ensembles:} Vary explicit \texttt{PRNGKey} seeds for
+        both connectome wiring and FSDE/noise draws.
+  \item \textbf{Observation transform \& SNR:} Compare latent source metrics
+        against linear lead-field sensor projections across noise levels.
+\end{enumerate}
+
+\section{CLI Workflows \& Reproducible Manifests}
+
+\texttt{hp.config.ExperimentConfig}, \texttt{hp.config.run\_experiment}, and
+\texttt{hp.config.verify\_manifest} freeze canonical config hashes, output
+files, SVG plots, and runtime provenance inside SHA-256 checksummed manifests:
+
+\hpcodefile{Bash}{CLI provenance, manifest execution, and criticality validation}{biomed_ch7_cli.sh}
+
+\section{Pre-Publication Checklist \& Troubleshooting}
+
+Record: (1) HPFRACC version and git commit/tag; (2) runtime backend
+(\texttt{cpu} vs.\ \texttt{cuda}), device name, and \texttt{jax\_enable\_x64};
+(3) exact solver, grid, \texttt{weight\_evaluation}, and $\alpha$; (4) PRNG
+seeds and manifest verification output; and (5) explicit \texttt{Provisional}
+vs.\ \texttt{Experimental} scope statements per \texttt{RESEARCH\_USAGE.md}.
+
+\begin{table}[H]
+  \centering
+  \caption{Quick diagnostic reference for biomedical researchers.}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Observed Symptom} & \textbf{Underlying Cause} & \textbf{Resolution} \\
+    \midrule
+    \texttt{ValueError: ... alpha > 0.5} in stochastic run &
+    White-noise fractional integral variance diverges for $\alpha \le 1/2$ &
+    Use $\alpha > 0.5$ for additive FSDEs, or deterministic solvers for $\alpha \le 0.5$. \\
+    \texttt{avalanche} returns \texttt{valid=False, point=None} &
+    Too few cascades crossed \texttt{threshold\_sd}, or zero variance &
+    Extend duration $T$, inspect signal SD, report low cascade count honestly. \\
+    Implicit solver oscillates or undershoots &
+    Coarse $\Delta t$ violates continuous positivity despite Newton convergence &
+    Halve $\Delta t$ and inspect \texttt{newton\_converged} alongside grid refinement. \\
+    Unexpected \texttt{float64} promotion slows runs &
+    \texttt{JAX\_ENABLE\_X64=1} mixed with Python float arguments &
+    Explicitly pass \texttt{jnp.asarray(order, dtype=jnp.float32)}. \\
+    Divergences in \texttt{sample\_hmc} &
+    Sampler stepped outside $(0, 1)$ or step size too large &
+    Use logit reparameterization with log-Jacobian and reduce \texttt{step\_size}. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\end{document}

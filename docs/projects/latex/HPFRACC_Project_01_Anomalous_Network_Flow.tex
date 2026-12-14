@@ -1,0 +1,333 @@
+\documentclass[10pt,a4paper,oneside]{report}
+\usepackage{hpfracc_project_common}
+
+\colorlet{hpAccent}{hpPrimary}
+\hpRunningHeader{HPFRACC Project 01 --- Anomalous Network Flow}
+
+\hypersetup{
+  pdftitle={HPFRACC Project 01: Anomalous Subdiffusive Flow in Modular Brain Networks},
+  pdfauthor={Davian Ricardo Chin and HPFRACC contributors},
+  pdfsubject={Fractional graph diffusion and Wilson-Cowan pulse propagation}
+}
+
+\begin{document}
+
+\hpprojectcover{PROJECT 01 OF 05}{%
+  Anomalous Subdiffusive Flow \& Memory-Modulated Signal Propagation in Modular Brain Networks%
+}{Computational Neural Dynamics}{%
+  Quantitative bridge from graph-Laplacian fractional diffusion to nonlinear connectome coupling; directly suitable as a PhD methods chapter validating numerical network propagators before empirical connectome modeling.%
+}{%
+  Linear algebra (spectral eigendecomposition), ODE numerical integration, and Python/JAX array manipulation.%
+}{%
+  \texttt{hp.brain.random\_modular}, \texttt{hp.brain.FractionalWilsonCowan}, \texttt{hp.nn.GraphCoupledDynamics}, \texttt{hp.solvers.NonUniformPredictorCorrector}, \texttt{hp.solvers.PredictorCorrector}, \texttt{hp.viz}%
+}{%
+  In classical network diffusion models, perturbations decay exponentially and propagate across modules at rates governed solely by eigenvalues of the graph Laplacian. Replacing the integer time derivative with a Caputo fractional derivative $\Dcap{\alpha}$ ($\alpha \in (0, 1)$) transforms eigenmode evolution from exponential curves into Mittag-Leffler trajectories $E_\alpha(\mu_k t^\alpha)$ exhibiting heavy power-law tails, slower inter-module rise times, and long-horizon history persistence. In this project you build an exact spectral verifier for fractional graph diffusion on a Stynes graded mesh, extend it via \texttt{jax.vmap} to nonlinear Wilson-Cowan pulse propagation across modular architectures, and benchmark structural Laplacian conventions.%
+}{docs/projects/latex/HPFRACC_Project_01_Anomalous_Network_Flow.tex}
+
+\tableofcontents
+\clearpage
+
+% ============================================================================
+\chapter{Research Motivation, Thesis Positioning \& Scope}
+% ============================================================================
+
+\section{Why Anomalous Network Flow Matters for Neural Dynamics}
+
+Empirical electrophysiological and neuroimaging recordings consistently exhibit
+broadband $1/f^{\beta}$ power spectra and multi-timescale relaxation dynamics
+across cortical modules. While structural connectivity weights $W \in \R^{n \times n}$
+shape spatial pathways, Markovian network models $\dot{x} = f(x) + g \mathcal{C}(W) x$
+impose purely exponential relaxation along each eigenmode of the graph operator.
+
+Introducing a Caputo derivative of order $\alpha \in (0, 1)$ replaces exponential
+memory with a singular power-law convolution kernel $(t - s)^{-\alpha}/\Gamma(1-\alpha)$.
+Even on a fixed connectome topology, lowering $\alpha$ toward $0$ slows initial
+cross-module recruitment, suppresses asymptotic saturation gain over finite
+windows, and preserves history dependence long after transient forcing.
+
+\section{PhD Thesis \& Paper Positioning}
+
+This project is designed as a foundational chapter or methods section in a
+computational neuroscience or scientific computing thesis:
+\begin{itemize}
+  \item \textbf{Analytical Verification Artifact:} Establishes machine-verifiable
+        benchmark agreement between HPFRACC's graded-mesh PECE solver and exact
+        graph-Laplacian eigenmode Mittag-Leffler series ($< 4 \times 10^{-4}$
+        maximum error down to $\alpha = 0.55$).
+  \item \textbf{Mechanistic Separation Study:} Demonstrates how fractional order
+        $\alpha$ interacts with global coupling gain $g$ and normalized vs.\
+        unnormalized graph Laplacians to modulate inter-module wave timing.
+  \item \textbf{Hardware-Ready Pattern:} Uses \texttt{jax.vmap} batching over
+        coupling constants, preparing pipelines for GPU acceleration at larger
+        connectome dimensions.
+\end{itemize}
+
+\begin{hpcontractbox}[Stability Tiers \& Epistemic Scope]
+  Core fractional operators and \texttt{hp.solvers} integrators carry
+  \emph{Provisional} status. Network modules (\texttt{hp.brain.random\_modular},
+  \texttt{hp.brain.FractionalWilsonCowan}), \texttt{hp.nn.GraphCoupledDynamics},
+  and \texttt{hp.viz} are \emph{Experimental} and strictly model- and
+  measurement-relative under
+  \href{https://github.com/dave2k77/hpfracc/blob/main/docs/developer/domain-model-guardrails.md}{Domain Model Guardrails}.
+  All connectomes and Wilson-Cowan waves here represent synthetic toy models
+  for numerical and sensitivity study only---never clinical or biological proof.
+\end{hpcontractbox}
+
+% ============================================================================
+\chapter{Mathematical Formulation \& Architecture}
+% ============================================================================
+
+\section{Normalized-Laplacian Fractional Graph Diffusion}
+
+Let $W \in \R_{\ge 0}^{n \times n}$ be a symmetric modular adjacency matrix with
+degree vector $d_i = \sum_{j=1}^{n} W_{ij}$. In HPFRACC's
+\texttt{hp.nn.GraphCoupledDynamics} with \texttt{mode="normalized\_laplacian"},
+isolated zero-degree nodes are guarded and active nodes obey
+\begin{equation}
+  \mathcal{L}_{\mathrm{norm}}(W)
+  = D^{-1/2} W D^{-1/2} - I,
+  \qquad
+  \Dcap{\alpha} x(t) = -\gamma x(t) + g\,\mathcal{L}_{\mathrm{norm}}(W)\,x(t),
+\end{equation}
+with $\gamma > 0$, coupling strength $g \ge 0$, and initial impulse $x(0) = x_0$.
+
+\begin{hpdefinition}{Spectral Mittag-Leffler Flow}{mlflow}
+Since $\mathcal{L}_{\mathrm{norm}}(W)$ is real symmetric, it admits an
+orthonormal eigendecomposition $\mathcal{L}_{\mathrm{norm}}(W) v_k = \lambda_k v_k$
+with eigenvalues $\lambda_k \in [-2, 0]$. Expanding $x_0 = \sum_{k=1}^n c_k(0) v_k$
+yields the exact scalar modal solution
+\begin{equation}
+  x(t) = \sum_{k=1}^{n} c_k(0)\,\ML{\alpha}\!\left((-\gamma + g \lambda_k) t^\alpha\right) v_k,
+  \qquad
+  \ML{\alpha}(z) = \sum_{m=0}^{\infty} \frac{z^m}{\Gamma(\alpha m + 1)}.
+\end{equation}
+\end{hpdefinition}
+
+\begin{hptheorem}{Stynes Graded Mesh Choice for Boundary Singularities}{stynes}
+For Caputo FDEs with smooth forcing, $x(t)$ exhibits a $t^\alpha$ weak
+singularity at $t = 0$. Spacing grid nodes by $t_k = T(k/N)^r$ with
+$r = (2 - \alpha)/\alpha$ concentrates temporal resolution near $t = 0^+$ and
+eliminates sub-optimal uniform-grid boundary error under
+\texttt{hp.solvers.NonUniformPredictorCorrector}.
+\end{hptheorem}
+
+\section{Nonlinear Fractional Wilson-Cowan Propagator}
+
+Moving beyond linear diffusion, \texttt{hp.brain.FractionalWilsonCowan} evolves
+excitatory-inhibitory pairs $(E_i, I_i) \in \R^2$ per node $i \in \{1,\dots,n\}$:
+\begin{align}
+  \tau_e \Dcap{\alpha} E_i &= -E_i + (1 - r_e E_i)\,
+    \sigma\!\left(a_e \Big[c_{ee} E_i - c_{ei} I_i + g \sum_j W_{ij} E_j + p_{\mathrm{ext}} + u_i^{\mathrm{stim}} - \theta_e\Big]\right), \\
+  \tau_i \Dcap{\alpha} I_i &= -I_i + (1 - r_i I_i)\,
+    \sigma\!\left(a_i \big[c_{ie} E_i - c_{ii} I_i + q_{\mathrm{ext}} - \theta_i\big]\right),
+\end{align}
+with $\sigma(z) = (1 + e^{-z})^{-1}$. Unlike $\mathcal{L}_{\mathrm{norm}}$
+diffusive coupling, \texttt{FractionalWilsonCowan} injects raw row-target
+excitatory drive $(W E)_i$ multiplied by \texttt{g} under
+\texttt{precision="highest"}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=hpAccent, fill=hpTint, rounded corners=2pt, thick,
+              minimum height=9mm, align=center, font=\sffamily\scriptsize, inner sep=4pt},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, color=hpAccent}
+]
+  \node[box, fill=hpTableHead] (m0) {Module 0 (Stim.)\\$x_0 = \mathbf{1}_{M_0}$, $u_0 > 0$};
+  \node[box, right=6.5mm of m0] (op) {Connectome $W$ ($\rho=1$)\\$\mathcal{L}_{\mathrm{norm}}$ vs.\ Raw $W E$};
+  \node[box, right=6.5mm of op] (cap) {Caputo $\Dcap{\alpha}$\\Graded / Stable PECE};
+  \node[box, right=6.5mm of cap] (m3) {Module 3 (Remote)\\$t_{1/2}$, $\Delta E$, Modal $E_\alpha$};
+  \draw[arr] (m0) -- (op);
+  \draw[arr] (op) -- (cap);
+  \draw[arr] (cap) -- (m3);
+\end{tikzpicture}
+\caption{Information propagation pipeline in Project 01 from localized Module 0 stimulation through spectral-normalized connectome operators and Caputo memory kernels to distant Module 3 recruitment metrics.}
+\end{figure}
+
+% ============================================================================
+\chapter{Guided Implementation Roadmap}
+% ============================================================================
+
+Work through the four milestones below in your own script before inspecting
+the reference solution in Chapter~6. Enable \texttt{jax\_enable\_x64=True}
+at startup so Mittag-Leffler series and graded weights achieve full double precision.
+
+\begin{hptask}{Modular Connectome Construction}{p1t1}
+Call \texttt{hp.brain.random\_modular} with \texttt{n\_nodes=16},
+\texttt{n\_modules=4}, \texttt{p\_intra=0.70}, \texttt{p\_inter=0.06},
+\texttt{weight\_intra=1.0}, \texttt{weight\_inter=0.15},
+\texttt{normalize="spectral\_radius"}, \texttt{target\_spectral\_radius=1.0},
+and \texttt{dtype=jnp.float64}. Assert symmetry and confirm
+\texttt{connectome.spectral\_radius} matches $1.0000$.
+\end{hptask}
+
+\begin{hptask}{Exact Mittag-Leffler Graph Diffusion Benchmark}{p1t2}
+Assemble \texttt{hp.nn.GraphCoupledDynamics} with a linear local decay
+$f(t, x, \theta) = -\gamma x$ ($\gamma = 0.6$), \texttt{coupling\_param="g"}
+($g = 0.5$), \texttt{mode="normalized\_laplacian"}, and \texttt{node\_axis=0}
+for state shape \texttt{(16, 1)}. Initialize $x_0 = \mathbf{1}_{M_0}$ and run
+\texttt{hp.solvers.NonUniformPredictorCorrector} across $\alpha \in \{0.55, 0.75, 0.95\}$
+on graded grids ($T = 2.0$, $N = 64$, $r = (2-\alpha)/\alpha$). Implement an
+80-term float64 \texttt{E\_alpha} verifier using \texttt{jax.lax.lgamma} and
+record $\max_{t,i} |\hat{x}_i(t) - x_i(t)|$.
+\end{hptask}
+
+\begin{hptask}{Nonlinear Wilson-Cowan Pulse Sweep via \texttt{jax.vmap}}{p1t3}
+Instantiate \texttt{hp.brain.FractionalWilsonCowan} with \texttt{p\_ext=0.45},
+\texttt{c\_ei=12.0}, sustained Module 0 drive \texttt{inputs} ($0.95$ on $E$
+nodes in Module~0, $0$ elsewhere), and uniform state initialization $0.05$.
+Sweep $\alpha \in \{0.60, 0.80, 0.95\}$ using
+\texttt{hp.solvers.PredictorCorrector} with \texttt{weight\_evaluation="stable"}
+($T = 6.0$, $\Delta t = 0.05$), vectorizing over $g \in \{0.25, 0.75\}$ via
+\texttt{jax.vmap}. Compute Module~3 net gain $\max_t E_{M_3}(t) - E_{M_3}(0)$,
+half-rise time $t_{1/2}(M_3)$, and contrast \texttt{mode="diffusive"} vs.\
+\texttt{mode="normalized\_laplacian"} on linear diffusion at $t = 3.0$.
+\end{hptask}
+
+\begin{hptask}{SVG Artifacts \& Runtime Provenance}{p1t4}
+Export connectome and Module~3 propagation trajectory SVGs using
+\texttt{hp.viz.plot\_connectome} and \texttt{hp.viz.plot\_trajectory} attached
+to \texttt{hp.config.current\_provenance}. Serialize quantitative metrics to JSON
+inside your output directory without altering working-tree tracked files.
+\end{hptask}
+
+\begin{hppitfall}[Two Common Implementation Traps]
+\begin{enumerate}
+  \item \textbf{Loop Variable Capture in \texttt{jax.vmap}:} Binding a solver
+        instance inside a \texttt{lambda} inside an outer Python \texttt{for}
+        loop triggers Ruff \texttt{B023} and latent closure bugs. Bind default
+        arguments explicitly: \texttt{lambda gi, slv=wc\_solver: ...}.
+  \item \textbf{Row-Target vs.\ Graph-Laplacian Convention:} Remember that
+        \texttt{FractionalWilsonCowan} couples via raw $W E$ (additive input),
+        whereas \texttt{GraphCoupledDynamics} subtracts degree ($W - D$ or
+        $D^{-1/2} W D^{-1/2} - I$). Do not equate their spectral bounds blindly.
+\end{enumerate}
+\end{hppitfall}
+
+% ============================================================================
+\chapter{Self-Evaluation Rubric \& Verified Targets}
+% ============================================================================
+
+\section{Self-Assessment Grading Matrix}
+
+\begin{table}[H]
+\centering
+\caption{Project 01 self-evaluation rubric.}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l X X X@{}}
+\toprule
+Criterion & Pass Baseline & Strong Execution & Thesis / Paper Ready \\
+\midrule
+Graph Diffusion Verification & Errors finite and decreasing with $\alpha$. & Exact modal $E_\alpha$ check $< 5\times 10^{-4}$ across $\alpha \in [0.55, 0.95]$. & Demonstrates graded $r$ superiority vs.\ uniform mesh on $\alpha=0.55$. \\
+Nonlinear Wave Propagation & Non-trivial Module 3 gain $> 0$ for both $g$. & Vectorized \texttt{jax.vmap} sweep separates $(\alpha, g)$ modulation. & Reports both $t_{1/2}$ dynamics and diffusive vs.\ normalized Laplacian contrast. \\
+Reproducibility Hygiene & Runs via \texttt{uv run}; clean SVG output. & Float64 verified; provenance + JSON saved cleanly in temp dir. & Sensitivity bounds across seeds and step sizes documented per guardrails. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Measured Reference Benchmark Targets}
+
+When executed cleanly with \texttt{uv run --frozen python project\_01\_anomalous\_network\_flow.py}
+(\texttt{float64} enabled, CPU backend, \texttt{jax==0.10.1}), your script should
+reproduce these exact reference measurements:
+
+\begin{table}[H]
+\centering
+\caption{Measured reference targets for Project 01.}
+\begin{tabularx}{\textwidth}{@{}>{\small}l >{\small}r >{\small}r >{\small}r >{\small\raggedright\arraybackslash}X@{}}
+\toprule
+Experiment / Metric & Parameter Setting & Reference Value & Target Bound & Interpretation \\
+\midrule
+Connectome $\rho(W)$ & $16$ nodes, $4$ modules & $1.0000$ & Exact $1.0000$ & Spectral-radius normalization \\
+Linear $E_\alpha$ Max Error & $\alpha=0.55, r=2.636$ & $3.695 \times 10^{-4}$ & $< 5 \times 10^{-4}$ & Stynes mesh resolves singularity \\
+Linear $E_\alpha$ Max Error & $\alpha=0.75, r=1.667$ & $1.334 \times 10^{-4}$ & $< 3 \times 10^{-4}$ & Intermediate memory order \\
+Linear $E_\alpha$ Max Error & $\alpha=0.95, r=1.105$ & $4.223 \times 10^{-5}$ & $< 1 \times 10^{-4}$ & Near-Markovian limit \\
+Wilson-Cowan Gain $M_3$ & $\alpha=0.60, g=0.25$ & $0.1010$ & $\approx 0.10$ & Strong subdiffusive attenuation \\
+Wilson-Cowan Gain $M_3$ & $\alpha=0.60, g=0.75$ & $0.5328$ & $\approx 0.53$ & Coupling rescues spread \\
+Wilson-Cowan Gain $M_3$ & $\alpha=0.80, g=0.75$ & $0.6833$ & $\approx 0.68$ & $t_{1/2}(M_3) = 4.45$ \\
+Wilson-Cowan Gain $M_3$ & $\alpha=0.95, g=0.75$ & $0.7777$ & $\approx 0.78$ & $t_{1/2}(M_3) = 4.35$ \\
+Laplacian Contrast $M_3(3)$ & Diffusive vs.\ Norm & $0.0177$ vs.\ $0.0194$ & $\Delta \approx 0.0017$ & Degree scaling alters spread \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Failure-Mode Debugging Guide}
+
+\begin{table}[H]
+\centering
+\caption{Diagnostics for common Project 01 failure modes.}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l X X@{}}
+\toprule
+Symptom & Likely Cause & Corrective Action \\
+\midrule
+$E_\alpha$ error stalls $\sim 10^{-2}$ & Used \texttt{float32} or omitted $r=(2-\alpha)/\alpha$ & Call \texttt{jax\_enable\_x64=True} and pass $t_k = T(k/N)^r$. \\
+Module 3 gain equals $0.0000$ & Negative $p_{\mathrm{ext}}$ below threshold $\theta_e$ & Raise $p_{\mathrm{ext}} \approx 0.45$ or drive Module~0 via \texttt{inputs}. \\
+Mittag-Leffler series NaNs & $|z| \gg 10$ causing $z^m$ overflow & Keep $T \le 2.0$ or implement integral contour/rational fallback. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\chapter{PhD Thesis \& Publication Extensions}
+% ============================================================================
+
+\begin{hpextension}[Turning Project 01 into a Publishable Study]
+\begin{enumerate}
+  \item \textbf{Modular Bottleneck Phase Diagram:} Sweep inter-module edge
+        probability $p_{\mathrm{inter}} \in [0.02, 0.30]$ alongside $\alpha$ to
+        map iso-delay contours in $(p_{\mathrm{inter}}, \alpha)$ space.
+  \item \textbf{Eigenmode-Selective Fractional Orders:} Compare scalar $\alpha$
+        against heterogeneous node-wise fractional orders using \texttt{hp.ops.caputo}
+        and analyze spectral cross-mode mixing where $E_\alpha$ no longer decouples.
+  \item \textbf{GPU Batch Scaling:} On CUDA hardware, scale to $n_{\mathrm{nodes}} \ge 128$
+        and benchmark \texttt{jax.vmap} batch size $B \ge 64$ using HPFRACC's
+        verified \texttt{precision="highest"} setting to bypass TF32 drift.
+\end{enumerate}
+\end{hpextension}
+
+% ============================================================================
+\chapter{Annotated Reference Solution}
+% ============================================================================
+
+\section{Design Walkthrough (\texttt{[Part 1]}--\texttt{[Part 4]})}
+
+\begin{itemize}
+  \item \textbf{\texttt{[Part 1]} Connectome Normalization:} Fixing \texttt{target\_spectral\_radius=1.0}
+        ensures that coupling parameter $g$ has comparable dynamical scaling
+        across random graph seeds.
+  \item \textbf{\texttt{[Part 2]} Exact Spectral Mittag-Leffler Test:} Notice
+        \texttt{exact\_linear\_graph\_flow} constructs the symmetric operator
+        $(D^{-1/2} W D^{-1/2} - I)$ matching \texttt{hp.nn.GraphCoupledDynamics}
+        line-for-line, enabling exact modal decomposition via \texttt{jnp.linalg.eigh}.
+  \item \textbf{\texttt{[Part 3]} Vectorized Sweep \& Mode Contrast:} Evaluating
+        $t_{1/2}$ and net excursion $\Delta E_{M_3}$ isolates fractional delay
+        even under sustained stimulation, while comparing \texttt{mode="diffusive"}
+        against \texttt{mode="normalized\_laplacian"} reveals how hub degrees shape flux.
+  \item \textbf{\texttt{[Part 4]} Clean Outputs:} Defaulting \texttt{--output-dir}
+        to a temporary directory guarantees idempotent CI/verification runs.
+\end{itemize}
+
+\section{Complete Source Code}
+
+\hpprojectcode{Project 01 Complete Annotated Reference Solution}{project_01_anomalous_network_flow.py}
+
+\section{Verified Console Output Summary}
+
+Running \texttt{uv run --frozen python docs/projects/latex/solutions/project\_01\_anomalous\_network\_flow.py}
+prints:
+\begin{Verbatim}[fontsize=\footnotesize]
+[Part 1] Connectome: nodes=16, modules=4, rho(W)=1.0000
+[Part 2] Graded-Mesh Linear Graph Diffusion Verification:
+  alpha=0.55 | grade r=2.636 | max_err=3.695e-04
+  alpha=0.75 | grade r=1.667 | max_err=1.334e-04
+  alpha=0.95 | grade r=1.105 | max_err=4.223e-05
+[Part 3] Nonlinear Wilson-Cowan Inter-Module Pulse Sweep:
+  alpha=0.60, g=0.25 | t_half(M3)=3.90 | gain(M3)=0.1010 | src_final=0.7987
+  alpha=0.60, g=0.75 | t_half(M3)=4.95 | gain(M3)=0.5328 | src_final=0.8163
+  alpha=0.80, g=0.25 | t_half(M3)=5.35 | gain(M3)=0.4390 | src_final=0.8726
+  alpha=0.80, g=0.75 | t_half(M3)=4.45 | gain(M3)=0.6833 | src_final=0.8970
+  alpha=0.95, g=0.25 | t_half(M3)=5.05 | gain(M3)=0.6332 | src_final=0.9079
+  alpha=0.95, g=0.75 | t_half(M3)=4.35 | gain(M3)=0.7777 | src_final=0.9430
+  Mode comparison M3(t=3.0): diffusive=0.0177 vs norm_laplacian=0.0194
+\end{Verbatim}
+
+\end{document}

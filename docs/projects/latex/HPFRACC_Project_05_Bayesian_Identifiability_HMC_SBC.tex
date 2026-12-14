@@ -1,0 +1,267 @@
+\documentclass[10pt,a4paper,oneside]{report}
+\usepackage{hpfracc_project_common}
+
+\colorlet{hpAccent}{hpSecondary}
+\hpRunningHeader{HPFRACC Project 05 --- Bayesian Identifiability, HMC \& SBC}
+
+\hypersetup{
+  pdftitle={HPFRACC Project 05: Bayesian Identifiability, Unconstrained HMC & SBC},
+  pdfauthor={Davian Ricardo Chin and HPFRACC contributors},
+  pdfsubject={JAX-native variational inference, HMC, PPC, and Simulation-Based Calibration}
+}
+
+\begin{document}
+
+\hpprojectcover{PROJECT 05 OF 05}{%
+  Bayesian Identifiability, Unconstrained HMC \& Simulation-Based Calibration (SBC) for Joint Fractional Parameter Inversion%
+}{Bayesian Inverse Problems \& Uncertainty Quantification}{%
+  Full publication-grade UQ workflow covering experimental design for $(\alpha, \lambda)$ coupling, factorized VI vs.\ correlated HMC geometry, posterior predictive checks, and Talts et al.\ Simulation-Based Calibration.%
+}{%
+  Bayesian inference, change-of-variables Jacobians, Markov chain Monte Carlo diagnostics ($\hat{R}$, ESS), and posterior predictive validation.%
+}{%
+  \texttt{hp.prob.fit\_vi}, \texttt{hp.prob.sample\_vi}, \texttt{hp.prob.sample\_hmc}, \texttt{hp.prob.HMCSampler}, \texttt{hp.prob.grid\_calibrate\_scalar}, \texttt{hp.prob.posterior\_predictive\_samples}, \texttt{hp.prob.posterior\_predictive\_check}, \texttt{hp.prob.simulation\_based\_calibration}, \texttt{hp.config}, \texttt{hp.viz}%
+}{%
+  In fractional dynamical models, inferring memory order $\alpha \in (0, 1)$ jointly with relaxation rate $\lambda > 0$ from pure decay curves creates a curved ridge where increasing $\alpha$ mimics faster $\lambda$ over finite windows. Relying solely on diagonal Variational Inference under-estimates posterior uncertainty and hides correlation. In this project you design contrasting unforced vs.\ stepped-drive protocols, warm-start multi-chain HMC from VI using exact constrained-to-unconstrained bijections and log-Jacobians, evaluate Posterior Predictive Checks (PPC), audit inferential correctness via $24$-replication Simulation-Based Calibration (SBC), and lock execution with a SHA-256 experiment manifest.%
+}{docs/projects/latex/HPFRACC_Project_05_Bayesian_Identifiability_HMC_SBC.tex}
+
+\tableofcontents
+\clearpage
+
+% ============================================================================
+\chapter{Research Motivation, Thesis Positioning \& Scope}
+% ============================================================================
+
+\section{Why Point Estimates Fail Fractional Inverse Problems}
+
+Reporting a single optimizer fit $(\hat{\alpha}, \hat{\lambda})$ without posterior
+uncertainty leaves biomedical and computational scientists blind to parameter
+non-identifiability: wildly different $(\alpha, \lambda)$ pairs can fit noisy
+short-window transients comparably well. Conversely, poorly validated MCMC runs
+risk silent bias if step sizes diverge, priors mismatch bijections, or numerical
+solvers introduce discretization artifacts.
+
+Combining mean-field Variational Inference (\texttt{hp.prob.fit\_vi}),
+warm-started Hamiltonian Monte Carlo (\texttt{hp.prob.sample\_hmc}), Posterior
+Predictive Checks (\texttt{hp.prob.posterior\_predictive\_check}), and
+Simulation-Based Calibration (\texttt{hp.prob.simulation\_based\_calibration}) inside
+JAX turns inverse estimation into an auditable scientific instrument.
+
+\begin{hpcontractbox}[Probabilistic Core Scope]
+  All \texttt{hp.prob} inference APIs remain \emph{Experimental} layered on top of
+  \emph{Provisional} deterministic solvers (\texttt{weight\_evaluation="stable"}).
+  Constrained-to-unconstrained coordinate maps and prior Jacobians are caller
+  responsibilities. Outputs stay strictly model- and measurement-relative under
+  \href{https://github.com/dave2k77/hpfracc/blob/main/docs/developer/domain-model-guardrails.md}{Domain Model Guardrails}.
+\end{hpcontractbox}
+
+% ============================================================================
+\chapter{Mathematical Formulation \& Calibration Architecture}
+% ============================================================================
+
+\section{Exact Bijective Transformations \& Change-of-Variables}
+
+To sample $\alpha \in (0, 1)$ with prior $\alpha \sim \mathrm{Beta}(2, 2)$ and
+$\lambda > 0$ with prior $\lambda \sim \mathrm{LogNormal}(0, 0.6^2)$ inside
+unconstrained coordinates $\theta = (\eta_\alpha, \eta_\lambda) \in \R^2$, let
+\begin{equation}
+  \alpha = \sigma(\eta_\alpha) = \frac{1}{1 + e^{-\eta_\alpha}},
+  \qquad
+  \lambda = e^{\eta_\lambda}.
+\end{equation}
+Accounting for the log-Jacobian determinants $\log|\mathrm{d}\alpha/\mathrm{d}\eta_\alpha| = \log\sigma(\eta_\alpha) + \log\sigma(-\eta_\alpha)$
+and $\log|\mathrm{d}\lambda/\mathrm{d}\eta_\lambda| = \eta_\lambda$, a
+$\mathrm{Beta}(2, 2)$ density $p(\alpha) \propto \alpha(1-\alpha)$ induces the exact
+unconstrained log-prior:
+\begin{equation}
+  \log p(\eta_\alpha, \eta_\lambda)
+  = 2\log\sigma(\eta_\alpha) + 2\log\sigma(-\eta_\alpha)
+  - \frac{\eta_\lambda^2}{2(0.6)^2} + \mathrm{const}.
+\end{equation}
+
+\section{Factorized VI Variance Shrinkage \& Talts SBC}
+
+Under posterior correlation $\rho(\alpha, \lambda) \ne 0$, mean-field Gaussian
+VI matches conditional precision rather than marginal variance:
+\begin{equation}
+  \sigma_{\mathrm{VI}, d} = (\Lambda_{\mathrm{post}})_{dd}^{-1/2}
+  = \sigma_{\mathrm{HMC}, d}\sqrt{1 - \rho^2} < \sigma_{\mathrm{HMC}, d}.
+\end{equation}
+To validate Bayesian inference globally across the prior, Simulation-Based
+Calibration draws $\theta^{(m)} \sim p(\theta)$, simulates synthetic observations
+$y^{(m)} \sim p(y \mid \theta^{(m)})$, draws $L$ posterior samples
+$\{\theta^{(m,\ell)}\}_{\ell=1}^L$, and checks rank uniformity of
+$r^{(m)} = \sum_{\ell=1}^L \mathbf{1}\{\theta^{(m,\ell)} < \theta^{(m)}\}$ via
+Pearson $\chi^2$ $p$-values, ECDF deviation, and rank $z$-scores.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=hpAccent, fill=hpTint, rounded corners=2pt, thick,
+              minimum height=9mm, align=center, font=\sffamily\footnotesize, inner sep=4.5pt},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, color=hpAccent}
+]
+  \node[box, fill=hpTableHead] (exp) {Exp A ($u=0$) vs.\\Exp B ($u$ stepped)};
+  \node[box, right=11mm of exp] (bij) {Unconstrained $\eta$\\+ Log-Jacobians};
+  \node[box, right=11mm of bij] (vi) {\texttt{fit\_vi} $\to$\\Warm \texttt{sample\_hmc}};
+  \node[box, right=11mm of vi] (val) {PPC ($90\%$) \&\\Cached SBC ($\chi^2 p$)};
+  \draw[arr] (exp) -- (bij);
+  \draw[arr] (bij) -- (vi);
+  \draw[arr] (vi) -- (val);
+\end{tikzpicture}
+\caption{End-to-end Bayesian inversion pipeline from experimental protocol design and exact bijective priors through VI warm-starting to PPC and cached-kernel SBC verification.}
+\end{figure}
+
+% ============================================================================
+\chapter{Guided Implementation Roadmap}
+% ============================================================================
+
+\begin{hptask}{Experimental Protocol Setup (Unforced vs.\ Stepped Drive)}{p5t1}
+Simulate synthetic observations ($\alpha_{\mathrm{true}} = 0.72$, $\lambda_{\mathrm{true}} = 1.10$,
+$\sigma_{\mathrm{noise}} = 0.025$) over $t \in [0, 3.0]$ ($49$ points) under
+Experiment~A ($u(t) = 0$) and Experiment~B ($u(t) = 0.9\,\sigma(12(t - 1.2))$).
+\end{hptask}
+
+\begin{hptask}{VI Warm-Start, Correlated HMC \& Scalar Grid Baseline}{p5t2}
+Implement \texttt{infer\_joint\_posterior} calling \texttt{hp.prob.fit\_vi}
+($250$ steps) followed by warm-started \texttt{hp.prob.sample\_hmc}
+($2$ chains, $100$ warmup, $180$ samples, $6$ leapfrog steps, \texttt{weight\_evaluation="stable"}).
+Record VI-to-HMC SD ratios, correlation $\rho(\alpha, \lambda)$, split-$\hat{R}$,
+FFT-Geyer ESS, and divergence counts, alongside \texttt{hp.prob.grid\_calibrate\_scalar}
+at fixed $\alpha = 0.72$.
+\end{hptask}
+
+\begin{hptask}{Posterior Predictive Checks \& Coverage Metrics}{p5t3}
+Call \texttt{hp.prob.posterior\_predictive\_samples} across flattened HMC draws
+($\sigma_{\mathrm{obs}} = 0.025$, $90\%$ credible bands) and score empirical
+coverage, RMSE, and Winkler interval score using \texttt{hp.prob.posterior\_predictive\_check}
+and \texttt{hp.metrics.uncertainty\_summary}.
+\end{hptask}
+
+\begin{hptask}{Cached \texttt{HMCSampler} Simulation-Based Calibration}{p5t4}
+Instantiate one reusable \texttt{hp.prob.HMCSampler(..., has\_context=True)}
+for $\Dcap{0.75} y = -e^\eta y + 0.25$ with exact matching prior $\eta \sim \mathcal{N}(0, 0.4^2)$.
+Run $24$ replications in \texttt{hp.prob.simulation\_based\_calibration} ($6$ histogram bins)
+and confirm uniform rank statistics ($\chi^2$ $p > 0.05$).
+\end{hptask}
+
+\begin{hptask}{Manifest Verification \& Diagnostic Plots}{p5t5}
+Run \texttt{hp.config.run\_experiment} with \texttt{workflow="probabilistic\_vi\_hmc"}
+and verify artifact hashes via \texttt{hp.config.verify\_manifest}. Export
+posterior histogram and $90\%$ predictive band SVGs via \texttt{hp.viz.plot\_posterior}
+and \texttt{hp.viz.plot\_trajectory}.
+\end{hptask}
+
+\begin{hppitfall}[Two Bayesian Fractional Pitfalls]
+\begin{enumerate}
+  \item \textbf{Missing Log-Jacobian Breaks SBC:} Mapping unconstrained normal
+        variables through \texttt{sigmoid} or \texttt{exp} without adding
+        $\log|\det J|$ biases HMC relative to your stated bounded prior and
+        triggers SBC non-uniformity.
+  \item \textbf{Re-Tracing HMC Inside an SBC Loop:} Calling \texttt{sample\_hmc}
+        naively inside a $24$-rep Python loop forces $24$ XLA recompilations.
+        Use \texttt{hp.prob.HMCSampler(..., has\_context=True)} so the HMC
+        computational graph compiles once and passes observations as \texttt{context}.
+\end{enumerate}
+\end{hppitfall}
+
+% ============================================================================
+\chapter{Self-Evaluation Rubric \& Verified Targets}
+% ============================================================================
+
+\section{Self-Assessment Grading Matrix}
+
+\begin{table}[H]
+\centering
+\caption{Project 05 self-evaluation rubric.}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l X X X@{}}
+\toprule
+Criterion & Pass Baseline & Strong Execution & Thesis / Paper Ready \\
+\midrule
+Joint VI + HMC & HMC recovers $(\alpha,\lambda)$ near $(0.72, 1.10)$ with $0$ divergences. & Exp B tightens $\lambda$ SD ($0.0187 \to 0.0136$); VI/HMC SD ratio $\approx 0.70\text{--}0.78$; $\hat{R} \le 1.02$. & Explains analytical precision factor $\sqrt{1-\rho^2}$ directly. \\
+Predictive Calibration & $90\%$ PPC covers observations well ($\ge 0.85$). & PPC coverage $= 0.980$, RMSE $= 0.0235 \approx \sigma_{\mathrm{noise}}$. & Separates latent trajectory width from observation noise. \\
+SBC & Single compiled \texttt{HMCSampler}; zero warnings. & $24$ reps complete cleanly with $\chi^2\ p = 0.9072 > 0.05$. & Pairs SBC uniformity with SHA-256 manifest audit (\texttt{valid=True}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Measured Reference Benchmark Targets}
+
+\begin{table}[H]
+\centering
+\caption{Measured Bayesian inference, PPC, SBC, and manifest results (\texttt{float32}, CPU).}
+\begin{tabularx}{\textwidth}{@{}>{\small}l >{\small}r >{\small}r >{\small}r >{\small\raggedright\arraybackslash}X@{}}
+\toprule
+Experiment / Diagnostic & Posterior / Metric & Measured Value & Reference / Target & Interpretation \\
+\midrule
+Exp A (Unforced) $\alpha$ & Mean $\pm$ SD & $0.7343 \pm 0.0131$ & True $0.7200$ & VI/HMC SD $= 0.78$ \\
+Exp A (Unforced) $\lambda$ & Mean $\pm$ SD & $1.1007 \pm 0.0187$ & True $1.1000$ & $\rho = -0.589$, ESS $= 143.4$ \\
+Exp A Diagnostics & $\hat{R}_{\max}$ / Div & $1.001$ / $0$ & $\hat{R} < 1.05$ & Clean mixing \\
+\midrule
+Exp B (Stepped) $\alpha$ & Mean $\pm$ SD & $0.7198 \pm 0.0160$ & True $0.7200$ & VI/HMC SD $= 0.70$ \\
+Exp B (Stepped) $\lambda$ & Mean $\pm$ SD & $1.1126 \pm 0.0136$ & True $1.1000$ & $27\%$ narrower $\lambda$ SD \\
+Exp B Diagnostics & $\hat{R}_{\max}$ / ESS & $1.015$ / $46.1$ & $0$ divergences & Grid MAP $= 1.1125$ \\
+\midrule
+Exp B PPC ($90\%$) & Coverage / RMSE & $0.980$ / $0.0235$ & Width $0.0841$ & Noise scale $0.025$ \\
+SBC ($24$ reps, $6$ bins) & $\chi^2$ / $p$-value & $1.550$ / $0.9072$ & ECDF $0.117$, $z=-0.56$ & Well-calibrated HMC \\
+Manifest Verification & SHA-256 & \texttt{4524fec3832788ce} & \texttt{valid = True} & Artifact integrity locked \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\chapter{PhD Thesis \& Publication Extensions}
+% ============================================================================
+
+\begin{hpextension}[Scaling Bayesian Calibration to Multi-Node Connectomes]
+\begin{enumerate}
+  \item \textbf{GPU Vectorized Likelihoods:} Batch synthetic SBC or multi-subject
+        population sweeps on CUDA hardware while keeping single-trajectory HMC
+        workloads on CPU where kernel launch overhead stays lower.
+  \item \textbf{Non-Centered Hierarchical Fractional Priors:} Parameterize
+        cohort-level $\eta_{\alpha, s} = \mu_\alpha + \tau_\alpha z_s$ with
+        $z_s \sim \mathcal{N}(0, 1)$ to eliminate hierarchical funnel geometry.
+  \item \textbf{2-D SBC Rank Validation:} Extend Part~4 to joint $(\eta_\alpha, \eta_\lambda)$
+        SBC with $64+$ replications when validating new nonlinear node likelihoods.
+\end{enumerate}
+\end{hpextension}
+
+% ============================================================================
+\chapter{Annotated Reference Solution}
+% ============================================================================
+
+\section{Design Walkthrough (\texttt{[Part 1]}--\texttt{[Part 5]})}
+
+\begin{itemize}
+  \item \textbf{\texttt{[Part 1--2]} Unconstrained Joint Posterior:} Writing
+        \texttt{2.0 * jax.nn.log\_sigmoid(eta\_a) + 2.0 * jax.nn.log\_sigmoid(-eta\_a)}
+        implements both the $\mathrm{Beta}(2,2)$ prior and the logistic Jacobian in
+        one numerically stable expression.
+  \item \textbf{\texttt{[Part 3]} Joint Wrapper for PPC:} Wrapping
+        \texttt{hp.solvers.simulate} inside \texttt{\_JointWrapper} feeds joint
+        posterior draws for both $\alpha$ and $\lambda$ directly into
+        \texttt{hp.prob.posterior\_predictive\_samples}.
+  \item \textbf{\texttt{[Part 4]} Context-Cached SBC:} Reusing one
+        \texttt{HMCSampler(..., has\_context=True)} across all $24$ synthetic
+        draws cuts compilation time to a single XLA pass.
+  \item \textbf{\texttt{[Part 5]} Manifest Verification:} Executing
+        \texttt{run\_experiment} inside the output directory records every SHA-256
+        hash for external reproducibility audits.
+\end{itemize}
+
+\section{Complete Source Code}
+
+\hpprojectcode{Project 05 Complete Annotated Reference Solution}{project_05_bayesian_identifiability_hmc_sbc.py}
+
+\section{Verified Console Output Summary}
+
+\begin{Verbatim}[fontsize=\footnotesize]
+[Part 1-2] Identifiability Design (Exp A Unforced vs. B Stepped):
+  Exp A (unforced): alpha=0.7343+/-0.0131 (VI/HMC sd=0.78) | lam=1.1007+/-0.0187 | rho=-0.589 | rhat=1.001 | ess=143.4 | div=0
+  Exp B (stepped) : alpha=0.7198+/-0.0160 (VI/HMC sd=0.70) | lam=1.1126+/-0.0136 | rho=-0.680 | rhat=1.015 | ess=46.1 | div=0
+  Grid baseline (fixed alpha=0.72): map_lam=1.1125 | mean=1.1119
+[Part 3] Exp B PPC (90% target): cov=0.980 | rmse=0.0235 | width=0.0841
+[Part 4] SBC (24 reps, 6 bins): chi2=1.550 | p=0.9072 | ecdf_diff=0.117 | rank_z=-0.559
+[Part 5] Manifest SHA-256=4524fec3832788ce | verify_manifest valid=True
+\end{Verbatim}
+
+\end{document}
