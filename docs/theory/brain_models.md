@@ -23,12 +23,14 @@ excitatory network input at node `i` is `(W @ E)_i = sum_j W_{ij} E_j`.
 At each node `i = 1, ..., n_nodes` with excitatory-inhibitory state `(E_i, I_i)`
 (array shape `(..., n_nodes, 2)`), `hp.brain.FractionalWilsonCowan` evaluates:
 
-```text
-D_C^alpha E_i = [-E_i + (1 - r_e E_i) S_e(c_ee E_i - c_ei I_i + g (W E)_i + p_ext + p_in - theta_e)] / tau_e
-D_C^alpha I_i = [-I_i + (1 - r_i I_i) S_i(c_ie E_i - c_ii I_i + q_ext + q_in - theta_i)] / tau_i
-```
+$$
+\begin{aligned}
+D_C^\alpha E_i &= \frac{1}{\tau_e}\Bigl[-E_i + (1 - r_e E_i)\,S_e\bigl(c_{ee} E_i - c_{ei} I_i + g (W E)_i + p_{\mathrm{ext}} + p_{\mathrm{in}} - \theta_e\bigr)\Bigr], \\
+D_C^\alpha I_i &= \frac{1}{\tau_i}\Bigl[-I_i + (1 - r_i I_i)\,S_i\bigl(c_{ie} E_i - c_{ii} I_i + q_{\mathrm{ext}} + q_{\mathrm{in}} - \theta_i\bigr)\Bigr],
+\end{aligned}
+$$
 
-where `S_k(u) = 1 / (1 + exp(-a_k u))` (`jax.nn.sigmoid`). Matrix contractions
+where $S_k(u) = \frac{1}{1 + \exp(-a_k u)}$ (`jax.nn.sigmoid`). Matrix contractions
 use `precision="highest"` and preserve `float32` operands even when
 `JAX_ENABLE_X64=1`.
 
@@ -55,9 +57,9 @@ linearized Jacobians around operating states for model-relative regime checks.
   with applications to control processing. *Computational Engineering in Systems
   Applications*, 2, 963–968.
 
-In the decoupled zero-refractory limit (`c_* = 0, g = 0, r_* = 0`), each node
-population obeys `D_C^alpha u = (-u + u*) / tau` with exact closed-form
-Mittag-Leffler relaxation `u(t) = u* + (u_0 - u*) E_alpha(-t^alpha / tau)`.
+In the decoupled zero-refractory limit ($c_* = 0,\, g = 0,\, r_* = 0$), each node
+population obeys $D_C^\alpha u = (-u + u^*) / \tau$ with exact closed-form
+Mittag-Leffler relaxation $u(t) = u^* + (u_0 - u^*) E_\alpha(-t^\alpha / \tau)$.
 
 ## Linear Sensor Projection (`hp.observe.LinearLeadField`, `hp.observe.run`)
 
@@ -72,6 +74,36 @@ Gaussian proximity kernel with optional average-reference subtraction.
 trajectory in either `"deterministic"` mode (clean projection) or
 `"probabilistic"` mode (Gaussian sensor noise with explicit `noise_scale > 0`
 and `rng_key`).
+
+## Two-Stage Synaptic Filter & Affine Observation Map (v0.2.0 M1)
+
+> **Release status:** Unreleased `v0.2.0` Milestone 1 additions on `main`
+> (`Experimental` tier; not included in tagged `0.1.0.post1`).
+
+`hp.observe.TwoStageSynapticFilter` implements the exact held-input
+discretisation of the cascaded second-order alpha-function filter:
+
+$$
+\left(1 + \tau_e \frac{d}{dt}\right)^2 y(t) = \text{gain} \cdot x(t).
+$$
+
+With $r = \Delta t / \tau_e$ and $e = e^{-r}$, the state recursion is:
+
+$$
+a_n = e\,a_{n-1} + (1 - e)\,x_n, \qquad
+b_n = e\,b_{n-1} + r e\,a_{n-1} + (1 - e - r e)\,x_n,
+$$
+
+using a stabilized Taylor expansion for $1 - e - r e$ when $r \le 10^{-4}$ to
+prevent cancellation.
+
+`hp.observe.AffineObservationMap` composes deterministic drift $m(t_n)$,
+multiplicative gain $g(t_n)$, optional `TwoStageSynapticFilter`, and optional
+Gaussian sensor noise $\varepsilon_n$:
+
+$$
+Y_n = m(t_n) + g(t_n)\,(h_\tau * X)_n + \varepsilon_n.
+$$
 
 ## Assumptions & Guardrails
 

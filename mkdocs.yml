@@ -1,62 +1,162 @@
 site_name: HPFRACC
-site_description: Research software for fractional calculus in differentiable scientific computing.
+site_description: JAX-native research software for fractional calculus and fractional dynamical systems.
+site_url: https://hpfracc.readthedocs.io/
+repo_url: https://github.com/dave2k77/hpfracc
+repo_name: GitHub
+edit_uri: edit/main/docs/
+
+docs_dir: docs
+
 theme:
   name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.footer
+    - navigation.top
+    - navigation.tracking
+    - toc.follow
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: numpy
+            show_root_heading: true
+            heading_level: 3
+            show_source: true
+            members_order: source
+            merge_init_into_class: true
+            show_signature_annotations: true
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.superfences
+  - pymdownx.snippets:
+      check_paths: true
+      base_path: [.]
+  - pymdownx.tabbed:
+      alternate_style: true
+  - toc:
+      permalink: true
+      toc_depth: 3
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+
+extra_css:
+  - stylesheets/extra.css
+
 nav:
   - Home: index.md
-  - Quickstart:
-      - Overview: quickstart/index.md
-  - User Manuals:
-      - Overview: guides/index.md
-  - Research Projects:
-      - Overview: projects/index.md
-  - Tutorials:
-      - Overview: tutorials/index.md
+  - Getting Started:
+      - Installation: installation.md
+      - Quickstart: quickstart/index.md
+      - Shape & Dtype Conventions: shapes.md
+      - Differentiability & Precision: differentiability.md
+      - CLI & Reproducibility: cli_and_reproducibility.md
+      - FAQ: faq.md
+      - Research Usage Policy: research_usage.md
+      - Citation Guidance: citation.md
+  - Tutorials & Manuals:
+      - Cookbooks Overview: tutorials/index.md
       - Operators and Solvers: tutorials/fractional_operators_and_solvers.md
       - SciML and Bayesian Inference: tutorials/sciml_and_bayesian_inference.md
       - Phantom Brain and Reproducibility: tutorials/phantom_brain_and_reproducibility.md
+      - Controlled Volterra FSDEs & Synaptic Filters: tutorials/controlled_volterra_and_synaptic_filters.md
+      - User Manuals (PDF): guides/index.md
+      - Research Projects (PDF): projects/index.md
   - Theory:
-      - Operators: theory/operators.md
-      - Solvers: theory/solvers.md
-      - Models: theory/models.md
-      - Brain Models: theory/brain_models.md
-      - Criticality Metrics: theory/criticality_metrics.md
-      - Probabilistic Workflows: theory/probabilistic.md
+      - Fractional Operators: theory/operators.md
+      - Caputo FDE Solvers: theory/solvers.md
+      - Differentiable Models: theory/models.md
+      - Probabilistic & Volterra Workflows: theory/probabilistic.md
+      - Brain & Observation Models: theory/brain_models.md
+      - Criticality & Spectral Metrics: theory/criticality_metrics.md
   - API:
-      - Contract: api/contract.md
-      - Reference: api/reference.md
+      - Quick Reference: api/reference.md
+      - API Contract & Stability: api/contract.md
+      - Python API (Docstrings): api/python_api.md
   - Validation:
       - Status: validation/status.md
       - Capability Matrix: validation/capabilities.md
-      - Adaptive Calibration Audit: validation/adaptive-calibration.md
-      - Adaptive Startup Scaling: validation/adaptive-startup.md
-      - Subdivision Prototype: validation/adaptive-subdivision.md
-      - Subdivision Runtime Audit: validation/adaptive-runtime.md
-      - Dense Runtime Sweep: validation/adaptive-runtime-dense.md
-      - Coupled Adaptive Audit: validation/adaptive-coupled.md
-      - Bounded Prescribed Forcing: validation/bounded-forcing.md
-      - Windowed History: validation/windowed-history.md
-      - Recursive SOE History: validation/soe-history.md
-      - Nonlinear Implicit Audit: validation/implicit-nonlinear.md
-      - Scientific Acceptance: validation/scientific-acceptance.md
-      - Stable Uniform Weights: validation/uniform-weights.md
-      - Native Convolution Follow-up: validation/native-convolution.md
-      - Development Checkpoint: validation/development-2026-09-14.md
       - Methodology: validation/methodology.md
-      - v0.1.0a0 Report Bundle: validation/reports/v0.1.0a0/README.md
-      - v0.1.0a2 Report Bundle: validation/reports/v0.1.0a2/README.md
-      - v0.1.0 Report Bundle: validation/reports/v0.1.0/README.md
-  - Developer:
-      - Notes: developer/index.md
+      - Operator & History Audits:
+          - Windowed History: validation/windowed-history.md
+          - Recursive SOE History: validation/soe-history.md
+          - Native Convolution Follow-up: validation/native-convolution.md
+      - Solver Audits:
+          - Stable Uniform Weights: validation/uniform-weights.md
+          - Nonlinear Implicit Audit: validation/implicit-nonlinear.md
+          - Scientific Acceptance: validation/scientific-acceptance.md
+          - Adaptive Calibration Audit: validation/adaptive-calibration.md
+          - Adaptive Startup Scaling: validation/adaptive-startup.md
+          - Subdivision Prototype: validation/adaptive-subdivision.md
+          - Subdivision Runtime Audit: validation/adaptive-runtime.md
+          - Dense Runtime Sweep: validation/adaptive-runtime-dense.md
+          - Coupled Adaptive Audit: validation/adaptive-coupled.md
+          - Bounded Prescribed Forcing: validation/bounded-forcing.md
+      - Release Report Bundles:
+          - v0.1.0 Report Bundle: validation/reports/v0.1.0/README.md
+          - v0.1.0 Release Checklist Snapshot: validation/reports/v0.1.0/release-checklist.md
+          - v0.1.0a2 Report Bundle: validation/reports/v0.1.0a2/README.md
+          - v0.1.0a2 Release Checklist Snapshot: validation/reports/v0.1.0a2/release-checklist.md
+          - v0.1.0a0 Report Bundle: validation/reports/v0.1.0a0/README.md
+      - Audit Evidence Bundles:
+          - A1 Defect Design (2026-11-11): validation/audits/a1-defect-design-2026-11-11/README.md
+          - A1 Trajectory Defect (2026-11-11): validation/audits/a1-trajectory-defect-2026-11-11/README.md
+          - A1 Arithmetic Contract: validation/audits/a1-trajectory-defect-2026-11-11/arithmetic-contract.md
+          - A1 Panel Basis: validation/audits/a1-trajectory-defect-2026-11-11/panel-basis.md
+          - API-001 Metadata Export (2026-11-11): validation/audits/api001-metadata-export-2026-11-11/README.md
+          - FFT Order Gradients (2026-11-10): validation/audits/fft-order-gradients-2026-11-10/README.md
+          - GPU Normalization (2026-11-10): validation/audits/gpu-normalization-2026-11-10/README.md
+          - NUM-004 Direct Precision (2026-11-10): validation/audits/num004-direct-precision-2026-11-10/README.md
+          - NUM-005 Stable Precision (2026-11-10): validation/audits/num005-stable-precision-2026-11-10/README.md
+          - Scientific Acceptance (2026-11-10): validation/audits/scientific-acceptance-2026-11-10/README.md
+      - Historical Checkpoints:
+          - Development Checkpoint (2026-09-14): validation/development-2026-09-14.md
+  - Development:
+      - Developer Notes: developer/index.md
+      - Architecture: architecture.md
       - Roadmap: developer/roadmap.md
       - Phase A Completion Programme: developer/phase-a-completion.md
       - Bug Resolution Tracker: developer/bug-resolution-tracker.md
-      - September Development Progress: developer/development-2026-09-14.md
-      - Consolidation Checkpoint: developer/consolidation-2026-09-15.md
-      - Phase 2 Solver Plan: developer/phase-2-caputo-fde-solver.md
-      - Phase 6 Alpha Backlog: developer/phase-6-research-ready-alpha.md
       - Domain Model Guardrails: developer/domain-model-guardrails.md
-      - v0.1 Alpha Release Checklist: developer/release-checklist.md
-      - ADR 0001 JAX Backend: developer/adr-0001-jax-only-v0.1.md
-      - ADR 0002 Full History: developer/adr-0002-full-history-first.md
-      - ADR 0003 Multi-Device Sharding: developer/adr-0003-multi-device-sharding.md
+      - v0.1 Release Checklist: developer/release-checklist.md
+      - Documentation Maintenance: documentation.md
+      - Contributing: contributing.md
+      - Changelog: changelog.md
+      - Architecture Decision Records:
+          - ADR 0001 JAX Backend: developer/adr-0001-jax-only-v0.1.md
+          - ADR 0002 Full History: developer/adr-0002-full-history-first.md
+          - ADR 0003 Multi-Device Sharding: developer/adr-0003-multi-device-sharding.md
+      - Historical Plans & Checkpoints:
+          - Phase 2 Solver Plan: developer/phase-2-caputo-fde-solver.md
+          - Phase 6 Alpha Backlog: developer/phase-6-research-ready-alpha.md
+          - September Development Progress: developer/development-2026-09-14.md
+          - Consolidation Checkpoint: developer/consolidation-2026-09-15.md

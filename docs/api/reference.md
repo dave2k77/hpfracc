@@ -8,8 +8,10 @@ import hpfracc as hp
 
 Every public module and symbol below carries an explicit stability tier defined
 in [API Contract](contract.md#api-stability-tiers) (`Stable`, `Provisional`,
-`Experimental`, or `Private`). HPFRACC is research software only; brain,
-observation, criticality, synthetic data, and plotting surfaces are
+`Experimental`, or `Private`). For full docstring-rendered signatures,
+parameter tables, and expandable source code, see the
+[Python API Reference (Docstrings)](python_api.md). HPFRACC is research software
+only; brain, observation, criticality, synthetic data, and plotting surfaces are
 non-clinical and experimental.
 
 Package import (`import hpfracc as hp`), metadata dataclasses
@@ -115,6 +117,10 @@ current deterministic solvers use scalar order `0 < alpha < 1` and full history.
 - Variational Inference (mean-field Gaussian): `hp.prob.fit_vi`, `hp.prob.sample_vi`, `hp.prob.VIResult`.
 - HMC & MCMC convergence: `hp.prob.HMCSampler`, `hp.prob.sample_hmc`, `hp.prob.MCMCResult`, `hp.prob.flatten_chains`, `hp.prob.split_rhat`, `hp.prob.effective_sample_size`.
 - Posterior validation & calibration: `hp.prob.posterior_predictive_samples`, `hp.prob.posterior_predictive_check`, `hp.prob.PPCResult`, `hp.prob.simulation_based_calibration`, `hp.prob.SBCResult`.
+- Controlled Volterra–Lévy FSDEs, SOE resolvent & BlackJAX (`Experimental`, unreleased `v0.2.0` Milestone 1 on `main`):
+  - Innovations & admissibility: `hp.prob.InnovationSpec`, `hp.prob.validate_fractional_levy_admissibility`, `hp.prob.sample_symmetric_alpha_stable`, `hp.prob.sample_student_t`.
+  - Schedules & resolvent solvers: `hp.prob.SmoothBasisSchedule`, `hp.prob.SOEErrorReport`, `hp.prob.SOEResolvent`, `hp.prob.fit_soe_resolvent`, `hp.prob.resolvent_kernel_reference`, `hp.prob.soe_resolvent_lalpha_error`, `hp.prob.simulate_volterra_fsde`, `hp.prob.simulate_soe_resolvent_fsde`.
+  - Optional lazy BlackJAX adapter: `hp.prob.as_blackjax_logdensity`, `hp.prob.sample_blackjax_nuts`.
 
 ---
 
@@ -130,6 +136,7 @@ All domain-layer results carry `NON_CLINICAL_DISCLAIMER` and `Provenance`; see
 - `hp.brain.FractionalWilsonCowan` (submodule `hp.brain.node_models`) — coupled E/I node ODE/FDE RHS and analytic `jacobian`.
 - `hp.brain.PhantomBrain`, `hp.brain.PhantomSimulationResult` (submodule `hp.brain.phantom`) — end-to-end latent simulation and optional sensor projection.
 - `hp.observe.LinearLeadField`, `hp.observe.run`, `hp.observe.ObservationResult` (submodule `hp.observe.eeg`) — linear latent-to-sensor projection (`"deterministic"` / `"probabilistic"`).
+- `hp.observe.TwoStageSynapticFilter`, `hp.observe.AffineObservationMap` (unreleased `v0.2.0` Milestone 1 on `main`) — exact held-input second-order alpha-function filter and composite affine observation map.
 
 ### `hp.metrics`
 

@@ -1,3 +1,8 @@
+---
+search:
+  exclude: true
+---
+
 # Consolidation checkpoint: 2026-09-15
 
 Status: Locally verified consolidation on top of numerical checkpoint

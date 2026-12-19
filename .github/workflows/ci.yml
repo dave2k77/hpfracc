@@ -82,6 +82,12 @@ jobs:
         run: uv sync --locked --extra dev
       - name: Build docs
         run: uv run --frozen mkdocs build --strict
+      - name: Audit docs site
+        run: uv run --frozen python scripts/check_docs.py site /
+      - name: Build GitHub Pages docs
+        run: uv run --frozen mkdocs build --strict --config-file mkdocs.pages.yml
+      - name: Audit GitHub Pages docs site
+        run: uv run --frozen python scripts/check_docs.py site /hpfracc/
 
   package:
     runs-on: ubuntu-latest

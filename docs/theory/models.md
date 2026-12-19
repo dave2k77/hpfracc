@@ -49,7 +49,7 @@ small examples and validation tests.
 ## Physics-Informed Caputo Residuals
 
 `hp.nn.caputo_residual`, `hp.nn.caputo_pinn_loss`, and `hp.nn.ansatz_pinn_loss`
-compute `D_C^alpha y(t) - f(t, y(t), params)` along discrete grids using
+compute $D_C^\alpha y(t) - f(t, y(t), \theta)$ along discrete grids using
 `hp.ops.caputo` (supporting uniform grids across `full`/`fft`/`short_memory`/
 `soe` and non-uniform grids `t=ts` under `history="full"` with scalar `order`).
 Because the Caputo L1 operator evaluates to zero at the initial node `t_0`, the
@@ -64,9 +64,9 @@ MSE terms.
 for an `(n_nodes, n_nodes)` connectivity matrix `W` (either static or trainable
 via `params`):
 
-- `mode="raw"`: `W h`
-- `mode="diffusive"`: `(W - D) h` (`D = diag(sum_j W_ij)`, attractive when `strength > 0`)
-- `mode="normalized_laplacian"`: `(D^(-1/2) W D^(-1/2) - I) h` with isolated
+- `mode="raw"`: $W h$
+- `mode="diffusive"`: $(W - D) h$, where $D = \operatorname{diag}(\sum_j W_{ij})$ (attractive when strength $> 0$)
+- `mode="normalized_laplacian"`: $(D^{-1/2} W D^{-1/2} - I) h$ with isolated
   zero-degree nodes masked cleanly to zero.
 
 All matrix products use `precision="highest"` and preserve `float32` operands.

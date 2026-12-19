@@ -1,5 +1,6 @@
 # HPFRACC
 
+[![Documentation](https://img.shields.io/badge/docs-davianrchin.com%2Fhpfracc-087e79)](https://davianrchin.com/hpfracc/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25028960.svg)](https://doi.org/10.5281/zenodo.25028960)
 
 HPFRACC is a research-support library for fractional calculus and fractional
@@ -129,7 +130,9 @@ calibration = hp.prob.grid_calibrate_scalar(
 
 ## Documentation & User Manuals
 
-- [User Manuals Overview](https://github.com/dave2k77/hpfracc/blob/main/docs/guides/index.md) (compiled exclusively via XeLaTeX to PDF from LaTeX sources in [`docs/guides/latex/`](https://github.com/dave2k77/hpfracc/tree/main/docs/guides/latex)):
+Full documentation website: **[https://davianrchin.com/hpfracc/](https://davianrchin.com/hpfracc/)**
+
+- [User Manuals Overview](https://davianrchin.com/hpfracc/guides/) (compiled exclusively via XeLaTeX to PDF from LaTeX sources in [`docs/guides/latex/`](https://github.com/dave2k77/hpfracc/tree/main/docs/guides/latex)):
   - [Biomedical & Bioengineering Researcher Manual (PDF)](https://github.com/dave2k77/hpfracc/blob/main/docs/guides/pdf/HPFRACC_Biomedical_Researcher_Manual.pdf)
     ([LaTeX source](https://github.com/dave2k77/hpfracc/blob/main/docs/guides/latex/HPFRACC_Biomedical_Researcher_Manual.tex)) —
     conceptual intuition, experimental design, synthetic Wilson-Cowan / lead-field networks, criticality/spectral interpretation, Bayesian UQ, and non-clinical guardrails.

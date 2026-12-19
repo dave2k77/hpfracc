@@ -1,3 +1,8 @@
+---
+search:
+  exclude: true
+---
+
 # Development checkpoint: 2026-09-14
 
 This is local development evidence, not a release sign-off. The starting tree

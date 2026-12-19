@@ -18,6 +18,16 @@ repository `uv` environment (`uv sync --locked --extra dev`):
    `LinearLeadField` models, inspecting `criticality.report` outputs,
    rendering SVG artifacts with `hp.viz`, and locking workflows with
    `ExperimentConfig` / `ExperimentManifest` and `hp.cli`.
+4. **[Controlled Volterra–Lévy FSDEs, Synaptic Filters & BlackJAX](controlled_volterra_and_synaptic_filters.md)** —
+   *(Unreleased v0.2.0 Milestone 1 on `main`, Experimental)* Smooth-basis
+   damping/forcing schedules, symmetric $\alpha$-stable Lévy and Student-$t$
+   innovations, $L^\alpha$ kernel admissibility, $O(N^2)$ vs. $O(NK)$ SOE
+   resolvent simulation, held-input two-stage synaptic filtering, and the
+   optional lazy BlackJAX adapter.
+
+For standalone A4 **XeLaTeX PDF handbooks** and **5 thesis-grade research
+project walkthroughs**, visit [User Manuals (PDF)](../guides/index.md) and
+[Research Projects (PDF)](../projects/index.md).
 
 > **Non-Clinical Research Policy:** Domain-layer tutorials simulate strictly
 > synthetic toy networks under [Domain Model Guardrails](../developer/domain-model-guardrails.md).

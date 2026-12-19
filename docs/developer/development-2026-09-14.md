@@ -1,3 +1,8 @@
+---
+search:
+  exclude: true
+---
+
 # Numerical development progress: 2026-09-14
 
 Status: Historical snapshot of the first development cycle on top of

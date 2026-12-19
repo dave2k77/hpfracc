@@ -1,3 +1,8 @@
+---
+search:
+  exclude: true
+---
+
 # Phase 2: Caputo FDE Solver Plan
 
 Status: Complete in the original `0.1.0a0` baseline.

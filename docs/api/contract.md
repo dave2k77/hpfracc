@@ -496,6 +496,18 @@ For JAX-native Bayesian inference without external MCMC/VI packages:
   z-scores. Each result dataclass attaches `Provenance` metadata and
   JSON-compatible `to_dict()` exports while preserving `float32` parameter
   dtypes under `JAX_ENABLE_X64=1`.
+- **Controlled Volterra–Lévy FSDEs, SOE resolvent & BlackJAX adapter
+  (unreleased `v0.2.0` Milestone 1 on `main`)**:
+  `hp.prob.InnovationSpec`, `hp.prob.validate_fractional_levy_admissibility`,
+  `hp.prob.sample_symmetric_alpha_stable`, `hp.prob.sample_student_t`,
+  `hp.prob.SmoothBasisSchedule`, `hp.prob.SOEErrorReport`,
+  `hp.prob.SOEResolvent`, `hp.prob.fit_soe_resolvent`,
+  `hp.prob.resolvent_kernel_reference`, `hp.prob.soe_resolvent_lalpha_error`,
+  `hp.prob.simulate_volterra_fsde`, `hp.prob.simulate_soe_resolvent_fsde`,
+  `hp.prob.as_blackjax_logdensity`, and `hp.prob.sample_blackjax_nuts` remain
+  `Experimental` and enforce `order > 1 - 1 / tail_index` admissibility without
+  adding new core runtime dependencies (`blackjax` is imported lazily only by
+  `hp.prob.sample_blackjax_nuts`).
 
 ## Brain and Observation Results
 
@@ -510,7 +522,9 @@ implying biological or clinical realism:
   sensitivities.
 - `hp.observe.LinearLeadField` and `hp.observe.run` project latent node
   trajectories through a linear synthetic sensor map in `"deterministic"` or
-  `"probabilistic"` mode, returning `hp.observe.ObservationResult`.
+  `"probabilistic"` mode, returning `hp.observe.ObservationResult`. Unreleased
+  `v0.2.0` Milestone 1 on `main` adds `hp.observe.TwoStageSynapticFilter` and
+  `hp.observe.AffineObservationMap` (`Experimental`).
 - `hp.brain.PhantomBrain` composes connectome, node model, and sensor
   observation into `dynamics(...)` (compatible with `hp.solvers.simulate`)
   and `simulate(...)`, returning `hp.brain.PhantomSimulationResult`. Every

@@ -4,10 +4,18 @@ HPFRACC is pre-alpha research software for fractional calculus and fractional
 differential equation experiments. It is not clinical, diagnostic, or
 subject-specific decision software.
 
-Run examples from the repository root with the project `uv` environment:
+Install the released package from PyPI:
 
 ```bash
-uv sync --extra dev
+pip install hpfracc
+hpfracc info
+```
+
+Or, when running repository examples from a source checkout, use the locked
+`uv` environment (see [Installation](../installation.md) for CUDA 13 and extras):
+
+```bash
+uv sync --locked --extra dev
 ```
 
 The canonical import is:
@@ -113,7 +121,10 @@ these smoke tests.
 ## API Stability
 
 The public API is intentionally small for v0.1. See
-[API Contract](../api/contract.md), [API Reference](../api/reference.md), and
+[API Contract](../api/contract.md), [API Reference](../api/reference.md),
+[Python API (Docstrings)](../api/python_api.md),
+[Shape & Dtype Conventions](../shapes.md),
+[Differentiability & Precision](../differentiability.md), and
 [Research Cookbooks](../tutorials/index.md) for stability tiers and end-to-end
 workflows. In short:
 

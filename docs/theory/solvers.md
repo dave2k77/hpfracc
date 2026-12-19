@@ -2,11 +2,9 @@
 
 HPFRACC v0.1 starts with deterministic Caputo initial value problems:
 
-```text
-D_C^alpha y(t) = f(t, y(t), params)
-y(0) = y0
-0 < alpha < 1
-```
+$$
+D_C^\alpha y(t) = f(t, y(t), \theta), \qquad y(0) = y_0, \qquad 0 < \alpha < 1.
+$$
 
 ## Predictor-Corrector Solver
 
@@ -70,15 +68,15 @@ weights through shared, stable power-kernel moments. Write `A = t_n - t_j`,
 computed from adjacent nodes, not reconstructed as `A-B`. For kernel exponent
 `0 < beta < 1`, the left/right nodal moments are:
 
-```text
-L = h A^(beta-1) sum_{k>=0} c_k r^k / ((k+1)(k+2))
-R = h A^(beta-1) sum_{k>=0} c_k r^k / (k+2)
-c_0 = 1, c_k = c_{k-1} (k-beta)/k
-```
+$$
+L = h A^{\beta - 1} \sum_{k \ge 0} \frac{c_k r^k}{(k+1)(k+2)}, \qquad
+R = h A^{\beta - 1} \sum_{k \ge 0} \frac{c_k r^k}{k+2}, \qquad
+c_0 = 1, \quad c_k = c_{k-1} \frac{k - \beta}{k}.
+$$
 
-For `r <= 1/4`, the implementation retains terms `k=0,...,25`. Since
-`0 < c_k <= 1`, the relative truncation remainder in either moment is bounded
-by `2 r^26 / (28 (1-r))`, at most approximately `2.12e-17`. This bounds the
+For $r \le 1/4$, the implementation retains terms $k = 0, \ldots, 25$. Since
+$0 < c_k \le 1$, the relative truncation remainder in either moment is bounded
+by $\frac{2 r^{26}}{28 (1 - r)} \le 2.12 \times 10^{-17}$. This bounds the
 series remainder, not total floating-point error. Larger intervals use the
 closed forms with `expm1` and the directly computed `B/A`; endpoint and inactive
 branches are kept finite for autodiff. Zero-width trial intervals in completed
@@ -113,10 +111,10 @@ The implicit solver still executes a fixed number of Newton iterations. After
 the final update, it reuses the dynamics value needed for the next history entry
 to assess the corrector equation `y = C + scale*f(t_n, y)`:
 
-```text
-r_i = y_i - C_i - scale*f_i(t_n, y)
-q = max_i |r_i| / (newton_atol + newton_rtol*max(|y_i|, |C_i|))
-```
+$$
+r_i = y_i - C_i - s \cdot f_i(t_n, y), \qquad
+q = \max_i \frac{|r_i|}{\tau_{\mathrm{atol}} + \tau_{\mathrm{rtol}} \max(|y_i|, |C_i|)}.
+$$
 
 A step passes if the relevant quantities are finite and `q <= 1`. The maximum
 is over all state components; a failing component cannot be hidden by averaging
@@ -219,16 +217,15 @@ indicators above retain their existing semantics.
 
 The first validation target is the scalar linear Caputo FDE:
 
-```text
-D_C^alpha y(t) = lambda y(t)
-y(0) = 1
-```
+$$
+D_C^\alpha y(t) = \lambda y(t), \qquad y(0) = 1.
+$$
 
 Its reference solution is:
 
-```text
-y(t) = E_alpha(lambda t^alpha)
-```
+$$
+y(t) = E_\alpha(\lambda t^\alpha), \qquad E_\alpha(z) = \sum_{k=0}^{\infty} \frac{z^k}{\Gamma(\alpha k + 1)},
+$$
 
 where `E_alpha` is approximated by a truncated Mittag-Leffler series in tests
 and validation reports.

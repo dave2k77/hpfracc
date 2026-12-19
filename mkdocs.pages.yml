@@ -1,0 +1,4 @@
+INHERIT: mkdocs.yml
+
+# Canonical URL for GitHub Pages deployment at https://davianrchin.com/hpfracc/
+site_url: https://davianrchin.com/hpfracc/

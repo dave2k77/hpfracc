@@ -14,20 +14,21 @@ and are **never** clinical or biological indicators.
 - **Spectral density & aperiodic slope (`hp.metrics.power_spectral_density`,
   `hp.metrics.psd_slope`)**: estimates one-sided Parseval-normalized Welch /
   periodogram PSD (`dt / sum(w^2)` with interior frequency bins doubled) and
-  fits the signed log10-log10 slope `beta` in `P(f) ~ f^beta`.
-  - Sign convention: white noise yields `beta ~ 0`, Brownian random walks yield
-    `beta ~ -2`, and fractional additive-noise processes `D_C^alpha y = xi`
-    scale near `beta ~ -2 * alpha`. `diagnostics["aperiodic_exponent"]` records
-    `-beta`.
+  fits the signed log10-log10 slope $\beta$ in $P(f) \sim f^\beta$.
+  - Sign convention: white noise yields $\beta \approx 0$, Brownian random walks yield
+    $\beta \approx -2$, and fractional additive-noise processes $D_C^\alpha y = \xi$
+    scale near $\beta \approx -2\alpha$. `diagnostics["aperiodic_exponent"]` records
+    $-\beta$.
 - **Detrended Fluctuation Analysis (`hp.metrics.dfa_exponent`)**: integrates
   the zero-meaned signal per channel, detrends linear trends across log-spaced
-  window scales `s` via closed-form least squares, and fits `log10 F(s) ~ alpha_DFA log10 s`
-  (`~0.5` for uncorrelated white noise; `~1.5` for Brownian motion).
+  window scales $s$ via closed-form least squares, and fits
+  $\log_{10} F(s) \sim \alpha_{\mathrm{DFA}} \log_{10} s$
+  ($\approx 0.5$ for uncorrelated white noise; $\approx 1.5$ for Brownian motion).
 - **Avalanche cascades (`hp.metrics.avalanche_metrics`)**: z-scores each channel
   over time, thresholds excursions (`abs` or `positive` above `threshold_sd`),
   groups contiguous active time bins separated by silent bins, and estimates
   the discrete Clauset-Shalizi-Newman size power-law exponent
-  `tau = 1 + N / sum_k log(S_k / 0.5)` when at least `min_avalanches` cascades
+  $\tau = 1 + N / \sum_k \ln(S_k / 0.5)$ when at least `min_avalanches` cascades
   occur. When too few cascades occur or variance is zero, it reports
   `valid=False` and `point=None` with an explicit warning rather than fabricating
   an exponent.

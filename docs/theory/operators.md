@@ -30,19 +30,19 @@ implementation by design.
 This is validated against the analytic RL reference, not against the identical
 GL code path:
 
-```text
-D_RL^alpha t**beta = Gamma(beta + 1) / Gamma(beta + 1 - alpha) * t**(beta - alpha)
-```
+$$
+D_{\mathrm{RL}}^\alpha t^\beta = \frac{\Gamma(\beta + 1)}{\Gamma(\beta + 1 - \alpha)} t^{\beta - \alpha}, \qquad \beta \ge 0.
+$$
 
 available as `hp.ops.riemann_liouville_power_law(t, power=..., order=...)`. The
 decisive case is the constant `beta = 0`, where the RL derivative is
 
-```text
-t**(-alpha) / Gamma(1 - alpha)
-```
+$$
+D_{\mathrm{RL}}^\alpha (1) = \frac{t^{-\alpha}}{\Gamma(1 - \alpha)},
+$$
 
-which is nonzero and singular at `t = 0`. This is the term by which RL and
-Caputo differ (`D_RL^alpha f = D_C^alpha f + f(0) t**(-alpha) / Gamma(1 - alpha)`)
+which is nonzero and singular at $t = 0$. This is the term by which RL and
+Caputo differ ($D_{\mathrm{RL}}^\alpha f = D_C^\alpha f + \frac{f(0) t^{-\alpha}}{\Gamma(1 - \alpha)}$)
 and it is the reason a constant has a zero Caputo derivative but a nonzero
 Riemann-Liouville derivative.
 
@@ -55,11 +55,11 @@ interval has elapsed at `t=0`.
 For validation, `hp.ops.caputo_power_law(t, power=..., order=...)` provides the
 analytic Caputo derivative of `t**power` for nonnegative powers:
 
-```text
-Gamma(beta + 1) / Gamma(beta + 1 - alpha) * t**(beta - alpha)
-```
+$$
+D_C^\alpha t^\beta = \frac{\Gamma(\beta + 1)}{\Gamma(\beta + 1 - \alpha)} t^{\beta - \alpha}, \qquad \beta > 0.
+$$
 
-For constants, the Caputo derivative is zero.
+For constants ($\beta = 0$), the Caputo derivative is zero.
 
 ### Nonuniform Caputo L1
 

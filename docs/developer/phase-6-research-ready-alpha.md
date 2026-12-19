@@ -1,3 +1,8 @@
+---
+search:
+  exclude: true
+---
+
 # Phase 6: Research-Ready v0.1 Alpha Task Backlog
 
 Status: Complete for the original `0.1.0a0` baseline.

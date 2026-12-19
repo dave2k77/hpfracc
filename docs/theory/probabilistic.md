@@ -33,16 +33,16 @@ integral of the noise. It is discretised as a fractional Euler-Maruyama step in
 which each Brownian increment is weighted by the exact per-interval kernel
 variance
 
-```text
-w_{j,n} = integral_{t_j}^{t_{j+1}} (t_n - s)^(2 alpha - 2) ds
-```
+$$
+w_{j,n} = \int_{t_j}^{t_{j+1}} (t_n - s)^{2\alpha - 2}\,ds
+$$
 
 so that the simulated variance matches the analytic variance of the linear
 additive FSDE,
 
-```text
-Var(y(t)) = sigma^2 * integral_0^t [tau^(alpha-1) E_{alpha,alpha}(lambda tau^alpha)]^2 dtau.
-```
+$$
+\operatorname{Var}(y(t)) = \sigma^2 \int_0^t \bigl[\tau^{\alpha - 1} E_{\alpha,\alpha}(\lambda \tau^\alpha)\bigr]^2\,d\tau.
+$$
 
 The solver is restricted to `alpha > 1/2`: for `alpha <= 1/2` the stochastic
 fractional integral of white noise is singular and the variance integral
@@ -139,3 +139,65 @@ with `Provenance` and JSON `to_dict()` exports):
   user's log-posterior.
 - All Phase B probabilistic and calibration validation remains experimental and
   scoped to the tested conjugate Normal-Normal and synthetic FODE/FSDE cases.
+
+## Controlled Caputo–Lévy Volterra FSDEs, SOE Resolvent & BlackJAX (v0.2.0 M1)
+
+> **Release status:** Unreleased `v0.2.0` Milestone 1 additions on `main`
+> (`Experimental` tier; not included in tagged `0.1.0.post1`).
+
+To separate fractional memory from heavy-tailed innovation laws, the
+controlled Volterra engine uses unambiguous semantic names:
+
+- `order` ($\beta \in (0, 1]$): Caputo fractional derivative order;
+- `tail_index` ($\alpha \in (1, 2]$): symmetric $\alpha$-stable Lévy tail index;
+- `df`: Student-$t$ degrees of freedom.
+
+### Kernel Integrability and Admissibility
+
+Local integrability of the resolvent kernel $t^{\beta - 1}$ in $L^\alpha(0, T)$
+holds if and only if:
+
+$$
+\beta > 1 - \frac{1}{\alpha},
+$$
+
+reducing to $\beta > 1/2$ in the finite-variance Gaussian class ($\alpha = 2$).
+`hp.prob.validate_fractional_levy_admissibility` enforces this eagerly on
+concrete values while permitting tracer passthrough under `jax.jit`/`jax.grad`.
+
+### Smooth-Basis Schedules & Innovations
+
+- `hp.prob.SmoothBasisSchedule` parameterizes strictly positive schedules
+  $s(t) = \exp\!\bigl(\gamma_0 + \sum_{k=1}^K \gamma_k B_k(u)\bigr)$ over
+  normalized time $u \in [0, 1]$ with cosine or Legendre basis functions
+  (omitting the redundant constant mode so $\gamma_0$ sets the initial log
+  baseline).
+- `hp.prob.sample_symmetric_alpha_stable` implements the
+  Chambers–Mallows–Stuck (1976) representation with characteristic function
+  $\phi(u) = \exp(-|\sigma u|^\alpha)$ smoothly across $\alpha = 2$.
+- `hp.prob.sample_student_t` draws pure-JAX Student-$t$ variates with optional
+  unit-variance scaling when `df > 2`.
+- `hp.prob.InnovationSpec` declaratively specifies `"gaussian"`,
+  `"alpha_stable"`, or `"student_t"` innovation laws.
+
+### Dual Solvers & Audited SOE Resolvent
+
+- `hp.prob.simulate_volterra_fsde`: exact $O(N^2)$ full-history Grünwald–Letnikov
+  / Caputo–Lévy reference solver supporting time-varying damping $\lambda(t)$
+  and forcing $\sigma(t)$.
+- `hp.prob.fit_soe_resolvent` & `hp.prob.soe_resolvent_lalpha_error`: constructs
+  a log-midpoint sum-of-exponentials approximation (`SOEResolvent`) to the
+  Mittag-Leffler resolvent kernel $g_{\beta,\lambda}(t)$
+  (`resolvent_kernel_reference`) and audits approximation error in **both**
+  $L^1(0, T)$ and $L^\alpha(0, T)$ (`SOEErrorReport`).
+- `hp.prob.simulate_soe_resolvent_fsde`: $O(NK)$ exponential-Euler solver
+  advancing the recursive SOE modes in `jax.lax.scan`.
+
+### Optional BlackJAX Adapter
+
+- `hp.prob.as_blackjax_logdensity` wraps any scalar JAX log-probability callable
+  into a `logdensity_fn` coercing `NaN`/`+inf` to `-inf`. It refuses
+  `tail_index < 2` unless `allow_infinite_variance=True` is passed explicitly.
+- `hp.prob.sample_blackjax_nuts` lazily imports the optional `blackjax`
+  package, runs windowed-adapted NUTS across `jax.vmap` chains, and returns the
+  shared `MCMCResult` with `split_rhat` and `effective_sample_size`.
