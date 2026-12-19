@@ -56,7 +56,7 @@ Contributors and researchers reproducing validation bundles should use the
 committed `uv.lock` file:
 
 ```bash
-git clone https://github.com/dave2k77/hpfracc.git
+git clone https://github.com/drc-sciml-research-lab/hpfracc.git
 cd hpfracc
 uv sync --locked --extra dev
 uv run --frozen hpfracc info

@@ -15,7 +15,7 @@ validation evidence, known failure modes, and a stability-tier designation.
 ## Collaboration & Attribution
 
 Shared guidance for coding agents lives in
-[`AGENTS.md`](https://github.com/dave2k77/hpfracc/blob/main/AGENTS.md). Keep
+[`AGENTS.md`](https://github.com/drc-sciml-research-lab/hpfracc/blob/main/AGENTS.md). Keep
 project files and documentation agent-neutral. Authorship and contributor
 credits are for human contributors only.
 

@@ -1,7 +1,7 @@
 site_name: HPFRACC
 site_description: JAX-native research software for fractional calculus and fractional dynamical systems.
 site_url: https://hpfracc.readthedocs.io/
-repo_url: https://github.com/dave2k77/hpfracc
+repo_url: https://github.com/drc-sciml-research-lab/hpfracc
 repo_name: GitHub
 edit_uri: edit/main/docs/
 

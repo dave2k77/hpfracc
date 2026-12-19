@@ -24,7 +24,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/dave2k77/hpfracc",
+      "identifier": "https://github.com/drc-sciml-research-lab/hpfracc",
       "relation": "isSupplementTo",
       "scheme": "url"
     }

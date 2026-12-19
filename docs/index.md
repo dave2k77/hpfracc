@@ -14,7 +14,7 @@ hide:
         <a class="md-button md-button--primary" href="quickstart/">Get started</a>
         <a class="md-button" href="api/reference/">Explore the API</a>
       </div>
-      <p class="hp-hero-meta">v0.1.0.post1 · <a href="https://pypi.org/project/hpfracc/">PyPI</a> · <a href="https://doi.org/10.5281/zenodo.25028960">DOI 10.5281/zenodo.25028960</a> · <a href="guides/">User Manuals (PDF)</a> · <a href="https://github.com/dave2k77/hpfracc">GitHub</a></p>
+      <p class="hp-hero-meta">v0.1.0.post1 · <a href="https://pypi.org/project/hpfracc/">PyPI</a> · <a href="https://doi.org/10.5281/zenodo.25028960">DOI 10.5281/zenodo.25028960</a> · <a href="guides/">User Manuals (PDF)</a> · <a href="https://github.com/drc-sciml-research-lab/hpfracc">GitHub</a></p>
     </div>
     <div class="hp-hero-visual" aria-label="Mittag-Leffler fractional relaxation curves compared with exponential decay and three-layer HPFRACC architecture">
       <div class="hp-visual-head"><span class="hp-status-dot"></span><span>Mittag-Leffler relaxation <em>E</em><sub>&alpha;</sub>(&minus;<em>t</em><sup>&alpha;</sup>)</span></div>

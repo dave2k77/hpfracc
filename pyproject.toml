@@ -71,11 +71,11 @@ dev = [
 hpfracc = "hpfracc.cli.main:main"
 
 [project.urls]
-Homepage = "https://davianrchin.com/hpfracc/"
-Repository = "https://github.com/dave2k77/hpfracc"
-Documentation = "https://davianrchin.com/hpfracc/"
-Changelog = "https://davianrchin.com/hpfracc/changelog/"
-Issues = "https://github.com/dave2k77/hpfracc/issues"
+Homepage = "https://drc-sciml-research-lab.github.io/hpfracc/"
+Repository = "https://github.com/drc-sciml-research-lab/hpfracc"
+Documentation = "https://drc-sciml-research-lab.github.io/hpfracc/"
+Changelog = "https://drc-sciml-research-lab.github.io/hpfracc/changelog/"
+Issues = "https://github.com/drc-sciml-research-lab/hpfracc/issues"
 DOI = "https://doi.org/10.5281/zenodo.25028960"
 
 [tool.hatch.build.targets.wheel]

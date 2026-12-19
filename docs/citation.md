@@ -18,8 +18,8 @@ example `10.5281/zenodo.25028961` for `v0.1.0`).
   Biomedical Engineering Division, Brain Embodiment Lab (BEL)
 - **Version:** `0.1.0.post1` (2026-12-10)
 - **Concept DOI:** `10.5281/zenodo.25028960`
-- **Website:** `https://davianrchin.com/hpfracc/`
-- **Repository:** `https://github.com/dave2k77/hpfracc`
+- **Website:** `https://drc-sciml-research-lab.github.io/hpfracc/`
+- **Repository:** `https://github.com/drc-sciml-research-lab/hpfracc`
 - **License:** MIT
 
 ### BibTeX

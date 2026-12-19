@@ -6,8 +6,8 @@ version: 0.1.0.post1
 doi: 10.5281/zenodo.25028960
 date-released: 2026-12-10
 license: MIT
-url: "https://davianrchin.com/hpfracc/"
-repository-code: "https://github.com/dave2k77/hpfracc"
+url: "https://drc-sciml-research-lab.github.io/hpfracc/"
+repository-code: "https://github.com/drc-sciml-research-lab/hpfracc"
 abstract: >-
   HPFRACC is a JAX-native research-software library for fractional calculus and
   fractional dynamical systems on CPU and single accelerators, spanning

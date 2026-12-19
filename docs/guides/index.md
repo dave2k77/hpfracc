@@ -8,12 +8,12 @@ syntax-highlighted listing renders natively with publication typesetting:
   conceptual intuition, synthetic experimental design, Wilson-Cowan / lead-field
   network workflows, spectral and criticality interpretation, Bayesian UQ, and
   non-clinical epistemic guardrails
-  ([LaTeX source](https://github.com/dave2k77/hpfracc/blob/main/docs/guides/latex/HPFRACC_Biomedical_Researcher_Manual.tex)).
+  ([LaTeX source](https://github.com/drc-sciml-research-lab/hpfracc/blob/main/docs/guides/latex/HPFRACC_Biomedical_Researcher_Manual.tex)).
 - **[Scientific Analyst & Computational Scientist Manual (PDF)](pdf/HPFRACC_Computational_Scientist_Manual.pdf)** —
   continuous/stochastic fractional mathematics, L1/GL/FFT/SOE error structure,
   graded-mesh moment cancellation and solver stability, JAX `jit`/`grad`/`vmap`
   and TF32/GPU engineering, SciML/VI/HMC internals, and validation contracts
-  ([LaTeX source](https://github.com/dave2k77/hpfracc/blob/main/docs/guides/latex/HPFRACC_Computational_Scientist_Manual.tex)).
+  ([LaTeX source](https://github.com/drc-sciml-research-lab/hpfracc/blob/main/docs/guides/latex/HPFRACC_Computational_Scientist_Manual.tex)).
 
 Both handbooks complement the [Quickstart](../quickstart/index.md), step-by-step
 [Research Tutorials](../tutorials/index.md), [Mathematical Theory](../theory/operators.md),
@@ -55,10 +55,10 @@ work through the chapters in four stages:
 ## Building PDFs & Runnable Code Snippets
 
 All code blocks inside both manuals are backed by tested external source files under
-[`docs/guides/latex/snippets/`](https://github.com/dave2k77/hpfracc/tree/main/docs/guides/latex/snippets)
-and styled with [`hpfracc_manual_common.sty`](https://github.com/dave2k77/hpfracc/blob/main/docs/guides/latex/hpfracc_manual_common.sty).
+[`docs/guides/latex/snippets/`](https://github.com/drc-sciml-research-lab/hpfracc/tree/main/docs/guides/latex/snippets)
+and styled with [`hpfracc_manual_common.sty`](https://github.com/drc-sciml-research-lab/hpfracc/blob/main/docs/guides/latex/hpfracc_manual_common.sty).
 To rebuild both PDFs locally with XeLaTeX and Pygments via
-[`scripts/build_manual_pdfs.py`](https://github.com/dave2k77/hpfracc/blob/main/scripts/build_manual_pdfs.py):
+[`scripts/build_manual_pdfs.py`](https://github.com/drc-sciml-research-lab/hpfracc/blob/main/scripts/build_manual_pdfs.py):
 
 ```bash
 uv run --frozen python scripts/build_manual_pdfs.py

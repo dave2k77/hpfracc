@@ -2,7 +2,7 @@
 
 HPFRACC's documentation website is built with **MkDocs Material**, **MathJax
 3.2.2**, and **mkdocstrings** and published automatically to GitHub Pages at
-[davianrchin.com/hpfracc](https://davianrchin.com/hpfracc/). Read the Docs
+[drc-sciml-research-lab.github.io/hpfracc](https://drc-sciml-research-lab.github.io/hpfracc/). Read the Docs
 configuration is also provided in `.readthedocs.yaml`.
 
 ## Local Build & Audit
