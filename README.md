@@ -1,7 +1,13 @@
 # HPFRACC
 
-[![Documentation](https://img.shields.io/badge/docs-drc--sciml--research--lab.github.io%2Fhpfracc-087e79)](https://drc-sciml-research-lab.github.io/hpfracc/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25028960.svg)](https://doi.org/10.5281/zenodo.25028960)
+[![PyPI](https://img.shields.io/pypi/v/hpfracc.svg)](https://pypi.org/project/hpfracc/)
+[![Python](https://img.shields.io/pypi/pyversions/hpfracc.svg)](https://pypi.org/project/hpfracc/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![CI](https://github.com/drc-sciml-research-lab/hpfracc/actions/workflows/ci.yml/badge.svg)](https://github.com/drc-sciml-research-lab/hpfracc/actions/workflows/ci.yml)
+[![Pages](https://github.com/drc-sciml-research-lab/hpfracc/actions/workflows/pages.yml/badge.svg)](https://github.com/drc-sciml-research-lab/hpfracc/actions/workflows/pages.yml)
+[![Publish to PyPI](https://github.com/drc-sciml-research-lab/hpfracc/actions/workflows/publish.yml/badge.svg)](https://github.com/drc-sciml-research-lab/hpfracc/actions/workflows/publish.yml)
+[![Documentation](https://img.shields.io/badge/docs-drc--sciml--research--lab.github.io%2Fhpfracc-087e79)](https://drc-sciml-research-lab.github.io/hpfracc/)
 
 HPFRACC is a research-support library for fractional calculus and fractional
 dynamical systems in differentiable scientific computing.
